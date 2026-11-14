@@ -2,6 +2,8 @@ openmediavault (8.9.0-1) stable; urgency=medium
 
   * Upgrade the Workbench to Angular 22 and Angular Material 22 (Material 3
     theme).
+  * Add support to close dialogs with `ESC`.
+  * Add support to select number of displayed rows in datatables.
   * Show the serial number in the description of storage devices,
     e.g. `/dev/sda [ST4000VN008, 3.64 TiB, S/N ZDH1ABCD]`.
 
