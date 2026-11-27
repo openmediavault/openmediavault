@@ -39,7 +39,7 @@ html {
       color: (
         primary: theme.$omv-m3-primary-palette,
         tertiary: theme.$omv-m3-tertiary-palette,
-        theme-type: color-scheme
+        theme-type: light
       ),
       typography: theme.$omv-font-family-default,
       density: 0
@@ -65,7 +65,18 @@ html {
   color-scheme: light;
 }
 
+// The dark theme has its own neutral palettes, see `_palettes.scss`.
 body.omv-dark-theme {
+  @include mat.theme(
+    (
+      color: (
+        primary: theme.$omv-m3-dark-primary-palette,
+        tertiary: theme.$omv-m3-dark-tertiary-palette,
+        theme-type: dark
+      )
+    )
+  );
+
   color-scheme: dark;
 }
 
