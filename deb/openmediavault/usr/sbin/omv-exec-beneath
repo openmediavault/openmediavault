@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+#
+# This file is part of OpenMediaVault.
+#
+# @license   https://www.gnu.org/licenses/gpl.html GPL Version 3
+# @author    Volker Theile <volker.theile@openmediavault.org>
+# @copyright Copyright (c) 2009-2026 Volker Theile
+#
+# OpenMediaVault is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# any later version.
+#
+# OpenMediaVault is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with OpenMediaVault. If not, see <https://www.gnu.org/licenses/>.
+
+import os
+import stat
+import sys
+
+import click
+import openmediavault.log
+
+
+@click.command(
+    context_settings={
+        # Pass the options of the command through, e.g. `chown --recursive`.
+        'allow_interspersed_args': False,
+        'ignore_unknown_options': True,
+        'help_option_names': ['-h', '--help']
+    }
+)
+@click.argument('root')
+@click.argument('path')
+@click.argument('command', nargs=-1, required=True, type=click.UNPROCESSED)
+def main(root, path, command):
+    """
+    Execute COMMAND on PATH if PATH is located beneath ROOT.
+
+    PATH is opened once, symlinks are followed. If the opened file is not
+    located beneath ROOT, the command is not executed. Otherwise COMMAND
+    is executed on the open file descriptor, so PATH is not resolved
+    again. The file descriptor is appended as last argument to COMMAND.
+
+    \b
+    Example:
+      omv-exec-beneath /srv/share /srv/share/dir chown --recursive bob
+    runs `chown --recursive bob <dir>`.
+
+    Exit status: 1 if PATH does not exist or is not located beneath ROOT,
+    2 on wrong usage, otherwise the exit status of COMMAND.
+
+    Note, recursive commands resolve the entries below PATH by path.
+    Error messages of COMMAND show the file as /proc/self/fd/<N>.
+    """
+    root = os.path.realpath(root)
+    command = list(command)
+    try:
+        # O_PATH does not block on FIFOs and needs no read permission.
+        fd = os.open(path, os.O_PATH)
+    except OSError as e:
+        openmediavault.log.error("%s: %s", path, e.strerror)
+        sys.exit(1)
+    # The kernel tells where the opened file really is.
+    real = os.readlink(f'/proc/self/fd/{fd}')
+    if os.path.commonpath([root, real]) != root:
+        openmediavault.log.error("The file '%s' is outside of '%s'.", path,
+                                 root)
+        sys.exit(1)
+    os.set_inheritable(fd, True)
+    target = f'/proc/self/fd/{fd}'
+    # Recursive commands do not descend into a symlink given as argument,
+    # so pass the directory itself.
+    if stat.S_ISDIR(os.fstat(fd).st_mode):
+        target += '/.'
+    os.execvp(command[0], command + [target])
+
+
+if __name__ == '__main__':
+    main()

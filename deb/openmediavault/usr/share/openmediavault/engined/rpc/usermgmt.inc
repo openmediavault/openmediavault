@@ -1258,28 +1258,18 @@ class UserMgmt extends \OMV\Rpc\ServiceAbstract
                             last_error_msg()
                         );
                     }
-                    // Do not follow a symlink that might have been put in
-                    // place of the new directory in the meantime.
-                    if (!lchown($homeDirPath, $userv['name'])) {
-                        throw new \OMV\Exception(
-                            "Failed to change owner of the directory '%s' ".
-                          "to '%s': %s",
-                            $homeDirPath,
+                    $cmd = new \OMV\System\Process("omv-exec-beneath", [
+                        escapeshellarg($sfPath),
+                        escapeshellarg($homeDirPath),
+                        "chown",
+                        escapeshellarg(sprintf(
+                            "%s:%s",
                             $userv['name'],
-                            last_error_msg()
-                        );
-                    }
-                    if (!lchgrp($homeDirPath, \OMV\Environment::get(
-                        "OMV_USERMGMT_DEFAULT_GROUP"
-                    ))) {
-                        throw new \OMV\Exception(
-                            "Failed to change group of the directory '%s' ".
-                          "to '%s': %s",
-                            $homeDirPath,
-                            \OMV\Environment::get("OMV_USERMGMT_DEFAULT_GROUP"),
-                            last_error_msg()
-                        );
-                    }
+                            \OMV\Environment::get("OMV_USERMGMT_DEFAULT_GROUP")
+                        ))
+                    ]);
+                    $cmd->setRedirect2to1();
+                    $cmd->execute();
                 }
             }
         }

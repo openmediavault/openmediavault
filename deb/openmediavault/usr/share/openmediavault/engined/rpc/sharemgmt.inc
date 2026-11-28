@@ -1006,41 +1006,6 @@ class ShareMgmt extends \OMV\Rpc\ServiceAbstract
     }
 
     /**
-     * Make sure the file does not leave the shared folder, e.g. via a
-     * symlink planted by a share user. The shared folder path itself may
-     * contain symlinks.
-     * Known limit: a user can replace a path component with a symlink
-     * between this check and the execution of `chown`/`setfacl` (TOCTOU).
-     * This is accepted because the administrator has to trigger the
-     * operation. Closing it requires fd-based operations (`openat` with
-     * `O_NOFOLLOW`), which PHP does not offer. Do not add `chown -h` or
-     * `setfacl -P`, they break symlinks that point inside the shared folder.
-     * @param sfpath The absolute path of the shared folder.
-     * @param file The relative path to the file.
-     * @throw \OMV\Exception
-     */
-    protected function assertFileInSharedFolder($sfpath, $file)
-    {
-        $root = realpath($sfpath);
-        $real = realpath(build_path(
-            DIRECTORY_SEPARATOR,
-            $sfpath,
-            $file
-        ));
-        // The trailing slash makes the shared folder itself match and
-        // prevents '/srv/share2' from matching '/srv/share'.
-        if (false === $root || false === $real || !str_starts_with(
-            $real . DIRECTORY_SEPARATOR,
-            rtrim($root, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR
-        )) {
-            throw new \OMV\Exception(
-                "The file '%s' is outside of the shared folder.",
-                $file
-            );
-        }
-    }
-
-    /**
      * Get the file access control lists.
      * @param params An array containing the following fields:
      *   \em uuid The UUID of the shared folder object.
@@ -1068,8 +1033,6 @@ class ShareMgmt extends \OMV\Rpc\ServiceAbstract
         $sfpath = \OMV\Rpc\Rpc::call("ShareMgmt", "getPath", [
             "uuid" => $params['uuid']
         ], $context);
-        // Prevent following symlinks planted by share users.
-        $this->assertFileInSharedFolder($sfpath, $params['file']);
         // Execute command to get the file access control lists.
         $cmdArgs = [];
         $cmdArgs[] = "--no-effective";
@@ -1255,8 +1218,6 @@ class ShareMgmt extends \OMV\Rpc\ServiceAbstract
         $sfpath = \OMV\Rpc\Rpc::call("ShareMgmt", "getPath", [
             "uuid" => $params['uuid']
         ], $context);
-        // Prevent following symlinks planted by share users.
-        $this->assertFileInSharedFolder($sfpath, $params['file']);
         // Create the background process.
         return $this->execBgProc(function ($bgStatusFilename, $bgOutputFilename) use ($params, $sfpath) {
             ////////////////////////////////////////////////////////////////////
@@ -1279,19 +1240,23 @@ class ShareMgmt extends \OMV\Rpc\ServiceAbstract
                     );
                 }
                 // Build the command arguments list.
+                // Do not use `chown -h`, it breaks symlinks that point
+                // inside the shared folder.
                 $cmdArgs = [];
-                if (true === boolvalEx($params['recursive'])) {
-                    $cmdArgs[] = "--recursive";
-                }
-                $cmdArgs[] = escapeshellarg($ownerGroupArg);
+                $cmdArgs[] = escapeshellarg($sfpath);
                 $cmdArgs[] = escapeshellarg(build_path(
                     DIRECTORY_SEPARATOR,
                     $sfpath,
                     $params['file']
                 ));
+                $cmdArgs[] = "chown";
+                if (true === boolvalEx($params['recursive'])) {
+                    $cmdArgs[] = "--recursive";
+                }
+                $cmdArgs[] = escapeshellarg($ownerGroupArg);
                 // Note, `chown -R` does not follow symlinks (defaults to -P).
                 // Execute command to set the file owner/group.
-                $cmd = new \OMV\System\Process("chown", $cmdArgs);
+                $cmd = new \OMV\System\Process("omv-exec-beneath", $cmdArgs);
                 $cmd->setRedirect2to1();
                 if (0 !== $this->exec($cmd, $output, $bgOutputFilename)) {
                     throw new \OMV\ExecException($cmd, $output);
@@ -1370,14 +1335,19 @@ class ShareMgmt extends \OMV\Rpc\ServiceAbstract
                 return [];
             }
             $cmdArgs[] = "--";
-            $cmdArgs[] = escapeshellarg(build_path(
-                DIRECTORY_SEPARATOR,
-                $sfpath,
-                $params['file']
-            ));
             // Note, `setfacl -R` does not follow symlinks in subdirectories.
+            // Do not use `setfacl -P`, it breaks symlinks that point inside
+            // the shared folder.
             // Execute command to set the file access control lists.
-            $cmd = new \OMV\System\Process("setfacl", $cmdArgs);
+            $cmd = new \OMV\System\Process("omv-exec-beneath", array_merge([
+                escapeshellarg($sfpath),
+                escapeshellarg(build_path(
+                    DIRECTORY_SEPARATOR,
+                    $sfpath,
+                    $params['file']
+                )),
+                "setfacl"
+            ], $cmdArgs));
             $cmd->setRedirect2to1();
             if (0 !== ($exitStatus = $this->exec(
                 $cmd,
