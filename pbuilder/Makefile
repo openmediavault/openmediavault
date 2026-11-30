@@ -43,7 +43,7 @@ $(BUILDPLACE) $(BUILDRESULT) $(APTCACHE):
 	sudo mkdir -p $@
 
 install_keyring:
-	wget --quiet --output-document=- https://packages.openmediavault.org/public/archive.key | \
+	wget --quiet --output-document=- https://packages.openmediavault.org/archive.key | \
 		gpg --dearmor | sudo tee $(KEYRING)
 
 build:

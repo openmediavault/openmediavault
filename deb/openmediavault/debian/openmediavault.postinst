@@ -718,6 +718,9 @@ case "$1" in
 		if dpkg --compare-versions "$2" lt-nl "8.8.0"; then
 			omv_set_default "OMV_WEBGUI_SESSION_CHECK_INTERVAL" "300" 0 || :
 		fi
+		if dpkg --compare-versions "$2" lt-nl "8.8.1"; then
+			omv_module_set_dirty apt
+		fi
 
 		########################################################################
 		# Restart the daemon that terminates outdated web UI sessions.

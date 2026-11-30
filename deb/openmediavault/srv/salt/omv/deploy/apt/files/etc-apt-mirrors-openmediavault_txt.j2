@@ -1,4 +1,4 @@
-{%- set repo_url = salt['pillar.get']('default:OMV_APT_REPOSITORY_URL', 'https://packages.openmediavault.org/public/') -%}
+{%- set repo_url = salt['pillar.get']('default:OMV_APT_REPOSITORY_URL', 'https://packages.openmediavault.org/') -%}
 {%- set alt_repo_url = salt['pillar.get']('default:OMV_APT_ALT_REPOSITORY_URL', 'https://packages.openmediavault.io/') -%}
 {{ pillar['headers']['multiline'] -}}
 # The mirrors are tried in the order of their priority (lowest number first).

@@ -91,7 +91,7 @@ do_install() {
 
 	mkdir --parents /etc/apt/mirrors
 	cat <<EOF > /etc/apt/mirrors/openmediavault.txt
-https://packages.openmediavault.org/public/	priority:1
+https://packages.openmediavault.org/	priority:1
 https://packages.openmediavault.io/	priority:2
 https://openmediavault.github.io/packages/	priority:3
 https://downloads.sourceforge.net/project/openmediavault/packages/	priority:4

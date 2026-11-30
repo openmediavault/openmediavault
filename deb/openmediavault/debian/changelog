@@ -1,3 +1,9 @@
+openmediavault (8.8.1-1) stable; urgency=medium
+
+  * Change URL to package repository.
+
+ -- Volker Theile <volker.theile@openmediavault.org>  Mon, 30 Nov 2026 15:09:57 +0100
+
 openmediavault (8.8.0-2) stable; urgency=medium
 
   * Update i18n files.
