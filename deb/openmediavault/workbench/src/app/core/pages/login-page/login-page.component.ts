@@ -16,7 +16,7 @@
  * GNU General Public License for more details.
  */
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, PRIMARY_OUTLET, Router } from '@angular/router';
 import { marker as gettext } from '@ngneat/transloco-keys-manager/marker';
 import * as _ from 'lodash';
 import { finalize } from 'rxjs/operators';
@@ -113,7 +113,16 @@ export class LoginPageComponent implements OnInit {
       .subscribe((res: AuthenticationResponse) => {
         if (res.status === 'authenticated') {
           const url = _.get(this.activatedRoute.snapshot.queryParams, 'returnUrl', '/dashboard');
-          this.router.navigate([url]);
+          // The `returnUrl` query parameter can be set by an external
+          // link, so it must not lead to the `/download` or
+          // `/externalRedirect` routes.
+          const urlTree = _.isString(url) ? this.router.createUrlTree([url]) : undefined;
+          const segments = urlTree?.root.children[PRIMARY_OUTLET]?.segments;
+          if (!urlTree || ['download', 'externalRedirect'].includes(segments?.[0]?.path)) {
+            this.router.navigate(['/dashboard']);
+          } else {
+            this.router.navigateByUrl(urlTree);
+          }
         } else if (res.status === 'challengeRequired') {
           this.handleChallenge(res);
         }

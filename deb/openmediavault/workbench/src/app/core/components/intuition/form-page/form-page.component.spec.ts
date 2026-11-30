@@ -73,5 +73,15 @@ describe('FormPageComponent', () => {
         expect(navigateByUrl).toHaveBeenCalledWith('/foo');
       }
     );
+
+    it.each([
+      '/externalRedirect/https%3A%2F%2Fwww.openmediavault.org',
+      'externalRedirect/https%3A%2F%2Fwww.openmediavault.org'
+    ])('should ignore the external redirect return URL %s', (returnUrl) => {
+      setReturnUrl(returnUrl);
+      component.onButtonClick(component.config.buttons[0]);
+      expect(navigateByUrl).toHaveBeenCalledTimes(1);
+      expect(navigateByUrl).toHaveBeenCalledWith('/foo');
+    });
   });
 });

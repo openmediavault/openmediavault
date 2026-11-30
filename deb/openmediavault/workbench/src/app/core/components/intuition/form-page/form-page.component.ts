@@ -201,7 +201,7 @@ export class FormPageComponent
         case 'url':
           // Check if there is a return URL specified. This will override the configured URL.
           const returnUrl = _.get(this.activatedRoute.snapshot.queryParams, 'returnUrl');
-          if (_.isString(returnUrl) && !this.isDownloadUrl(returnUrl)) {
+          if (_.isString(returnUrl) && !this.isForbiddenReturnUrl(returnUrl)) {
             this.router.navigateByUrl(returnUrl);
             break;
           }
@@ -504,11 +504,12 @@ export class FormPageComponent
   }
 
   /**
-   * The `/download` route must not be reachable via the `returnUrl`
-   * query parameter, because it can be set by an external link.
+   * The `/download` and `/externalRedirect` routes must not be reachable
+   * via the `returnUrl` query parameter, because it can be set by an
+   * external link.
    */
-  private isDownloadUrl(url: string): boolean {
+  private isForbiddenReturnUrl(url: string): boolean {
     const segments = this.router.parseUrl(url).root.children[PRIMARY_OUTLET]?.segments;
-    return segments?.[0]?.path === 'download';
+    return ['download', 'externalRedirect'].includes(segments?.[0]?.path);
   }
 }
