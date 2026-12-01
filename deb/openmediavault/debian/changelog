@@ -17,6 +17,7 @@ openmediavault (8.8.1-1) stable; urgency=medium
     this.
   * Do not fail to read or clear an empty web UI local storage of a user
     and do not fail to clear the settings of a device type that has none.
+  * Do not create the rsync log file world-readable.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Mon, 30 Nov 2026 15:09:57 +0100
 
