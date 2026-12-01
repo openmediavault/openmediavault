@@ -269,6 +269,15 @@ class SchemaTestCase(unittest.TestCase):
             ),
         )
 
+    def test_check_format_email_control_char_fail(self):
+        schema = openmediavault.json.Schema({})
+        self.assertRaises(
+            openmediavault.json.SchemaValidationException,
+            lambda: schema._check_format(
+                '"a\\\nb"@example.com', {"format": "email"}, "field1"
+            ),
+        )
+
     def test_check_format_ipv4(self):
         schema = openmediavault.json.Schema({})
         schema._check_format(

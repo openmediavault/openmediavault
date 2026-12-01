@@ -435,7 +435,7 @@ class Schema:
                     name, "The value '%s' is not an URI." % value
                 ) from None
         elif "email" == schema['format']:
-            if "@" not in value:
+            if "@" not in value or re.search(r'[\x00-\x1f\x7f]', value):
                 raise SchemaValidationException(
                     name, "The value '%s' is not an email." % value
                 )
