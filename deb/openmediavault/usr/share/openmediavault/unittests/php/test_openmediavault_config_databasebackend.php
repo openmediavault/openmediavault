@@ -62,4 +62,19 @@ class test_openmediavault_config_databasebackend extends \PHPUnit\Framework\Test
             ]
         ), -1);
     }
+
+    public function testSetInvalidXmlChars()
+    {
+        $this->expectException(\OMV\Config\DatabaseException::class);
+        $this->databaseBackend->set("//system/time", [
+            "timezone" => "Europe/Berlin\x0b"
+        ]);
+    }
+
+    public function testSetValidXmlChars()
+    {
+        $this->assertTrue($this->databaseBackend->set("//system/time", [
+            "timezone" => "Europe/Zürich\t\u{1F600}"
+        ]));
+    }
 }

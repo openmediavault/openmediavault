@@ -227,6 +227,7 @@ class DatabaseBackend
      */
     public function set($xpath, $data)
     {
+        $this->assertValidChars($data);
         $mutex = $this->lock();
         $this->reload();
         $domxpath = new \DOMXPath($this->domdoc);
@@ -252,6 +253,7 @@ class DatabaseBackend
      */
     public function replace($xpath, $data)
     {
+        $this->assertValidChars($data);
         $mutex = $this->lock();
         $this->reload();
         $domxpath = new \DOMXPath($this->domdoc);
@@ -280,6 +282,7 @@ class DatabaseBackend
      */
     public function update($xpath, $data)
     {
+        $this->assertValidChars($data);
         $mutex = $this->lock();
         // Get the configuration for the given XPath expression.
         $currentData = $this->get($xpath);
@@ -588,6 +591,44 @@ class DatabaseBackend
         while (isset($node->firstChild)) {
             $this->deleteChildren($node->firstChild);
             $node->removeChild($node->firstChild);
+        }
+    }
+
+    /**
+     * @private
+     * Make sure that the given data only contains characters that are
+     * allowed in an XML 1.0 document. libxml writes other characters,
+     * e.g. control characters, without complaining, but the document
+     * can not be loaded anymore afterwards, which makes the whole
+     * configuration database unusable.
+     * @param mixed $data The data to check.
+     * @return void
+     * @throw \OMV\Config\DatabaseException
+     */
+    private function assertValidChars($data)
+    {
+        $valid = true;
+        $check = function ($value) use (&$valid) {
+            if (!$valid || !is_string($value)) {
+                return;
+            }
+            // See https://www.w3.org/TR/xml/#charsets. Note, preg_match
+            // also fails if the string is not valid UTF-8.
+            if (1 !== preg_match('/^[\x{9}\x{A}\x{D}\x{20}-\x{D7FF}' .
+                    '\x{E000}-\x{FFFD}\x{10000}-\x{10FFFF}]*$/uD', $value)) {
+                $valid = false;
+            }
+        };
+        if (is_array($data)) {
+            array_walk_recursive($data, $check);
+        } else {
+            $check($data);
+        }
+        if (!$valid) {
+            throw new DatabaseException(
+                "The data contains characters that can not be stored in " .
+                "the configuration database."
+            );
         }
     }
 
