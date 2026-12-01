@@ -26,14 +26,6 @@ set -e
 
 case "$1" in
 	configure)
-		# Stop and disable various services that are disabled by default.
-		deb-systemd-helper disable mdcheck_start.timer || :
-		deb-systemd-invoke stop mdcheck_start.timer || :
-		deb-systemd-invoke mask mdcheck_start.timer || :
-		deb-systemd-helper disable mdcheck_continue.timer || :
-		deb-systemd-invoke stop mdcheck_continue.timer || :
-		deb-systemd-invoke mask mdcheck_continue.timer || :
-
 		########################################################################
 		# Append notification configuration.
 		# Note, we are not using the `omv-confdbadm create "conf.service.xxx"`
@@ -64,6 +56,11 @@ case "$1" in
 		fi
 		if dpkg --compare-versions "$2" lt-nl "8.0.1"; then
 			omv_module_set_dirty mdadm
+		fi
+		if dpkg --compare-versions "$2" lt 8.1.9-1; then
+			systemctl unmask mdcheck_start.timer mdcheck_continue.timer || :
+			deb-systemd-helper enable mdcheck_start.timer mdcheck_continue.timer || :
+			deb-systemd-invoke start mdcheck_start.timer mdcheck_continue.timer || :
 		fi
 	;;
 
