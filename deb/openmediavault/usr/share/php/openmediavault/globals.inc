@@ -107,6 +107,10 @@ define("OMV_NETWORK_INTERFACE_TYPE_VIRTUAL", 0x20);
 define("OMV_NETWORK_INTERFACE_TYPE_LOOPBACK", 0x40);
 define("OMV_NETWORK_INTERFACE_TYPE_ALL", 0xFF);
 
+// File types of the `st_mode` field returned by `stat`/`lstat`.
+define("OMV_S_IFMT", 0170000);
+define("OMV_S_IFDIR", 0040000);
+
 // Globals that can be modified via /etc/default/openmediavault.
 \OMV\Environment::set("OMV_DEFAULT_FILE", "/etc/default/openmediavault");
 \OMV\Environment::set("OMV_DEBUG_PHP_LOGFILE", "/tmp/openmediavault_debug_php.log");

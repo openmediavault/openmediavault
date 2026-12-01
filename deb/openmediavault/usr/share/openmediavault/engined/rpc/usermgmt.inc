@@ -490,6 +490,28 @@ class UserMgmt extends \OMV\Rpc\ServiceAbstract
                 $params['name']
             );
         }
+        // Make sure the home directory of a new user can be used before
+        // anything is modified.
+        $homeDirPath = null;
+        if (false === $user->exists()) {
+            $db = \OMV\Config\Database::getInstance();
+            $hdsobject = $db->get("conf.system.usermngmnt.homedir");
+            if (true === $hdsobject->get("enable")) {
+                // Get the absolute shared folder path.
+                $sfpath = \OMV\Rpc\Rpc::call(
+                    "ShareMgmt",
+                    "getPath",
+                    array("uuid" => $hdsobject->get("sharedfolderref")),
+                    $context
+                );
+                $homeDirPath = build_path(
+                    DIRECTORY_SEPARATOR,
+                    $sfpath,
+                    $params['name']
+                );
+                $this->assertHomeDirUsable($homeDirPath, $params['name']);
+            }
+        }
         // Convert all public SSH keys to RFC 4716 format and make sure
         // that they are all unique.
         foreach ($params['sshpubkeys'] as $sshPubKeyk => &$sshPubKeyv) {
@@ -580,28 +602,15 @@ class UserMgmt extends \OMV\Rpc\ServiceAbstract
         }
         // Does the user already exist?
         if (false === $user->exists()) {
-            // Get user management settings.
-            $hdsobject = $db->get("conf.system.usermngmnt.homedir");
             // Append additional arguments.
             if (array_key_exists("uid", $params)) {
                 $cmdArgs[] = "--uid";
                 $cmdArgs[] = $params['uid'];
             }
-            if (true === $hdsobject->get("enable")) {
-                // Get the absolute shared folder path.
-                $sfpath = \OMV\Rpc\Rpc::call(
-                    "ShareMgmt",
-                    "getPath",
-                    array("uuid" => $hdsobject->get("sharedfolderref")),
-                    $context
-                );
+            if (!empty($homeDirPath)) {
                 $cmdArgs[] = "--create-home";
                 $cmdArgs[] = "--home";
-                $cmdArgs[] = escapeshellarg(build_path(
-                    DIRECTORY_SEPARATOR,
-                    $sfpath,
-                    $params['name']
-                ));
+                $cmdArgs[] = escapeshellarg($homeDirPath);
             }
             $cmdArgs[] = escapeshellarg($params['name']);
             // Create the new user.
@@ -1155,9 +1164,6 @@ class UserMgmt extends \OMV\Rpc\ServiceAbstract
             "conf.system.usermngmnt.homedir"
         );
         $object->setAssoc($params);
-        // Set the configuration object.
-        $db = \OMV\Config\Database::getInstance();
-        $db->set($object);
         // Build the home directory path.
         $sfPath = "";
         if (true === $object->get("enable")) {
@@ -1166,8 +1172,29 @@ class UserMgmt extends \OMV\Rpc\ServiceAbstract
                 "uuid" => $object->get("sharedfolderref")
             ], $context);
         }
-        // Update the non-system user.
         $users = $this->enumerateUsersByType("normal");
+        $defaultGroup = \OMV\Environment::get(
+            "OMV_USERMGMT_DEFAULT_GROUP",
+            "users"
+        );
+        // Check all home directories before anything is modified, so
+        // that a refused one does not leave the settings half applied.
+        if (!empty($sfPath)) {
+            foreach ($users as $userk => $userv) {
+                if (!in_array($defaultGroup, $userv['groups'])) {
+                    continue;
+                }
+                $this->assertHomeDirUsable(build_path(
+                    DIRECTORY_SEPARATOR,
+                    $sfPath,
+                    $userv['name']
+                ), $userv['name']);
+            }
+        }
+        // Set the configuration object.
+        $db = \OMV\Config\Database::getInstance();
+        $db->set($object);
+        // Update the non-system user.
         $ld = \OMV\System\System::getLoginDefs();
         foreach ($users as $userk => $userv) {
             // Only process users that are in group 'users'.
@@ -1185,6 +1212,9 @@ class UserMgmt extends \OMV\Rpc\ServiceAbstract
                     $sfPath,
                     $userv['name']
                 );
+                // Check again right before the directory is used, it may
+                // have been created in the meantime.
+                $this->assertHomeDirUsable($homeDirPath, $userv['name']);
                 // Set new home directory. Move the content from the old to
                 // the new home directory if this does not exist.
                 // Note, the usermod command throws an error when calling
@@ -1228,7 +1258,9 @@ class UserMgmt extends \OMV\Rpc\ServiceAbstract
                             last_error_msg()
                         );
                     }
-                    if (!chown($homeDirPath, $userv['name'])) {
+                    // Do not follow a symlink that might have been put in
+                    // place of the new directory in the meantime.
+                    if (!lchown($homeDirPath, $userv['name'])) {
                         throw new \OMV\Exception(
                             "Failed to change owner of the directory '%s' ".
                           "to '%s': %s",
@@ -1237,7 +1269,7 @@ class UserMgmt extends \OMV\Rpc\ServiceAbstract
                             last_error_msg()
                         );
                     }
-                    if (!chgrp($homeDirPath, \OMV\Environment::get(
+                    if (!lchgrp($homeDirPath, \OMV\Environment::get(
                         "OMV_USERMGMT_DEFAULT_GROUP"
                     ))) {
                         throw new \OMV\Exception(
@@ -1308,6 +1340,46 @@ class UserMgmt extends \OMV\Rpc\ServiceAbstract
                 "org.openmediavault.conf.system.usermngmnt.user",
                 $objectAssoc,
                 $object->getAssoc()
+            );
+        }
+    }
+
+    /**
+     * Make sure that an existing entry at the home directory path of a user
+     * can be used as their home directory. The shared folder that contains
+     * the home directories is usually writable by all users, so the entry
+     * may have been created by another user, who would then own the home
+     * directory of this user.
+     * @param string $path The path of the home directory.
+     * @param string $username The name of the user.
+     * @return void
+     * @throw \OMV\Exception
+     */
+    private function assertHomeDirUsable($path, $username)
+    {
+        clearstatcache(true, $path);
+        if (false === ($stat = @lstat($path))) {
+            // The home directory does not exist yet.
+            return;
+        }
+        if (OMV_S_IFDIR !== ($stat['mode'] & OMV_S_IFMT)) {
+            throw new \OMV\Exception(
+                "The home directory '%s' of the user '%s' is not a directory.",
+                $path,
+                $username
+            );
+        }
+        // Accept directories owned by root, by the user or by a no longer
+        // existing account, e.g. the home directory of a deleted user.
+        $owner = posix_getpwuid($stat['uid']);
+        if ((false !== $owner) && (0 !== $stat['uid']) &&
+                ($owner['name'] !== $username)) {
+            throw new \OMV\Exception(
+                "The home directory '%s' of the user '%s' is owned by the ".
+                "user '%s'.",
+                $path,
+                $username,
+                $owner['name']
             );
         }
     }

@@ -4,6 +4,7 @@ openmediavault (8.8.1-1) stable; urgency=medium
   * Do not store characters in the configuration database that XML does
     not allow.
   * Do not accept control characters in email addresses.
+  * Do not adopt home directories created by other users.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Mon, 30 Nov 2026 15:09:57 +0100
 
