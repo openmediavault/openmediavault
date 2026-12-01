@@ -169,6 +169,14 @@ class TFATotp extends \OMV\Rpc\ServiceAbstract
             $object = new \OMV\Config\ConfigObject("conf.system.tfatotp");
             $object->set("name", $context['username']);
         }
+        // Do not replace the secret of an enabled TOTP configuration.
+        // Otherwise the current code that is required to disable it
+        // could be bypassed by enabling it again with a new secret.
+        if (true === $object->get("enabled")) {
+            throw new \OMV\Exception(
+                "2FA TOTP is already enabled for this account."
+            );
+        }
         $object->setFlatAssoc([
             "secret" => $params['secret'],
             "enabled" => true
