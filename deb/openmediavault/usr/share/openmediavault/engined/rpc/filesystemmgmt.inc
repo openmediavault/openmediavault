@@ -424,9 +424,11 @@ class OMVRpcServiceFileSystemMgmt extends \OMV\Rpc\ServiceAbstract
             $context
         );
         // Try to detect file systems that are being initialized.
+        // Note, the files are located in `/run`, which, unlike `/tmp`,
+        // is only writable by root.
         $result = [];
-        if (file_exists("/tmp")) {
-            foreach (new \DirectoryIterator("/tmp") as $file) {
+        if (file_exists("/run")) {
+            foreach (new \DirectoryIterator("/run") as $file) {
                 if ($file->isDot()) {
                     continue;
                 }
@@ -434,13 +436,13 @@ class OMVRpcServiceFileSystemMgmt extends \OMV\Rpc\ServiceAbstract
                     continue;
                 }
                 // Check if it is a file we are interested in. The filename
-                // must look like omv-initfs@<device>.build, e.g.
-                // omv-initfs@_dev_sdb.build
-                $regex = '/^omv-initfs@.+\.build$/i';
+                // must look like openmediavault-initfs@<device>.build, e.g.
+                // openmediavault-initfs@_dev_sdb.build
+                $regex = '/^openmediavault-initfs@.+\.build$/i';
                 if (1 !== preg_match($regex, $file->getFilename())) {
                     continue;
                 }
-                $fileName = sprintf("/tmp/%s", $file->getFilename());
+                $fileName = sprintf("/run/%s", $file->getFilename());
                 // Read the file content and decode JSON data into an
                 // associative array.
                 $jsonFile = new \OMV\Json\File($fileName);
@@ -711,7 +713,7 @@ class OMVRpcServiceFileSystemMgmt extends \OMV\Rpc\ServiceAbstract
         // process. There is no other way to detect file systems being
         // initialized (blkid detects them after the initialization has
         // been finished).
-        $fileName = sprintf("/tmp/omv-initfs@%s.build", str_replace(
+        $fileName = sprintf("/run/openmediavault-initfs@%s.build", str_replace(
             "/",
             "_",
             $sd->getDeviceFile()
