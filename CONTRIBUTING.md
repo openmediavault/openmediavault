@@ -11,6 +11,7 @@ Code contributions must satisfy the following conditions. Contributions that do 
 - If possible, [sign your commits][1] with a GPG key.
 - If the PR fixes a GitHub issue, then the line `Fixes: https://github.com/openmediavault/openmediavault/issues/<ISSUE_NR>` must be included.
 - Make sure your PR has only one commit.
+- Contributors are credited in the commit message (author and `Signed-off-by`), not in `debian/changelog`. The changelog only documents what has changed, without acknowledgements such as `Thanks to ...`.
 - New features require comprehensive unit tests. All PHP code contributions must pass the PHPUnit tests that are automatically run in the CI pipeline.
 
 ## Coding Guideline

@@ -2,7 +2,7 @@ openmediavault (8.8.1-1) stable; urgency=medium
 
   * Change URL to package repository.
   * Do not store characters in the configuration database that XML does
-    not allow. Thanks to Nader Eloshaiker for submitting a patch.
+    not allow.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Mon, 30 Nov 2026 15:09:57 +0100
 
@@ -11,14 +11,10 @@ openmediavault (8.8.0-2) stable; urgency=medium
   * Update i18n files.
   * Methods without an `allowlist` can no longer be called via the
     `download` entrypoint, not even by administrators.
-  * System user and group accounts can no longer be deleted. Thanks to
-    Nader Eloshaiker for submitting a patch.
-  * Do not return the password from UserMgmt::setUser. Thanks to Nader
-    Eloshaiker for submitting a patch.
-  * Quote the owner and group argument of ShareMgmt::setFileACL. Thanks
-    to Nader Eloshaiker for submitting a patch.
-  * Remove the temporary file created by LogFile::getList. Thanks to
-    Nader Eloshaiker for submitting a patch.
+  * System user and group accounts can no longer be deleted.
+  * Do not return the password from UserMgmt::setUser.
+  * Quote the owner and group argument of ShareMgmt::setFileACL.
+  * Remove the temporary file created by LogFile::getList.
   * Fix the SMB user lookup that matched user names by substring.
   * Fix regular expression patterns.
   * Remove the dead check for inactive accounts in UserMgmt::authUser.
@@ -30,8 +26,7 @@ openmediavault (8.8.0-2) stable; urgency=medium
   * Terminate the web UI sessions of users that have been deleted or
     that are no longer administrators.
   * Do not follow symlinks out of the shared folder when setting the
-    owner or ACL of a file in a shared folder. Thanks to Hasnain Naeem
-    and Ryan Henry (University of Calgary) for reporting this issue.
+    owner or ACL of a file in a shared folder.
   * Disable the SMTP VRFY command in Postfix. Use the environment
     variable `OMV_POSTFIX_MAIN_DISABLE_VRFY_COMMAND` to customize this.
 
@@ -48,16 +43,12 @@ openmediavault (8.7.0-1) stable; urgency=medium
 
   * Several UI improvements.
   * Fix active state of navigation items sharing a URL prefix.
-  * Sanitize the HTML and Markdown content of text pages. Thanks to Nader
-    Eloshaiker for submitting a patch.
+  * Sanitize the HTML and Markdown content of text pages.
   * Remove the content of the SMB recycle bin relative to its directory.
-    Thanks to Nader Eloshaiker for submitting a patch.
-  * Do not execute the RPC of the `/download` route if the route has
-    not been opened by the UI itself, e.g. via an external link. Thanks
-    to Nader Eloshaiker for reporting this.
+  * Do not execute the RPC of the `/download` route if the route has not
+    been opened by the UI itself, e.g. via an external link.
   * Add the `allowlist` option to `registerMethod` to restrict the
-    entrypoints (`rpc`, `download`) a RPC may be called through. Thanks
-    to Nader Eloshaiker for reporting the underlying problem.
+    entrypoints (`rpc`, `download`) a RPC may be called through.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Sun, 15 Nov 2026 15:37:32 +0100
 
@@ -96,8 +87,7 @@ openmediavault (8.5.12-1) stable; urgency=medium
 openmediavault (8.5.11-1) stable; urgency=medium
 
   * Remove obsolete rsyslog configuration files.
-  * Set explicit file permissions in various Salt states. Thanks to
-    Ma Xiaohan.
+  * Set explicit file permissions in various Salt states.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Sun, 04 Oct 2026 01:42:01 +0200
 
@@ -135,8 +125,7 @@ openmediavault (8.5.8-1) stable; urgency=medium
 
   * Update i18n files.
   * Fix typo in media query for system theme detection.
-  * Several improvements. Many thanks to Stanley Chan and Zorta Zenith for
-    the tips.
+  * Several improvements.
   * Issue #2263: Add a per-share/homes macOS compatibility option to SMB.
   * Issue #2265: smartmontools no longer requires `-d cciss,N` for
     non-RAID hpsa devices.
@@ -188,7 +177,7 @@ openmediavault (8.5.2-1) stable; urgency=medium
 
   * Update i18n files.
   * Issue #2106: Do not offer non-empty storage devices as file system
-    candidates. Thanks to John O'Callaghan for the contribution.
+    candidates.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Thu, 09 Jul 2026 07:18:18 +0200
 
