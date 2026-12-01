@@ -6,6 +6,10 @@ openmediavault (8.8.1-1) stable; urgency=medium
   * Do not accept control characters in email addresses.
   * Do not adopt home directories created by other users.
   * Set the sticky bit on the shared folder for home directories.
+  * Only clean up the snapshots of the shared folders. Snapshots that
+    are not located in the `.snapshots` subvolume or that were taken
+    before a shared folder was restored from a snapshot are no longer
+    cleaned up automatically and must be deleted manually.
   * Do not follow symlinks out of the shared folder when setting the owner
     of a user home directory.
 

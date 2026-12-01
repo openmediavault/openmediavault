@@ -22,6 +22,7 @@
 import datetime
 import os
 import re
+import stat
 import subprocess
 import sys
 from collections import namedtuple
@@ -45,64 +46,113 @@ SNAPSHOT_KINDS: List[SnapshotKind] = [
     'custom', 'hourly', 'daily', 'weekly', 'monthly', 'yearly']
 
 
-def list_snapshots(mount_dir: str, verbose: bool = False) -> Dict[SnapshotName, Dict[SnapshotKind, Dict[UnixTimestamp, Snapshot]]]:
+def subvolume_info(path: str) -> Dict[str, str]:
+    """
+    Get the fields of `btrfs subvolume show`, e.g. `UUID`, `Parent UUID`,
+    `Subvolume ID` and `Creation time`. Returns an empty dictionary if
+    the path is not a subvolume.
+    """
+    try:
+        output = openmediavault.procutils.check_output(
+            ['btrfs', 'subvolume', 'show', path],
+            stderr=subprocess.DEVNULL
+        ).decode()
+    except subprocess.CalledProcessError:
+        return {}
+    info: Dict[str, str] = {}
+    # Skip the first line, which contains the path. Only the first
+    # occurrence of a field is used, it belongs to the subvolume itself.
+    for line in output.splitlines()[1:]:
+        matches = re.match(r'^\s+([A-Za-z ]+):\s*(.*?)\s*$', line)
+        if matches is not None and matches.group(1) not in info:
+            info[matches.group(1)] = matches.group(2)
+    return info
+
+
+def list_snapshots(mount_dir: str, mntent_uuid: str, verbose: bool = False) -> Dict[SnapshotName, Dict[SnapshotKind, Dict[UnixTimestamp, Snapshot]]]:
     openmediavault.log.info(f'Searching for snapshots in "{mount_dir}" ...',
                             verbose=verbose)
-    # Get the names of the configured shared folders. These are used to
-    # filter snapshots that can not be assigned to a shared folder.
+    # Get the UUIDs of the subvolumes of the shared folders on this file
+    # system. A snapshot is only assigned to a shared folder if it has
+    # been taken of that subvolume, i.e. if its parent UUID matches.
+    # Users can not take snapshots of the shared folder subvolumes, they
+    # are owned by root.
     db: openmediavault.config.Database = openmediavault.config.Database()
     sf_objs: List[openmediavault.config.object.Object] = db.get(
         'conf.system.sharedfolder')
-    sf_names: List[str] = [obj.get('name') for obj in sf_objs]
-    # Get the list of Btrfs snapshots.
-    output = openmediavault.procutils.check_output(
-        ['btrfs', 'subvolume', 'list', '-s', '-q', '-u', mount_dir]
-    )
+    sf_uuids: Dict[str, str] = {}
+    for sf_obj in sf_objs:
+        if sf_obj.get('mntentref') != mntent_uuid:
+            continue
+        sf_info = subvolume_info(
+            os.path.join(mount_dir, sf_obj.get('reldirpath')))
+        if sf_info.get('UUID', '-') != '-':
+            sf_uuids[sf_obj.get('name')] = sf_info['UUID']
+    # Get the list of Btrfs snapshots from the `.snapshots` subvolume at
+    # the root of the file system, this is where openmediavault creates
+    # them. Do not use the output of `btrfs subvolume list` here: it
+    # contains all snapshots of the file system, including those created
+    # by users anywhere below a shared folder, and the paths are printed
+    # as they are, so a path that contains a newline would add a line of
+    # its own.
     snapshots: Dict[SnapshotName, Dict[SnapshotKind,
                                        Dict[UnixTimestamp, Snapshot]]] = {}
-    for line in output.decode().split('\n'):
-        matches = re.match(
-            r'^ID (\d+) gen (\d+) cgen (\d+) top level (\d+) otime (.+) parent_uuid (.+) uuid (.+) path (.+)$',
-            line)
-        if matches is not None:
-            # Analyze the snapshot file name using the openmediavault naming scheme.
-            # Examples:
-            # - homes@daily_20230228T095758
-            # - homes_20230311T120024
-            name_matches = re.match(r'^(.+)_(\d{8}T\d{6})$',
-                                    os.path.basename(matches.group(8)))
-            if name_matches is None:
-                continue
-            # Get the snapshot name.
-            name: SnapshotName = name_matches.group(1)
-            # Get the name of the shared folder and the kind of snapshot,
-            # e.g. `custom` or `weekly`.
-            name_parts: List[str] = name.rsplit('@', 1)
-            sf_name: str = name_parts[0]
-            kind: SnapshotKind
-            try:
-                kind = name_parts[1]  # type: ignore
-            except IndexError:
-                kind = 'custom'
-            # Skip snapshots that do not match a shared folder.
-            if sf_name not in sf_names:
-                continue
-            # Skip snapshots whose `kind` is not supported.
-            if kind not in SNAPSHOT_KINDS:
-                continue
-            if sf_name not in snapshots:
-                snapshots[sf_name] = {kind: {} for kind in SNAPSHOT_KINDS}
-            timestamp: UnixTimestamp = int(datetime.datetime.timestamp(
-                datetime.datetime.strptime(
-                    matches.group(5),
-                    '%Y-%m-%d %H:%M:%S')))
-            snapshots[sf_name][kind][timestamp] = Snapshot(
-                id=int(matches.group(1)),
-                otime=matches.group(5),
-                name=os.path.basename(matches.group(8)),
-                path=matches.group(8),
-                mount_dir=mount_dir,
-                kind=kind)
+    snapshots_dir: str = os.path.join(mount_dir, '.snapshots')
+    try:
+        if not stat.S_ISDIR(os.lstat(snapshots_dir).st_mode):
+            return snapshots
+    except FileNotFoundError:
+        return snapshots
+    for entry in sorted(os.scandir(snapshots_dir), key=lambda e: e.name):
+        if not entry.is_dir(follow_symlinks=False):
+            continue
+        # Analyze the snapshot file name using the openmediavault naming scheme.
+        # Examples:
+        # - homes@daily_20230228T095758
+        # - homes_20230311T120024
+        name_matches = re.match(r'^(.+)_(\d{8}T\d{6})\Z', entry.name)
+        if name_matches is None:
+            continue
+        # Get the snapshot name.
+        name: SnapshotName = name_matches.group(1)
+        # Get the name of the shared folder and the kind of snapshot,
+        # e.g. `custom` or `weekly`.
+        name_parts: List[str] = name.rsplit('@', 1)
+        sf_name: str = name_parts[0]
+        kind: SnapshotKind
+        try:
+            kind = name_parts[1]  # type: ignore
+        except IndexError:
+            kind = 'custom'
+        # Skip snapshots that do not match a shared folder on this file
+        # system.
+        if sf_name not in sf_uuids:
+            continue
+        # Skip snapshots whose `kind` is not supported.
+        if kind not in SNAPSHOT_KINDS:
+            continue
+        # Skip everything that is not a snapshot of the shared folder,
+        # e.g. a subvolume or snapshot created by a user, whatever its
+        # name.
+        info: Dict[str, str] = subvolume_info(entry.path)
+        if info.get('Parent UUID') != sf_uuids[sf_name]:
+            continue
+        try:
+            snapshot_id = int(info['Subvolume ID'])
+            timestamp: UnixTimestamp = int(datetime.datetime.strptime(
+                info['Creation time'], '%Y-%m-%d %H:%M:%S %z').timestamp())
+        except (KeyError, ValueError):
+            continue
+        if sf_name not in snapshots:
+            snapshots[sf_name] = {kind: {} for kind in SNAPSHOT_KINDS}
+        snapshots[sf_name][kind][timestamp] = Snapshot(
+            id=snapshot_id,
+            otime=datetime.datetime.fromtimestamp(timestamp).strftime(
+                '%Y-%m-%d %H:%M:%S'),
+            name=entry.name,
+            path=os.path.join('.snapshots', entry.name),
+            mount_dir=mount_dir,
+            kind=kind)
     return snapshots
 
 
@@ -119,8 +169,11 @@ def delete_snapshot(snapshot: Snapshot, simulate: bool = False) -> None:
             f'The snapshot "{abs_path}" has been skipped as it contains subordinate subvolumes.')
         return
     if not simulate:
+        # Delete the subvolume by its ID, not by its path, which could
+        # have been changed in the meantime.
         openmediavault.procutils.check_call(
-            ['btrfs', 'subvolume', 'delete', abs_path],
+            ['btrfs', 'subvolume', 'delete', '--subvolid',
+             str(snapshot.id), snapshot.mount_dir],
             stdout=subprocess.DEVNULL
         )
     openmediavault.log.info(f'The snapshot "{abs_path}" has been deleted.')
@@ -166,7 +219,7 @@ def list_cmd(ctx: Context):
         ))
     for obj in objs:
         snapshots: Dict[SnapshotName, Dict[SnapshotKind, Dict[UnixTimestamp, Snapshot]]] = list_snapshots(
-            obj.get("dir"), verbose=False)
+            obj.get("dir"), obj.get("uuid"), verbose=False)
         for sf_name in sorted(snapshots.keys()):  # Sort by shared folder name.
             for kind in SNAPSHOT_KINDS:
                 # Get the Unix timestamps of the snapshots in ascending
@@ -216,7 +269,7 @@ def cleanup_cmd(ctx: Context, simulate: bool):
         ))
     for obj in objs:
         snapshots: Dict[SnapshotName, Dict[SnapshotKind, Dict[UnixTimestamp, Snapshot]]] = list_snapshots(
-            obj.get("dir"), verbose=ctx.verbose)
+            obj.get("dir"), obj.get("uuid"), verbose=ctx.verbose)
         for sf_name in sorted(snapshots.keys()):  # Sort by shared folder name.
             for kind in SNAPSHOT_KINDS:
                 # Get the Unix timestamps of the snapshots in descending
