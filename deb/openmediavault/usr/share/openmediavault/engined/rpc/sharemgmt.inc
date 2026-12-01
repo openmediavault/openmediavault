@@ -1433,10 +1433,8 @@ class ShareMgmt extends \OMV\Rpc\ServiceAbstract
         $svInfo = $fs->getSubvolumeInfo($sfAbsPath);
         // The snapshots of the subvolumes are stored in the root pool of
         // the mounted file system.
-        $allSnapshots = $fs->listSnapshots($meObject->get("dir"));
-        $result = array_filter_ex(
-            $allSnapshots,
-            "parent_uuid",
+        $result = $fs->listSnapshots(
+            $meObject->get("dir"),
             $svInfo['uuid']
         );
         // Check if the snapshot is referenced by a shared folder.
@@ -1798,7 +1796,18 @@ class ShareMgmt extends \OMV\Rpc\ServiceAbstract
                 $sfObject->get("name")
             );
         }
-        $fs->deleteSnapshot($sfAbsPath, $params['id']);
+        // Make sure the subvolume is a snapshot of this shared folder.
+        $svInfo = $fs->getSubvolumeInfo($sfAbsPath);
+        $info = $fs->getSubvolumeInfo($sfAbsPath, $params['id']);
+        if ((false === $info) || (false === $svInfo) ||
+                ($info['parent_uuid'] !== $svInfo['uuid'])) {
+            throw new \OMV\Exception(
+                "The snapshot '%s' from '%s' does not exist.",
+                $params['id'],
+                $sfObject->get("name")
+            );
+        }
+        $fs->deleteSnapshot($sfAbsPath, $info['subvolume_id']);
     }
 
     /**

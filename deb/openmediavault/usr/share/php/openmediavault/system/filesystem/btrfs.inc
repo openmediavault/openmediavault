@@ -532,15 +532,22 @@ class Btrfs extends Filesystem
 
     /**
      * Get information about the specified subvolume.
-     * @param string $path The path of the subvolume.
+     * @param string $path The path of the subvolume. If an ID is given,
+     *   any path of the file system.
+     * @param int|null $id The ID of the subvolume. Defaults to NULL.
      * @return Returns an array containing the subvolume information,
-     *   otherwise FALSE.
+     *   otherwise FALSE. The field `path` is relative to the root of the
+     *   file system.
      */
-    public static function getSubvolumeInfo($path)
+    public static function getSubvolumeInfo($path, $id = null)
     {
         $cmdArgs = [];
         $cmdArgs[] = "subvolume";
         $cmdArgs[] = "show";
+        if (!is_null($id)) {
+            $cmdArgs[] = "--rootid";
+            $cmdArgs[] = escapeshellarg($id);
+        }
         $cmdArgs[] = escapeshellarg($path);
         $cmd = new \OMV\System\Process("btrfs", $cmdArgs);
         $cmd->setQuiet(true);
@@ -548,7 +555,9 @@ class Btrfs extends Filesystem
         if ($exitStatus !== 0) {
             return false;
         }
-        $result = [];
+        $result = [
+            "path" => array_value($output, 0, "")
+        ];
         // Parse the output:
         //
         // test01
@@ -608,9 +617,11 @@ class Btrfs extends Filesystem
     /**
      * Get a list of snapshots for the specified subvolume.
      * @param string $path The path of the subvolume.
+     * @param string|null $parentUuid Only return the snapshots of the
+     *   subvolume with this UUID. Defaults to NULL.
      * @return Returns a list of snapshots.
      */
-    public static function listSnapshots($path)
+    public static function listSnapshots($path, $parentUuid = null)
     {
         $cmdArgs = [];
         $cmdArgs[] = "subvolume";
@@ -630,19 +641,40 @@ class Btrfs extends Filesystem
             if (1 !== preg_match($regex, $outputv, $matches)) {
                 continue;
             }
-            $result[] = [
-                "id" => $matches[1],
-                "gen" => $matches[2],
-                "cgen" => $matches[3],
-                "top_level" => $matches[4],
-                "otime" => $matches[5],
-                "parent_uuid" => $matches[6],
-                "uuid" => $matches[7],
-                "path" => $matches[8],
-                "name" => basename($matches[8])
+            if (!is_null($parentUuid) && ($matches[6] !== $parentUuid)) {
+                continue;
+            }
+            // The paths are printed as they are, so a path containing a
+            // newline adds lines with values chosen by the creator of the
+            // subvolume. Only use the ID and get the values from
+            // `btrfs subvolume show`.
+            $info = self::getSubvolumeInfo($path, $matches[1]);
+            if ((false === $info) || array_key_exists($matches[1], $result)) {
+                continue;
+            }
+            $parent = array_value($info, "parent_uuid", "-");
+            if (("-" === $parent) || (!is_null($parentUuid) &&
+                    ($parent !== $parentUuid))) {
+                continue;
+            }
+            $otime = \DateTime::createFromFormat("Y-m-d H:i:s O",
+                array_value($info, "creation_time", ""));
+            if (false === $otime) {
+                continue;
+            }
+            $result[$matches[1]] = [
+                "id" => $info['subvolume_id'],
+                "gen" => $info['generation'],
+                "cgen" => $info['gen_at_creation'],
+                "top_level" => $info['top_level_id'],
+                "otime" => $otime->format("Y-m-d H:i:s"),
+                "parent_uuid" => $parent,
+                "uuid" => $info['uuid'],
+                "path" => $info['path'],
+                "name" => basename($info['path'])
             ];
         }
-        return $result;
+        return array_values($result);
     }
 
     /**
