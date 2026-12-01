@@ -90,6 +90,7 @@ configure_filebrowser_config:
     - user: {{ uname }}
     - group: {{ gname }}
     - mode: '0644'
+    - follow_symlinks: False
 
 {% if ssl_enabled %}
 
@@ -116,6 +117,7 @@ create_filebrowser_proxy_container_caddyfile:
     - user: root
     - group: root
     - mode: '0644'
+    - follow_symlinks: False
 
 filebrowser_pull_proxy_image:
   cmd.run:

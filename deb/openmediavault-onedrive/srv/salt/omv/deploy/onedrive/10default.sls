@@ -63,6 +63,7 @@ create_onedrive_config_file:
     - user: "{{ config.username }}"
     - group: "users"
     - mode: '0644'
+    - follow_symlinks: False
 
 create_onedrive_systemd_conf:
   file.managed:
