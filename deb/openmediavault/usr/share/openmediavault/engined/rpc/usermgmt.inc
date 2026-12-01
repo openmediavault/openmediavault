@@ -510,6 +510,7 @@ class UserMgmt extends \OMV\Rpc\ServiceAbstract
                     $params['name']
                 );
                 $this->assertHomeDirUsable($homeDirPath, $params['name']);
+                $this->setHomesFolderSticky($sfpath);
             }
         }
         // Convert all public SSH keys to RFC 4716 format and make sure
@@ -1190,6 +1191,7 @@ class UserMgmt extends \OMV\Rpc\ServiceAbstract
                     $userv['name']
                 ), $userv['name']);
             }
+            $this->setHomesFolderSticky($sfPath);
         }
         // Set the configuration object.
         $db = \OMV\Config\Database::getInstance();
@@ -1370,6 +1372,37 @@ class UserMgmt extends \OMV\Rpc\ServiceAbstract
                 $path,
                 $username,
                 $owner['name']
+            );
+        }
+    }
+
+    /**
+     * Set the sticky bit on the shared folder that contains the home
+     * directories. It is usually writable by the group 'users', so
+     * without the sticky bit every user could rename the home directory
+     * of another user and put their own directory in its place.
+     * @param string $path The absolute path of the shared folder.
+     * @return void
+     * @throw \OMV\Exception
+     */
+    private function setHomesFolderSticky($path)
+    {
+        clearstatcache(true, $path);
+        if (false === ($mode = fileperms($path))) {
+            throw new \OMV\Exception(
+                "Failed to get the file mode of '%s': %s",
+                $path,
+                last_error_msg()
+            );
+        }
+        if (01000 === ($mode & 01000)) {
+            return;
+        }
+        if (false === chmod($path, ($mode & 07777) | 01000)) {
+            throw new \OMV\Exception(
+                "Failed to set the sticky bit on '%s': %s",
+                $path,
+                last_error_msg()
             );
         }
     }

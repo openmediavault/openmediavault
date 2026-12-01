@@ -5,6 +5,7 @@ openmediavault (8.8.1-1) stable; urgency=medium
     not allow.
   * Do not accept control characters in email addresses.
   * Do not adopt home directories created by other users.
+  * Set the sticky bit on the shared folder for home directories.
   * Do not follow symlinks out of the shared folder when setting the owner
     of a user home directory.
 
