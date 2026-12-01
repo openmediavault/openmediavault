@@ -27,6 +27,9 @@ class TFAEmailOtp extends \OMV\Rpc\ServiceAbstract
 {
     private const OTP_DIGITS = 6; // OTP length in digits.
     private const OTP_TTL = 300; // OTP validity period in seconds.
+    private const OTP_MAX_ATTEMPTS = 5; // Invalid codes before an OTP is discarded.
+    private const OTP_RESEND_DELAY = 60; // Seconds before a new OTP can be requested.
+    private const OTP_PENDING_DIR = "/run/openmediavault-tfaemailotp";
 
     public function getName()
     {
@@ -167,11 +170,13 @@ class TFAEmailOtp extends \OMV\Rpc\ServiceAbstract
         $this->assertHasEmailAddress($context['username']);
 
         $otp = $this->generateOtp();
+        // Keep the OTP on the server, so the client can not choose it or
+        // its expiry time. Only the expiry time is returned.
+        $expiresAt = $this->storePendingOtp($context['username'], $otp);
         $this->sendOtp($context['username'], $otp);
 
         return [
-            "otpHash" => $this->hashOtp($otp),
-            "expiresAt" => time() + self::OTP_TTL
+            "expiresAt" => $expiresAt
         ];
     }
 
@@ -185,15 +190,7 @@ class TFAEmailOtp extends \OMV\Rpc\ServiceAbstract
         $this->assertEmailNotificationEnabled();
         $this->assertHasEmailAddress($context['username']);
 
-        if (time() > ($params['expiresAt'])) {
-            throw new \OMV\Exception(
-                "The verification code has expired. Please request a new one."
-            );
-        }
-
-        if (!$this->verifyOtp($params['code'], $params['otpHash'])) {
-            throw new \OMV\Exception("Invalid verification code.");
-        }
+        $this->verifyPendingOtp($context['username'], $params['code']);
 
         try {
             $object = $this->getItemByContext($context);
@@ -219,15 +216,7 @@ class TFAEmailOtp extends \OMV\Rpc\ServiceAbstract
         $this->assertEmailNotificationEnabled();
         $this->assertHasEmailAddress($context['username']);
 
-        if (time() > ($params['expiresAt'])) {
-            throw new \OMV\Exception(
-                "The verification code has expired. Please request a new one."
-            );
-        }
-
-        if (!$this->verifyOtp($params['code'], $params['otpHash'])) {
-            throw new \OMV\Exception("Invalid verification code.");
-        }
+        $this->verifyPendingOtp($context['username'], $params['code']);
 
         try {
             $object = $this->getItemByContext($context);
@@ -328,6 +317,88 @@ class TFAEmailOtp extends \OMV\Rpc\ServiceAbstract
 
         $mail = new \OMV\Email("root", $to, $subject, $message);
         $mail->assertSend();
+    }
+
+    /**
+     * Open and lock the file that holds the pending OTP of the given user.
+     * The directory is created by systemd-tmpfiles, see
+     * debian/openmediavault-2fa-emailotp.tmpfiles.
+     */
+    private function openPendingOtp(string $username): \OMV\Json\File
+    {
+        $jsonFile = new \OMV\Json\File(build_path(
+            DIRECTORY_SEPARATOR,
+            self::OTP_PENDING_DIR,
+            hash("sha256", $username)
+        ));
+        $jsonFile->open("c+");
+        return $jsonFile;
+    }
+
+    /**
+     * Store the OTP that is sent to the user, replacing a previous one.
+     * @return The time when the OTP expires.
+     * @throw \OMV\Exception
+     */
+    private function storePendingOtp(string $username, string $otp): int
+    {
+        $jsonFile = $this->openPendingOtp($username);
+        $_ = defer([$jsonFile, 'close']);
+        $pending = $jsonFile->isEmpty() ? [] : $jsonFile->read();
+        $now = time();
+        // Without this delay, requesting a new OTP would reset the number
+        // of invalid attempts and allow to guess the code.
+        if ($now < (array_value($pending, "sentAt", 0) + self::OTP_RESEND_DELAY)) {
+            throw new \OMV\Exception(
+                "Please wait a moment before requesting a new verification code."
+            );
+        }
+        $jsonFile->write([
+            "hash" => $this->hashOtp($otp),
+            "expiresAt" => $now + self::OTP_TTL,
+            "sentAt" => $now,
+            "attempts" => 0
+        ]);
+        return $now + self::OTP_TTL;
+    }
+
+    /**
+     * Check the given code against the pending OTP of the user. The OTP
+     * can only be used once, and it is discarded after too many invalid
+     * codes. The file is emptied instead of being deleted, otherwise
+     * requests waiting for the lock would still see the discarded OTP.
+     * @throw \OMV\Exception
+     */
+    private function verifyPendingOtp(string $username, string $code): void
+    {
+        $jsonFile = $this->openPendingOtp($username);
+        $_ = defer([$jsonFile, 'close']);
+        $pending = $jsonFile->isEmpty() ? [] : $jsonFile->read();
+        if (!isset($pending['hash'], $pending['expiresAt'])) {
+            throw new \OMV\Exception(
+                "No verification code has been requested. Please request a new one."
+            );
+        }
+        // Keep `sentAt` to enforce the delay for requesting a new OTP.
+        $discard = [ "sentAt" => array_value($pending, "sentAt", 0) ];
+        if (time() > $pending['expiresAt']) {
+            $jsonFile->write($discard);
+            throw new \OMV\Exception(
+                "The verification code has expired. Please request a new one."
+            );
+        }
+        if (!$this->verifyOtp($code, $pending['hash'])) {
+            $pending['attempts'] = intval(array_value($pending, "attempts", 0)) + 1;
+            if ($pending['attempts'] >= self::OTP_MAX_ATTEMPTS) {
+                $jsonFile->write($discard);
+                throw new \OMV\Exception(
+                    "Too many invalid verification codes. Please request a new one."
+                );
+            }
+            $jsonFile->write($pending);
+            throw new \OMV\Exception("Invalid verification code.");
+        }
+        $jsonFile->write($discard);
     }
 
     private function hashOtp(string $otp): string

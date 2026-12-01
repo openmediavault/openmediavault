@@ -7,3 +7,7 @@ include ../openmediavault.mk
 
 %:
 	dh $@
+
+override_dh_installsystemd:
+	dh_installsystemd
+	dh_installtmpfiles

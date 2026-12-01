@@ -15,8 +15,6 @@ data:
         hintType: info
         text: _("A verification code has been sent to your email address. Please enter the code to confirm and disable two-factor authentication.")
       - type: hidden
-        name: otpHash
-      - type: hidden
         name: expiresAt
       - type: textInput
         name: code
