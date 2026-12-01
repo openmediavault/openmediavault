@@ -31,6 +31,8 @@ class test_openmediavault_config_databasebackend extends \PHPUnit\Framework\Test
     {
         $this->databaseBackend = new \OMV\Config\DatabaseBackend(
             sprintf("%s/../data/config.xml", getcwd()),
+            false,
+            // Do not write the test data back to the file.
             false
         );
         $this->databaseBackend->load();
