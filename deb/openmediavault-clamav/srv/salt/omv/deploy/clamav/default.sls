@@ -104,7 +104,7 @@ configure_clamav_freshclam:
         proxy_config: {{ proxy_config | json }}
     - user: root
     - group: root
-    - mode: '0644'
+    - mode: '0600'
 
 # Ensure the signature databases exists, otherwise starting
 # clamav-daemon will fail. If they do not exist, then stop
