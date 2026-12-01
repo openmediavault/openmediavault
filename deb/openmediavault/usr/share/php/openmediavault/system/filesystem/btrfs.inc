@@ -657,8 +657,10 @@ class Btrfs extends Filesystem
                     ($parent !== $parentUuid))) {
                 continue;
             }
-            $otime = \DateTime::createFromFormat("Y-m-d H:i:s O",
-                array_value($info, "creation_time", ""));
+            $otime = \DateTime::createFromFormat(
+                "Y-m-d H:i:s O",
+                array_value($info, "creation_time", "")
+            );
             if (false === $otime) {
                 continue;
             }
