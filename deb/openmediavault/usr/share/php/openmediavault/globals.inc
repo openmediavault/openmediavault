@@ -110,6 +110,8 @@ define("OMV_NETWORK_INTERFACE_TYPE_ALL", 0xFF);
 // File types of the `st_mode` field returned by `stat`/`lstat`.
 define("OMV_S_IFMT", 0170000);
 define("OMV_S_IFDIR", 0040000);
+define("OMV_S_ISVTX", 0001000); // Sticky bit.
+define("OMV_S_IALLUGO", 0007777); // All permission and special bits.
 
 // Globals that can be modified via /etc/default/openmediavault.
 \OMV\Environment::set("OMV_DEFAULT_FILE", "/etc/default/openmediavault");

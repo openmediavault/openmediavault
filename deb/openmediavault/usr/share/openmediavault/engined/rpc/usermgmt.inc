@@ -1395,10 +1395,10 @@ class UserMgmt extends \OMV\Rpc\ServiceAbstract
                 last_error_msg()
             );
         }
-        if (01000 === ($mode & 01000)) {
+        if (OMV_S_ISVTX === ($mode & OMV_S_ISVTX)) {
             return;
         }
-        if (false === chmod($path, ($mode & 07777) | 01000)) {
+        if (false === chmod($path, ($mode & OMV_S_IALLUGO) | OMV_S_ISVTX)) {
             throw new \OMV\Exception(
                 "Failed to set the sticky bit on '%s': %s",
                 $path,
