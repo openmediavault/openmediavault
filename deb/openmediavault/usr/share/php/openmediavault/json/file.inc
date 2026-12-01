@@ -110,11 +110,11 @@ class File
     }
 
     /**
-     * Is the file empty?
-     * @return TRUE if the file is empty, otherwise FALSE.
+     * Get the size of the opened file.
+     * @return The size of the file in bytes.
      * @throw \OMV\Exception
      */
-    public function isEmpty()
+    public function getSize()
     {
         // Get the information about the file.
         if (false === ($fstats = fstat($this->fh))) {
@@ -123,7 +123,17 @@ class File
                 $this->filename
             );
         }
-        return (0 == $fstats['size']);
+        return $fstats['size'];
+    }
+
+    /**
+     * Is the file empty?
+     * @return TRUE if the file is empty, otherwise FALSE.
+     * @throw \OMV\Exception
+     */
+    public function isEmpty()
+    {
+        return (0 == $this->getSize());
     }
 
     /**

@@ -122,6 +122,10 @@ class WebGui extends \OMV\Rpc\ServiceAbstract
             "rpc.webgui.getlocalstorageitems"
         );
         $content = [];
+        $maxSize = \OMV\Environment::getInteger(
+            "OMV_WEBGUI_LOCALSTORAGE_MAX_SIZE",
+            1048576
+        );
         $filename = build_path(
             DIRECTORY_SEPARATOR,
             \OMV\Environment::get(
@@ -133,7 +137,13 @@ class WebGui extends \OMV\Rpc\ServiceAbstract
         $jsonFile = new \OMV\Json\File($filename);
         if ($jsonFile->exists($filename)) {
             $jsonFile->open("r", LOCK_SH);
-            $content = $jsonFile->read();
+            // Do not read a file that is larger than allowed, e.g. one
+            // that grew before the size was limited. The file is empty
+            // if the first call of setLocalStorageItem has been refused.
+            $size = $jsonFile->getSize();
+            if ((0 < $size) && ($size <= $maxSize)) {
+                $content = $jsonFile->read();
+            }
             $jsonFile->close();
         }
         return array_value($content, $params['devicetype'], []);
@@ -170,14 +180,41 @@ class WebGui extends \OMV\Rpc\ServiceAbstract
             ),
             $context["username"]
         );
+        // Limit the size of the stored data. Every user can call this
+        // method, the file is written by root and it is read completely
+        // on every call.
+        $maxSize = \OMV\Environment::getInteger(
+            "OMV_WEBGUI_LOCALSTORAGE_MAX_SIZE",
+            1048576
+        );
         $jsonFile = new \OMV\Json\File($filename);
         $jsonFile->open("c+");
+        if ($jsonFile->getSize() > $maxSize) {
+            $jsonFile->close();
+            throw new \OMV\Exception(
+                "The local storage of the user '%s' exceeds the maximum ".
+                "size of %d bytes.",
+                $context['username'],
+                $maxSize
+            );
+        }
         if (!$jsonFile->isEmpty()) {
             $content = $jsonFile->read();
         }
         $key = sprintf("%s.%s", $params['devicetype'], $params['key']);
         $contentDict = new \OMV\Dictionary($content);
         $contentDict->set($key, $params['value']);
+        // Measure the data the same way it is written to the file.
+        $data = json_encode_safe($contentDict->getData(), JSON_PRETTY_PRINT);
+        if ((false === $data) || (strlen($data) > $maxSize)) {
+            $jsonFile->close();
+            throw new \OMV\Exception(
+                "The local storage of the user '%s' exceeds the maximum ".
+                "size of %d bytes.",
+                $context['username'],
+                $maxSize
+            );
+        }
         $jsonFile->write($contentDict->getData());
         $jsonFile->close();
         return $params['data'];
@@ -201,6 +238,10 @@ class WebGui extends \OMV\Rpc\ServiceAbstract
             $params,
             "rpc.webgui.clearlocalstorageitems"
         );
+        $maxSize = \OMV\Environment::getInteger(
+            "OMV_WEBGUI_LOCALSTORAGE_MAX_SIZE",
+            1048576
+        );
         $filename = build_path(
             DIRECTORY_SEPARATOR,
             \OMV\Environment::get(
@@ -212,8 +253,17 @@ class WebGui extends \OMV\Rpc\ServiceAbstract
         $jsonFile = new \OMV\Json\File($filename);
         if ($jsonFile->exists($filename)) {
             $jsonFile->open("c+");
-            $contentDict = new \OMV\Dictionary($jsonFile->read());
-            $contentDict->remove($params['devicetype']);
+            // Do not read a file that is larger than allowed, remove it.
+            if ($jsonFile->getSize() > $maxSize) {
+                $jsonFile->unlink();
+                return;
+            }
+            $contentDict = new \OMV\Dictionary(
+                $jsonFile->isEmpty() ? [] : $jsonFile->read()
+            );
+            if ($contentDict->exists($params['devicetype'])) {
+                $contentDict->remove($params['devicetype']);
+            }
             $jsonFile->write($contentDict->getData());
             $jsonFile->close();
         }

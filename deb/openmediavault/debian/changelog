@@ -12,6 +12,11 @@ openmediavault (8.8.1-1) stable; urgency=medium
     cleaned up automatically and must be deleted manually.
   * Do not follow symlinks out of the shared folder when setting the owner
     of a user home directory.
+  * Limit the size of the web UI local storage of a user to 1 MiB. Use the
+    environment variable `OMV_WEBGUI_LOCALSTORAGE_MAX_SIZE` to customize
+    this.
+  * Do not fail to read or clear an empty web UI local storage of a user
+    and do not fail to clear the settings of a device type that has none.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Mon, 30 Nov 2026 15:09:57 +0100
 
