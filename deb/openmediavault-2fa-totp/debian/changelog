@@ -1,3 +1,9 @@
+openmediavault-2fa-totp (8.0.4-1) stable; urgency=medium
+
+  * Only accept base32 encoded secrets in TFATotp::enableByContext.
+
+ -- Volker Theile <volker.theile@openmediavault.org>  Tue, 01 Dec 2026 11:51:08 +0100
+
 openmediavault-2fa-totp (8.0.3-1) stable; urgency=medium
 
   * Fix translations.

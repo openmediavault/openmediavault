@@ -6,6 +6,8 @@
 		"properties": {
 			"secret": {
 				"type": "string",
+				"pattern": "^[A-Z2-7]+=*$",
+				"maxLength": 128,
 				"required": true
 			},
 			"code": {
