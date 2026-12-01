@@ -2,6 +2,8 @@ openmediavault-clamav (8.0.5-1) stable; urgency=medium
 
   * Fix freshclam failing to start with proxy credentials by making the
     configuration file accessible by root only.
+  * Disable the clamav-freshclam-once timer and service units shipped
+    by Debian, they conflict with the clamav-freshclam daemon.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Tue, 01 Dec 2026 16:18:04 +0100
 

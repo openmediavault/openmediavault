@@ -26,6 +26,16 @@ set -e
 
 case "$1" in
 	configure)
+		# Stop and disable various services that are disabled by default.
+		# The once units conflict with the clamav-freshclam daemon because
+		# both lock the freshclam log file.
+		deb-systemd-helper disable clamav-freshclam-once.timer || :
+		deb-systemd-invoke stop clamav-freshclam-once.timer || :
+		deb-systemd-invoke mask clamav-freshclam-once.timer || :
+		deb-systemd-helper disable clamav-freshclam-once.service || :
+		deb-systemd-invoke stop clamav-freshclam-once.service || :
+		deb-systemd-invoke mask clamav-freshclam-once.service || :
+
 		########################################################################
 		# Set the default settings of the clamav package to those expected by
 		# OpenMediaVault.
