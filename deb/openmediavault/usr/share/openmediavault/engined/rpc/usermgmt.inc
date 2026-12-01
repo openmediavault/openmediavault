@@ -669,7 +669,9 @@ class UserMgmt extends \OMV\Rpc\ServiceAbstract
         $object = $this->callMethod("getUser", [
             "name" => $context['username']
         ], $this->getAdminContext());
-        // Make sure the user is allowed to modify their account.
+        // Make sure the user is allowed to modify their account. Note,
+        // the dedicated RPC `setPasswordByContext` is exempt from this
+        // check, users may always change their own password there.
         if (true === $object['disallowusermod']) {
             throw new \OMV\Exception(
                 "Unauthorized attempt to modify the user account '%s'",
@@ -1288,6 +1290,10 @@ class UserMgmt extends \OMV\Rpc\ServiceAbstract
 
     /**
      * Set the password of the current context user.
+     * Note, this is intentionally not restricted by the setting
+     * `disallowusermod` ("Disallow account modification"). That setting
+     * only protects the account data (email, tags, SSH public keys),
+     * users must always be able to change their own password.
      * @param params An array containing the following fields:
      *   \em password The new password.
      * @param context The context of the caller.
