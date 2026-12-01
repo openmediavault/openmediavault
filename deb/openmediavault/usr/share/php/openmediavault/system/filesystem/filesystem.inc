@@ -878,11 +878,22 @@ class Filesystem extends \OMV\System\BlockDevice implements FilesystemInterface,
             // a valid UUID.
             $fs = $backend->getImpl($datav['devicefile']);
             if (is_null($fs) || !$fs->exists()) {
+                // exists() hides the reason of the failure, so query it
+                // again to report it.
+                $reason = "";
+                if ($fs instanceof Filesystem) {
+                    try {
+                        $fs->refresh();
+                    } catch (\Exception $e) {
+                        $reason = $e->getMessage();
+                    }
+                }
                 throw new \OMV\Exception(
                     "Failed to get the '%s' filesystem implementation ".
-                  "or '%s' does not exist.",
+                  "or '%s' does not exist. %s",
                     $backend->getType(),
-                    $datav['devicefile']
+                    $datav['devicefile'],
+                    $reason
                 );
             }
             $result[] = $fs;

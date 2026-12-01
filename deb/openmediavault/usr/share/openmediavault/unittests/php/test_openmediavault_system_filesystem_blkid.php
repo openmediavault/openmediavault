@@ -141,4 +141,36 @@ class test_openmediavault_system_filesystem_blkid extends \PHPUnit\Framework\Tes
         $this->assertArrayNotHasKey("pttype", $data);
         $this->assertArrayNotHasKey("ptuuid", $data);
     }
+
+    public function test_fromUdevDevices_skips_stale_signature_of_partitioned_disk()
+    {
+        $devices = [
+            [
+                "DEVPATH" => "/devices/pci0000:00/virtio6/block/sdd",
+                "DEVNAME" => "/dev/sdd",
+                "DEVTYPE" => "disk",
+                "ID_FS_TYPE" => "btrfs",
+                "ID_FS_UUID_ENC" => "a451fd65-0801-4342-a8db-2d092a5cd1ac",
+            ],
+            [
+                "DEVPATH" => "/devices/pci0000:00/virtio6/block/sdd/sdd1",
+                "DEVNAME" => "/dev/sdd1",
+                "DEVTYPE" => "partition",
+                "ID_FS_TYPE" => "btrfs",
+                "ID_FS_UUID_ENC" => "01a90ec9-e465-48b7-a133-48bfb45e2e3c",
+            ],
+            [
+                "DEVPATH" => "/devices/pci0000:00/virtio6/block/sde",
+                "DEVNAME" => "/dev/sde",
+                "DEVTYPE" => "disk",
+                "ID_FS_TYPE" => "ext4",
+                "ID_FS_UUID_ENC" => "81b87fe7-2fb1-466e-810d-ac5c5b39f064",
+            ],
+        ];
+        $devicefiles = array_column(
+            \OMV\System\Filesystem\Blkid::fromUdevDevices($devices),
+            "devicefile"
+        );
+        $this->assertEquals(["/dev/sdd1", "/dev/sde"], $devicefiles);
+    }
 }

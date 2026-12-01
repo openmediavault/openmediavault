@@ -45,7 +45,8 @@ class Blkid
     /**
      * Enumerate all block devices that contain a superblock, e.g. a file
      * system, RAID or LVM signature. This is the equivalent to the
-     * command 'blkid -o full'.
+     * command 'blkid -o full', except that whole devices that are
+     * partitioned are skipped, see \ref fromUdevDevices.
      * @return array A list of associative arrays with the fields
      *   \em devicefile, \em type and the detected ones, e.g. \em uuid
      *   and \em label (unescaped).
@@ -53,15 +54,43 @@ class Blkid
      */
     public static function enumerate(): array
     {
+        return self::fromUdevDevices(\OMV\System\Udev::getDevices("block"));
+    }
+
+    /**
+     * Get the devices that contain a superblock from the given udev
+     * properties of block devices. Whole devices that are partitioned are
+     * skipped, because a signature found on them is a stale leftover,
+     * e.g. from a file system that has been created before the device was
+     * partitioned. The partitions are reported instead.
+     * Note, to get the devices of the system use \ref enumerate.
+     * @param array $devices A list of associative arrays containing the
+     *   udev properties of block devices, see
+     *   \OMV\System\Udev::getDevices().
+     * @return array See \ref enumerate.
+     */
+    public static function fromUdevDevices(array $devices): array
+    {
         $result = [];
-        foreach (\OMV\System\Udev::getDevices("block") as $properties) {
+        $partitioned = [];
+        foreach ($devices as $devicek => $devicev) {
+            if ("partition" === ($devicev['DEVTYPE'] ?? "") &&
+                !empty($devicev['DEVPATH'])) {
+                $partitioned[dirname($devicev['DEVPATH'])] = true;
+            }
+        }
+        foreach ($devices as $devicek => $devicev) {
             // Skip devices without a file system and incomplete entries.
-            if (empty($properties['ID_FS_TYPE']) || empty($properties['DEVNAME'])) {
+            if (empty($devicev['ID_FS_TYPE']) || empty($devicev['DEVNAME'])) {
+                continue;
+            }
+            if (!empty($devicev['DEVPATH']) &&
+                array_key_exists($devicev['DEVPATH'], $partitioned)) {
                 continue;
             }
             $result[] = array_merge(
-                ["devicefile" => self::getDeviceFile($properties)],
-                self::fromUdevProperties($properties)
+                ["devicefile" => self::getDeviceFile($devicev)],
+                self::fromUdevProperties($devicev)
             );
         }
         return $result;
