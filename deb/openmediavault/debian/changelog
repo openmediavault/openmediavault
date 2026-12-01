@@ -3,6 +3,7 @@ openmediavault (8.8.1-1) stable; urgency=medium
   * Change URL to package repository.
   * Do not store characters in the configuration database that XML does
     not allow.
+  * Do not accept control characters in email addresses.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Mon, 30 Nov 2026 15:09:57 +0100
 

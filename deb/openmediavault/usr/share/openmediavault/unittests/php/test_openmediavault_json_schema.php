@@ -361,6 +361,16 @@ class test_openmediavault_json_schema extends \PHPUnit\Framework\TestCase
         $schema->validate("xyz");
     }
 
+    public function testValidateFormatEmailControlCharFail()
+    {
+        $schema = new \OMV\Json\Schema([
+            "type" => "string",
+            "format" => "email"
+        ]);
+        $this->expectException(\OMV\Json\SchemaValidationException::class);
+        $schema->validate("\"a\\\nb\"@example.com");
+    }
+
     /**
      * @doesNotPerformAssertions
      */
