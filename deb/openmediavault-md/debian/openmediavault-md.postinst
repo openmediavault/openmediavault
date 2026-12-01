@@ -26,6 +26,11 @@ set -e
 
 case "$1" in
 	configure)
+		# Stop and disable various services that are disabled by default.
+		deb-systemd-helper disable mdmonitor-oneshot.timer || :
+		deb-systemd-invoke stop mdmonitor-oneshot.timer || :
+		deb-systemd-invoke mask mdmonitor-oneshot.timer || :
+
 		########################################################################
 		# Append notification configuration.
 		# Note, we are not using the `omv-confdbadm create "conf.service.xxx"`
