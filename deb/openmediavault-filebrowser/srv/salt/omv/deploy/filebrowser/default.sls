@@ -37,11 +37,11 @@
 
 {% if config.enable | to_bool %}
 
-create_filebrowser_app_container_systemd_unit_file:
+create_filebrowser_app_container_quadlet_file:
   file.managed:
-    - name: "/etc/systemd/system/container-filebrowser-app.service"
+    - name: "/etc/containers/systemd/filebrowser-app.container"
     - source:
-      - salt://{{ tpldir }}/files/container-filebrowser-app.service.j2
+      - salt://{{ tpldir }}/files/filebrowser-app.container.j2
     - template: jinja
     - context:
         config: {{ config | json }}
@@ -49,11 +49,11 @@ create_filebrowser_app_container_systemd_unit_file:
     - group: root
     - mode: '0644'
 
-create_filebrowser_pod_systemd_unit_file:
+create_filebrowser_pod_quadlet_file:
   file.managed:
-    - name: "/etc/systemd/system/pod-filebrowser.service"
+    - name: "/etc/containers/systemd/filebrowser.pod"
     - source:
-      - salt://{{ tpldir }}/files/pod-filebrowser.service.j2
+      - salt://{{ tpldir }}/files/filebrowser.pod.j2
     - template: jinja
     - context:
         config: {{ config | json }}
@@ -94,11 +94,11 @@ configure_filebrowser_config:
 
 {% if ssl_enabled %}
 
-create_filebrowser_proxy_container_systemd_unit_file:
+create_filebrowser_proxy_container_quadlet_file:
   file.managed:
-    - name: "/etc/systemd/system/container-filebrowser-proxy.service"
+    - name: "/etc/containers/systemd/filebrowser-proxy.container"
     - source:
-      - salt://{{ tpldir }}/files/container-filebrowser-proxy.service.j2
+      - salt://{{ tpldir }}/files/filebrowser-proxy.container.j2
     - template: jinja
     - context:
         config: {{ config | json }}
@@ -132,18 +132,13 @@ filebrowser_proxy_image_exists:
 
 {% else %}
 
-stop_filebrowser_proxy_service:
-  service.dead:
-    - name: container-filebrowser-proxy
-    - enable: False
+remove_filebrowser_proxy_container_quadlet_file:
+  file.absent:
+    - name: "/etc/containers/systemd/filebrowser-proxy.container"
 
-purge_filebrowser_proxy_container_caddyfile:
+remove_filebrowser_proxy_container_caddyfile:
   file.absent:
     - name: "/var/lib/filebrowser/Caddyfile"
-
-purge_filebrowser_proxy_container_systemd_unit_file:
-  file.absent:
-    - name: "/etc/systemd/system/container-filebrowser-proxy.service"
 
 {% endif %}
 
@@ -153,35 +148,35 @@ filebrowser_systemctl_daemon_reload:
 
 start_filebrowser_service:
   service.running:
-    - name: pod-filebrowser
-    - enable: True
+    - name: filebrowser-pod
     - watch:
       - file: configure_filebrowser_config
-      - file: create_filebrowser_pod_systemd_unit_file
-      - file: create_filebrowser_app_container_systemd_unit_file
+      - file: create_filebrowser_pod_quadlet_file
+      - file: create_filebrowser_app_container_quadlet_file
+      - file: "/etc/containers/systemd/filebrowser-proxy.container"
+      - file: "/var/lib/filebrowser/Caddyfile"
 
 {% else %}
 
 stop_filebrowser_service:
   service.dead:
-    - name: pod-filebrowser
-    - enable: False
+    - name: filebrowser-pod
 
 remove_filebrowser_proxy_container_caddyfile:
   file.absent:
     - name: "/var/lib/filebrowser/Caddyfile"
 
-remove_filebrowser_app_container_systemd_unit_file:
+remove_filebrowser_app_container_quadlet_file:
   file.absent:
-    - name: "/etc/systemd/system/container-filebrowser-app.service"
+    - name: "/etc/containers/systemd/filebrowser-app.container"
 
-remove_filebrowser_proxy_container_systemd_unit_file:
+remove_filebrowser_proxy_container_quadlet_file:
   file.absent:
-    - name: "/etc/systemd/system/container-filebrowser-proxy.service"
+    - name: "/etc/containers/systemd/filebrowser-proxy.container"
 
-remove_filebrowser_pod_systemd_unit_file:
+remove_filebrowser_pod_quadlet_file:
   file.absent:
-    - name: "/etc/systemd/system/pod-filebrowser.service"
+    - name: "/etc/containers/systemd/filebrowser.pod"
 
 filebrowser_systemctl_daemon_reload:
   module.run:

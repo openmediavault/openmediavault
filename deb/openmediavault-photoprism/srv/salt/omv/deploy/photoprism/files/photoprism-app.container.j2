@@ -1,0 +1,46 @@
+{%- set image = salt['pillar.get']('default:OMV_PHOTOPRISM_APP_CONTAINER_IMAGE', 'docker.io/photoprism/photoprism:latest') -%}
+{%- set options = salt['pillar.get']('default:OMV_PHOTOPRISM_APP_CONTAINER_START_OPTIONS', '') -%}
+{%- set uname = salt['pillar.get']('default:OMV_PHOTOPRISM_APP_CONTAINER_UNAME', 'photoprism') -%}
+{%- set gname = salt['pillar.get']('default:OMV_PHOTOPRISM_APP_CONTAINER_GNAME', 'users') -%}
+{%- set uid = salt['user.info'](uname).uid -%}
+{%- set gid = salt['group.info'](gname).gid -%}
+{%- set originals_path = salt['omv_conf.get_sharedfolder_path'](config.originals_sharedfolderref) -%}
+{%- set originals_mnt_path = salt['omv_conf.get_sharedfolder_mount_path'](config.originals_sharedfolderref) -%}
+{%- set appdata_path = salt['omv_conf.get_sharedfolder_path'](config.appdata_sharedfolderref) -%}
+{%- set appdata_mnt_path = salt['omv_conf.get_sharedfolder_mount_path'](config.appdata_sharedfolderref) -%}
+{%- set ssl_enabled = config.sslcertificateref | length > 0 -%}
+{{ pillar['headers']['multiline'] -}}
+[Unit]
+Description=PhotoPrism app container
+Wants=photoprism-db.service
+After=photoprism-db.service
+RequiresMountsFor="{{ originals_mnt_path | escape_percent }}" "{{ appdata_mnt_path | escape_percent }}"
+
+[Container]
+ContainerName=photoprism-app
+Pod=photoprism.pod
+Image={{ image }}
+Pull=never
+Environment=PHOTOPRISM_HTTP_PORT={{ ssl_enabled | yesno('8080,2342') }}
+Environment=PHOTOPRISM_UID={{ uid }}
+Environment=PHOTOPRISM_GID={{ gid }}
+Environment=PHOTOPRISM_ADMIN_PASSWORD=admin
+Environment=PHOTOPRISM_READONLY={{ config.readonly | to_bool | yesno('true,false') }}
+Environment=PHOTOPRISM_PUBLIC={{ config.public | to_bool | yesno('true,false') }}
+Environment=PHOTOPRISM_ORIGINALS_LIMIT={{ config.originalslimit }}
+Environment=PHOTOPRISM_DATABASE_DRIVER=mysql
+Environment=PHOTOPRISM_DATABASE_SERVER=photoprism-db:3306
+Environment=PHOTOPRISM_DATABASE_NAME=photoprism
+Environment=PHOTOPRISM_DATABASE_USER=photoprism
+Environment=PHOTOPRISM_DATABASE_PASSWORD=photoprism
+Volume={{ originals_path | escape_percent | escape_dollar }}:/photoprism/originals/
+Volume={{ appdata_path | escape_percent | escape_dollar }}/storage/:/photoprism/storage/
+{%- if config.import_sharedfolderref | is_uuid4 %}
+Volume={{ salt['omv_conf.get_sharedfolder_path'](config.import_sharedfolderref) | escape_percent | escape_dollar }}:/photoprism/import/
+{%- endif %}
+{%- if options | length > 0 %}
+PodmanArgs={{ options }}
+{%- endif %}
+
+[Service]
+Restart=on-failure

@@ -7,7 +7,17 @@
   tls /data/cert.crt /data/cert.key
 {%- endif %}
 
+  # WeTTY requires a fixed allowed origin. Accept only requests whose
+  # Origin matches the scheme and Host the browser used, then map it to
+  # that origin.
+  @foreign_origin {
+    header Origin *
+    not header Origin {http.request.scheme}://{http.request.hostport}
+  }
+  respond @foreign_origin 403
+
   reverse_proxy wetty-app:3000 {
+    header_up Origin http://wetty-app:3000
     header_down -Content-Security-Policy
     header_down -Strict-Transport-Security
     header_down -Cross-Origin-Opener-Policy

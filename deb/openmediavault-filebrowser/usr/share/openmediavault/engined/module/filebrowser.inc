@@ -34,7 +34,7 @@ class FileBrowser extends \OMV\Engine\Module\ServiceAbstract implements \OMV\Eng
     {
         $db = \OMV\Config\Database::getInstance();
         $object = $db->get("conf.service.filebrowser");
-        $systemCtl = new \OMV\System\SystemCtl("pod-filebrowser");
+        $systemCtl = new \OMV\System\SystemCtl("filebrowser-pod");
         return [
             "name" => $this->getName(),
             "title" => gettext("File Browser"),

@@ -34,7 +34,7 @@ class OwnTone extends \OMV\Engine\Module\ServiceAbstract implements \OMV\Engine\
     {
         $db = \OMV\Config\Database::getInstance();
         $object = $db->get("conf.service.owntone");
-        $systemCtl = new \OMV\System\SystemCtl("container-owntone");
+        $systemCtl = new \OMV\System\SystemCtl("owntone-app");
         return [
             "name" => $this->getName(),
             "title" => gettext("OwnTone"),

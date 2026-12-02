@@ -65,6 +65,19 @@ case "$1" in
 			systemctl --system daemon-reload || true
 			omv_module_set_dirty wetty
 		fi
+		if dpkg --compare-versions "$2" lt-nl "8.1.1"; then
+			deb-systemd-invoke stop pod-wetty.service || :
+			deb-systemd-invoke stop container-wetty-app.service || :
+			deb-systemd-invoke stop container-wetty-proxy.service || :
+			systemctl --system disable pod-wetty.service || :
+			systemctl --system disable container-wetty-app.service || :
+			systemctl --system disable container-wetty-proxy.service || :
+			rm -f /etc/systemd/system/pod-wetty.service
+			rm -f /etc/systemd/system/container-wetty-app.service
+			rm -f /etc/systemd/system/container-wetty-proxy.service
+			systemctl --system daemon-reload || true
+			omv_module_set_dirty wetty
+		fi
 	;;
 
 	abort-upgrade|abort-remove|abort-deconfigure)

@@ -45,6 +45,20 @@ class OMVRpcServiceFileBrowser extends \OMV\Rpc\ServiceAbstract
 
     public function set($params, $context)
     {
+        // Podman volume specifications use the colon as field separator.
+        // Skip disabled services, otherwise they could not be stopped
+        // while the path is invalid.
+        if (!empty($params['enable']) && !empty($params['sharedfolderref'])) {
+            $path = \OMV\Rpc\Rpc::call("ShareMgmt", "getPath", [
+                "uuid" => $params['sharedfolderref']
+            ], $context);
+            if (false !== strpos($path, ":")) {
+                throw new \OMV\Exception(
+                    "The path '%s' contains a colon, which is not supported.",
+                    $path
+                );
+            }
+        }
         return \OMV\Rpc\Rpc::call("Config", "set", [
             "id" => "conf.service.filebrowser",
             "data" => $params

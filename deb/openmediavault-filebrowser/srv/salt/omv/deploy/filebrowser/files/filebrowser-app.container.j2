@@ -1,0 +1,28 @@
+{%- set image = salt['pillar.get']('default:OMV_FILEBROWSER_APP_CONTAINER_IMAGE', 'docker.io/gtstef/filebrowser:stable') -%}
+{%- set options = salt['pillar.get']('default:OMV_FILEBROWSER_APP_CONTAINER_START_OPTIONS', '') -%}
+{%- set uname = salt['pillar.get']('default:OMV_FILEBROWSER_APP_CONTAINER_UNAME', 'filebrowser') -%}
+{%- set gname = salt['pillar.get']('default:OMV_FILEBROWSER_APP_CONTAINER_GNAME', 'users') -%}
+{%- set uid = salt['user.info'](uname).uid -%}
+{%- set gid = salt['group.info'](gname).gid -%}
+{%- set sf_path = salt['omv_conf.get_sharedfolder_path'](config.sharedfolderref) -%}
+{%- set sf_mnt_path = salt['omv_conf.get_sharedfolder_mount_path'](config.sharedfolderref) -%}
+{{ pillar['headers']['multiline'] -}}
+[Unit]
+Description=FileBrowser app container
+RequiresMountsFor="{{ sf_mnt_path | escape_percent }}"
+
+[Container]
+ContainerName=filebrowser-app
+Pod=filebrowser.pod
+Image={{ image }}
+Pull=never
+User={{ uid }}
+Group={{ gid }}
+Volume=/var/lib/filebrowser/:/home/filebrowser/data/
+Volume={{ sf_path | escape_percent | escape_dollar }}:/srv/
+{%- if options | length > 0 %}
+PodmanArgs={{ options }}
+{%- endif %}
+
+[Service]
+Restart=on-failure

@@ -1,0 +1,14 @@
+{%- set ssl_enabled = config.sslcertificateref | length > 0 -%}
+{{ pillar['headers']['multiline'] -}}
+[Unit]
+Description=FileBrowser pod
+
+[Pod]
+PodName=filebrowser
+PublishPort={{ config.port }}:{{ ssl_enabled | yesno('8443,8080') }}
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,20 @@
+{%- set image = salt['pillar.get']('default:OMV_FILEBROWSER_PROXY_CONTAINER_IMAGE', 'docker.io/library/caddy:latest') -%}
+{%- set ssl_cert_dir = salt['pillar.get']('default:OMV_SSL_CERTIFICATE_DIR', '/etc/ssl') -%}
+{%- set ssl_cert_prefix = salt['pillar.get']('default:OMV_SSL_CERTIFICATE_PREFIX', 'openmediavault') -%}
+{%- set ssl_cert = ssl_cert_dir | path_join('certs', ssl_cert_prefix ~ config.sslcertificateref ~ '.crt') -%}
+{%- set ssl_key = ssl_cert_dir | path_join('private', ssl_cert_prefix ~ config.sslcertificateref ~ '.key') -%}
+{{ pillar['headers']['multiline'] -}}
+[Unit]
+Description=FileBrowser proxy container
+
+[Container]
+ContainerName=filebrowser-proxy
+Pod=filebrowser.pod
+Image={{ image }}
+Pull=never
+Volume=/var/lib/filebrowser/Caddyfile:/etc/caddy/Caddyfile:Z
+Volume={{ ssl_cert }}:/data/cert.crt:ro
+Volume={{ ssl_key }}:/data/cert.key:ro
+
+[Service]
+Restart=on-failure

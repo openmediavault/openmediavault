@@ -82,6 +82,22 @@ case "$1" in
 		if dpkg --compare-versions "$2" lt-nl "8.0.4"; then
 			omv_module_set_dirty photoprism
 		fi
+		if dpkg --compare-versions "$2" lt-nl "8.0.5"; then
+			deb-systemd-invoke stop pod-photoprism.service || :
+			deb-systemd-invoke stop container-photoprism-app.service || :
+			deb-systemd-invoke stop container-photoprism-db.service || :
+			deb-systemd-invoke stop container-photoprism-proxy.service || :
+			systemctl --system disable pod-photoprism.service || :
+			systemctl --system disable container-photoprism-app.service || :
+			systemctl --system disable container-photoprism-db.service || :
+			systemctl --system disable container-photoprism-proxy.service || :
+			rm -f /etc/systemd/system/pod-photoprism.service
+			rm -f /etc/systemd/system/container-photoprism-app.service
+			rm -f /etc/systemd/system/container-photoprism-db.service
+			rm -f /etc/systemd/system/container-photoprism-proxy.service
+			systemctl --system daemon-reload || true
+			omv_module_set_dirty photoprism
+		fi
 	;;
 
 	abort-upgrade|abort-remove|abort-deconfigure)
