@@ -70,7 +70,7 @@ create_onedrive_systemd_conf:
     - name: "/etc/systemd/system/onedrive@onedrive.service.d/openmediavault.conf"
     - contents: |
         [Unit]
-        RequiresMountsFor="{{ sf_mnt_path }}"
+        RequiresMountsFor="{{ sf_mnt_path | escape_percent }}"
 
         [Service]
         ExecStart=
