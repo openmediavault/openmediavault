@@ -657,7 +657,7 @@ class Schema
                 break;
             case "email":
                 if (!filter_var($value, FILTER_VALIDATE_EMAIL) ||
-                        preg_match('/[\x00-\x1F\x7F]/', $value)) {
+                        has_control_chars($value)) {
                     throw new SchemaValidationException(
                         "%s: The value '%s' is not an email.",
                         $name,

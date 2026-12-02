@@ -379,6 +379,14 @@ class ShareMgmt extends \OMV\Rpc\ServiceAbstract
                 "reldirpath"
             ));
         }
+        // The path ends up in configuration files, e.g. systemd units,
+        // where control characters like line breaks can inject settings.
+        if (has_control_chars($params['reldirpath'])) {
+            throw new \InvalidArgumentException(sprintf(
+                "The field '%s' contains forbidden control characters.",
+                "reldirpath"
+            ));
+        }
         // Prepare the configuration object. Use the name of the shared
         // folder as the relative directory name of the share.
         $object = new \OMV\Config\ConfigObject("conf.system.sharedfolder");

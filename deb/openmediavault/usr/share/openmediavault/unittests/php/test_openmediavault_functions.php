@@ -292,6 +292,16 @@ class test_openmediavault_functions extends \PHPUnit\Framework\TestCase
         $this->assertFalse(is_uuid("11e6"));
     }
 
+    public function test_has_control_chars()
+    {
+        $this->assertFalse(has_control_chars("data/Fotos 100%/"));
+        $this->assertFalse(has_control_chars("Städte/"));
+        $this->assertTrue(has_control_chars("data\n[Service]"));
+        $this->assertTrue(has_control_chars("data\r"));
+        $this->assertTrue(has_control_chars("data\x00"));
+        $this->assertTrue(has_control_chars("data\x7F"));
+    }
+
     public function test_is_devicefile_fail_newline()
     {
         $this->assertFalse(is_devicefile("/dev/sda\n"));

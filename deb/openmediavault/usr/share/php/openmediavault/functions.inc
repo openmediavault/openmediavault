@@ -363,6 +363,19 @@ function is_uuid($var): bool
 }
 
 /**
+ * Finds out whether a string contains ASCII control characters, e.g.
+ * line breaks.
+ * @ingroup api
+ * @param string $var The variable being evaluated.
+ * @return TRUE if the variable contains control characters,
+ *   otherwise FALSE.
+ */
+function has_control_chars(string $var): bool
+{
+    return 1 === preg_match('/[\x00-\x1F\x7F]/', $var);
+}
+
+/**
  * Finds out whether a variable is a filesystem UUID, e.g. <ul>
  * \li 78b669c1-9183-4ca3-a32c-80a4e2c61e2d (EXT2/3/4, JFS, XFS)
  * \li 7A48-BA97 (FAT)
