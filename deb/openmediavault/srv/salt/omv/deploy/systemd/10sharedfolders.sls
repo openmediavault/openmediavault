@@ -42,7 +42,7 @@ create_sharedfolders_dir:
 {% set mntdir = salt['omv_conf.get_sharedfolder_mount_path'](sharedfolder.uuid) %}
 {% set what = salt['omv_conf.get_sharedfolder_path'](sharedfolder.uuid) %}
 {% set where = sharedfolders_dir | path_join(sharedfolder.name) %}
-{% set unit_name = salt['cmd.run']('systemd-escape --path --suffix=mount ' ~ where) %}
+{% set unit_name = salt['cmd.run']('systemd-escape --path --suffix=mount ' ~ where | quote) %}
 
 configure_sharedfolder_{{ sharedfolder.name }}_mount_unit_file:
   file.managed:
@@ -51,7 +51,7 @@ configure_sharedfolder_{{ sharedfolder.name }}_mount_unit_file:
         {{ pillar['headers']['auto_generated'] }}
         {{ pillar['headers']['warning'] }}
         [Unit]
-        Description=Mount shared folder {{ sharedfolder.name }} to {{ where }}
+        Description=Mount shared folder {{ sharedfolder.name | escape_percent }} to {{ where | escape_percent }}
         DefaultDependencies=no
         After=zfs-mount.service
         Wants=sysinit.target
@@ -59,11 +59,11 @@ configure_sharedfolder_{{ sharedfolder.name }}_mount_unit_file:
         RequiresMountsFor={{ mntdir }}
         AssertPathIsDirectory={{ sharedfolders_dir }}
         AssertPathIsMountPoint={{ mntdir }}
-        AssertPathIsDirectory={{ what }}
+        AssertPathIsDirectory={{ what | escape_percent }}
 
         [Mount]
-        What={{ what }}
-        Where={{ where }}
+        What={{ what | escape_percent }}
+        Where={{ where | escape_percent }}
         Type=none
         Options=bind,nofail
 
@@ -83,7 +83,7 @@ sharedfolder_mount_units_systemctl_daemon_reload:
 {% if sharedfolders_dir_enabled | to_bool %}
 {% for sharedfolder in sharedfolder_config %}
 {% set where = sharedfolders_dir | path_join(sharedfolder.name) %}
-{% set unit_name = salt['cmd.run']('systemd-escape --path --suffix=mount ' ~ where) %}
+{% set unit_name = salt['cmd.run']('systemd-escape --path --suffix=mount ' ~ where | quote) %}
 
 # Only enable the mount unit, do NOT take care that it is running.
 enable_sharedfolder_{{ sharedfolder.name }}_mount_unit:

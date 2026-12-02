@@ -130,6 +130,12 @@ class StringTestCase(unittest.TestCase):
             'foo bar  xyz',
         )
 
+    def test_escape_percent(self):
+        self.assertEqual(
+            openmediavault.stringutils.escape_percent('/srv/Photos 100%h/%%'),
+            '/srv/Photos 100%%h/%%%%',
+        )
+
     def test_binary_format_1(self):
         result = openmediavault.stringutils.binary_format(1073741824)
         self.assertIsInstance(result, str)

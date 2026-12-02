@@ -154,6 +154,22 @@ def unescape_blank(value, octal=False):
     return value.replace('\\040' if octal else '\\x20', ' ')
 
 
+def escape_percent(value):
+    """
+    Escape all percent characters in the given string, e.g. to prevent
+    systemd from interpreting them as specifiers in unit files.
+
+    Example:
+    - /srv/dev-disk-by-label-xx/100%h => /srv/dev-disk-by-label-xx/100%%h
+
+    :param value: The value that will be escaped.
+    :type value: str
+    :return: The escaped string.
+    :rtype: str
+    """
+    return value.replace('%', '%%')
+
+
 def binary_format(
     value, precision=2, origin_unit='B', max_unit='YiB', return_json=False
 ):

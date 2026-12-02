@@ -399,6 +399,20 @@ def escape_blank(value, octal=False):
     return openmediavault.stringutils.escape_blank(value, octal)
 
 
+@jinja_filter('escape_percent')
+def escape_percent(value):
+    """
+    Escape all percent characters in the given string, e.g. to prevent
+    systemd from interpreting them as specifiers in unit files.
+    :param value: The value that will be escaped.
+    :type value: str
+    :return: The escaped string.
+    :rtype: str
+    """
+    assert isinstance(value, str)
+    return openmediavault.stringutils.escape_percent(value)
+
+
 @jinja_test('match_netif_type')
 def match_netif_type(name, type_):
     """
