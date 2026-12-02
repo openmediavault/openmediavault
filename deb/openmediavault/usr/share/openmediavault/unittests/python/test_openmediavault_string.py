@@ -136,6 +136,12 @@ class StringTestCase(unittest.TestCase):
             '/srv/Photos 100%%h/%%%%',
         )
 
+    def test_escape_dollar(self):
+        self.assertEqual(
+            openmediavault.stringutils.escape_dollar('/srv/a${FOO}b/$$'),
+            '/srv/a$${FOO}b/$$$$',
+        )
+
     def test_binary_format_1(self):
         result = openmediavault.stringutils.binary_format(1073741824)
         self.assertIsInstance(result, str)

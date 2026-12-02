@@ -170,6 +170,22 @@ def escape_percent(value):
     return value.replace('%', '%%')
 
 
+def escape_dollar(value):
+    """
+    Escape all dollar characters in the given string, e.g. to prevent
+    systemd from expanding environment variables in `Exec*=` lines.
+
+    Example:
+    - /srv/a${FOO}b => /srv/a$${FOO}b
+
+    :param value: The value that will be escaped.
+    :type value: str
+    :return: The escaped string.
+    :rtype: str
+    """
+    return value.replace('$', '$$')
+
+
 def binary_format(
     value, precision=2, origin_unit='B', max_unit='YiB', return_json=False
 ):

@@ -413,6 +413,20 @@ def escape_percent(value):
     return openmediavault.stringutils.escape_percent(value)
 
 
+@jinja_filter('escape_dollar')
+def escape_dollar(value):
+    """
+    Escape all dollar characters in the given string, e.g. to prevent
+    systemd from expanding environment variables in `Exec*=` lines.
+    :param value: The value that will be escaped.
+    :type value: str
+    :return: The escaped string.
+    :rtype: str
+    """
+    assert isinstance(value, str)
+    return openmediavault.stringutils.escape_dollar(value)
+
+
 @jinja_test('match_netif_type')
 def match_netif_type(name, type_):
     """
