@@ -66,7 +66,7 @@ def is_json(value):
 
 def is_uuid4(value):
     """
-    Finds out whether a variable is an UUID v4.
+    Finds out whether a variable is a UUID v4.
     :param value: The variable being evaluated.
     :type value: str
     :return: Returns ``True`` if the variable is an UUIDv4,

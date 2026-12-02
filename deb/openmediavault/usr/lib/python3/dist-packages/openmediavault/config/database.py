@@ -505,6 +505,9 @@ class DatabaseQuery(abc.ABC):
         :param dictionary: The dictionary to process.
         :param element: The parent lxml.etree.Element instance where to
                         append the dictionary values.
+        :raises ValueError: If a value contains characters that XML does
+            not allow, e.g. control characters. This is raised by lxml,
+            so nothing is saved and the database file stays intact.
         """
 
         def _process_value(element, value):
