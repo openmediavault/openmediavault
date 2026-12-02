@@ -62,7 +62,7 @@ case "$1" in
 		if dpkg --compare-versions "$2" lt-nl "8.0.1"; then
 			omv_module_set_dirty mdadm
 		fi
-		if dpkg --compare-versions "$2" lt 8.1.9-1; then
+		if dpkg --compare-versions "$2" lt-nl "8.1.9"; then
 			systemctl unmask mdcheck_start.timer mdcheck_continue.timer || :
 			deb-systemd-helper enable mdcheck_start.timer mdcheck_continue.timer || :
 			deb-systemd-invoke start mdcheck_start.timer mdcheck_continue.timer || :

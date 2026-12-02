@@ -1,4 +1,4 @@
-openmediavault-md (8.1.9-1) stable; urgency=medium
+openmediavault-md (8.1.9-2) stable; urgency=medium
 
   * Re-enable the `mdcheck_start` and `mdcheck_continue` timers. They
     perform the periodic RAID consistency check, which is not covered by
