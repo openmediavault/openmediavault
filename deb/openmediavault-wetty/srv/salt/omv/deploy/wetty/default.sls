@@ -35,11 +35,11 @@
 
 {% set ssh_config = salt['omv_conf.get']('conf.service.ssh') %}
 
-create_wetty_app_container_systemd_unit_file:
+create_wetty_app_container_quadlet_file:
   file.managed:
-    - name: "/etc/systemd/system/container-wetty-app.service"
+    - name: "/etc/containers/systemd/wetty-app.container"
     - source:
-      - salt://{{ tpldir }}/files/container-wetty-app.service.j2
+      - salt://{{ tpldir }}/files/wetty-app.container.j2
     - template: jinja
     - context:
         wetty_config: {{ wetty_config | json }}
@@ -48,11 +48,11 @@ create_wetty_app_container_systemd_unit_file:
     - group: root
     - mode: '0644'
 
-create_wetty_proxy_container_systemd_unit_file:
+create_wetty_proxy_container_quadlet_file:
   file.managed:
-    - name: "/etc/systemd/system/container-wetty-proxy.service"
+    - name: "/etc/containers/systemd/wetty-proxy.container"
     - source:
-      - salt://{{ tpldir }}/files/container-wetty-proxy.service.j2
+      - salt://{{ tpldir }}/files/wetty-proxy.container.j2
     - template: jinja
     - context:
         wetty_config: {{ wetty_config | json }}
@@ -60,11 +60,11 @@ create_wetty_proxy_container_systemd_unit_file:
     - group: root
     - mode: '0644'
 
-create_wetty_pod_systemd_unit_file:
+create_wetty_pod_quadlet_file:
   file.managed:
-    - name: "/etc/systemd/system/pod-wetty.service"
+    - name: "/etc/containers/systemd/wetty.pod"
     - source:
-      - salt://{{ tpldir }}/files/pod-wetty.service.j2
+      - salt://{{ tpldir }}/files/wetty.pod.j2
     - template: jinja
     - context:
         wetty_config: {{ wetty_config | json }}
@@ -121,36 +121,34 @@ wetty_systemctl_daemon_reload:
 
 start_wetty_service:
   service.running:
-    - name: pod-wetty
-    - enable: True
+    - name: wetty-pod
     - watch:
       - file: create_wetty_proxy_container_caddyfile
-      - file: create_wetty_pod_systemd_unit_file
-      - file: create_wetty_app_container_systemd_unit_file
-      - file: create_wetty_proxy_container_systemd_unit_file
+      - file: create_wetty_pod_quadlet_file
+      - file: create_wetty_app_container_quadlet_file
+      - file: create_wetty_proxy_container_quadlet_file
 
 {% else %}
 
 stop_wetty_service:
   service.dead:
-    - name: pod-wetty
-    - enable: False
+    - name: wetty-pod
 
 remove_wetty_proxy_container_caddyfile:
   file.absent:
     - name: "/var/lib/wetty/Caddyfile"
 
-remove_wetty_app_container_systemd_unit_file:
+remove_wetty_app_container_quadlet_file:
   file.absent:
-    - name: "/etc/systemd/system/container-wetty-app.service"
+    - name: "/etc/containers/systemd/wetty-app.container"
 
-remove_wetty_proxy_container_systemd_unit_file:
+remove_wetty_proxy_container_quadlet_file:
   file.absent:
-    - name: "/etc/systemd/system/container-wetty-proxy.service"
+    - name: "/etc/containers/systemd/wetty-proxy.container"
 
-remove_wetty_pod_systemd_unit_file:
+remove_wetty_pod_quadlet_file:
   file.absent:
-    - name: "/etc/systemd/system/pod-wetty.service"
+    - name: "/etc/containers/systemd/wetty.pod"
 
 wetty_systemctl_daemon_reload:
   module.run:

@@ -1,0 +1,25 @@
+{%- set image = salt['pillar.get']('default:OMV_WETTY_PROXY_CONTAINER_IMAGE', 'docker.io/library/caddy:latest') -%}
+{%- set ssl_enabled = wetty_config.sslcertificateref | length > 0 -%}
+{%- if ssl_enabled -%}
+{%- set ssl_cert_dir = salt['pillar.get']('default:OMV_SSL_CERTIFICATE_DIR', '/etc/ssl') -%}
+{%- set ssl_cert_prefix = salt['pillar.get']('default:OMV_SSL_CERTIFICATE_PREFIX', 'openmediavault') -%}
+{%- set ssl_cert = ssl_cert_dir | path_join('certs', ssl_cert_prefix ~ wetty_config.sslcertificateref ~ '.crt') -%}
+{%- set ssl_key = ssl_cert_dir | path_join('private', ssl_cert_prefix ~ wetty_config.sslcertificateref ~ '.key') -%}
+{%- endif -%}
+{{ pillar['headers']['multiline'] -}}
+[Unit]
+Description=WeTTY proxy container
+
+[Container]
+ContainerName=wetty-proxy
+Pod=wetty.pod
+Image={{ image }}
+Pull=never
+Volume=/var/lib/wetty/Caddyfile:/etc/caddy/Caddyfile:Z
+{%- if ssl_enabled %}
+Volume={{ ssl_cert }}:/data/cert.crt:ro
+Volume={{ ssl_key }}:/data/cert.key:ro
+{%- endif %}
+
+[Service]
+Restart=on-failure

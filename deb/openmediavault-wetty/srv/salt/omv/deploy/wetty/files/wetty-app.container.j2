@@ -1,0 +1,24 @@
+{%- set image = salt['pillar.get']('default:OMV_WETTY_APP_CONTAINER_IMAGE', 'docker.io/wettyoss/wetty:latest') -%}
+{%- set uname = salt['pillar.get']('default:OMV_WETTY_APP_CONTAINER_UNAME', 'nobody') -%}
+{%- set gname = salt['pillar.get']('default:OMV_WETTY_APP_CONTAINER_GNAME', 'nogroup') -%}
+{%- set options = salt['pillar.get']('default:OMV_WETTY_APP_CONTAINER_START_OPTIONS', '') -%}
+{%- set uid = salt['user.info'](uname).uid -%}
+{%- set gid = salt['group.info'](gname).gid -%}
+{{ pillar['headers']['multiline'] -}}
+[Unit]
+Description=WeTTY app container
+
+[Container]
+ContainerName=wetty-app
+Pod=wetty.pod
+Image={{ image }}
+Pull=never
+User={{ uid }}
+Group={{ gid }}
+{%- if options | length > 0 %}
+PodmanArgs={{ options }}
+{%- endif %}
+Exec=--force-ssh --ssh-port {{ ssh_config.port }} --ssh-host host.containers.internal --allowed-origin http://wetty-app:3000
+
+[Service]
+Restart=on-failure

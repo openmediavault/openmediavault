@@ -94,6 +94,19 @@ case "$1" in
 		if dpkg --compare-versions "$2" lt-nl "8.0.9"; then
 			omv_module_set_dirty filebrowser
 		fi
+		if dpkg --compare-versions "$2" lt-nl "8.0.10"; then
+			deb-systemd-invoke stop pod-filebrowser.service || :
+			deb-systemd-invoke stop container-filebrowser-app.service || :
+			deb-systemd-invoke stop container-filebrowser-proxy.service || :
+			systemctl --system disable pod-filebrowser.service || :
+			systemctl --system disable container-filebrowser-app.service || :
+			systemctl --system disable container-filebrowser-proxy.service || :
+			rm -f /etc/systemd/system/pod-filebrowser.service
+			rm -f /etc/systemd/system/container-filebrowser-app.service
+			rm -f /etc/systemd/system/container-filebrowser-proxy.service
+			systemctl --system daemon-reload || true
+			omv_module_set_dirty filebrowser
+		fi
 	;;
 
 	abort-upgrade|abort-remove|abort-deconfigure)

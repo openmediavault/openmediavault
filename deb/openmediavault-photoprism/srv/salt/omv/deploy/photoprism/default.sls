@@ -41,19 +41,19 @@
 
 create_photoprism_appdata_storage_dir:
   file.directory:
-    - name: "{{ appdata_sf_path }}/storage/"
+    - name: {{ (appdata_sf_path ~ '/storage/') | yaml_dquote }}
     - mode: '0777'
 
 create_photoprism_appdata_db_dir:
   file.directory:
-    - name: "{{ appdata_sf_path }}/db/"
+    - name: {{ (appdata_sf_path ~ '/db/') | yaml_dquote }}
     - mode: '0777'
 
-create_photoprism_app_container_systemd_unit_file:
+create_photoprism_app_container_quadlet_file:
   file.managed:
-    - name: "/etc/systemd/system/container-photoprism-app.service"
+    - name: "/etc/containers/systemd/photoprism-app.container"
     - source:
-      - salt://{{ tpldir }}/files/container-photoprism-app.service.j2
+      - salt://{{ tpldir }}/files/photoprism-app.container.j2
     - template: jinja
     - context:
         config: {{ config | json }}
@@ -61,11 +61,11 @@ create_photoprism_app_container_systemd_unit_file:
     - group: root
     - mode: '0644'
 
-create_photoprism_db_container_systemd_unit_file:
+create_photoprism_db_container_quadlet_file:
   file.managed:
-    - name: "/etc/systemd/system/container-photoprism-db.service"
+    - name: "/etc/containers/systemd/photoprism-db.container"
     - source:
-      - salt://{{ tpldir }}/files/container-photoprism-db.service.j2
+      - salt://{{ tpldir }}/files/photoprism-db.container.j2
     - template: jinja
     - context:
         config: {{ config | json }}
@@ -73,11 +73,11 @@ create_photoprism_db_container_systemd_unit_file:
     - group: root
     - mode: '0644'
 
-create_photoprism_pod_systemd_unit_file:
+create_photoprism_pod_quadlet_file:
   file.managed:
-    - name: "/etc/systemd/system/pod-photoprism.service"
+    - name: "/etc/containers/systemd/photoprism.pod"
     - source:
-      - salt://{{ tpldir }}/files/pod-photoprism.service.j2
+      - salt://{{ tpldir }}/files/photoprism.pod.j2
     - template: jinja
     - context:
         config: {{ config | json }}
@@ -109,11 +109,11 @@ photoprism_db_image_exists:
 
 {% if ssl_enabled %}
 
-create_photoprism_proxy_container_systemd_unit_file:
+create_photoprism_proxy_container_quadlet_file:
   file.managed:
-    - name: "/etc/systemd/system/container-photoprism-proxy.service"
+    - name: "/etc/containers/systemd/photoprism-proxy.container"
     - source:
-      - salt://{{ tpldir }}/files/container-photoprism-proxy.service.j2
+      - salt://{{ tpldir }}/files/photoprism-proxy.container.j2
     - template: jinja
     - context:
         config: {{ config | json }}
@@ -146,18 +146,13 @@ photoprism_proxy_image_exists:
 
 {% else %}
 
-stop_photoprism_proxy_service:
-  service.dead:
-    - name: container-photoprism-proxy
-    - enable: False
-
-purge_photoprism_proxy_container_caddyfile:
+remove_photoprism_proxy_container_caddyfile:
   file.absent:
     - name: "/var/lib/photoprism/Caddyfile"
 
-purge_photoprism_proxy_container_systemd_unit_file:
+remove_photoprism_proxy_container_quadlet_file:
   file.absent:
-    - name: "/etc/systemd/system/container-photoprism-proxy.service"
+    - name: "/etc/containers/systemd/photoprism-proxy.container"
 
 {% endif %}
 
@@ -167,39 +162,39 @@ photoprism_systemctl_daemon_reload:
 
 start_photoprism_service:
   service.running:
-    - name: pod-photoprism
-    - enable: True
+    - name: photoprism-pod
     - watch:
-      - file: create_photoprism_pod_systemd_unit_file
-      - file: create_photoprism_app_container_systemd_unit_file
-      - file: create_photoprism_db_container_systemd_unit_file
+      - file: create_photoprism_pod_quadlet_file
+      - file: create_photoprism_app_container_quadlet_file
+      - file: create_photoprism_db_container_quadlet_file
+      - file: "/etc/containers/systemd/photoprism-proxy.container"
+      - file: "/var/lib/photoprism/Caddyfile"
 
 {% else %}
 
 stop_photoprism_service:
   service.dead:
-    - name: pod-photoprism
-    - enable: False
+    - name: photoprism-pod
 
 remove_photoprism_proxy_container_caddyfile:
   file.absent:
     - name: "/var/lib/photoprism/Caddyfile"
 
-remove_photoprism_app_container_systemd_unit_file:
+remove_photoprism_app_container_quadlet_file:
   file.absent:
-    - name: "/etc/systemd/system/container-photoprism-app.service"
+    - name: "/etc/containers/systemd/photoprism-app.container"
 
-remove_photoprism_db_container_systemd_unit_file:
+remove_photoprism_db_container_quadlet_file:
   file.absent:
-    - name: "/etc/systemd/system/container-photoprism-db.service"
+    - name: "/etc/containers/systemd/photoprism-db.container"
 
-remove_photoprism_proxy_container_systemd_unit_file:
+remove_photoprism_proxy_container_quadlet_file:
   file.absent:
-    - name: "/etc/systemd/system/container-photoprism-proxy.service"
+    - name: "/etc/containers/systemd/photoprism-proxy.container"
 
-remove_photoprism_pod_systemd_unit_file:
+remove_photoprism_pod_quadlet_file:
   file.absent:
-    - name: "/etc/systemd/system/pod-photoprism.service"
+    - name: "/etc/containers/systemd/photoprism.pod"
 
 photoprism_systemctl_daemon_reload:
   module.run:

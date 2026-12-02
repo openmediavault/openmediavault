@@ -1,0 +1,13 @@
+{{ pillar['headers']['multiline'] -}}
+[Unit]
+Description=PhotoPrism pod
+
+[Pod]
+PodName=photoprism
+PublishPort={{ config.port }}:2342
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

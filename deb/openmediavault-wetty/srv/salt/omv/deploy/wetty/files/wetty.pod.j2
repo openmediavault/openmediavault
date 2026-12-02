@@ -1,0 +1,13 @@
+{{ pillar['headers']['multiline'] -}}
+[Unit]
+Description=WeTTY pod
+
+[Pod]
+PodName=wetty
+PublishPort={{ wetty_config.port }}:8443
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

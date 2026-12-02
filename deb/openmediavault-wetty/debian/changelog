@@ -1,3 +1,13 @@
+openmediavault-wetty (8.1.1-1) stable; urgency=medium
+
+  * Use Podman Quadlets instead of custom systemd unit files to run the
+    containers. The main systemd service has been renamed to
+    `wetty-pod.service`.
+  * Fix WeTTY not starting because the latest upstream version requires
+    an allowed origin. The Caddy proxy now validates the origin.
+
+ -- Volker Theile <volker.theile@openmediavault.org>  Wed, 02 Dec 2026 12:46:42 +0100
+
 openmediavault-wetty (8.1.0-2) stable; urgency=medium
 
   * Update i18n files.

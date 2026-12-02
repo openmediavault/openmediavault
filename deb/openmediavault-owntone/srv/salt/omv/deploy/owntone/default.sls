@@ -47,11 +47,11 @@ setup_owntone_db_dir:
 
 {% set image = salt['pillar.get']('default:OMV_OWNTONE_APP_CONTAINER_IMAGE', 'docker.io/owntone/owntone:latest') %}
 
-create_owntone_container_systemd_unit_file:
+create_owntone_container_quadlet_file:
   file.managed:
-    - name: "/etc/systemd/system/container-owntone.service"
+    - name: "/etc/containers/systemd/owntone-app.container"
     - source:
-      - salt://{{ tpldir }}/files/container-owntone.service.j2
+      - salt://{{ tpldir }}/files/owntone-app.container.j2
     - template: jinja
     - context:
         config: {{ config | json }}
@@ -89,22 +89,20 @@ configure_owntone:
 
 start_owntone_service:
   service.running:
-    - name: container-owntone
-    - enable: True
+    - name: owntone-app
     - watch:
       - file: configure_owntone
-      - file: create_owntone_container_systemd_unit_file
+      - file: create_owntone_container_quadlet_file
 
 {% else %}
 
 stop_owntone_service:
   service.dead:
-    - name: container-owntone
-    - enable: False
+    - name: owntone-app
 
-remove_owntone_container_systemd_unit_file:
+remove_owntone_container_quadlet_file:
   file.absent:
-    - name: "/etc/systemd/system/container-owntone.service"
+    - name: "/etc/containers/systemd/owntone-app.container"
 
 owntone_systemctl_daemon_reload:
   module.run:

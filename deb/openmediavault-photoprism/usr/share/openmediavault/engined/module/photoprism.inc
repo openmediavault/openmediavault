@@ -39,7 +39,7 @@ class PhotoPrism extends \OMV\Engine\Module\ServiceAbstract implements \OMV\Engi
     {
         $db = \OMV\Config\Database::getInstance();
         $object = $db->get("conf.service.photoprism");
-        $systemCtl = new \OMV\System\SystemCtl("pod-photoprism");
+        $systemCtl = new \OMV\System\SystemCtl("photoprism-pod");
         return [
             "name" => $this->getName(),
             "title" => gettext("PhotoPrism"),

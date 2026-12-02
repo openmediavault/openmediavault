@@ -1,0 +1,37 @@
+{%- set image = salt['pillar.get']('default:OMV_OWNTONE_APP_CONTAINER_IMAGE', 'docker.io/owntone/owntone:latest') -%}
+{%- set uname = salt['pillar.get']('default:OMV_OWNTONE_APP_CONTAINER_UNAME', 'owntone') -%}
+{%- set gname = salt['pillar.get']('default:OMV_OWNTONE_APP_CONTAINER_GNAME', 'users') -%}
+{%- set options = salt['pillar.get']('default:OMV_OWNTONE_APP_CONTAINER_START_OPTIONS', '') -%}
+{%- set uid = salt['user.info'](uname).uid -%}
+{%- set gid = salt['group.info'](gname).gid -%}
+{%- set sf_path = salt['omv_conf.get_sharedfolder_path'](config.sharedfolderref) -%}
+{%- set sf_mnt_path = salt['omv_conf.get_sharedfolder_mount_path'](config.sharedfolderref) -%}
+{{ pillar['headers']['multiline'] -}}
+[Unit]
+Description=OwnTone container
+RequiresMountsFor="{{ sf_mnt_path | escape_percent }}"
+
+[Container]
+ContainerName=owntone
+Image={{ image }}
+Pull=never
+# The image uses BusyBox init, which shuts down on SIGUSR2 but not on SIGTERM.
+# Disable the systemd mode, otherwise Podman enforces SIGRTMIN+3 because
+# the entrypoint is /sbin/init.
+StopSignal=SIGUSR2
+PodmanArgs=--systemd=false
+Network=host
+Environment=UID={{ uid }}
+Environment=GID={{ gid }}
+Volume=/var/cache/owntone/config/:/etc/owntone/
+Volume=/var/cache/owntone/db/:/var/cache/owntone/
+Volume={{ sf_path | escape_percent | escape_dollar }}:/srv/media/
+{%- if options | length > 0 %}
+PodmanArgs={{ options }}
+{%- endif %}
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

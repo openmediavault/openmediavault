@@ -77,6 +77,13 @@ case "$1" in
 		if dpkg --compare-versions "$2" lt-nl "8.0.2"; then
 			omv_module_set_dirty owntone
 		fi
+		if dpkg --compare-versions "$2" lt-nl "8.0.3"; then
+			deb-systemd-invoke stop container-owntone.service || :
+			systemctl --system disable container-owntone.service || :
+			rm -f /etc/systemd/system/container-owntone.service
+			systemctl --system daemon-reload || true
+			omv_module_set_dirty owntone
+		fi
 	;;
 
 	abort-upgrade|abort-remove|abort-deconfigure)
