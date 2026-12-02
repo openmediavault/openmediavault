@@ -44,7 +44,7 @@ create_sharedfolders_dir:
 {% set where = sharedfolders_dir | path_join(sharedfolder.name) %}
 {% set unit_name = salt['cmd.run']('systemd-escape --path --suffix=mount ' ~ where | quote) %}
 
-configure_sharedfolder_{{ sharedfolder.name }}_mount_unit_file:
+configure_sharedfolder_{{ sharedfolder.uuid }}_mount_unit_file:
   file.managed:
     - name: {{ '/etc/systemd/system' | path_join(unit_name) }}
     - contents: |
@@ -56,9 +56,9 @@ configure_sharedfolder_{{ sharedfolder.name }}_mount_unit_file:
         After=zfs-mount.service
         Wants=sysinit.target
         Conflicts=umount.target
-        RequiresMountsFor={{ mntdir }}
+        RequiresMountsFor="{{ mntdir | escape_percent }}"
         AssertPathIsDirectory={{ sharedfolders_dir }}
-        AssertPathIsMountPoint={{ mntdir }}
+        AssertPathIsMountPoint={{ mntdir | escape_percent }}
         AssertPathIsDirectory={{ what | escape_percent }}
 
         [Mount]
@@ -86,7 +86,7 @@ sharedfolder_mount_units_systemctl_daemon_reload:
 {% set unit_name = salt['cmd.run']('systemd-escape --path --suffix=mount ' ~ where | quote) %}
 
 # Only enable the mount unit, do NOT take care that it is running.
-enable_sharedfolder_{{ sharedfolder.name }}_mount_unit:
+enable_sharedfolder_{{ sharedfolder.uuid }}_mount_unit:
   service.enabled:
     - name: {{ unit_name }}
     - enable: True
@@ -94,7 +94,7 @@ enable_sharedfolder_{{ sharedfolder.name }}_mount_unit:
 # Restart the mount unit to take care it is in an up-to-date state. This
 # is necessary because it is possible that the file system of the shared
 # folder has been changed in the meanwhile.
-restart_sharedfolder_{{ sharedfolder.name }}_mount_unit:
+restart_sharedfolder_{{ sharedfolder.uuid }}_mount_unit:
   module.run:
     - service.restart:
       - name: {{ unit_name }}

@@ -32,14 +32,14 @@
 {% set dir_path = sharedfolders_path | path_join(data.name) %}
 {% set unit_name = salt['cmd.run']('systemd-escape --path --suffix=mount ' ~ dir_path | quote) %}
 
-disable_sharedfolder_{{ data.name }}_mount_unit:
+disable_sharedfolder_alias_mount_unit:
   service.dead:
     - name: {{ unit_name }}
     - enable: False
 
-remove_sharedfolder_{{ data.name }}_mount_point:
+remove_sharedfolder_alias_mount_point:
   file.absent:
-    - name: {{ dir_path }}
+    - name: {{ dir_path | json }}
     - unless: {{ ('mountpoint -q ' ~ dir_path | quote) | json }}
 
 {% endif %}
