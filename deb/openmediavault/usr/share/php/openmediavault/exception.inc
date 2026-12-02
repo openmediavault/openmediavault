@@ -38,7 +38,9 @@ class Exception extends BaseException
             $code = $arg0;
             $arg0 = array_shift($args);
         }
-        $message = vsprintf($arg0, $args);
+        // Do not format an already formatted message, it may contain
+        // percent signs, e.g. from user input.
+        $message = empty($args) ? $arg0 : vsprintf($arg0, $args);
         parent::__construct($message, $code);
     }
 }
