@@ -45,7 +45,7 @@ setup_owntone_db_dir:
 
 {% if config.enable | to_bool %}
 
-{% set image = salt['pillar.get']('default:OMV_OWNTONE_APP_CONTAINER_IMAGE', 'docker.io/owntone/owntone:latest') %}
+{% set image = salt['pillar.get']('default:OMV_OWNTONE_APP_CONTAINER_IMAGE', 'docker.io/owntone/owntone:29.4') %}
 
 create_owntone_container_quadlet_file:
   file.managed:

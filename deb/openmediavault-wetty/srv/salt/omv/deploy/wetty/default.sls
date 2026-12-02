@@ -28,7 +28,7 @@
 # podman logs -f wetty-proxy
 
 {% set wetty_config = salt['omv_conf.get']('conf.service.wetty') %}
-{% set app_image = salt['pillar.get']('default:OMV_WETTY_APP_CONTAINER_IMAGE', 'docker.io/wettyoss/wetty:latest') %}
+{% set app_image = salt['pillar.get']('default:OMV_WETTY_APP_CONTAINER_IMAGE', 'docker.io/wettyoss/wetty:sha-1161894') %}
 {% set proxy_image = salt['pillar.get']('default:OMV_WETTY_PROXY_CONTAINER_IMAGE', 'docker.io/library/caddy:latest') %}
 
 {% if wetty_config.enable | to_bool %}
