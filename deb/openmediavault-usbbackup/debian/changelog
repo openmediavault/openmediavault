@@ -1,4 +1,4 @@
-openmediavault-usbbackup (8.0.3-1) stable; urgency=medium
+openmediavault-usbbackup (8.0.3-2) stable; urgency=medium
 
   * Use the environment variable `OMV_RSYNC_LOGFILE` instead of
     `OMV_USBBACKUP_LOGFILE` to customize the path of the log file.
