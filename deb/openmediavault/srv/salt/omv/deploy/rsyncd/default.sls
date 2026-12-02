@@ -46,9 +46,9 @@ remove_rsyncd_secrets:
 
 {% for module in config.modules.module | selectattr('enable') | selectattr('authusers') %}
 
-configure_rsyncd_secrets_{{ module.name }}:
+configure_rsyncd_secrets_{{ module.uuid }}:
   file.managed:
-    - name: "{{ secrets_dir | path_join('rsyncd-' ~ module.name ~ '.secrets') }}"
+    - name: {{ secrets_dir | path_join('rsyncd-' ~ module.name ~ '.secrets') | yaml_dquote }}
     - source:
       - salt://{{ tpldir }}/files/secrets.j2
     - context:

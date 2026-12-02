@@ -39,8 +39,8 @@ disable_sharedfolder_alias_mount_unit:
 
 remove_sharedfolder_alias_mount_point:
   file.absent:
-    - name: {{ dir_path | json }}
-    - unless: {{ ('mountpoint -q ' ~ dir_path | quote) | json }}
+    - name: {{ dir_path | yaml_dquote }}
+    - unless: {{ ('mountpoint -q ' ~ dir_path | quote) | yaml_dquote }}
 
 {% endif %}
 
