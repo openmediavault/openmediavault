@@ -84,6 +84,16 @@ vagrant ssh -c '<command>'    # Run a command in the VM (user `vagrant`, passwor
 - Render Jinja templates (`*.j2`) with Salt in the VM; elsewhere `pillar` and the custom filters are missing.
 - Tell the user what you changed in the VM (copied files, service or configuration changes).
 
+## Configuration Database and Data Models
+
+The configuration is stored in a single XML file. Data models in `usr/share/openmediavault/datamodels/conf.*.json` map parts of it to configuration objects via `queryinfo.xpath`.
+
+- **Element names of iterable objects:** The XML backend (`usr/share/php/openmediavault/config/databasebackend.inc`) reliably reads repeated elements as a list only if their name is contained in the `$enums` array. New data models **must** use the generic name `item`, e.g. `.//services/k8s/lbports/item`. The other names in `$enums` exist for historical reasons only. Do **not** add new names to `$enums`.
+- **Child models are part of their parent model:** An iterable model must also be defined as a property of its parent model. Example: `conf.service.k8s.lbport` (`.//services/k8s/lbports/item`) is defined in `conf.service.k8s` as `lbports.item[]`; `conf.service.smb.share` is defined in `conf.service.smb` as `shares.share[]`.
+- **RPCs of the parent object:** Child objects are managed by their own RPC methods. The `get` method of the parent removes the child property from the result (`$object->remove("shares")`). The `set` method loads the existing object with `$db->get()`, applies the parameters with `setAssoc()` and stores it, so the child objects are preserved (`Config.set` works the same way).
+- **Initial configuration:** `confdb/create.d/<id>.sh` creates the parent node including the empty child container.
+- **Sensitive fields:** Remove sensitive properties such as hashes or secrets from RPC results with `$object->remove()`.
+
 ## Git Usage
 
 - You **may** read repository contents, inspect history, and stage changes.
