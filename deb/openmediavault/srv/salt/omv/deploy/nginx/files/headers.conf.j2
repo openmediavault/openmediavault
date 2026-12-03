@@ -4,6 +4,9 @@
 {%- set xframe_enabled = salt['pillar.get']('default:OMV_NGINX_SITE_WEBGUI_SECURITY_XFRAMEOPTIONS_ENABLE', 'yes') -%}
 {%- set xframe_header = salt['pillar.get']('default:OMV_NGINX_SITE_WEBGUI_SECURITY_XFRAMEOPTIONS', 'SAMEORIGIN') -%}
 {%- set permissions_policy_header = salt['pillar.get']('default:OMV_NGINX_SITE_WEBGUI_SECURITY_PERMISSIONS_POLICY', 'microphone=(), camera=(), geolocation=(), payment=()') -%}
+{%- set referrer_policy_header = salt['pillar.get']('default:OMV_NGINX_SITE_WEBGUI_SECURITY_REFERRER_POLICY', 'same-origin') -%}
+{%- set coop_header = salt['pillar.get']('default:OMV_NGINX_SITE_WEBGUI_SECURITY_COOP', 'same-origin') -%}
+{%- set corp_header = salt['pillar.get']('default:OMV_NGINX_SITE_WEBGUI_SECURITY_CORP', 'same-origin') -%}
 {{ pillar['headers']['multiline'] }}
 {%- if config.enablessl | to_bool and config.forcesslonly | to_bool %}
 # HSTS (HTTP Strict Transport Security)
@@ -22,8 +25,14 @@ add_header X-Frame-Options "{{ xframe_header }}" always;
 {%- endif %}
 # http://blogs.msdn.com/b/ie/archive/2008/07/02/ie8-security-part-v-comprehensive-protection.aspx
 add_header X-Content-Type-Options "nosniff" always;
-# https://wiki.mozilla.org/Security/Features/XSS_Filter
-# http://blogs.msdn.com/b/ieinternals/archive/2011/01/31/controlling-the-internet-explorer-xss-filter-with-the-x-xss-protection-http-header.aspx
-add_header X-XSS-Protection "1; mode=block" always;
+# The legacy XSS filter is deprecated and can introduce XS-Leaks, so disable it.
+# https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-XSS-Protection
+add_header X-XSS-Protection "0" always;
 # https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy
 add_header Permissions-Policy "{{ permissions_policy_header }}" always;
+# https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
+add_header Referrer-Policy "{{ referrer_policy_header }}" always;
+# https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy
+add_header Cross-Origin-Opener-Policy "{{ coop_header }}" always;
+# https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Resource-Policy
+add_header Cross-Origin-Resource-Policy "{{ corp_header }}" always;
