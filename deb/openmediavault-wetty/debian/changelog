@@ -5,6 +5,8 @@ openmediavault-wetty (8.1.1-1) stable; urgency=medium
     `wetty-pod.service`.
   * Fix WeTTY not starting because the latest upstream version requires
     an allowed origin. The Caddy proxy now validates the origin.
+  * The service is briefly interrupted during the package upgrade while
+    the Quadlets are deployed.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Wed, 02 Dec 2026 12:46:42 +0100
 

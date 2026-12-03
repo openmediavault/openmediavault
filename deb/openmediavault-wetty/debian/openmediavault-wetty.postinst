@@ -66,6 +66,10 @@ case "$1" in
 			omv_module_set_dirty wetty
 		fi
 		if dpkg --compare-versions "$2" lt-nl "8.1.1"; then
+			is_active=0
+			if systemctl --quiet is-active pod-wetty.service; then
+				is_active=1
+			fi
 			deb-systemd-invoke stop pod-wetty.service || :
 			deb-systemd-invoke stop container-wetty-app.service || :
 			deb-systemd-invoke stop container-wetty-proxy.service || :
@@ -76,7 +80,11 @@ case "$1" in
 			rm -f /etc/systemd/system/container-wetty-app.service
 			rm -f /etc/systemd/system/container-wetty-proxy.service
 			systemctl --system daemon-reload || true
-			omv_module_set_dirty wetty
+			# Deploy the Quadlets immediately if the service was running to
+			# keep the downtime short.
+			if [ "$is_active" -eq 1 ]; then
+				LC_ALL=C.UTF-8 omv-salt deploy run --no-color --quiet wetty || omv_module_set_dirty wetty
+			fi
 		fi
 	;;
 

@@ -95,6 +95,10 @@ case "$1" in
 			omv_module_set_dirty filebrowser
 		fi
 		if dpkg --compare-versions "$2" lt-nl "8.0.10"; then
+			is_active=0
+			if systemctl --quiet is-active pod-filebrowser.service; then
+				is_active=1
+			fi
 			deb-systemd-invoke stop pod-filebrowser.service || :
 			deb-systemd-invoke stop container-filebrowser-app.service || :
 			deb-systemd-invoke stop container-filebrowser-proxy.service || :
@@ -105,7 +109,11 @@ case "$1" in
 			rm -f /etc/systemd/system/container-filebrowser-app.service
 			rm -f /etc/systemd/system/container-filebrowser-proxy.service
 			systemctl --system daemon-reload || true
-			omv_module_set_dirty filebrowser
+			# Deploy the Quadlets immediately if the service was running to
+			# keep the downtime short.
+			if [ "$is_active" -eq 1 ]; then
+				LC_ALL=C.UTF-8 omv-salt deploy run --no-color --quiet filebrowser || omv_module_set_dirty filebrowser
+			fi
 		fi
 	;;
 
