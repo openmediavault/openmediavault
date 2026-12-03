@@ -721,6 +721,9 @@ case "$1" in
 		if dpkg --compare-versions "$2" lt-nl "8.8.1"; then
 			omv_module_set_dirty apt
 		fi
+		if dpkg --compare-versions "$2" lt-nl "8.8.3"; then
+			omv_module_set_dirty nginx
+		fi
 
 		########################################################################
 		# Restart the daemon that terminates outdated web UI sessions.

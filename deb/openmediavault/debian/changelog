@@ -1,6 +1,7 @@
 openmediavault (8.8.3-1) stable; urgency=medium
 
-  *
+  * Adapt nginx SSL ciphers to latest intermediate profile according to
+    https://mozilla.github.io/server-side-tls/ssl-config-generator.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Thu, 03 Dec 2026 11:57:32 +0100
 
