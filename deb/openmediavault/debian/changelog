@@ -2,6 +2,10 @@ openmediavault (8.8.2-1) stable; urgency=medium
 
   * Do not accept control characters in the relative path of a shared
     folder.
+  * Add Jinja filters `escape_percent` and `escape_dollar` to safely
+    embed values in systemd unit files. They are required by plugins.
+  * Harden the handling of percent signs in exception messages and in
+    the systemd unit files of shared folders.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Wed, 02 Dec 2026 12:46:42 +0100
 
