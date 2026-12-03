@@ -4,6 +4,7 @@ openmediavault-owntone (8.0.3-1) stable; urgency=medium
     containers. The main systemd service has been renamed to
     `owntone-app.service`.
   * Stop the container gracefully instead of killing it after a timeout.
+  * Pin the OwnTone container image to version `29.4`.
   * The service is briefly interrupted during the package upgrade while
     the Quadlets are deployed.
 
