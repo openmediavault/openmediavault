@@ -80,6 +80,7 @@ export class RsyncModuleFormPageComponent extends BaseFormPageComponent {
         value: 'nobody',
         valueField: 'name',
         textField: 'name',
+        filterable: true,
         store: {
           proxy: {
             service: 'UserMgmt',
@@ -112,6 +113,7 @@ export class RsyncModuleFormPageComponent extends BaseFormPageComponent {
         value: 'users',
         valueField: 'name',
         textField: 'name',
+        filterable: true,
         store: {
           proxy: {
             service: 'UserMgmt',

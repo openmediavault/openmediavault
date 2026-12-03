@@ -165,6 +165,7 @@ export class FormComponent implements AfterViewInit, OnInit {
             valueField: 'value',
             textField: 'text',
             hasEmptyOption: false,
+            filterable: false,
             emptyOptionText: gettext('None'),
             store: {
               data: []

@@ -528,6 +528,7 @@ export class CronTaskFormPageComponent extends BaseFormPageComponent {
         value: 'root',
         valueField: 'name',
         textField: 'name',
+        filterable: true,
         store: {
           proxy: {
             service: 'UserMgmt',

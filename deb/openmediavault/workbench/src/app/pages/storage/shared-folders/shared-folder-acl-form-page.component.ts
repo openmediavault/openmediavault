@@ -94,6 +94,7 @@ export class SharedFolderAclFormPageComponent extends BaseFormPageComponent impl
             hint: gettext('Permissions of owner.'),
             valueField: 'name',
             textField: 'description',
+            filterable: true,
             store: {
               proxy: {
                 service: 'UserMgmt',
@@ -146,6 +147,7 @@ export class SharedFolderAclFormPageComponent extends BaseFormPageComponent impl
             hint: gettext('Permissions of group.'),
             valueField: 'name',
             textField: 'description',
+            filterable: true,
             store: {
               proxy: {
                 service: 'UserMgmt',

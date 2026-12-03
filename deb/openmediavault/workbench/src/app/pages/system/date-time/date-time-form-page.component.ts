@@ -51,6 +51,7 @@ export class DateTimeFormPageComponent extends BaseFormPageComponent {
           }
         },
         textField: 'value',
+        filterable: true,
         value: 'UTC'
       },
       {

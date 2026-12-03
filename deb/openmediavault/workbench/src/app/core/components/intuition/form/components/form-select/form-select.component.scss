@@ -1,0 +1,18 @@
+// The search field in the dropdown panel.
+.omv-form-select-filter {
+  position: sticky;
+  z-index: 1;
+
+  // Compensate the padding of the panel, otherwise options are visible above.
+  top: -8px;
+  margin-top: -8px;
+  padding-inline: 16px 4px;
+  background: inherit;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+
+  input {
+    all: unset;
+    flex: 1;
+    padding: 12px 0;
+  }
+}

@@ -5,13 +5,41 @@
               [placeholder]="config.placeholder | transloco"
               [multiple]="config.multiple"
               [required]="config.validators?.required"
+              (openedChange)="onOpenedChange($event)"
               (selectionChange)="onSelectionChange($event)">
+    <div *ngIf="config.filterable"
+         class="omv-form-select-filter omv-display-flex omv-align-items-center"
+         (keydown)="onFilterKeydown($event)">
+      <!-- Not tabbable, otherwise TAB moves the focus into the closing panel. -->
+      <input #filterInput
+             type="text"
+             tabindex="-1"
+             autocomplete="off"
+             [placeholder]="'Search' | transloco"
+             [attr.aria-label]="'Search' | transloco"
+             [attr.aria-activedescendant]="select?._getAriaActiveDescendant()"
+             [value]="filter"
+             (input)="onFilterInput(filterInput.value)">
+      <button mat-icon-button
+              type="button"
+              tabindex="-1"
+              matTooltip="{{ 'Clear' | transloco }}"
+              [attr.aria-label]="'Clear' | transloco"
+              [disabled]="!filter"
+              (click)="onFilterInput(''); filterInput.focus()">
+        <mat-icon svgIcon="{{ icon.clear }}"></mat-icon>
+      </button>
+    </div>
     <ng-container *ngIf="!loading; else renderLoading">
-      <mat-option *ngFor="let option of config.store.data"
+      <mat-option *ngFor="let option of filteredOptions"
                   [value]="option[config.valueField]">
         {{ option[config.textField] | transloco }}
       </mat-option>
     </ng-container>
+    <div *ngIf="config.filterable && filter && !filteredOptions.length"
+         class="omv-px omv-py-h omv-text-muted">
+      {{ 'No data to display.' | transloco }}
+    </div>
     <ng-template #renderLoading>
       <mat-option disabled>
         <div class="omv-display-flex omv-flex-row omv-align-items-center omv-align-content-center omv-justify-content-between">
