@@ -68,6 +68,13 @@ export class FormDialogComponent {
   ) {
     this.config = data;
     this.sanitizeConfig();
+    // Close the dialog via ESC if the 'Cancel' button is visible.
+    matDialogRef.keydownEvents().subscribe((event: KeyboardEvent) => {
+      const cancel = this.config.buttons.cancel;
+      if (event.key === 'Escape' && cancel && !cancel.hidden) {
+        this.onCancel();
+      }
+    });
   }
 
   /**

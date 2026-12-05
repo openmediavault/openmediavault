@@ -27,7 +27,7 @@ import {
   ViewChild,
   ViewEncapsulation
 } from '@angular/core';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import * as _ from 'lodash';
 import { from, of, Subscription } from 'rxjs';
 import { concatMap, delay, finalize, tap } from 'rxjs/operators';
@@ -69,10 +69,18 @@ export class TaskDialogComponent implements OnInit, OnDestroy {
   constructor(
     private authSessionService: AuthSessionService,
     private rpcService: RpcService,
+    matDialogRef: MatDialogRef<TaskDialogComponent>,
     @Inject(MAT_DIALOG_DATA) data: TaskDialogConfig
   ) {
     this.config = data;
     this.sanitizeConfig();
+    // Close the dialog via ESC if the 'Close' button is usable.
+    matDialogRef.keydownEvents().subscribe((event: KeyboardEvent) => {
+      const close = this.config.buttons.close;
+      if (event.key === 'Escape' && !close.hidden && !close.disabled) {
+        matDialogRef.close(close.dialogResult);
+      }
+    });
   }
 
   ngOnInit(): void {

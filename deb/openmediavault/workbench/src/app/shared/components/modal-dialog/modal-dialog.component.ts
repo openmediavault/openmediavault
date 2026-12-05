@@ -16,7 +16,7 @@
  * GNU General Public License for more details.
  */
 import { Component, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import * as _ from 'lodash';
 
 import { DEFAULT_TEXTS } from '~/app/shared/constants/text.constants';
@@ -37,9 +37,22 @@ export class ModalDialogComponent {
   public config: ModalDialogConfig = {} as ModalDialogConfig;
   public showConfirmCheckbox = false;
 
-  constructor(@Inject(MAT_DIALOG_DATA) data: ModalDialogConfig) {
+  constructor(
+    matDialogRef: MatDialogRef<ModalDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) data: ModalDialogConfig
+  ) {
     this.config = data;
     this.sanitizeConfig();
+    // Close the dialog via ESC using the rejecting button, or the only
+    // button if there is just one.
+    matDialogRef.keydownEvents().subscribe((event: KeyboardEvent) => {
+      const buttons = this.config.buttons ?? [];
+      const button =
+        _.find(buttons, { dialogResult: false }) ?? (buttons.length === 1 ? buttons[0] : undefined);
+      if (event.key === 'Escape' && button && !button.disabled) {
+        matDialogRef.close(button.dialogResult);
+      }
+    });
   }
 
   onConfirmCheckboxChange(): void {

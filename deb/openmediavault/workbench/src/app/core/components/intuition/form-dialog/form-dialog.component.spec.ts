@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ToastrModule } from 'ngx-toastr';
+import { EMPTY } from 'rxjs';
 
 import { FormDialogComponent } from '~/app/core/components/intuition/form-dialog/form-dialog.component';
 import { IntuitionModule } from '~/app/core/components/intuition/intuition.module';
@@ -19,7 +20,7 @@ describe('FormDialogComponent', () => {
         { provide: MAT_DIALOG_DATA, useValue: {} },
         {
           provide: MatDialogRef,
-          useValue: {}
+          useValue: { keydownEvents: () => EMPTY }
         }
       ]
     }).compileComponents();
