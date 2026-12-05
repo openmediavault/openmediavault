@@ -55,6 +55,9 @@ export class SharedFolderDatatablePageComponent {
         name: gettext('Name'),
         prop: 'name',
         cellTemplateName: 'text',
+        cellTemplateConfig: {
+          tooltip: true
+        },
         flexGrow: 1,
         sortable: true
       },
@@ -62,6 +65,9 @@ export class SharedFolderDatatablePageComponent {
         name: gettext('Device'),
         prop: 'device',
         cellTemplateName: 'text',
+        cellTemplateConfig: {
+          tooltip: true
+        },
         flexGrow: 1,
         sortable: true
       },
