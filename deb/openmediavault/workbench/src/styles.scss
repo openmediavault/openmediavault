@@ -1177,10 +1177,3 @@ img.loading {
   animation-name: loading-spinner;
   animation-timing-function: linear;
 }
-
-////////////////////////////////////////////////////////////////////////////////
-// Tooltip
-// Wrap long words like paths instead of cutting them off.
-.mat-tooltip {
-  overflow-wrap: anywhere;
-}
