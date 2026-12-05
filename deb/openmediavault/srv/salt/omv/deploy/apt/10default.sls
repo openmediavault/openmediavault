@@ -25,7 +25,6 @@
 {% set proxy_config = salt['omv_conf.get']('conf.system.network.proxy') %}
 {% set use_os_security = salt['pillar.get']('default:OMV_APT_USE_OS_SECURITY', True) %}
 {% set signed_by_keyfile = salt['pillar.get']('default:OMV_APT_DEBIAN_REPOSITORY_SIGNED_BY_KEYFILE', '/usr/share/keyrings/debian-archive-keyring.gpg') %}
-{% set signed_by = '[signed-by=' ~ signed_by_keyfile ~ '] ' if signed_by_keyfile | length > 0 else '' %}
 
 {% set pkg_repos = [] %}
 {% for value in salt['pkg.list_repos']().values() %}
@@ -51,7 +50,7 @@ configure_apt_sources_list_debian_{{ grains['oscodename'] }}:
   file.append:
     - name: "/etc/apt/sources.list"
     - text: |
-        deb {{ signed_by }}http://deb.debian.org/debian {{ grains['oscodename'] }} main contrib non-free non-free-firmware
+        deb {% if signed_by_keyfile | length > 0 %}[signed-by={{ signed_by_keyfile }}]{% endif %} http://deb.debian.org/debian {{ grains['oscodename'] }} main contrib non-free non-free-firmware
 
 {% endif %}
 
@@ -62,7 +61,7 @@ configure_apt_sources_list_debian_{{ grains['oscodename'] }}_updates:
   file.append:
     - name: "/etc/apt/sources.list"
     - text: |
-        deb {{ signed_by }}http://deb.debian.org/debian {{ grains['oscodename'] }}-updates main contrib non-free non-free-firmware
+        deb {% if signed_by_keyfile | length > 0 %}[signed-by={{ signed_by_keyfile }}]{% endif %} http://deb.debian.org/debian {{ grains['oscodename'] }}-updates main contrib non-free non-free-firmware
 
 {% endif %}
 
