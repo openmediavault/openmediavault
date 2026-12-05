@@ -26,3 +26,10 @@ https://docs.openmediavault.org/en/latest/development/contribute.html
 
 - [ ] References issue
 - [ ] Includes tests for new functionality or reproducer for bug
+
+#### AI disclosure
+
+<!-- Tick the box if AI tools helped to write code or text of this PR. See CONTRIBUTING.md#ai-policy. -->
+
+- [ ] AI tools were used in this PR, and the commits carry an `Assisted-by:` trailer.
+- [ ] I have reviewed, understood and tested every change myself.

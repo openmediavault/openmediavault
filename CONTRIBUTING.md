@@ -14,6 +14,17 @@ Code contributions must satisfy the following conditions. Contributions that do 
 - Contributors are credited in the commit message (author and `Signed-off-by`), not in `debian/changelog`. The changelog only documents what has changed, without acknowledgements such as `Thanks to ...`.
 - New features require comprehensive unit tests. All PHP code contributions must pass the PHPUnit tests that are automatically run in the CI pipeline.
 
+## AI Policy
+
+AI-assisted contributions are welcome. Purely AI-generated contributions are not accepted and will be closed without review.
+
+- **Assisted** means you stay the author: you understand every line, you have tested it on a running system and you can explain and defend it during review. Using AI for research, code completion, drafting or review of your own work is fine.
+- **Generated** means the work was produced by an AI agent and submitted with little or no human review, understanding or testing. This includes bulk PRs, unverified fixes for issues you did not reproduce and AI-written PR descriptions or replies that you did not check.
+- Disclose AI use by ticking the checkbox in the PR template and add a trailer such as `Assisted-by: <tool/model>` to each affected commit. Spelling and grammar corrections do not need to be disclosed.
+- You are fully responsible for the contribution, including its license compliance. The DCO `Signed-off-by` must be added by you, never by an AI tool.
+- Maintainers may close a PR without further explanation if it looks AI-generated, e.g. because it is not understood by its author, ignores these rules or the project conventions, or fixes a non-existing problem.
+- Issues: AI-assisted bug reports must contain a reproducible case that you verified yourself.
+
 ## Coding Guideline
 
 These standards for code formatting and documentation must be followed by anyone contributing to the openmediavault project. Any contributions that do not fulfill these guidelines will not be accepted.
