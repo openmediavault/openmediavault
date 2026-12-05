@@ -71,8 +71,53 @@ export class SmartTaskFormPageComponent extends BaseFormPageComponent {
           ]
         },
         validators: {
-          required: true
-        }
+          required: '{{ _routeConfig.data.editing | toboolean }}'
+        },
+        modifiers: [
+          {
+            type: 'visible',
+            constraint: {
+              operator: 'truthy',
+              arg0: { value: '{{ _routeConfig.data.editing | toboolean }}' }
+            }
+          }
+        ]
+      },
+      {
+        type: 'select',
+        name: 'devicefiles',
+        label: gettext('Devices'),
+        placeholder: gettext('Select devices ...'),
+        hint: gettext('S.M.A.R.T. monitoring must be activated for the selected devices.'),
+        multiple: true,
+        valueField: 'devicefile',
+        textField: 'description',
+        store: {
+          proxy: {
+            service: 'Smart',
+            get: {
+              method: 'enumerateMonitoredDevices'
+            }
+          },
+          sorters: [
+            {
+              dir: 'asc',
+              prop: 'description'
+            }
+          ]
+        },
+        validators: {
+          required: '{{ _routeConfig.data.editing | toboolean === false }}'
+        },
+        modifiers: [
+          {
+            type: 'visible',
+            constraint: {
+              operator: 'falsy',
+              arg0: { value: '{{ _routeConfig.data.editing | toboolean }}' }
+            }
+          }
+        ]
       },
       {
         type: 'select',

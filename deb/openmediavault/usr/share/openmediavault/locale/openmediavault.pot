@@ -2675,6 +2675,9 @@ msgstr ""
 msgid "S.M.A.R.T. monitoring must be activated for the selected device."
 msgstr ""
 
+msgid "S.M.A.R.T. monitoring must be activated for the selected devices."
+msgstr ""
+
 msgid "SHR"
 msgstr ""
 
