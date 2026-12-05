@@ -20,5 +20,23 @@
 @mixin theme($mode, $theme-config, $typography-config) {
   .mat-sidenav {
     background-color: map.get(dc.$omv-color-charcoal-palette, 600);
+
+    // The navigation search field always uses the dark colors of the sidenav.
+    .omv-navigation-bar .search {
+      .mat-input-element {
+        color: dc.$omv-color-white;
+        caret-color: dc.$omv-color-white;
+      }
+
+      &:not(.mat-focused) .mat-form-field-label,
+      .mat-form-field-prefix .mat-icon,
+      .mat-form-field-suffix .mat-icon {
+        color: map.get(dc.$omv-color-charcoal-palette, 200);
+      }
+
+      .mat-form-field-underline {
+        background-color: map.get(dc.$omv-color-charcoal-palette, 300);
+      }
+    }
   }
 }

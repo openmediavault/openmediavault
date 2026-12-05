@@ -12,4 +12,36 @@
       </mat-nav-list>
     </ng-scrollbar>
   </div>
+  <mat-form-field class="search">
+    <mat-icon matPrefix
+              svgIcon="{{ icon.search }}">
+    </mat-icon>
+    <input #searchInput
+           matInput
+           type="search"
+           placeholder="{{ 'Search ...' | transloco }}"
+           [matAutocomplete]="searchAutocomplete"
+           (input)="onSearch(searchInput.value)">
+    <button mat-icon-button
+            matSuffix
+            matTooltip="{{ 'Clear' | transloco }}"
+            [attr.aria-label]="'Clear' | transloco"
+            [disabled]="!searchInput.value"
+            (click)="clearSearch(searchInput)">
+      <mat-icon svgIcon="{{ icon.clear }}"></mat-icon>
+    </button>
+  </mat-form-field>
+  <mat-autocomplete #searchAutocomplete="matAutocomplete"
+                    panelWidth="auto"
+                    (optionSelected)="onSearchSelected($event.option.value, searchInput)">
+    <mat-option *ngFor="let result of searchResults"
+                [value]="result.url">
+      <mat-icon svgIcon="{{ result.icon | mapIconEnum }}"></mat-icon>
+      <span>{{ result.title }}</span>
+      <span *ngIf="result.path"
+            class="omv-color-secondary-text omv-font-size-small">
+        &nbsp;·&nbsp;{{ result.path }}
+      </span>
+    </mat-option>
+  </mat-autocomplete>
 </div>

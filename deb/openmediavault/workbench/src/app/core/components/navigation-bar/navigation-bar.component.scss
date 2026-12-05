@@ -1,3 +1,4 @@
+@use 'sass:map';
 @use 'scss/defaults/colors' as dc;
 @use 'scss/defaults/variables' as dv;
 
@@ -22,7 +23,14 @@
     }
   }
 
+  .search {
+    padding: 0 dv.$omv-padding;
+    border-top: 1px solid map.get(dc.$omv-color-charcoal-palette, 800);
+  }
+
   .content {
+    min-height: 0;
+
     .mat-nav-list {
       padding-top: unset;
     }
