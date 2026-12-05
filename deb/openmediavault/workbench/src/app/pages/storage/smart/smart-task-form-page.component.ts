@@ -92,7 +92,7 @@ export class SmartTaskFormPageComponent extends BaseFormPageComponent {
         type: 'select',
         name: 'hour',
         label: gettext('Hour'),
-        value: '{{ moment("H:mm:ss") | split(":") | get(0) }}',
+        value: '{{ moment("HH:mm:ss") | split(":") | get(0) }}',
         store: {
           data: [
             ['*', '*'],
