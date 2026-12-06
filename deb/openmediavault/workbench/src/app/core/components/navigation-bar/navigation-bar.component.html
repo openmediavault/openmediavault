@@ -2,12 +2,41 @@
   <mat-toolbar class="header omv-flex-none">
     <div class="logo"></div>
   </mat-toolbar>
+  <div class="search omv-flex-none">
+    <mat-form-field class="omv-w-full">
+      <mat-icon matPrefix
+                svgIcon="{{ icon.search }}">
+      </mat-icon>
+      <input #searchInput
+             matInput
+             type="search"
+             [attr.aria-label]="'Search' | transloco"
+             [formControl]="search"
+             [matAutocomplete]="searchAutocomplete">
+      <button mat-icon-button
+              matSuffix
+              matTooltip="{{ 'Clear' | transloco }}"
+              [attr.aria-label]="'Clear' | transloco"
+              [disabled]="!search.value"
+              (click)="search.reset()">
+        <mat-icon svgIcon="{{ icon.clear }}"></mat-icon>
+      </button>
+    </mat-form-field>
+    <mat-autocomplete #searchAutocomplete="matAutocomplete"
+                      autoActiveFirstOption
+                      (optionSelected)="onSearchSelected($event.option.value)">
+      <mat-option *ngFor="let result of searchResults$ | async"
+                  [value]="result.url">
+        {{ result.text }}
+      </mat-option>
+    </mat-autocomplete>
+  </div>
   <div class="content omv-flex-1 omv-overflow-hidden">
     <ng-scrollbar appearance="compact"
                   orientation="vertical"
                   visibility="hover">
       <mat-nav-list role="list">
-        <omv-navigation-bar-list-item *ngFor="let item of menuItems"
+        <omv-navigation-bar-list-item *ngFor="let item of menuItems$ | async"
                                       [item]="item">
         </omv-navigation-bar-list-item>
       </mat-nav-list>
