@@ -1,5 +1,6 @@
 openmediavault (8.8.4-1) stable; urgency=medium
 
+  * Set default SSH key type to ed25519.
   * Fix default hour of the SMART scheduled test form.
   * Issue #2188: Add signed-by option to the Debian repositories.
   * Issue #2312: Show long shared folder names, devices and paths

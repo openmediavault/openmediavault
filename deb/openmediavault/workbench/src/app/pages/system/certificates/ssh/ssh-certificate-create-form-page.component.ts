@@ -39,7 +39,7 @@ export class SshCertificateCreateFormPageComponent extends BaseFormPageComponent
         name: 'type',
         label: gettext('Type'),
         hint: gettext('Specifies the type of key to create.'),
-        value: 'rsa',
+        value: 'ed25519',
         store: {
           data: [
             ['rsa', 'RSA (3072b)'],
