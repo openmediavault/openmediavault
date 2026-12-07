@@ -33,7 +33,7 @@ configure_sshd_config:
         config: {{ config | json }}
     - user: root
     - group: root
-    - mode: '0644'
+    - mode: '0600'
 
 divert_sshd_config:
   omv_dpkg.divert_add:
