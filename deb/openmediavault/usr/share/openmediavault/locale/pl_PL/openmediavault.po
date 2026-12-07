@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 20:27+0100\n"
+"POT-Creation-Date: 2026-12-07 05:30+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Volker Theile <votdev@gmx.de>, 2025\n"
 "Language-Team: Polish (Poland) (http://app.transifex.com/openmediavault/openmediavault/language/pl_PL/)\n"
@@ -2896,6 +2896,9 @@ msgstr "Zaplanowane zadania"
 msgid "Scheduling"
 msgstr "Planowanie"
 
+msgid "Search"
+msgstr ""
+
 msgid "Search domains"
 msgstr "Szukaj domeny"
 
@@ -3350,6 +3353,9 @@ msgstr "Temperatura"
 
 msgid "Temperature monitoring"
 msgstr "Monitorowanie temperatury"
+
+msgid "Terminate outdated web UI sessions."
+msgstr ""
 
 msgid "Test"
 msgstr "Test"

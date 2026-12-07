@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 20:27+0100\n"
+"POT-Creation-Date: 2026-12-07 05:30+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Volker Theile <votdev@gmx.de>, 2026\n"
 "Language-Team: Arabic (Saudi Arabia) (http://app.transifex.com/openmediavault/openmediavault/language/ar_SA/)\n"
@@ -2892,6 +2892,9 @@ msgstr "المهام المجدولة"
 msgid "Scheduling"
 msgstr "الجدولة"
 
+msgid "Search"
+msgstr ""
+
 msgid "Search domains"
 msgstr "مجالات البحث"
 
@@ -3346,6 +3349,9 @@ msgstr "درجة الحرارة"
 
 msgid "Temperature monitoring"
 msgstr "مراقبة الحرارة"
+
+msgid "Terminate outdated web UI sessions."
+msgstr ""
 
 msgid "Test"
 msgstr "اختبار"

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 20:27+0100\n"
+"POT-Creation-Date: 2026-12-07 05:30+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: runesudden <runesudden@gmail.com>, 2013\n"
 "Language-Team: Norwegian (http://app.transifex.com/openmediavault/openmediavault/language/no/)\n"
@@ -2891,6 +2891,9 @@ msgstr ""
 msgid "Scheduling"
 msgstr ""
 
+msgid "Search"
+msgstr ""
+
 msgid "Search domains"
 msgstr ""
 
@@ -3345,6 +3348,9 @@ msgstr "Temperatur"
 
 msgid "Temperature monitoring"
 msgstr "Temperaturovervåkning"
+
+msgid "Terminate outdated web UI sessions."
+msgstr ""
 
 msgid "Test"
 msgstr ""

@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 20:27+0100\n"
+"POT-Creation-Date: 2026-12-07 05:30+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: 杨宇哲, 2026\n"
 "Language-Team: Chinese (China) (http://app.transifex.com/openmediavault/openmediavault/language/zh_CN/)\n"
@@ -2899,6 +2899,9 @@ msgstr "计划任务"
 msgid "Scheduling"
 msgstr "调度"
 
+msgid "Search"
+msgstr ""
+
 msgid "Search domains"
 msgstr "搜索域名"
 
@@ -3353,6 +3356,9 @@ msgstr "温度"
 
 msgid "Temperature monitoring"
 msgstr "温度监测"
+
+msgid "Terminate outdated web UI sessions."
+msgstr ""
 
 msgid "Test"
 msgstr "测试"
