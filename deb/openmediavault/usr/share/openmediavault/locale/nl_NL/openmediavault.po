@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 20:27+0100\n"
+"POT-Creation-Date: 2026-12-07 05:30+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Stephan Paternotte <stephan@paternottes.net>, 2025-2026\n"
 "Language-Team: Dutch (Netherlands) (http://app.transifex.com/openmediavault/openmediavault/language/nl_NL/)\n"
@@ -2898,6 +2898,9 @@ msgstr "Geplande taken"
 msgid "Scheduling"
 msgstr "Inplannen"
 
+msgid "Search"
+msgstr ""
+
 msgid "Search domains"
 msgstr "Domeinen zoeken"
 
@@ -3352,6 +3355,9 @@ msgstr "Temperatuur"
 
 msgid "Temperature monitoring"
 msgstr "Temperatuur-observatie"
+
+msgid "Terminate outdated web UI sessions."
+msgstr ""
 
 msgid "Test"
 msgstr "Test"

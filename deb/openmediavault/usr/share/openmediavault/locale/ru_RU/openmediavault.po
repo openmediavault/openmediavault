@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 20:27+0100\n"
+"POT-Creation-Date: 2026-12-07 05:30+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Никита Геннадьевич <ex-er-sis@ya.ru>, 2023\n"
 "Language-Team: Russian (Russia) (http://app.transifex.com/openmediavault/openmediavault/language/ru_RU/)\n"
@@ -2904,6 +2904,9 @@ msgstr "Запланированные задания"
 msgid "Scheduling"
 msgstr "Планируется"
 
+msgid "Search"
+msgstr ""
+
 msgid "Search domains"
 msgstr "Поиск доменов"
 
@@ -3358,6 +3361,9 @@ msgstr "Температура"
 
 msgid "Temperature monitoring"
 msgstr "Контроль температуры"
+
+msgid "Terminate outdated web UI sessions."
+msgstr ""
 
 msgid "Test"
 msgstr "Тест"

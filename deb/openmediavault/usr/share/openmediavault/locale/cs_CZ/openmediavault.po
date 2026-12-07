@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 20:27+0100\n"
+"POT-Creation-Date: 2026-12-07 05:30+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Volker Theile <votdev@gmx.de>, 2026\n"
 "Language-Team: Czech (Czech Republic) (http://app.transifex.com/openmediavault/openmediavault/language/cs_CZ/)\n"
@@ -2893,6 +2893,9 @@ msgstr "Naplánované úlohy"
 msgid "Scheduling"
 msgstr "Plánování"
 
+msgid "Search"
+msgstr ""
+
 msgid "Search domains"
 msgstr "Prohledávat domény"
 
@@ -3347,6 +3350,9 @@ msgstr "Teplota"
 
 msgid "Temperature monitoring"
 msgstr "Monitorování teploty"
+
+msgid "Terminate outdated web UI sessions."
+msgstr ""
 
 msgid "Test"
 msgstr "Vyzkoušet"

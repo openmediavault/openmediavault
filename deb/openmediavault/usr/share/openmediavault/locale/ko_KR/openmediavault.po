@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 20:27+0100\n"
+"POT-Creation-Date: 2026-12-07 05:30+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Ji-Hyeon Gim <potatogim@potatogim.net>, 2014-2015,2018,2020\n"
 "Language-Team: Korean (Korea) (http://app.transifex.com/openmediavault/openmediavault/language/ko_KR/)\n"
@@ -2893,6 +2893,9 @@ msgstr ""
 msgid "Scheduling"
 msgstr "일정"
 
+msgid "Search"
+msgstr ""
+
 msgid "Search domains"
 msgstr "도메인을 검색합니다."
 
@@ -3347,6 +3350,9 @@ msgstr "온도"
 
 msgid "Temperature monitoring"
 msgstr "온도 감시"
+
+msgid "Terminate outdated web UI sessions."
+msgstr ""
 
 msgid "Test"
 msgstr ""
