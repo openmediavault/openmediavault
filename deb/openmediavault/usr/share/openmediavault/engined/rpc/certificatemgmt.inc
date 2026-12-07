@@ -643,13 +643,20 @@ class CertificateMgmt extends \OMV\Rpc\ServiceAbstract
         $pwdFile->write($params['password']);
         // Get the home directory from user 'root'.
         $user = new \OMV\System\User("root");
-        // Build the command to copy the public SSH key to the remote system.
-        $cmdArgs = [];
-        $cmdArgs[] = "-v";
-        $cmdArgs[] = "-f";
-        $cmdArgs[] = escapeshellarg($pwdFile->getFilename());
-        $cmdArgs[] = "--";
-        $cmdArgs[] = "ssh-copy-id";
+        // Build the options of the command to copy the public SSH key to
+        // the remote system. The final command line is composed of
+        // 'sshpass <sshpassCmdArgs> <extraArgs> <sshCopyIDCmdArgs>':
+        // - 'sshpassCmdArgs' are the sshpass options and the 'ssh-copy-id'
+        //   command
+        // - 'extraArgs' are optional 'ssh-copy-id' flags per attempt (see
+        //   below)
+        // - 'sshCopyIDCmdArgs' are the remaining 'ssh-copy-id' options
+        $sshpassCmdArgs = [];
+        $sshpassCmdArgs[] = "-v";
+        $sshpassCmdArgs[] = "-f";
+        $sshpassCmdArgs[] = escapeshellarg($pwdFile->getFilename());
+        $sshpassCmdArgs[] = "--";
+        $sshpassCmdArgs[] = "ssh-copy-id";
         // Do not verify the host key. This is intentional, please do not
         // change it without a concept for the UI. There is no interactive
         // prompt, and a fingerprint can only be verified via a second,
@@ -657,25 +664,44 @@ class CertificateMgmt extends \OMV\Rpc\ServiceAbstract
         // would make the call fail after a host was reinstalled, and the
         // user has no way to remove the stale known_hosts entry of root.
         // Ease of use is the goal here. The risk is accepted.
-        $cmdArgs[] = "-o";
-        $cmdArgs[] = "StrictHostKeyChecking=no";
-        $cmdArgs[] = "-i";
-        $cmdArgs[] = escapeshellarg(sprintf(
+        $sshCopyIDCmdArgs = [];
+        $sshCopyIDCmdArgs[] = "-o";
+        $sshCopyIDCmdArgs[] = "StrictHostKeyChecking=no";
+        $sshCopyIDCmdArgs[] = "-i";
+        $sshCopyIDCmdArgs[] = escapeshellarg(sprintf(
             "%s/%s%s.pub",
             \OMV\Environment::get("OMV_SSH_KEYS_DIR", "/etc/ssh"),
             \OMV\Environment::get("OMV_SSH_KEY_PREFIX", "openmediavault-"),
             $params['uuid']
         ));
-        $cmdArgs[] = "-p";
-        $cmdArgs[] = escapeshellarg($params['port']);
-        $cmdArgs[] = escapeshellarg(sprintf(
+        $sshCopyIDCmdArgs[] = "-p";
+        $sshCopyIDCmdArgs[] = escapeshellarg($params['port']);
+        $sshCopyIDCmdArgs[] = escapeshellarg(sprintf(
             "%s@%s",
             $params['username'],
             $params['hostname']
         ));
-        $cmd = new \OMV\System\Process("sshpass", $cmdArgs);
-        $cmd->setEnv("HOME", $user->getHomeDirectory());
-        $cmd->setRedirect2to1();
-        $cmd->execute();
+        // Some remote systems only support SFTP, e.g. the Hetzner Storage
+        // Box. They reject the command and ask to rerun it in SFTP mode.
+        foreach ([[], ["-s"]] as $extraArgs) {
+            $cmd = new \OMV\System\Process("sshpass", array_merge(
+                $sshpassCmdArgs,
+                $extraArgs,
+                $sshCopyIDCmdArgs
+            ));
+            $cmd->setEnv("HOME", $user->getHomeDirectory());
+            $cmd->setRedirect2to1();
+            try {
+                $cmd->execute();
+                break;
+            } catch (\OMV\ExecException $e) {
+                if (!empty($extraArgs) || !str_contains(
+                    implode("\n", $e->getOutput()),
+                    "only supported with the \"-s\" argument"
+                )) {
+                    throw $e;
+                }
+            }
+        }
     }
 }
