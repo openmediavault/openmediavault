@@ -21,6 +21,7 @@
         </button>
         <input matInput
                type="search"
+               [attr.aria-label]="'Search' | transloco"
                [(ngModel)]="searchFilter"
                (ngModelChange)="onSearchFilterChange()">
         <button mat-icon-button
