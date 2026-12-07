@@ -64,8 +64,13 @@ case "$1" in
 		fi
 		if dpkg --compare-versions "$2" lt-nl "8.1.9"; then
 			systemctl unmask mdcheck_start.timer mdcheck_continue.timer || :
-			deb-systemd-helper enable mdcheck_start.timer mdcheck_continue.timer || :
-			deb-systemd-invoke start mdcheck_start.timer mdcheck_continue.timer || :
+			# deb-systemd-helper does not enable units it has previously
+			# disabled, so use systemctl directly.
+			systemctl enable --now mdcheck_start.timer mdcheck_continue.timer || :
+		fi
+		if dpkg --compare-versions "$2" lt-nl "8.1.10"; then
+			systemctl unmask mdcheck_start.timer mdcheck_continue.timer || :
+			systemctl enable --now mdcheck_start.timer mdcheck_continue.timer || :
 		fi
 	;;
 
