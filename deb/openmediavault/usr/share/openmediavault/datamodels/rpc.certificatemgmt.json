@@ -86,7 +86,7 @@
 		"properties": {
 			"type":{
 				"type": "string",
-				"enum": [ "rsa", "ed25519" ],
+				"enum": [ "rsa-3072", "rsa-4096", "ecdsa-384", "ecdsa-521" ],
 				"required": true
 			},
 			"comment": {

@@ -374,6 +374,32 @@ class SchemaTestCase(unittest.TestCase):
                 "sh-ra AAAAB3NzaC1yc2ADkcdByshQm577", {"format": "sshpubkey-openssh"}, "foo")
         )
 
+    def test_check_format_sshpubkey_openssh_ecdsa(self):
+        schema = openmediavault.datamodel.Schema({})
+        for algorithm in ["ecdsa-sha2-nistp256", "ecdsa-sha2-nistp384",
+                          "ecdsa-sha2-nistp521",
+                          "sk-ecdsa-sha2-nistp256@openssh.com"]:
+            schema._check_format(
+                "%s AAAAE2VjZHNhLXNoYTItbmlzdHAzODQ= bar@baz" % algorithm,
+                {"format": "sshpubkey-openssh"}, "foo")
+
+    def test_check_format_sshpubkey_openssh_ecdsa_fail(self):
+        schema = openmediavault.datamodel.Schema({})
+        self.assertRaises(
+            openmediavault.json.SchemaValidationException,
+            lambda: schema._check_format(
+                "ecdsa-sha2-nistp224 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQ= bar@baz",
+                {"format": "sshpubkey-openssh"}, "foo")
+        )
+
+    def test_check_format_sshprivkey_pem_ec(self):
+        schema = openmediavault.datamodel.Schema({})
+        schema._check_format(
+            "-----BEGIN EC PRIVATE KEY-----\n"
+            "MIGkAgEBBDBrXLmSsaKvgQ6Hu0f5Kp3bYTqGFfN7BzP3RkjJdAzGmyCz2ZM\n"
+            "-----END EC PRIVATE KEY-----",
+            {"format": "sshprivkey-pem"}, "foo")
+
     def test_check_format_sshpubkey_rfc4716(self):
         schema = openmediavault.datamodel.Schema({})
         schema._check_format(

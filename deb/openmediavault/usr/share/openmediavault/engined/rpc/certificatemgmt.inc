@@ -471,6 +471,8 @@ class CertificateMgmt extends \OMV\Rpc\ServiceAbstract
     /**
      * Create a SSH certificate.
      * @param params An array containing the following fields:
+     *   \em type The key type in the format '<algorithm>[-<bits>]',
+     *     e.g. 'ecdsa-384'.
      *   \em comment The comment
      * @param context The context of the caller.
      * @return The configuration object. The private key is not
@@ -485,13 +487,18 @@ class CertificateMgmt extends \OMV\Rpc\ServiceAbstract
         // Validate the parameters of the RPC service method.
         $this->validateMethodParams($params, "rpc.certificatemgmt.createssh");
         // Create the requested certificate.
-        $file = tempnam(sys_get_temp_dir(), "id_".$params['type']);
+        $file = tempnam(sys_get_temp_dir(), "");
         $_ = defer(function () use ($file) {
             @unlink($file);
             @unlink($file.".pub");
         });
+        // The type has the format '<algorithm>[-<bits>]', e.g. 'ecdsa-384'.
+        $typeArgs = explode_safe("-", $params['type']);
         $cmdArgs = [];
-        $cmdArgs[] = sprintf("-t %s", escapeshellarg($params['type']));
+        $cmdArgs[] = sprintf("-t %s", escapeshellarg($typeArgs[0]));
+        if (is_numeric($typeArgs[1] ?? "")) {
+            $cmdArgs[] = sprintf("-b %s", escapeshellarg($typeArgs[1]));
+        }
         $cmdArgs[] = "-m PEM";
         $cmdArgs[] = "-P ''";
         $cmdArgs[] = sprintf("-C %s", escapeshellarg(trim(array_value(

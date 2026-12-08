@@ -105,8 +105,8 @@ class Schema extends \OMV\Json\Schema
                     }
                     break;
                 case "sshprivkey-pem":
-                    if (!preg_match('/^-----BEGIN (OPENSSH|RSA) PRIVATE KEY-----(\n|\r|\f)(.+)'.
-                      '(\n|\r|\f)-----END (OPENSSH|RSA) PRIVATE KEY-----$/sm', $value)) {
+                    if (!preg_match('/^-----BEGIN (OPENSSH|RSA|EC) PRIVATE KEY-----(\n|\r|\f)(.+)'.
+                      '(\n|\r|\f)-----END (OPENSSH|RSA|EC) PRIVATE KEY-----$/sm', $value)) {
                         throw new \OMV\Json\SchemaValidationException(
                             "%s: The value '%s' is not a SSH private key (PEM).",
                             $name,

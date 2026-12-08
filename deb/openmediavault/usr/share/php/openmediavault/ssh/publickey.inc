@@ -59,7 +59,7 @@ class PublicKey
     {
         // Format: <algorithm> <key> <comment>
         if (!preg_match(
-            '/^(sk-ssh-ed25519@openssh\.com|ssh-(rsa|ed25519)) AAAA[0-9A-Za-z+\/]+[=]{0,3}\s*(.+)*$/',
+            '/^(sk-(ssh-ed25519|ecdsa-sha2-nistp256)@openssh\.com|ssh-(rsa|ed25519)|ecdsa-sha2-nistp(256|384|521)) AAAA[0-9A-Za-z+\/]+[=]{0,3}\s*(.+)*$/',
             $data
         )) {
             return false;

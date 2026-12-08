@@ -1,6 +1,8 @@
 openmediavault (8.8.4-1) stable; urgency=medium
 
-  * Set default SSH key type to ed25519.
+ * Add support for ECDSA SSH keys. New SSH certificates can be
+    created as RSA (3072/4096 bit) or ECDSA (P-384/P-521), with ECDSA
+    P-384 being the new default. Ed25519 is no longer offered.
   * Fix default hour of the SMART scheduled test form.
   * Fix copying the SSH public key to remote systems that only allow
     SFTP, e.g. the Hetzner Storage Box.

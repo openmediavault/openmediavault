@@ -65,7 +65,9 @@ class Schema(openmediavault.json.Schema):
                     ) from None
             elif "sshpubkey-openssh" == schema['format']:
                 if not re.match(
-                    r'^(sk-ssh-ed25519@openssh\.com|ssh-(rsa|ed25519)) AAAA[0-9A-Za-z+\/]+[=]{0,3}\s*'
+                    r'^(sk-(ssh-ed25519|ecdsa-sha2-nistp256)@openssh\.com|'
+                    r'ssh-(rsa|ed25519)|ecdsa-sha2-nistp(256|384|521)) '
+                    r'AAAA[0-9A-Za-z+\/]+[=]{0,3}\s*'
                     r'([^@]+@[^@]+|.+)*$',
                     value,
                 ):
@@ -102,9 +104,9 @@ class Schema(openmediavault.json.Schema):
                     ) from None
             elif "sshprivkey-pem" == schema['format']:
                 if not re.match(
-                    r'^-----BEGIN (OPENSSH|RSA) PRIVATE KEY-----'
+                    r'^-----BEGIN (OPENSSH|RSA|EC) PRIVATE KEY-----'
                     r'(\n|\r|\f)(.+)(\n|\r|\f)'
-                    r'-----END (OPENSSH|RSA) PRIVATE KEY-----$',
+                    r'-----END (OPENSSH|RSA|EC) PRIVATE KEY-----$',
                     value,
                     flags=re.DOTALL | re.MULTILINE,
                 ):
