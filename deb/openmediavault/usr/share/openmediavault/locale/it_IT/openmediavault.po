@@ -2900,7 +2900,7 @@ msgid "Scheduling"
 msgstr "Pianificazione"
 
 msgid "Search"
-msgstr ""
+msgstr "Cerca"
 
 msgid "Search domains"
 msgstr "Domini di ricerca"
@@ -3358,7 +3358,7 @@ msgid "Temperature monitoring"
 msgstr "Monitoraggio della temperatura"
 
 msgid "Terminate outdated web UI sessions."
-msgstr ""
+msgstr "Termina le sessioni obsolete dell'interfaccia web."
 
 msgid "Test"
 msgstr "Test"

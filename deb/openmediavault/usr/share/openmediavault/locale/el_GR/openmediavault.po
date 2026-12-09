@@ -2891,7 +2891,7 @@ msgid "Scheduling"
 msgstr "Προγραμματισμός"
 
 msgid "Search"
-msgstr ""
+msgstr "Αναζήτηση"
 
 msgid "Search domains"
 msgstr "Τομείς αναζήτησης"
@@ -3349,7 +3349,7 @@ msgid "Temperature monitoring"
 msgstr "Παρακολούθηση θερμοκρασίας"
 
 msgid "Terminate outdated web UI sessions."
-msgstr ""
+msgstr "Τερματισμός ξεχασμένων συνδέσεων."
 
 msgid "Test"
 msgstr "Δοκιμή"

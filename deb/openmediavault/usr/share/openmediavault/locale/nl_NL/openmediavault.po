@@ -2899,7 +2899,7 @@ msgid "Scheduling"
 msgstr "Inplannen"
 
 msgid "Search"
-msgstr ""
+msgstr "Zoeken"
 
 msgid "Search domains"
 msgstr "Domeinen zoeken"
@@ -3357,7 +3357,7 @@ msgid "Temperature monitoring"
 msgstr "Temperatuur-observatie"
 
 msgid "Terminate outdated web UI sessions."
-msgstr ""
+msgstr "Verouderde web-UI-sessies beëindigen."
 
 msgid "Test"
 msgstr "Test"

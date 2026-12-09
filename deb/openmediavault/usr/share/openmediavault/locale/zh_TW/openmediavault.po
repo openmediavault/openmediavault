@@ -2893,7 +2893,7 @@ msgid "Scheduling"
 msgstr "工作排程"
 
 msgid "Search"
-msgstr ""
+msgstr " 搜索"
 
 msgid "Search domains"
 msgstr "搜尋網域"
@@ -3351,7 +3351,7 @@ msgid "Temperature monitoring"
 msgstr "溫度監測"
 
 msgid "Terminate outdated web UI sessions."
-msgstr ""
+msgstr "终止超时的 Web UI 会话。"
 
 msgid "Test"
 msgstr "測試"
