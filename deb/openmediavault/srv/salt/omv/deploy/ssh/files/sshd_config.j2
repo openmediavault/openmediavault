@@ -1,14 +1,14 @@
 {% set protocol = salt['pillar.get']('default:OMV_SSHD_PROTOCOL', '2') -%}
 {% set syslogFacility = salt['pillar.get']('default:OMV_SSHD_SYSLOGFACILITY', 'AUTH') -%}
 {% set logLevel = salt['pillar.get']('default:OMV_SSHD_LOGLEVEL', 'INFO') -%}
-{% set loginGraceTime = salt['pillar.get']('default:OMV_SSHD_LOGINGRACETIME', '120') -%}
+{% set loginGraceTime = salt['pillar.get']('default:OMV_SSHD_LOGINGRACETIME', '60') -%}
 {% set strictModes = salt['pillar.get']('default:OMV_SSHD_STRICTMODES', 'yes') -%}
 {% set pubkeyAuthentication = salt['pillar.get']('default:OMV_SSHD_PUBKEYAUTHENTICATION', 'yes') -%}
 {% set ignoreRhosts = salt['pillar.get']('default:OMV_SSHD_IGNORERHOSTS', 'yes') -%}
 {% set hostbasedAuthentication = salt['pillar.get']('default:OMV_SSHD_HOSTBASEDAUTHENTICATION', 'no') -%}
 {% set permitEmptyPasswords = salt['pillar.get']('default:OMV_SSHD_PERMITEMPTYPASSWORDS', 'no') -%}
 {% set kbdInteractiveAuthentication = salt['pillar.get']('default:OMV_SSHD_KBDINTERACTIVEAUTHENTICATION', 'no') -%}
-{% set x11Forwarding = salt['pillar.get']('default:OMV_SSHD_X11FORWARDING', 'yes') -%}
+{% set x11Forwarding = salt['pillar.get']('default:OMV_SSHD_X11FORWARDING', 'no') -%}
 {% set x11DisplayOffset = salt['pillar.get']('default:OMV_SSHD_X11DISPLAYOFFSET', '10') -%}
 {% set printMotd = salt['pillar.get']('default:OMV_SSHD_PRINTMOTD', 'no') -%}
 {% set printLastLog = salt['pillar.get']('default:OMV_SSHD_PRINTLASTLOG', 'yes') -%}
