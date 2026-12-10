@@ -1,3 +1,9 @@
+openmediavault (8.8.5-1) stable; urgency=medium
+
+  * 
+
+ -- Volker Theile <volker.theile@openmediavault.org>  Thu, 10 Dec 2026 15:29:26 +0100
+
 openmediavault (8.8.4-1) stable; urgency=medium
 
  * Add support for ECDSA SSH keys. New SSH certificates can be
