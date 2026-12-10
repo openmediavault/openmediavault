@@ -67,9 +67,14 @@
 				"required": true
 			},
 			"devicefile":{
-				"type": "string",
-				"format": "devicefile",
-				"required": true
+				"type": [ "string", "null" ]
+			},
+			"devicefiles":{
+				"type": [ "array", "null" ],
+				"items": {
+					"type": "string",
+					"format": "devicefile"
+				}
 			},
 			"comment": {
 				"type": "string",
