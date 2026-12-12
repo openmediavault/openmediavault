@@ -14,9 +14,12 @@ check system $HOST
 {%- endif %}
 {%- if memory_usage_notification_config.enable | to_bool %}
     if memory usage > {{ memory_usage }}% then alert
+    if memory usage > {{ memory_usage }}% then exec "/usr/share/openmediavault/monit/top-processes %mem"
 {%- endif %}
 {%- if cpu_usage_notification_config.enable | to_bool %}
     if cpu usage (user) > {{ cpu_usage_user }}% for {{ cpu_usage_cycles }} cycles then alert
+    if cpu usage (user) > {{ cpu_usage_user }}% for {{ cpu_usage_cycles }} cycles then exec "/usr/share/openmediavault/monit/top-processes %cpu"
     if cpu usage (system) > {{ cpu_usage_system }}% for {{ cpu_usage_cycles }} cycles then alert
+    if cpu usage (system) > {{ cpu_usage_system }}% for {{ cpu_usage_cycles }} cycles then exec "/usr/share/openmediavault/monit/top-processes %cpu"
     if cpu usage (wait) > {{ cpu_usage_wait }}% for {{ cpu_usage_cycles }} cycles then alert
 {%- endif %}
