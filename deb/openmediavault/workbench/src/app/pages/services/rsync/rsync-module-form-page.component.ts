@@ -15,14 +15,16 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-import { Component } from '@angular/core';
-import { marker as gettext } from '@ngneat/transloco-keys-manager/marker';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { marker as gettext } from '@jsverse/transloco-keys-manager/marker';
 
 import { FormPageConfig } from '~/app/core/components/intuition/models/form-page-config.type';
 import { BaseFormPageComponent } from '~/app/pages/base-page-component';
 
 @Component({
-  template: '<omv-intuition-form-page [config]="this.config"></omv-intuition-form-page>'
+  template: '<omv-intuition-form-page [config]="this.config"></omv-intuition-form-page>',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class RsyncModuleFormPageComponent extends BaseFormPageComponent {
   public config: FormPageConfig = {
@@ -39,7 +41,6 @@ export class RsyncModuleFormPageComponent extends BaseFormPageComponent {
       }
     },
     fields: [
-      /* eslint-disable max-len */
       {
         type: 'confObjUuid'
       },
@@ -79,6 +80,7 @@ export class RsyncModuleFormPageComponent extends BaseFormPageComponent {
         value: 'nobody',
         valueField: 'name',
         textField: 'name',
+        filterable: true,
         store: {
           proxy: {
             service: 'UserMgmt',
@@ -111,6 +113,7 @@ export class RsyncModuleFormPageComponent extends BaseFormPageComponent {
         value: 'users',
         valueField: 'name',
         textField: 'name',
+        filterable: true,
         store: {
           proxy: {
             service: 'UserMgmt',

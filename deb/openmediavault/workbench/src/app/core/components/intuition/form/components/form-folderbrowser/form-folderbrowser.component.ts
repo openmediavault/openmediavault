@@ -18,12 +18,12 @@
 import { ConnectedPosition } from '@angular/cdk/overlay';
 import { ViewportRuler } from '@angular/cdk/scrolling';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   OnDestroy,
   OnInit,
-  ViewChild,
-  ViewEncapsulation
+  ViewChild
 } from '@angular/core';
 import { AbstractControl, FormControl } from '@angular/forms';
 import { MatFormField } from '@angular/material/form-field';
@@ -40,7 +40,8 @@ import { RpcService } from '~/app/shared/services/rpc.service';
   selector: 'omv-form-folderbrowser',
   templateUrl: './form-folderbrowser.component.html',
   styleUrls: ['./form-folderbrowser.component.scss'],
-  encapsulation: ViewEncapsulation.None
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class FormFolderbrowserComponent
   extends AbstractFormFieldComponent

@@ -22,7 +22,6 @@
                   svgIcon="{{ action.icon }}"
                   [matBadge]="table.data?.length"
                   [matBadgeHidden]="!table.data?.length"
-                  matBadgeColor="accent"
                   matBadgeOverlap="true"
                   matBadgeSize="small">
         </mat-icon>
@@ -30,7 +29,6 @@
                   svgIcon="{{ action.icon }}"
                   [matBadge]="selection.length"
                   [matBadgeHidden]="!selection.length"
-                  matBadgeColor="accent"
                   matBadgeOverlap="true"
                   matBadgeSize="small">
         </mat-icon>
@@ -62,7 +60,6 @@
     </ng-template>
     <ng-template [ngSwitchCase]="'select'">
       <mat-form-field>
-        <mat-label></mat-label>
         <mat-select [disabled]="isDisabled(action)"
                     placeholder="{{ action.placeholder | transloco }}"
                     (selectionChange)="onSelectionChange($event, action)">

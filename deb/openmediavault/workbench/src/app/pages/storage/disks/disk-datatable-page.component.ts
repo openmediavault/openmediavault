@@ -15,9 +15,9 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { marker as gettext } from '@ngneat/transloco-keys-manager/marker';
+import { marker as gettext } from '@jsverse/transloco-keys-manager/marker';
 import * as _ from 'lodash';
 
 import { DatatablePageActionConfig } from '~/app/core/components/intuition/models/datatable-page-action-config.type';
@@ -30,7 +30,9 @@ import { Datatable } from '~/app/shared/models/datatable.interface';
 import { DialogService } from '~/app/shared/services/dialog.service';
 
 @Component({
-  template: '<omv-intuition-datatable-page [config]="this.config"></omv-intuition-datatable-page>'
+  template: '<omv-intuition-datatable-page [config]="this.config"></omv-intuition-datatable-page>',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class DiskDatatablePageComponent {
   public config: DatatablePageConfig = {
@@ -195,7 +197,6 @@ export class DiskDatatablePageComponent {
         confirmationDialogConfig: {
           template: 'confirmation',
           message: gettext(
-            // eslint-disable-next-line max-len
             'It may take a while to detect the new devices, thus it might be necessary to reload the table several times. Do you want to proceed?'
           )
         },

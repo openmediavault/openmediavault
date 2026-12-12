@@ -15,7 +15,15 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-import { AfterViewInit, Component, ElementRef, Inject, OnInit, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  Inject,
+  OnInit,
+  ViewChild
+} from '@angular/core';
 import { Router } from '@angular/router';
 import {
   autocompletion,
@@ -30,17 +38,14 @@ import { xml } from '@codemirror/lang-xml';
 import { yaml } from '@codemirror/lang-yaml';
 import {
   bracketMatching,
-  defaultHighlightStyle,
   foldGutter,
   foldKeymap,
   indentOnInput,
-  StreamLanguage,
-  syntaxHighlighting
+  StreamLanguage
 } from '@codemirror/language';
 import { shell } from '@codemirror/legacy-modes/mode/shell';
 import { highlightSelectionMatches, searchKeymap } from '@codemirror/search';
 import { EditorState, Extension, StateEffect } from '@codemirror/state';
-import { oneDark } from '@codemirror/theme-one-dark';
 import {
   EditorView,
   highlightActiveLine,
@@ -48,6 +53,7 @@ import {
   keymap,
   lineNumbers
 } from '@codemirror/view';
+import { githubDark, githubLight } from '@uiw/codemirror-theme-github';
 import * as _ from 'lodash';
 import { EMPTY, exhaustMap, Observable, Subscription, timer } from 'rxjs';
 
@@ -74,8 +80,9 @@ import { RpcService } from '~/app/shared/services/rpc.service';
 @Component({
   selector: 'omv-intuition-code-editor-page',
   templateUrl: './code-editor-page.component.html',
-  styleUrls: ['./code-editor-page.component.scss'],
-  providers: [PageContextService]
+  providers: [PageContextService],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class CodeEditorPageComponent
   extends AbstractPageComponent<CodeEditorPageConfig>
@@ -244,7 +251,7 @@ export class CodeEditorPageComponent
   }
 
   private getThemeExtensions(): Extension {
-    return this._useDarkTheme ? oneDark : syntaxHighlighting(defaultHighlightStyle);
+    return this._useDarkTheme ? githubDark : githubLight;
   }
 
   private getLanguageExtensions(): Extension {

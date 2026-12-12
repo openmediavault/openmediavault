@@ -15,9 +15,9 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { AbstractControl } from '@angular/forms';
-import { marker as gettext } from '@ngneat/transloco-keys-manager/marker';
+import { marker as gettext } from '@jsverse/transloco-keys-manager/marker';
 import * as _ from 'lodash';
 import { Observable, Subscription } from 'rxjs';
 import { distinctUntilChanged, finalize } from 'rxjs/operators';
@@ -39,7 +39,9 @@ import { NotificationService } from '~/app/shared/services/notification.service'
 import { RpcService } from '~/app/shared/services/rpc.service';
 
 @Component({
-  template: '<omv-intuition-form-page [config]="this.config"></omv-intuition-form-page>'
+  template: '<omv-intuition-form-page [config]="this.config"></omv-intuition-form-page>',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class SharedFolderAclFormPageComponent extends BaseFormPageComponent implements OnInit {
   @Unsubscribe()
@@ -92,6 +94,7 @@ export class SharedFolderAclFormPageComponent extends BaseFormPageComponent impl
             hint: gettext('Permissions of owner.'),
             valueField: 'name',
             textField: 'description',
+            filterable: true,
             store: {
               proxy: {
                 service: 'UserMgmt',
@@ -144,6 +147,7 @@ export class SharedFolderAclFormPageComponent extends BaseFormPageComponent impl
             hint: gettext('Permissions of group.'),
             valueField: 'name',
             textField: 'description',
+            filterable: true,
             store: {
               proxy: {
                 service: 'UserMgmt',

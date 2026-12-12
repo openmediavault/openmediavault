@@ -1,36 +1,9 @@
-@use 'sass:map';
-@use 'scss/defaults/colors' as dc;
-@use 'scss/theme';
+@use 'scss/mixins';
 
 omv-datatable {
   .action-toolbar {
-    .mat-toolbar {
-      .mat-button:not(.mat-button-disabled),
-      .mat-icon-button:not(.mat-button-disabled) {
-        color: var(--mat-primary-color-text);
-      }
-
-      .mat-form-field {
-        font-size: var(--mat-font-size-body-1);
-
-        &.mat-focused {
-          .mat-form-field-ripple {
-            background-color: var(--mat-primary-color-text);
-          }
-        }
-
-        .mat-form-field-infix {
-          padding-bottom: unset;
-
-          .mat-input-element {
-            caret-color: var(--mat-primary-color-text);
-            color: currentcolor;
-          }
-        }
-      }
-    }
-
-    .mat-progress-bar {
+    // Show the loading indicator as overlay below the toolbar.
+    mat-progress-bar {
       position: absolute;
     }
   }
@@ -56,14 +29,17 @@ omv-datatable {
       .datatable-body-row {
         &.active,
         &.active .datatable-row-group {
-          @include theme.background-color-pair('accent');
+          background-color: var(--mat-sys-secondary-container);
+          color: var(--mat-sys-on-secondary-container);
         }
 
         &.active:hover,
         &.active:hover .datatable-row-group {
-          @include theme.background-color-pair('accent');
-
-          background-color: map.get(theme.$omv-color-accent-palette, 800) !important;
+          background-color: mixins.omv-state-layer(
+            var(--mat-sys-on-secondary-container),
+            hover,
+            var(--mat-sys-secondary-container)
+          );
           transition-property: background;
           transition-duration: 0.3s;
           transition-timing-function: linear;
@@ -71,9 +47,11 @@ omv-datatable {
 
         &.active:focus,
         &.active:focus .datatable-row-group {
-          @include theme.background-color-pair('accent');
-
-          background-color: map.get(theme.$omv-color-accent-palette, 700) !important;
+          background-color: mixins.omv-state-layer(
+            var(--mat-sys-on-secondary-container),
+            focus,
+            var(--mat-sys-secondary-container)
+          );
         }
       }
     }
@@ -82,8 +60,7 @@ omv-datatable {
       .datatable-body-row {
         &:hover,
         &:hover .datatable-row-group {
-          @include theme.background-color-pair('primary');
-
+          background-color: mixins.omv-state-layer(var(--mat-sys-on-surface), hover);
           transition-property: background;
           transition-duration: 0.3s;
           transition-timing-function: linear;
@@ -91,9 +68,7 @@ omv-datatable {
 
         &:focus,
         &:focus .datatable-row-group {
-          @include theme.background-color-pair('primary');
-
-          background-color: map.get(theme.$omv-color-primary-palette, 700);
+          background-color: mixins.omv-state-layer(var(--mat-sys-on-surface), focus);
         }
       }
     }
@@ -102,7 +77,7 @@ omv-datatable {
      * Header Styles
      */
     .datatable-header {
-      border-bottom: 1px solid rgb(0 0 0 / 12%);
+      border-bottom: 1px solid var(--mat-sys-outline-variant);
 
       .datatable-header-cell {
         text-align: left;
@@ -115,7 +90,7 @@ omv-datatable {
       }
 
       .resize-handle {
-        border-right: solid 1px #eeeeee;
+        border-right: solid 1px var(--mat-sys-outline-variant);
       }
     }
 
@@ -124,26 +99,27 @@ omv-datatable {
      */
     .datatable-body {
       .datatable-row-detail {
-        background: dc.$omv-color-whitesmoke;
+        background: var(--mat-sys-surface-container);
         padding: 10px;
       }
 
       .datatable-group-header {
-        background: dc.$omv-color-whitesmoke;
-        border-bottom: solid 1px #d9d8d9;
-        border-top: solid 1px #d9d8d9;
+        background: var(--mat-sys-surface-container);
+        border-bottom: solid 1px var(--mat-sys-outline-variant);
+        border-top: solid 1px var(--mat-sys-outline-variant);
       }
 
       .empty-row {
         border-top: 0;
-        border-bottom: 1px solid rgb(0 0 0 / 12%);
+        border-bottom: 1px solid var(--mat-sys-outline-variant);
         text-align: left;
         padding: 0.5rem 1.2rem;
         vertical-align: top;
+        color: var(--mat-sys-on-surface-variant);
       }
 
       .datatable-body-row {
-        border-bottom: 1px solid rgb(0 0 0 / 12%);
+        border-bottom: 1px solid var(--mat-sys-outline-variant);
 
         .datatable-body-cell {
           text-align: left;
@@ -165,55 +141,19 @@ omv-datatable {
      * Footer Styles
      */
     .datatable-footer {
-      .page-count {
-        line-height: 50px;
-        height: 50px;
-        padding: 0 1.2rem;
+      .datatable-footer-inner {
+        justify-content: space-between;
       }
 
-      .datatable-pager {
-        margin: 0 10px;
+      .page-count {
+        flex: 0 1 auto;
+        padding: 0 1.2rem;
+        font: var(--mat-sys-body-small);
+        color: var(--mat-sys-on-surface);
+      }
 
-        li {
-          vertical-align: middle;
-
-          &.disabled a {
-            color: var(--mat-color-disabled-text);
-            background-color: transparent !important;
-          }
-
-          &.active a {
-            background: var(--mat-background-color-hover);
-            font-weight: bold;
-          }
-        }
-
-        a {
-          color: var(--mat-color-text);
-          height: 22px;
-          min-width: 24px;
-          line-height: 22px;
-          padding: 0 6px;
-          border-radius: 3px;
-          margin: 6px 3px;
-          text-align: center;
-          text-decoration: none;
-          vertical-align: bottom;
-
-          &:hover {
-            background: var(--mat-background-color-hover);
-            color: theme.$omv-color-primary;
-          }
-        }
-
-        .datatable-icon-left,
-        .datatable-icon-skip,
-        .datatable-icon-right,
-        .datatable-icon-prev {
-          font-size: 20px;
-          line-height: 20px;
-          padding: 0 3px;
-        }
+      mat-paginator {
+        flex: 0 0 auto;
       }
     }
     /* stylelint-enable no-descending-specificity */

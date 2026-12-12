@@ -327,6 +327,10 @@ export type FormFieldConfig = {
 
   // --- select ---
   multiple?: boolean;
+  // Display a search field in the dropdown panel to filter the options.
+  // Not supported in combination with `multiple`, because the selected
+  // options that are filtered out would be deselected. Defaults to `false`.
+  filterable?: boolean;
   // Add an empty option to be able to clear the selection.
   // Defaults to `false`.
   hasEmptyOption?: boolean;

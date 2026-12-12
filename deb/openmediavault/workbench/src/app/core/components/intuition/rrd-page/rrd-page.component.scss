@@ -1,16 +1,12 @@
+@use 'scss/mixins';
 @use 'scss/defaults/variables' as dv;
-@use 'scss/theme';
+@include mixins.omv-card-toolbar;
 
-.mat-card {
-  margin: dv.$omv-margin;
-  padding: unset;
+mat-card-content {
+  padding-top: dv.$omv-padding;
+}
 
-  .mat-card-content {
-    padding: dv.$omv-padding;
-
-    img {
-      max-width: 100%;
-      height: auto;
-    }
-  }
+img {
+  max-width: 100%;
+  height: auto;
 }

@@ -15,7 +15,7 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, ViewChild } from '@angular/core';
 import { AbstractControl } from '@angular/forms';
 import { MatAutocompleteTrigger } from '@angular/material/autocomplete';
 import * as _ from 'lodash';
@@ -30,14 +30,15 @@ import { DataStoreService } from '~/app/shared/services/data-store.service';
 @Component({
   selector: 'omv-form-text-input',
   templateUrl: './form-text-input.component.html',
-  styleUrls: ['./form-text-input.component.scss']
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class FormTextInputComponent extends AbstractFormFieldComponent implements OnInit {
   @ViewChild(MatAutocompleteTrigger)
   autocompleteTrigger: MatAutocompleteTrigger;
 
   public loading = false;
-  public filteredOptions$: Observable<Record<string, any>>;
+  public filteredOptions$: Observable<Record<string, any>[]>;
 
   private abstractControl: AbstractControl;
 

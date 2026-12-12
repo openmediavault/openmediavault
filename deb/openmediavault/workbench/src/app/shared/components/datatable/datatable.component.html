@@ -53,23 +53,44 @@
                [columnMode]="columnMode"
                [reorderable]="reorderable"
                [headerHeight]="hasHeader ? 50 : 0"
-               [footerHeight]="hasFooter ? 50 : 0"
+               [footerHeight]="hasFooter ? 56 : 0"
                [rowHeight]="'auto'"
                [limit]="limit > 0 ? limit : undefined"
                [count]="count"
                [offset]="offset"
                [selectionType]="selectionType !== 'none' ? selectionType : undefined"
                [selected]="selection.selected"
-               (select)="onSelect()"
+               (selectedChange)="onSelectedChange($event)"
                [externalPaging]="remotePaging"
                [externalSorting]="remoteSorting"
                [sorts]="sorters"
                [sortType]="sortType"
-               (sort)="onSort($event)"
+               (sortsChange)="onSortsChange($event)"
                (page)="onPage($event)"
                [treeFromRelation]="treeFromRelation"
                [treeToRelation]="treeToRelation"
                (treeAction)="treeActionEvent.emit($event.row)">
+  <ngx-datatable-footer>
+    <ng-template ngx-datatable-footer-template
+                 let-rowCount="rowCount"
+                 let-pageSize="pageSize"
+                 let-selectedCount="selectedCount"
+                 let-offset="offset">
+      <div class="page-count">
+        <span *ngIf="selectionType !== 'none'">{{ selectedCount.toLocaleString() }} {{ messages.selectedMessage }} / </span>
+        <span>{{ rowCount.toLocaleString() }} {{ messages.totalMessage }}</span>
+      </div>
+      <mat-paginator *ngIf="limit > 0"
+                     [attr.aria-label]="'Select page' | transloco"
+                     [length]="rowCount"
+                     [pageSize]="pageSize"
+                     [pageIndex]="offset"
+                     [pageSizeOptions]="pageSizeOptions"
+                     [showFirstLastButtons]="true"
+                     (page)="onPaginatorPage($event)">
+      </mat-paginator>
+    </ng-template>
+  </ngx-datatable-footer>
 </ngx-datatable>
 
 <mat-menu #columnMenu="matMenu">
@@ -185,15 +206,14 @@
              let-value="value"
              let-column="column"
              let-row="row">
-  <mat-chip-list [tabIndex]="-1">
+  <mat-chip-set [tabIndex]="-1">
     <mat-chip *ngFor="let item of (value | split:column?.cellTemplateConfig?.separator | array)"
-              [selectable]="false"
               [disableRipple]="true"
               [ngClass]="(column?.cellTemplateConfig?.map && column?.cellTemplateConfig?.map[item]?.class) ? column.cellTemplateConfig.map[item].class : (column?.cellTemplateConfig?.class ? column.cellTemplateConfig.class : 'omv-background-color-pair-gray')"
               [matTooltip]="(column?.cellTemplateConfig?.map && column?.cellTemplateConfig?.map[item]?.tooltip) ? column?.cellTemplateConfig?.map[item]?.tooltip : undefined">
       <span class="omv-text-truncate">{{ ((column?.cellTemplateConfig?.map && column?.cellTemplateConfig?.map[item]?.value) ? (column.cellTemplateConfig.map[item].value | template:row) : (column?.cellTemplateConfig?.template ? (column.cellTemplateConfig.template | template:row) : item)) | transloco }}</span>
     </mat-chip>
-  </mat-chip-list>
+  </mat-chip-set>
 </ng-template>
 
 <ng-template #unsortedListTpl

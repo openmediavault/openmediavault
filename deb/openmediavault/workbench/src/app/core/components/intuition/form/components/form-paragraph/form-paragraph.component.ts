@@ -15,13 +15,15 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { AbstractFormFieldComponent } from '~/app/core/components/intuition/form/components/abstract-form-field-component';
 
 @Component({
   selector: 'omv-form-paragraph',
   templateUrl: './form-paragraph.component.html',
-  styleUrls: ['./form-paragraph.component.scss']
+  styleUrls: ['./form-paragraph.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class FormParagraphComponent extends AbstractFormFieldComponent {}

@@ -1,3 +1,9 @@
+openmediavault-onedrive (8.0.4-1) stable; urgency=medium
+
+  * Adapt forms to new UI.
+
+ -- Volker Theile <volker.theile@openmediavault.org>  Fri, 04 Dec 2026 12:26:37 +0100
+
 openmediavault-onedrive (8.0.3-1) stable; urgency=medium
 
   * Escape percent signs in the mount path of the systemd drop-in file.

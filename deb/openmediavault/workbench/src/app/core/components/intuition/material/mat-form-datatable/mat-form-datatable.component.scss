@@ -1,0 +1,8 @@
+@use 'scss/mixins';
+
+// The datatable is placed on the filled surface of a form field, which has
+// the same color as the toolbar of a datatable on a card. Raise the toolbar
+// by one level.
+omv-datatable {
+  @include mixins.omv-toolbar-surface($raised: true);
+}

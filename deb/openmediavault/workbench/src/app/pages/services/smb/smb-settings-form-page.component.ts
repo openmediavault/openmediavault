@@ -15,14 +15,16 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-import { Component } from '@angular/core';
-import { marker as gettext } from '@ngneat/transloco-keys-manager/marker';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { marker as gettext } from '@jsverse/transloco-keys-manager/marker';
 
 import { FormPageConfig } from '~/app/core/components/intuition/models/form-page-config.type';
 import { BaseFormPageComponent } from '~/app/pages/base-page-component';
 
 @Component({
-  template: '<omv-intuition-form-page [config]="this.config"></omv-intuition-form-page>'
+  template: '<omv-intuition-form-page [config]="this.config"></omv-intuition-form-page>',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class SmbSettingsFormPageComponent extends BaseFormPageComponent {
   public config: FormPageConfig = {
@@ -36,7 +38,6 @@ export class SmbSettingsFormPageComponent extends BaseFormPageComponent {
       }
     },
     fields: [
-      /* eslint-disable max-len */
       {
         type: 'checkbox',
         name: 'enable',
@@ -158,7 +159,7 @@ export class SmbSettingsFormPageComponent extends BaseFormPageComponent {
         name: 'homesextraoptions',
         label: gettext('Extra options'),
         hint: gettext(
-          "Please check the <a href='http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html' target='_blank'>manual page</a> for more details." // eslint-disable-line @typescript-eslint/quotes
+          "Please check the <a href='http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html' target='_blank'>manual page</a> for more details."
         ),
         value: ''
       },

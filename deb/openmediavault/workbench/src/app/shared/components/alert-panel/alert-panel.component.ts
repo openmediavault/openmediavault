@@ -15,8 +15,16 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-import { Component, EventEmitter, HostBinding, Input, OnInit, Output } from '@angular/core';
-import { marker as gettext } from '@ngneat/transloco-keys-manager/marker';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  EventEmitter,
+  HostBinding,
+  Input,
+  OnInit,
+  Output
+} from '@angular/core';
+import { marker as gettext } from '@jsverse/transloco-keys-manager/marker';
 import * as _ from 'lodash';
 
 import { CoerceBoolean } from '~/app/decorators';
@@ -34,7 +42,9 @@ export type AlertPanelButtonConfig = {
 @Component({
   selector: 'omv-alert-panel',
   templateUrl: './alert-panel.component.html',
-  styleUrls: ['./alert-panel.component.scss']
+  styleUrls: ['./alert-panel.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class AlertPanelComponent implements OnInit {
   @Input()

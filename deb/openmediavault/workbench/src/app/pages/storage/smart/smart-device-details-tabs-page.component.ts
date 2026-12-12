@@ -15,13 +15,15 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-import { Component } from '@angular/core';
-import { marker as gettext } from '@ngneat/transloco-keys-manager/marker';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { marker as gettext } from '@jsverse/transloco-keys-manager/marker';
 
 import { TabsPageConfig } from '~/app/core/components/intuition/models/tabs-page-config.type';
 
 @Component({
-  template: '<omv-intuition-tabs-page [config]="this.config"></omv-intuition-tabs-page>'
+  template: '<omv-intuition-tabs-page [config]="this.config"></omv-intuition-tabs-page>',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class SmartDeviceDetailsTabsPageComponent {
   public config: TabsPageConfig = {

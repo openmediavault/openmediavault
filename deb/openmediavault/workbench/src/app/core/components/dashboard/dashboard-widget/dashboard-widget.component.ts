@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output
+} from '@angular/core';
 import * as _ from 'lodash';
 import { EMPTY, Observable, Subscription, timer } from 'rxjs';
 import { catchError, finalize, map, take } from 'rxjs/operators';
@@ -11,7 +18,9 @@ import { RpcService } from '~/app/shared/services/rpc.service';
 @Component({
   selector: 'omv-dashboard-widget',
   templateUrl: './dashboard-widget.component.html',
-  styleUrls: ['./dashboard-widget.component.scss']
+  styleUrls: ['./dashboard-widget.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class DashboardWidgetComponent implements OnInit {
   @Input()

@@ -13,7 +13,6 @@
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
-@use 'sass:color';
 @use 'scss/defaults/colors' as dc;
 @use 'scss/theme';
 
@@ -26,30 +25,25 @@ omv-login-page {
   }
 
   .topbar {
-    background-color: hsla(
-      color.hue(dc.$omv-color-corporate-darker),
-      color.saturation(dc.$omv-color-corporate-darker),
-      color.lightness(dc.$omv-color-corporate-darker),
-      54%
-    );
+    background-color: color-mix(in srgb, var(--omv-color-corporate-darker) 54%, transparent);
     backdrop-filter: blur(4px);
 
     .logo {
-      content: url('^./assets/images/openmediavault_logo.svg');
+      content: url('/assets/images/openmediavault_logo.svg');
       width: auto;
       height: auto;
     }
 
     @media only screen and (width <= 420px) {
       .logo {
-        content: url('^./assets/images/openmediavault_logo_only.svg');
+        content: url('/assets/images/openmediavault_logo_only.svg');
       }
     }
   }
 
   .content {
     omv-intuition-form-page {
-      .mat-card {
+      mat-card {
         box-shadow: rgba(dc.$omv-color-slate-gray, 0.3) 0 0 0 3px;
       }
     }
