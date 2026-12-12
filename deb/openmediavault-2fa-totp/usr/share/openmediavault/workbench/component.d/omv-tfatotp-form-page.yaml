@@ -33,6 +33,11 @@ data:
           pattern:
             pattern: '^[0-9]{6}$'
             errorData: _("Must be a 6-digit number.")
+      - type: checkbox
+        name: rememberdevice
+        label: _("Remember this device")
+        hint: _("Do not ask for a verification code on this device for a while. Do not use this on public or shared devices.")
+        value: false
     buttonAlign: center
     buttons:
       - template: submit
