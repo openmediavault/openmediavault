@@ -239,7 +239,7 @@ class PhysicalVolume
     {
         $this->getData();
         return sprintf(
-            "LVM physical volume [%s, %s]",
+            "%s [LVM physical volume, %s]",
             $this->getPreferredDeviceFile(),
             binary_format($this->getSize())
         );

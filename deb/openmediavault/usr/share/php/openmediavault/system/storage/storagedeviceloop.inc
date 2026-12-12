@@ -36,7 +36,7 @@ class StorageDeviceLoop extends StorageDevice
     public function getDescription()
     {
         return sprintf(
-            gettext("Loop device [%s, %s]"),
+            "%s [Loop device, %s]",
             $this->getDeviceFile(),
             binary_format($this->getSize())
         );

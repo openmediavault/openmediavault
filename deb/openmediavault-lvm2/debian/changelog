@@ -1,3 +1,10 @@
+openmediavault-lvm2 (8.0.5-1) stable; urgency=medium
+
+  * Adapt the description of volume groups to the new storage device
+    description format, e.g. `/dev/vg0 [LVM volume group vg0, ...]`.
+
+ -- Volker Theile <volker.theile@openmediavault.org>  Sat, 12 Dec 2026 11:01:51 +0100
+
 openmediavault-lvm2 (8.0.4-2) stable; urgency=medium
 
   * Update i18n files.

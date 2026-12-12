@@ -285,9 +285,9 @@ class StorageDeviceLvm extends StorageDeviceDM
     {
         $this->getData();
         return sprintf(
-            gettext("LVM logical volume %s [%s, %s]"),
-            $this->getName(),
+            "%s [LVM logical volume %s, %s]",
             $this->getDeviceFile(),
+            $this->getName(),
             binary_format($this->getSize())
         );
     }

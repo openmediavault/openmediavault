@@ -116,9 +116,9 @@ class StorageDeviceDM extends StorageDevice
     public function getDescription()
     {
         return sprintf(
-            gettext("Device Mapper %s [%s, %s]"),
-            $this->getDeviceMapperName(),
+            "%s [Device Mapper %s, %s]",
             $this->getPreferredDeviceFile(),
+            $this->getDeviceMapperName(),
             binary_format($this->getSize())
         );
     }

@@ -101,12 +101,20 @@ class StorageDevice extends \OMV\System\BlockDevice implements StorageDeviceInte
      */
     public function getDescription()
     {
+        $details = [];
         $model = $this->getModel();
+        if (!empty($model)) {
+            $details[] = $model;
+        }
+        $details[] = binary_format($this->getSize());
+        $serialNumber = $this->getSerialNumber();
+        if (!empty($serialNumber)) {
+            $details[] = sprintf("S/N %s", $serialNumber);
+        }
         return sprintf(
-            "%s [%s, %s]",
-            !empty($model) ? $model : gettext("N/A"),
+            "%s [%s]",
             $this->getPreferredDeviceFile(),
-            binary_format($this->getSize())
+            implode(", ", $details)
         );
     }
 

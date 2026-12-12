@@ -33,7 +33,7 @@ class CacheDevice extends BcacheDevice
     public function getDescription()
     {
         return sprintf(
-            gettext("Bcache cache device [%s, %s]"),
+            "%s [Bcache cache device, %s]",
             $this->getDeviceFile(),
             binary_format($this->getSize())
         );

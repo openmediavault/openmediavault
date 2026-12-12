@@ -34,10 +34,8 @@ class StorageDeviceXen extends StorageDevice
      */
     public function getDescription()
     {
-        $model = $this->getModel();
         return sprintf(
-            "%s [%s, %s]",
-            gettext("Xen virtual disk device"),
+            "%s [Xen virtual disk device, %s]",
             $this->getDeviceFile(),
             binary_format($this->getSize())
         );

@@ -154,11 +154,10 @@ class StorageDeviceSG implements SmartInterface
     public function getDescription()
     {
         $model = $this->getModel();
-        return sprintf(
-            "%s [%s]",
-            !empty($model) ? $model : gettext("N/A"),
-            $this->getDeviceFile()
-        );
+        if (empty($model)) {
+            return $this->getDeviceFile();
+        }
+        return sprintf("%s [%s]", $this->getDeviceFile(), $model);
     }
 
     /**

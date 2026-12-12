@@ -39,9 +39,8 @@ class StorageDeviceVirtIO extends StorageDevice implements SmartInterface
         $model = $this->getModel();
         return sprintf(
             "%s [%s, %s]",
-            !empty($model) ? $model :
-          gettext("VirtIO device"),
             $this->getDeviceFile(),
+            !empty($model) ? $model : "VirtIO device",
             binary_format($this->getSize())
         );
     }

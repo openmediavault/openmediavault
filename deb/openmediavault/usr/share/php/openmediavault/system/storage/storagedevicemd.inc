@@ -353,9 +353,9 @@ class StorageDeviceMd extends StorageDevice
     public function getDescription()
     {
         return sprintf(
-            "Software RAID %s [%s, %s, %s]",
-            $this->getName(),
+            "%s [Software RAID %s, %s, %s]",
             $this->getDeviceFile(),
+            $this->getName(),
             $this->getLevel(),
             binary_format($this->getSize())
         );

@@ -361,9 +361,9 @@ class VolumeGroup
     {
         $this->getData();
         return sprintf(
-            "LVM volume group %s [%s, %s, %s free]",
-            $this->getName(),
+            "%s [LVM volume group %s, %s, %s free]",
             $this->getPreferredDeviceFile(),
+            $this->getName(),
             binary_format($this->getSize()),
             binary_format($this->getFree())
         );

@@ -63,7 +63,7 @@ class StorageDeviceBcache extends StorageDevice
     public function getDescription()
     {
         return sprintf(
-            gettext("Block layer cache [%s, %s]"),
+            "%s [Block layer cache, %s]",
             $this->getDeviceFile(),
             binary_format($this->getSize())
         );

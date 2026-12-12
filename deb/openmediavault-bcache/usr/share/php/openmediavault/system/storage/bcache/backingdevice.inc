@@ -33,7 +33,7 @@ class BackingDevice extends BcacheDevice
     public function getDescription()
     {
         return sprintf(
-            gettext("Bcache backing device [%s, %s]"),
+            "%s [Bcache backing device, %s]",
             $this->getDeviceFile(),
             binary_format($this->getSize())
         );

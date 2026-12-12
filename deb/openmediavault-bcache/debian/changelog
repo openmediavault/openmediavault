@@ -1,3 +1,11 @@
+openmediavault-bcache (8.0.4-1) stable; urgency=medium
+
+  * Adapt the description of cache and backing devices to the new
+    storage device description format, e.g.
+    `/dev/sdb [Bcache cache device, ...]`.
+
+ -- Volker Theile <volker.theile@openmediavault.org>  Sat, 12 Dec 2026 11:01:40 +0100
+
 openmediavault-bcache (8.0.3-1) stable; urgency=medium
 
   * Wait until udev has processed the changes after wiping a device.
