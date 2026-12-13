@@ -31,7 +31,7 @@ export default defineConfig([
     processor: angular.processInlineTemplates,
     languageOptions: {
       parserOptions: {
-        projectService: true,
+        projectService: { allowDefaultProject: ['cypress.config.ts'] },
         tsconfigRootDir: import.meta.dirname
       }
     },
