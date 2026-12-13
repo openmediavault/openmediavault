@@ -727,6 +727,9 @@ case "$1" in
 		if dpkg --compare-versions "$2" lt-nl "8.8.4"; then
 			omv_module_set_dirty ssh
 		fi
+		if dpkg --compare-versions "$2" lt-nl "8.9.0"; then
+			omv_module_set_dirty apt
+		fi
 
 		########################################################################
 		# Restart the daemon that terminates outdated web UI sessions.

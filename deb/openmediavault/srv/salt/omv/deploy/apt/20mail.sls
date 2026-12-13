@@ -21,17 +21,21 @@
   'conf.system.notification.notification',
   {'operator': 'stringEquals', 'arg0': 'id', 'arg1': 'apt'})[0] %}
 
-{% if notification_config.enable %}
-
+# apt-listchanges does not guarantee the order in which the files in
+# listchanges.conf.d are processed, so the mail settings must only be
+# defined in this file.
 create_apt_listchanges_mail:
   file.managed:
     - name: "/etc/apt/listchanges.conf.d/98openmediavault-mail.conf"
     - contents: |
         [apt]
-        email_address=root
+        email_address={{ 'root' if notification_config.enable else 'none' }}
+        email_format=html
     - user: root
     - group: root
     - mode: '0644'
+
+{% if notification_config.enable %}
 
 create_apt_unattended_upgrade_mail:
   file.managed:
@@ -43,10 +47,6 @@ create_apt_unattended_upgrade_mail:
     - mode: '0644'
 
 {% else %}
-
-remove_apt_listchanges_mail:
-  file.absent:
-    - name: "/etc/apt/listchanges.conf.d/98openmediavault-mail.conf"
 
 remove_apt_unattended_upgrade_mail:
   file.absent:
