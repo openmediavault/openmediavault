@@ -24,11 +24,24 @@
 remove_postfix_sendmail_wrapper:
   file.absent:
     - name: "/usr/sbin/sendmail"
-    - onlyif: "dpkg-divert --list /usr/sbin/sendmail | grep -q ."
+    - onlyif: "dpkg-divert --list /usr/sbin/sendmail | grep -q . && test -e /usr/sbin/sendmail.real"
 
 remove_postfix_divert_sendmail:
   cmd.run:
     - name: dpkg-divert --remove --rename /usr/sbin/sendmail
+
+# Earlier OMV 8 releases created the diversion with `--no-rename` and
+# overwrote the Postfix binary with a wrapper. In this case there is nothing
+# to restore, so do not guess and let the user repair it.
+verify_postfix_sendmail:
+  test.fail_without_changes:
+    - name: >-
+        /usr/sbin/sendmail is missing or not the one shipped by the Postfix
+        package. Please run 'apt-get install --reinstall postfix' and
+        deploy the configuration again.
+    - onlyif: "! test -x /usr/sbin/sendmail || dpkg -V postfix | grep -q ' /usr/sbin/sendmail$'"
+    - require:
+      - cmd: remove_postfix_divert_sendmail
 
 {% else %}
 
@@ -50,5 +63,7 @@ create_postfix_sendmail_wrapper:
     - user: root
     - group: root
     - mode: '0755'
+    - require:
+      - cmd: postfix_divert_sendmail
 
 {% endif %}
