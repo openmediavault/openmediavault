@@ -4,14 +4,14 @@
 # 
 # Translators:
 # Miha Bezjak <miha@bezjak.info>, 2017
-# Valentin Korenjak <valentin@korenjak.si>, 2025
+# Valentin Korenjak <valentin@korenjak.si>, 2025-2026
 msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 05:30+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
-"Last-Translator: Valentin Korenjak <valentin@korenjak.si>, 2025\n"
+"Last-Translator: Valentin Korenjak <valentin@korenjak.si>, 2025-2026\n"
 "Language-Team: Slovenian (Slovenia) (http://app.transifex.com/openmediavault/openmediavault/language/sl_SI/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -20,13 +20,13 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
 
 msgid "# Members"
-msgstr ""
+msgstr "Št. članov"
 
 msgid "%CPU"
-msgstr ""
+msgstr "% CPE"
 
 msgid "%MEM"
-msgstr ""
+msgstr "% pomnilnika"
 
 msgid "%d days"
 msgstr "%d dni"
@@ -53,7 +53,7 @@ msgid "%s [on %s, %s]"
 msgstr "%s [na %s, %s]"
 
 msgid "%s [on N/A, %s]"
-msgstr ""
+msgstr "%s [na N/A, %s]"
 
 msgid "%s ago"
 msgstr "%s nazaj"
@@ -271,7 +271,7 @@ msgid "Access control list"
 msgstr "Seznam za nadzor dostopa (ACL)"
 
 msgid "Account"
-msgstr ""
+msgstr "Uporabniški račun"
 
 msgid "Act as a WINS server."
 msgstr "Obnašaj se kot WINS strežnik"
@@ -382,17 +382,17 @@ msgstr "Poskus pošiljanja testnega e-poštnega sporočila je bil opravljen. Pre
 msgid ""
 "An authentication challenge was required but no challenge information was "
 "provided. Please contact your administrator."
-msgstr ""
+msgstr "Zahtevano je bilo preverjanje pristnosti, vendar podatki za preverjanje niso bili posredovani. Obrnite se na svojega skrbnika."
 
 msgid ""
 "An email message with the command output (if any produced) is sent to the "
 "administrator."
-msgstr ""
+msgstr "Skrbniku se pošlje e-poštno sporočilo z izpisom ukaza (če je bil ta ustvarjen)."
 
 msgid ""
 "An email message with the command output (if any produced) is sent to the "
 "user who performs the job."
-msgstr ""
+msgstr "Uporabniku, ki izvaja nalogo, se pošlje e-poštno sporočilo z izpisom ukaza (če je bil ta ustvarjen)."
 
 msgid "Andorra"
 msgstr "Andora"
@@ -596,7 +596,7 @@ msgid "Burundi"
 msgstr "Burundi"
 
 msgid "COMMAND"
-msgstr ""
+msgstr "UKAZ"
 
 msgid "CPU"
 msgstr "CPE"
@@ -608,7 +608,7 @@ msgid "CPU Utilization"
 msgstr "Utilizacija CPE"
 
 msgid "CPU frequency scaling"
-msgstr ""
+msgstr "Prilagajanje frekvence procesorja"
 
 msgid "Cambodia"
 msgstr "Kambodža"
@@ -848,7 +848,7 @@ msgid "Created wireless network connection."
 msgstr "Vzpostavljena brezžična omrežna povezava."
 
 msgid "Creating"
-msgstr ""
+msgstr "Ustvarjanje"
 
 msgid "Creation Time"
 msgstr "Čas ustvarjanja"
@@ -887,7 +887,7 @@ msgid "Dashboard"
 msgstr "Nadzorna plošča"
 
 msgid "Database record not found."
-msgstr ""
+msgstr "Zapis v bazi podatkov ni bil najden."
 
 msgid "Date & Time"
 msgstr "Datum in čas"
@@ -923,7 +923,7 @@ msgid ""
 "Destination address can be either a network IP address (with /mask), an IP "
 "range or a plain IP address. A \"!\" argument before the address "
 "specification inverts the sense of the address."
-msgstr ""
+msgstr "Naslov prejemnika je lahko omrežni IP-naslov (z /mask), območje IP-naslovov ali navaden IP-naslov. Argument »!« pred navedbo naslova obrne pomen naslova."
 
 msgid "Destination port"
 msgstr "Ciljna vrata"
@@ -977,13 +977,13 @@ msgid "Direction"
 msgstr "Smer"
 
 msgid "Directory does not exist."
-msgstr ""
+msgstr "Mapa ne obstaja."
 
 msgid "Disabled"
 msgstr "Onemogočeno"
 
 msgid "Disallow account modification"
-msgstr "Prepreči spreminjanja računa"
+msgstr "Prepreči spreminjanje računa"
 
 msgid "Disallow the user to modify their own account."
 msgstr "Uporabniku onemogoči spreminjanje lastnega računa."
@@ -1019,7 +1019,7 @@ msgid "Displays information about the services in a table."
 msgstr "Prikaže informacije o storitvah v tabeli."
 
 msgid "Displays links to help and support pages."
-msgstr ""
+msgstr "Prikaže povezave do strani s pomočjo in podporo."
 
 msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "Prikaže stanje S.M.A.R.T. vseh spremljanih diskovnih naprav."
@@ -1057,7 +1057,7 @@ msgid "Do you really want to install the plugin?"
 msgstr "Ali res želite namestiti vtičnik?"
 
 msgid "Do you really want to log out?"
-msgstr ""
+msgstr "Ali se res želite odjaviti?"
 
 msgid "Do you really want to put the system into standby?"
 msgstr "Ali res želite preklopiti sistem v stanje pripravljenosti?"
@@ -1161,7 +1161,7 @@ msgid ""
 "critical.</li><li>performance - Keeps the CPU running at maximum frequency "
 "at all times. Use this when you need consistent peak performance and power "
 "consumption is not a concern.</li></ul>"
-msgstr ""
+msgstr "Omogoči nadzor skaliranja frekvence procesorja, ki omogoča dinamično prilagajanje zmogljivosti procesorja glede na obremenitev sistema. Regulator frekvence procesorja določa, kako se frekvenca procesorja prilagaja.<ul><li>schedutil - Uravnoteži zmogljivost in energijsko učinkovitost s prilagajanjem frekvence procesorja glede na izkoriščenost razvrščevalnika. Priporočeno za večino uporabnikov, saj zagotavlja dobro zmogljivost, ob mirovanju sistema pa varčuje z energijo.</li><li>powersave - Procesor ves čas deluje na najnižji frekvenci, kar čim bolj poveča prihranek energije. Uporabite, kadar je poraba energije glavna skrb, zmogljivost pa ni ključna.</li><li>performance - Procesor ves čas deluje na najvišji frekvenci. Uporabite, kadar potrebujete dosledno največjo zmogljivost, poraba energije pa ni pomembna.</li></ul>"
 
 msgid "Enable NetBIOS"
 msgstr "Omogočite NetBIOS"
@@ -1249,7 +1249,7 @@ msgid "Execute only"
 msgstr "Izvedi samo"
 
 msgid "Expand/Collapse"
-msgstr ""
+msgstr "Razširi/Skrči"
 
 msgid "Extended Information"
 msgstr "Razširjene informacije"
@@ -1325,13 +1325,13 @@ msgid ""
 msgstr "Datoteke, ki so večje od določene velikosti, ne bodo prestavljene v koš za smeti."
 
 msgid "Filesystem is being created."
-msgstr ""
+msgstr "Ustvarja se datotečni sistem."
 
 msgid "Filesystem is detected."
-msgstr ""
+msgstr "Zaznan je datotečni sistem."
 
 msgid "Filesystem is missing."
-msgstr ""
+msgstr "Manjka datotečni sistem."
 
 msgid "Fingerprint (SHA-1)"
 msgstr "Prstni odtis (SHA-1)"
@@ -1343,7 +1343,7 @@ msgid "Finland"
 msgstr "Finska"
 
 msgid "Firewall"
-msgstr "Datotečni sistem"
+msgstr "Požarni zid"
 
 msgid "Firmware version"
 msgstr "Različica sistemske programske oreme"
@@ -1585,7 +1585,7 @@ msgid ""
 "system can be mounted <a href='#/storage/filesystems/mount'>here</a>. "
 "Otherwise, please <a href='#/storage/disks'>wipe</a> the device to be able "
 "to reuse it."
-msgstr ""
+msgstr "Če naprava ni navedena na tem seznamu, je to ponavadi zato, ker ni prazna, tj. že vsebuje datotečni sistem, particije ali drugo značilnost, kot so ZFS, LVM, Linux RAID ali član LUKS. Obstoječi datotečni sistem lahko <a href='#/storage/filesystems/mount'>priključite</a>. V nasprotnem primeru napravo <a href='#/storage/disks'>izbrišite</a>, da jo boste lahko ponovno uporabili."
 
 msgid ""
 "If set then the client will be prompted to supply a user name and password "
@@ -1637,7 +1637,7 @@ msgid ""
 "Improve interoperability with macOS clients: correctly handle filenames "
 "using characters reserved in SMB, and apply Samba tuning recommended for "
 "macOS."
-msgstr ""
+msgstr "Izboljšajte medsebojno delovanje s strankami macOS: pravilno obravnavajte imena datotek, ki vsebujejo znake, rezervirane v protokolu SMB, in uporabite priporočene nastavitve za Samba za macOS."
 
 msgid "India"
 msgstr "Indija"
@@ -1846,7 +1846,7 @@ msgstr "Mesečna omejitev"
 msgid ""
 "Limit the reported disk size, thus preventing Time Machine from using the "
 "whole real disk space for backup."
-msgstr ""
+msgstr "Omejite navedeno velikost diska, s čimer preprečite, da bi Time Machine za varnostno kopiranje uporabil ves dejanski prostor na disku."
 
 msgid "Limit weekly"
 msgstr "Tedenska omejitev"
@@ -1882,10 +1882,10 @@ msgid "Log level"
 msgstr "Nivo dnevniške datoteke"
 
 msgid "Log out"
-msgstr ""
+msgstr "Odjava"
 
 msgid "Logged in as <strong>{{ username }}</strong>"
-msgstr ""
+msgstr "Prijavljen kot <strong>{{ username }}</strong>"
 
 msgid "Logout"
 msgstr "Odjava"
@@ -1945,7 +1945,7 @@ msgid "Malta"
 msgstr "Malta"
 
 msgid "Management of CPU frequency scaling."
-msgstr ""
+msgstr "Upravljanje prilagajanja frekvence procesorja."
 
 msgid "Management of scheduled tasks."
 msgstr "Upravljanje načrtovanih opravil."
@@ -1985,7 +1985,7 @@ msgid "Maximum"
 msgstr "Maksimum"
 
 msgid "Maximum disk size"
-msgstr ""
+msgstr "Največja velikost diska"
 
 msgid "Maximum file size"
 msgstr "Največja velikost datoteke"
@@ -2027,10 +2027,10 @@ msgid "Mexico"
 msgstr "Mehika"
 
 msgid "MiB Mem"
-msgstr ""
+msgstr "Pomnilnik v MiB"
 
 msgid "MiB Swap"
-msgstr ""
+msgstr "Izmenjevalna datoteka v MiB"
 
 msgid "Micronesia"
 msgstr "Mikronezija"
@@ -2051,7 +2051,7 @@ msgid "Minute"
 msgstr "Minuta"
 
 msgid "Miscellaneous"
-msgstr ""
+msgstr "Razno"
 
 msgid "Missing"
 msgstr "Manjka"
@@ -2084,19 +2084,19 @@ msgid "Monitoring"
 msgstr "Spremljanje"
 
 msgid "Monitoring - CPU usage"
-msgstr ""
+msgstr "Spremljanje – izkoriščenost procesorja"
 
 msgid "Monitoring - File systems"
-msgstr ""
+msgstr "Spremljanje – Datotečni sistemi"
 
 msgid "Monitoring - Load average"
-msgstr ""
+msgstr "Spremljanje – povprečna obremenitev"
 
 msgid "Monitoring - Memory usage"
-msgstr ""
+msgstr "Spremljanje – Poraba pomnilnika"
 
 msgid "Monitoring - Processes"
-msgstr ""
+msgstr "Spremljanje – Procesi"
 
 msgid "Monitoring enabled"
 msgstr "Omogočeno spremljanje"
@@ -2135,13 +2135,13 @@ msgid "Myanmar"
 msgstr "Mjanmar"
 
 msgid "N/A"
-msgstr ""
+msgstr "N/A"
 
 msgid "NFS"
 msgstr "NFS"
 
 msgid "NI"
-msgstr ""
+msgstr "NI"
 
 msgid "NTP time servers, separated by comma."
 msgstr "Časovni strežniki NTP, ločeni z vejico."
@@ -2186,7 +2186,7 @@ msgid "New Zealand"
 msgstr "Nova Zelandija"
 
 msgid "New package updates are available for installation."
-msgstr "Za namestitev so na voljo nove posodobitve paketov."
+msgstr "Na voljo so nove posodobitve paketov za namestitev."
 
 msgid "New password"
 msgstr "Novo geslo"
@@ -2255,7 +2255,7 @@ msgid "Not UDP"
 msgstr "Ni UDP"
 
 msgid "Not a directory."
-msgstr ""
+msgstr "To ni mapa."
 
 msgid "Not mounted"
 msgstr "Ni priklopljen"
@@ -2274,10 +2274,10 @@ msgid "Nothing"
 msgstr "Nič"
 
 msgid "Notification"
-msgstr "Obvestilo"
+msgstr "Obveščanje"
 
 msgid "Notification schedule"
-msgstr ""
+msgstr "Urnik obveščanja"
 
 msgid "Notifications"
 msgstr "Obvestila"
@@ -2303,7 +2303,7 @@ msgid "Offline immediate test"
 msgstr "Takojšni test v ugasnjenem načinu"
 
 msgid "Old Version"
-msgstr ""
+msgstr "Stara različica"
 
 msgid "Old-age"
 msgstr "Old-age"
@@ -2339,7 +2339,7 @@ msgid "PID"
 msgstr "PID"
 
 msgid "PR"
-msgstr ""
+msgstr "PR"
 
 msgid "Pacific Islands Trust Territory"
 msgstr "Pacific Islands Trust Territory"
@@ -2619,7 +2619,7 @@ msgid "Profile"
 msgstr "Profil"
 
 msgid "Profile Settings"
-msgstr ""
+msgstr "Nastavitve profila"
 
 msgid "Protocol"
 msgstr "Protokol"
@@ -2655,7 +2655,7 @@ msgid "Quota"
 msgstr "Kvota"
 
 msgid "RES"
-msgstr ""
+msgstr "RES"
 
 msgid "RSync server"
 msgstr "RSync strežnik"
@@ -2700,7 +2700,7 @@ msgid "Relative path"
 msgstr "Relativna pot"
 
 msgid "Reliable system and kernel logging daemon."
-msgstr ""
+msgstr "Zanesljiv sistem in demon za beleženje dogodkov v jedru."
 
 msgid "Reload"
 msgstr "Ponovno naloži"
@@ -2787,7 +2787,7 @@ msgid "Rwanda"
 msgstr "Ruanda"
 
 msgid "S"
-msgstr ""
+msgstr "S"
 
 msgid "S.M.A.R.T."
 msgstr "S.M.A.R.T."
@@ -2799,7 +2799,7 @@ msgid "S.M.A.R.T. monitoring must be activated for the selected device."
 msgstr "S.M.A.R.T. monitoring mora biti vklopljen za izbrano napravo."
 
 msgid "SHR"
-msgstr ""
+msgstr "SHR"
 
 msgid "SMB/CIFS"
 msgstr "SMB/CIFS"
@@ -2892,7 +2892,7 @@ msgid "Scheduling"
 msgstr "Urnik"
 
 msgid "Search"
-msgstr ""
+msgstr "Iskanje"
 
 msgid "Search domains"
 msgstr "Išči domene"
@@ -2937,7 +2937,7 @@ msgid "Select a system log ..."
 msgstr "Izberi sistemski dnevnik ..."
 
 msgid "Select a user ..."
-msgstr ""
+msgstr "Izberite uporabnika ..."
 
 msgid "Select all"
 msgstr "Izberi vse"
@@ -3038,7 +3038,7 @@ msgid ""
 " fail to coincide with any of the scheduled test that have been specified. "
 "In this case the scheduled test will be run following the next device "
 "polling."
-msgstr ""
+msgstr "Nastavi interval med preverjanji diska na N sekund. Bodite previdni, če ta interval preverjanja nastavite na več kot šestdeset minut. Časi preverjanja se morda ne bodo ujemali z nobenim od določenih načrtovanih testov. V tem primeru se bo načrtovani test izvedel po naslednjem preverjanju naprave."
 
 msgid "Settings"
 msgstr "Nastavitve"
@@ -3107,7 +3107,7 @@ msgid "Sleep"
 msgstr "Spanje"
 
 msgid "Sleeping"
-msgstr ""
+msgstr "Spanje"
 
 msgid "Slovakia"
 msgstr "Slovaška"
@@ -3137,7 +3137,7 @@ msgid ""
 "Source address can be either a network IP address (with /mask), an IP range "
 "or a plain IP address. A \"!\" argument before the address specification "
 "inverts the sense of the address."
-msgstr ""
+msgstr "Naslov vira je lahko omrežni IP-naslov (z /mask), območje IP-naslovov ali navaden IP-naslov. Argument »!« pred navedbo naslova obrne pomen naslova."
 
 msgid "Source port"
 msgstr "Vrata izvora"
@@ -3195,7 +3195,7 @@ msgstr "Določa, katera podrejena naprava je primarna naprava."
 
 msgid ""
 "Specify how often to receive notifications about available package updates."
-msgstr ""
+msgstr "Določite, kako pogosto želite prejemati obvestila o razpoložljivih posodobitvah paketov."
 
 msgid "Speed"
 msgstr "Hitrost"
@@ -3234,10 +3234,10 @@ msgid "Stop"
 msgstr "Stop"
 
 msgid "Stopped by debugger during trace"
-msgstr ""
+msgstr "Debugger je ustavil izvajanje med sledenjem"
 
 msgid "Stopped by job control signal"
-msgstr ""
+msgstr "Zaustavljeno zaradi signala za nadzor opravil"
 
 msgid "Storage"
 msgstr "Shramba"
@@ -3246,7 +3246,7 @@ msgid "Store DOS attributes"
 msgstr "Shrani atribute DOS"
 
 msgid "Submit"
-msgstr ""
+msgstr "Pošlji"
 
 msgid "Success"
 msgstr "Uspeh"
@@ -3326,7 +3326,7 @@ msgid "TCP forwarding"
 msgstr "TCP posredovanje"
 
 msgid "TIME+"
-msgstr ""
+msgstr "TIME+"
 
 msgid "Tags"
 msgstr "Oznake"
@@ -3350,7 +3350,7 @@ msgid "Temperature monitoring"
 msgstr "Spremljanje temperature"
 
 msgid "Terminate outdated web UI sessions."
-msgstr ""
+msgstr "Prekinite zastarele seje spletnega uporabniškega vmesnika."
 
 msgid "Test"
 msgstr "Test"
@@ -3359,7 +3359,7 @@ msgid "Thailand"
 msgstr "Tajska"
 
 msgid "The HTTP and HTTPS ports must not be the same."
-msgstr ""
+msgstr "Vrata HTTP in HTTPS ne smejo biti enaka."
 
 msgid "The NFS versions provided by the service."
 msgstr "Različice NFS, ki jih zagotavlja storitev."
@@ -3380,7 +3380,7 @@ msgid "The action to be done when pressing the power button."
 msgstr "Operacija, ki se izvede ob pritisku na gumb za vklop."
 
 msgid "The authentication challenge URL is invalid."
-msgstr ""
+msgstr "URL-naslov za preverjanje pristnosti je neveljaven."
 
 msgid ""
 "The dashboard has not yet been configured. To personalize it, please go to "
@@ -3401,7 +3401,7 @@ msgstr "Ciljni oddaljeni strežnik, npr. [USER@]HOST:DEST, [USER@]HOST::DEST ali
 msgid ""
 "The documentation page provides helpful information about your storage "
 "system."
-msgstr ""
+msgstr "Na strani z dokumentacijo najdete koristne informacije o vašem sistemu za shranjevanje."
 
 msgid ""
 "The domain name of the system. If your system is part of a private network "
@@ -3423,16 +3423,16 @@ msgid "The file system to mount."
 msgstr "Datotečni sistem za priključitev."
 
 msgid "The following modules have been updated: {{ modules }}"
-msgstr ""
+msgstr "Posodobljeni so bili naslednji moduli: {{ modules }}"
 
 msgid "The following modules will be updated:"
 msgstr "Posodobljeni bodo naslednji moduli:"
 
 msgid "The forum page is the best place to ask questions and find answers."
-msgstr ""
+msgstr "Stran foruma je najboljši kraj za zastavljanje vprašanj in iskanje odgovorov."
 
 msgid "The home of the project and source of news and updates."
-msgstr ""
+msgstr "Domača stran projekta ter vir novic in posodobitev."
 
 msgid "The hostname is a label that identifies the system to the network."
 msgstr "Ime gostitelja je oznaka, ki identificira sistem v omrežju."
@@ -3513,7 +3513,7 @@ msgstr "Javni ključ v obliki OpenSSH."
 msgid ""
 "The relative path of the folder to share. Use '/' to share the root of the "
 "file system. The specified folder will be created if it does not exist."
-msgstr ""
+msgstr "Relativna pot do mape, ki jo želite deliti. Z znakom '/' delite korensko mapo datotečnega sistema. Če navedena mapa še ne obstaja, bo ustvarjena."
 
 msgid ""
 "The repository will be checked for new, removed or upgraded software "
@@ -3523,7 +3523,7 @@ msgstr "Repozitorij bo preverjen za nove, odstranjene ali nadgrajene programske 
 msgid ""
 "The requested authentication challenge is not supported by this browser "
 "interface. Please contact your administrator."
-msgstr ""
+msgstr "Ta brskalnik ne podpira zahtevanega postopka avtentifikacije. Obrnite se na svojega skrbnika."
 
 msgid "The requested page was not found."
 msgstr "Zahtevana stran ni bila najdena."
@@ -3565,7 +3565,7 @@ msgstr "Vrednost se ne ujema z vzorcem /{{ pattern }}/."
 msgid ""
 "The value must be one of the slave network interfaces {{ slaves | join(\", "
 "\") }}."
-msgstr ""
+msgstr "Vrednost mora biti eden od omrežnih vmesnikov podrejenih naprav {{ slaves | join(\", \") }}."
 
 msgid "The value must be one of the slave network interfaces."
 msgstr "Vrednost mora biti eden od podrejenih omrežnih vmesnikov."
@@ -3602,7 +3602,7 @@ msgstr "To določa, ali je ta deljena mapa vidna na seznamu razpoložljivih delj
 msgid ""
 "This field contains invalid characters (e.g. \"\\/[]:+|<>=;,*?) or has "
 "leading/trailing spaces."
-msgstr ""
+msgstr "To polje vsebuje neveljavne znake (npr. \"\\/[]:+|<>=;,*?) ali ima presledke na začetku ali koncu."
 
 msgid ""
 "This field contains invalid characters, only alphanumeric characters and "
@@ -3621,7 +3621,7 @@ msgid "This field must have the format <hh:mm:ss>."
 msgstr "To polje mora imeti obliko <hh:mm:ss>."
 
 msgid "This field must match the format SIZE[K|M|G|T|P]."
-msgstr ""
+msgstr "To polje mora biti v formatu SIZE[K|M|G|T|P]."
 
 msgid "This field should be a MAC address, e.g. 00:80:41:ae:fd:7e."
 msgstr "To polje mora biti naslov MAC, npr. 00:80:41:ae:fd:7e."
@@ -3663,7 +3663,7 @@ msgid "This field should be an IP address."
 msgstr "V tem polju mora biti naslov IP."
 
 msgid "This field should be an IP network address in CIDR notation."
-msgstr ""
+msgstr "V to polje je treba vnesti IP-naslov v CIDR-zapisu."
 
 msgid "This field should be an IPv4 address."
 msgstr "To polje mora biti naslov IPv4."
@@ -3856,7 +3856,7 @@ msgid "UNKNOWN"
 msgstr "NEZNANO"
 
 msgid "USER"
-msgstr ""
+msgstr "USER"
 
 msgid "UUID"
 msgstr "UUID"
@@ -3868,7 +3868,7 @@ msgid "Ukraine"
 msgstr "Ukrajina"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Ni na voljo"
 
 msgid "Undo"
 msgstr "Razveljavi"
@@ -3880,7 +3880,7 @@ msgid "Uninstall plugin"
 msgstr "Odstranitev vtičnika"
 
 msgid "Uninterruptible sleep"
-msgstr ""
+msgstr "Neprekinjen spanec"
 
 msgid "Union of Soviet Socialist Republics"
 msgstr "Zveza sovjetskih socialističnih republik"
@@ -4037,7 +4037,7 @@ msgid "Updated user \"{{ name }}\"."
 msgstr "Posodobljen uporabnik \"{{ name }}\"."
 
 msgid "Updated user settings."
-msgstr ""
+msgstr "Posodobljene nastavitve uporabnika."
 
 msgid "Updated wired network connection \"{{ devicename }}\"."
 msgstr "Posodobljena žična omrežna povezava \"{{ devicename }}\"."
@@ -4128,7 +4128,7 @@ msgid "Uzbekistan"
 msgstr "Uzbekistan"
 
 msgid "VIRT"
-msgstr ""
+msgstr "VIRT"
 
 msgid "VLAN"
 msgstr "VLAN"
@@ -4179,7 +4179,7 @@ msgid "WPA2-Personal"
 msgstr "WPA2-Personal"
 
 msgid "WPA3-Personal"
-msgstr ""
+msgstr "WPA3-Personal"
 
 msgid "WWN"
 msgstr "WWN"
@@ -4211,7 +4211,7 @@ msgstr "Zahodna Sahara"
 msgid ""
 "While the background task is still running, you can attach the Workbench "
 "terminal dialog to it in the notification bar."
-msgstr ""
+msgstr "Medtem ko se naloga v ozadju še vedno izvaja, lahko pogovorno okno terminala Workbench pritrdite nanjo v vrstici z obvestili."
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -4264,7 +4264,7 @@ msgid "You must apply these changes in order for them to take effect."
 msgstr "Da bi te spremembe začele veljati, jih morate uveljaviti."
 
 msgid "You will be logged out due to inactivity in {{ n }} seconds."
-msgstr ""
+msgstr "Zaradi neaktivnosti boste v {{ n }} sekundah odjavljeni."
 
 msgid "Zambia"
 msgstr "Zambija"
@@ -4273,7 +4273,7 @@ msgid "Zimbabwe"
 msgstr "Zimbabve"
 
 msgid "Zombie"
-msgstr ""
+msgstr "Zombi"
 
 msgid "a day"
 msgstr "dan"
@@ -4297,7 +4297,7 @@ msgid "in %s"
 msgstr "v %s"
 
 msgid "macOS compatibility"
-msgstr ""
+msgstr "Združljivost z macOS"
 
 msgid "selected"
 msgstr "izbran"
@@ -4306,4 +4306,4 @@ msgid "total"
 msgstr "skupaj"
 
 msgid "{{ percent }}% of {{ total }}"
-msgstr ""
+msgstr "{{ percent }}% od {{ total }}"

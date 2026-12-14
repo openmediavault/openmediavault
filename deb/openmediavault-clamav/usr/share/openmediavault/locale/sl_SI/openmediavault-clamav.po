@@ -24,7 +24,7 @@ msgstr "Algoritemska detekcija"
 msgid ""
 "An email message with the command output (if any produced) is sent to the "
 "administrator."
-msgstr ""
+msgstr "Skrbniku se pošlje e-poštno sporočilo z izpisom ukaza (če je bil ta ustvarjen)."
 
 msgid "Antivirus"
 msgstr "Antivirus"
