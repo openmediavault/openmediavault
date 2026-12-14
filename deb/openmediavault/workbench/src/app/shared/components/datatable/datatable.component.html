@@ -15,10 +15,9 @@
     </button>
     <div *ngIf="hasSearchField">
       <mat-form-field>
-        <button mat-icon-button
-                matPrefix>
-          <mat-icon svgIcon="{{ icon.search }}"></mat-icon>
-        </button>
+        <mat-icon matPrefix
+                  svgIcon="{{ icon.search }}">
+        </mat-icon>
         <input matInput
                type="search"
                [attr.aria-label]="'Search' | transloco"
