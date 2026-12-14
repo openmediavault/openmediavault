@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrModule } from '@openng/ngx-toastr';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 
 import { LoginPageComponent } from '~/app/core/pages/login-page/login-page.component';
 import { PagesModule } from '~/app/core/pages/pages.module';
@@ -62,6 +62,78 @@ describe('LoginPageComponent', () => {
       login(returnUrl);
       expect(navigateByUrl).not.toHaveBeenCalled();
       expect(navigate).toHaveBeenCalledWith(['/dashboard']);
+    });
+  });
+
+  describe('login methods', () => {
+    let authService: AuthService;
+
+    const createComponent = () => {
+      fixture = TestBed.createComponent(LoginPageComponent);
+      component = fixture.componentInstance;
+      fixture.detectChanges();
+    };
+
+    const texts = () => component.config.buttons.map((button) => button.text);
+
+    beforeEach(() => {
+      authService = TestBed.inject(AuthService);
+    });
+
+    it('should add a button for each login method', () => {
+      jest.spyOn(authService, 'getLoginMethods').mockReturnValue(
+        of([
+          { text: 'Foo', url: '/foo.php' },
+          { text: 'Bar', url: '/bar.php' }
+        ])
+      );
+      createComponent();
+      expect(component.ready).toBe(true);
+      expect(texts()).toEqual(expect.arrayContaining(['Foo', 'Bar']));
+      expect(fixture.nativeElement.textContent).toContain('Foo');
+    });
+
+    it('should only show the login form if there are no login methods', () => {
+      jest.spyOn(authService, 'getLoginMethods').mockReturnValue(of([]));
+      createComponent();
+      expect(component.ready).toBe(true);
+      expect(component.config.buttons.length).toBe(1);
+    });
+
+    it('should show the login form if the login methods can not be loaded', () => {
+      const err = { preventDefault: jest.fn() };
+      jest.spyOn(authService, 'getLoginMethods').mockReturnValue(throwError(() => err));
+      createComponent();
+      expect(component.ready).toBe(true);
+      expect(component.config.buttons.length).toBe(1);
+      expect(err.preventDefault).toHaveBeenCalled();
+    });
+
+    describe('onLoginMethod', () => {
+      let redirect: jest.SpyInstance;
+
+      beforeEach(() => {
+        jest.spyOn(authService, 'getLoginMethods').mockReturnValue(of([]));
+        createComponent();
+        redirect = jest.spyOn(component as any, 'redirect').mockImplementation(() => {});
+      });
+
+      it('should send the browser to the URL', () => {
+        component.onLoginMethod('/foo.php?a=1');
+        expect(redirect).toHaveBeenCalledWith(`${window.location.origin}/foo.php?a=1`);
+      });
+
+      it.each([
+        'https://evil.example.com/',
+        '//evil.example.com/',
+        '/\\evil.example.com/',
+        'javascript:alert(1)',
+        'foo.php',
+        undefined
+      ])('should not follow the URL %s', (url) => {
+        component.onLoginMethod(url);
+        expect(redirect).not.toHaveBeenCalled();
+      });
     });
   });
 });

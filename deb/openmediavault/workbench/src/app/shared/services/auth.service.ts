@@ -38,6 +38,16 @@ export type AuthenticationResponse = {
   challenge?: ChallengeInfo;
 };
 
+/**
+ * An additional login method offered by a plugin, e.g. a single sign-on.
+ */
+export type LoginMethod = {
+  // The text of the button.
+  text: string;
+  // The root-relative URL the browser is sent to.
+  url: string;
+};
+
 @Injectable({
   providedIn: 'root'
 })
@@ -60,6 +70,13 @@ export class AuthService {
       username,
       password
     });
+  }
+
+  /**
+   * Get the additional login methods offered by plugins.
+   */
+  getLoginMethods(): Observable<LoginMethod[]> {
+    return this.rpcService.request('Session', 'getLoginMethods');
   }
 
   logout(): Observable<void> {

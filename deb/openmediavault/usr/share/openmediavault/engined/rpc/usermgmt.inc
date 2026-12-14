@@ -42,6 +42,7 @@ class UserMgmt extends \OMV\Rpc\ServiceAbstract
     {
         $this->registerMethod("authUser");
         $this->registerMethod("verifyChallenge");
+        $this->registerMethod("getLoginMethods");
         $this->registerMethod("enumerateSystemUsers");
         $this->registerMethod("enumerateUsers");
         $this->registerMethod("enumerateAllUsers");
@@ -140,6 +141,26 @@ class UserMgmt extends \OMV\Rpc\ServiceAbstract
         return [
             "verified" => false
         ];
+    }
+
+    /**
+     * Get the additional login methods that are offered on the login page,
+     * e.g. a single sign-on via an external identity provider.
+     * This is an extension point for authentication plugins.
+     * @param params The method parameters.
+     * @param context The context of the caller.
+     * @return A list of objects with the fields \em text (the text of the
+     *   button) and \em url (a root-relative URL the browser is sent to).
+     */
+    public function getLoginMethods($params, $context)
+    {
+        $this->validateMethodContext($context, [
+            "role" => OMV_ROLE_ADMINISTRATOR
+        ]);
+
+        // Default: no additional login methods. Plugins can register
+        // mutating methods to append their own ones.
+        return [];
     }
 
     /**
