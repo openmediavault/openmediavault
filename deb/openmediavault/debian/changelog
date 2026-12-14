@@ -2,6 +2,9 @@ openmediavault (8.9.1-1) stable; urgency=medium
 
   * Fix the on-screen keyboard opening every time the sidebar menu is
     opened on mobile devices.
+  * Fix the action buttons of alert panels not being stacked vertically
+    on small screens. Because of this the `Apply` button of the pending
+    configuration changes panel was not reachable on mobile devices.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Mon, 14 Dec 2026 10:18:24 +0100
 

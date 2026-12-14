@@ -8,9 +8,14 @@ mat-card {
   }
 
   // Keep the buttons in the upper right corner when the content grows.
-  // The utility class `omv-align-items-start` is overridden by the
-  // `align-items: center` of `mat-card-actions`.
+  // The utility classes `omv-align-items-start` and
+  // `omv-flex-column-reverse-lt-sm` are overridden by the `align-items`
+  // and `flex-direction` of `mat-card-actions`.
   mat-card-actions {
     align-items: flex-start;
+
+    @media only screen and (width <= 599px) {
+      flex-direction: column-reverse;
+    }
   }
 }
