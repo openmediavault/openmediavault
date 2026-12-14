@@ -97,9 +97,10 @@ The configuration is stored in a single XML file. Data models in `usr/share/open
 ## Git Usage
 
 - You **may** read repository contents, inspect history, and stage changes.
+- You **must not** run `git commit` on your own. Leave the changes staged or unstaged and let the user commit them. Only commit if the user explicitly asks you to.
 - You **must not** run `git push` or any command that pushes commits to a remote repository.
 - If a task requires publishing changes, stop and ask the user to confirm before proceeding.
-- All commits must be signed-off (`git commit -s`).
+- If the user asks you to commit, all commits must be signed-off (`git commit -s`).
 
 ## Coding Guidelines
 
