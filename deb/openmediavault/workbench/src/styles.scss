@@ -116,10 +116,6 @@ mat-card {
 
 ////////////////////////////////////////////////////////////////////////////////
 // Display
-.omv-display-none {
-  display: none !important;
-}
-
 .omv-display-flex {
   display: flex !important;
 }
@@ -130,6 +126,11 @@ mat-card {
 
 .omv-display-grid {
   display: grid;
+}
+
+// Must come after `.omv-display-flex`, otherwise it is overruled by it.
+.omv-display-none {
+  display: none !important;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
