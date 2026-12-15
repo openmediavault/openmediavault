@@ -77,6 +77,14 @@ body.omv-dark-theme {
     )
   );
 
+  // The default card color (surface container low) is barely distinguishable
+  // from the page background of the dark theme.
+  @include mat.card-overrides(
+    (
+      elevated-container-color: var(--mat-sys-surface-container-high)
+    )
+  );
+
   color-scheme: dark;
 }
 
