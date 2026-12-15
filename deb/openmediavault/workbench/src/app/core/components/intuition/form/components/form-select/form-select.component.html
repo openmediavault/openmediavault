@@ -10,6 +10,9 @@
     <div *ngIf="config.filterable"
          class="omv-form-select-filter omv-display-flex omv-align-items-center"
          (keydown)="onFilterKeydown($event)">
+      <mat-icon class="omv-mr-h"
+                svgIcon="{{ icon.search }}">
+      </mat-icon>
       <!-- Not tabbable, otherwise TAB moves the focus into the closing panel. -->
       <input #filterInput
              type="text"
