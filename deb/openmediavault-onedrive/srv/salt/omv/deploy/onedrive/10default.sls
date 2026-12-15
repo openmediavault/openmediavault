@@ -38,6 +38,14 @@ remove_onedrive_errant_systemd_user_target:
 
 {% set sf_mnt_path = salt['omv_conf.get_sharedfolder_mount_path'](config.sharedfolderref) %}
 
+# Do not change the ownership of the database while the service is running.
+stop_onedrive_service_before_chown:
+  service.dead:
+    - name: onedrive@onedrive
+    - prereq:
+      - file: setup_onedrive_config_dir
+      - file: setup_onedrive_log_dir
+
 setup_onedrive_config_dir:
   file.directory:
     - name: "/var/cache/onedrive/"
@@ -79,22 +87,6 @@ create_onedrive_systemd_conf:
     - makedirs: True
     - mode: '0644'
 
-# Stop the service before any of the states above changes something
-# (prereq). If the application did not shut down cleanly, e.g. it was
-# killed after the stop timeout, the state fails, the configuration is
-# not modified and the service is not started again.
-stop_onedrive_service_before_changes:
-  cmd.run:
-    - name: |
-        systemctl is-active --quiet onedrive@onedrive || exit 0
-        systemctl stop onedrive@onedrive
-        test "$(systemctl show --property=Result --value onedrive@onedrive)" = "success"
-    - prereq:
-      - file: setup_onedrive_config_dir
-      - file: setup_onedrive_log_dir
-      - file: create_onedrive_config_file
-      - file: create_onedrive_systemd_conf
-
 onedrive_systemctl_daemon_reload:
   module.run:
     - service.systemctl_reload:
@@ -105,8 +97,6 @@ start_onedrive_service:
   service.running:
     - name: onedrive@onedrive
     - enable: True
-    - require:
-      - cmd: stop_onedrive_service_before_changes
     - watch:
       - file: create_onedrive_config_file
       - file: create_onedrive_systemd_conf
