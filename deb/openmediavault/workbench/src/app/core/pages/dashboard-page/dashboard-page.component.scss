@@ -7,6 +7,14 @@
     box-sizing: border-box;
     column-count: 1;
     column-gap: dv.$omv-margin * 0.5;
+
+    // Inline-blocks are never split across columns, unlike `break-inside: avoid`
+    // which WebKit ignores here.
+    > div {
+      display: inline-block;
+      width: 100%;
+      vertical-align: top;
+    }
   }
 
   @media only screen and (width >= 600px) {

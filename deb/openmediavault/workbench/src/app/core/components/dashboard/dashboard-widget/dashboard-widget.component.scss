@@ -1,8 +1,6 @@
 @use 'scss/defaults/variables' as dv;
 
 .omv-dashboard-widget-container {
-  break-inside: avoid;
-
   mat-card {
     margin-bottom: dv.$omv-margin * 0.5;
     overflow: hidden; // https://stackoverflow.com/a/67873739
