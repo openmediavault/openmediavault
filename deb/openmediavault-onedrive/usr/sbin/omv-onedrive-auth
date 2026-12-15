@@ -19,30 +19,37 @@
 # You should have received a copy of the GNU General Public License
 # along with OpenMediaVault. If not, see <https://www.gnu.org/licenses/>.
 
-enabled=$(systemctl is-enabled onedrive@onedrive.service)
 username=$(omv-confdbadm read 'conf.service.onedrive' | jq --raw-output '.username')
-
-stop_onedrive_service() {
-  if [ ${enabled} ]; then
-    echo "Please wait, stopping service ..."
-    systemctl stop onedrive@onedrive.service || true
-  fi
-}
-
-start_onedrive_service() {
-  if [ ${enabled} ]; then
-    echo "Please wait, starting service ..."
-    systemctl start onedrive@onedrive.service || true
-  fi
-}
-
-stop_onedrive_service
-trap start_onedrive_service 2
-sudo -u "${username}" onedrive --confdir /var/cache/onedrive/ --reauth
-if [ $? -eq 126 ]; then
-  sudo -u "${username}" onedrive --confdir /var/cache/onedrive/ --resync
+# An enabled service can not run before it is authenticated (it is failed or
+# restarting), so start it afterwards too.
+if systemctl is-enabled --quiet onedrive@onedrive.service || \
+    systemctl is-active --quiet onedrive@onedrive.service; then
+  start_service=1
+else
+  start_service=0
 fi
-trap - 2
-start_onedrive_service
 
-exit 0
+echo "Please wait, stopping service ..."
+if ! systemctl stop onedrive@onedrive.service; then
+  echo "Failed to stop the service, aborting." >&2
+  exit 1
+fi
+
+# Catch SIGINT without ignoring it in the child, so the exit status is still evaluated.
+trap : INT
+sudo -u "${username}" onedrive --confdir /var/cache/onedrive/ --reauth
+rc=$?
+if [ ${rc} -eq 126 ]; then
+  sudo -u "${username}" onedrive --confdir /var/cache/onedrive/ --resync
+  rc=$?
+fi
+trap - INT
+
+# Only restore the service after success, never after a failure or a protective
+# exit (e.g. 77, 78) of the client that requires user intervention.
+if [ ${rc} -eq 0 ] && [ ${start_service} -eq 1 ]; then
+  echo "Please wait, starting service ..."
+  systemctl start onedrive@onedrive.service || rc=1
+fi
+
+exit ${rc}

@@ -19,28 +19,31 @@
 # You should have received a copy of the GNU General Public License
 # along with OpenMediaVault. If not, see <https://www.gnu.org/licenses/>.
 
-enabled=$(systemctl is-enabled onedrive@onedrive.service)
-active=$(systemctl is-active onedrive@onedrive.service)
 username=$(omv-confdbadm read 'conf.service.onedrive' | jq --raw-output '.username')
+if systemctl is-active --quiet onedrive@onedrive.service; then
+  was_active=1
+else
+  was_active=0
+fi
 
-stop_onedrive_service() {
-  if [ "${enabled}" = "enabled" ] || [ "${active}" = "active" ]; then
-    echo "Please wait, stopping service ..."
-    systemctl stop onedrive@onedrive.service || true
-  fi
-}
+echo "Please wait, stopping service ..."
+if ! systemctl stop onedrive@onedrive.service; then
+  echo "Failed to stop the service, aborting." >&2
+  exit 1
+fi
 
-start_onedrive_service() {
-  if [ "${enabled}" = "enabled" ]; then
-    echo "Please wait, starting service ..."
-    systemctl start onedrive@onedrive.service || true
-  fi
-}
+# Catch SIGINT without ignoring it in the child, so the exit status is still evaluated.
+trap : INT
+sudo -u "${username}" onedrive --confdir /var/cache/onedrive/ "$@"
+rc=$?
+trap - INT
 
-stop_onedrive_service
-trap start_onedrive_service 2
-sudo -u "${username}" onedrive --confdir /var/cache/onedrive/ $@
-trap - 2
-start_onedrive_service
+# Only restore the service after success or a Ctrl+C (130, e.g. to end --monitor),
+# never after a failure or a protective exit (e.g. 77, 78) of the client that
+# requires user intervention.
+if [ ${was_active} -eq 1 ] && { [ ${rc} -eq 0 ] || [ ${rc} -eq 130 ]; }; then
+  echo "Please wait, starting service ..."
+  systemctl start onedrive@onedrive.service || rc=1
+fi
 
-exit 0
+exit ${rc}
