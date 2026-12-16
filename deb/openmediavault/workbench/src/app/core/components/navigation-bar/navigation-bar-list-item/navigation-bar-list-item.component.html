@@ -9,6 +9,7 @@
                [attr.aria-expanded]="item.children?.length > 0 ? item.expanded : null"
                [matTooltip]="item.text | transloco"
                [matTooltipShowDelay]="500"
+               matTooltipTouchGestures="off"
                (mouseenter)="updateTooltip()"
                (click)="onClick(item)"
                (keydown.enter)="onKeydownActivate($event)"
