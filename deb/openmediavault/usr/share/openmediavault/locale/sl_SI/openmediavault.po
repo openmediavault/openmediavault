@@ -605,7 +605,7 @@ msgid "CPU Usage"
 msgstr "Poraba CPE"
 
 msgid "CPU Utilization"
-msgstr "Utilizacija CPE"
+msgstr "Obremenitev CPE"
 
 msgid "CPU frequency scaling"
 msgstr "Prilagajanje frekvence procesorja"
@@ -737,7 +737,7 @@ msgid ""
 "Compression is worth using if your connection is slow. The efficiency of the"
 " compression depends on the type of the file, and varies widely. Useful for "
 "internet transfer only."
-msgstr "Uporaba stiskanja je vredna uporabe, v kolikor imate počasno povezavo. Učinkovitost stiskanja je odvisna od vrste datoteke in lahko niha. Uporabno samo za povezave preko interneta."
+msgstr "Stiskanje je smiselno uporabiti, če je vaša povezava počasna. Učinkovitost stiskanja je odvisna od vrste datoteke in se zelo razlikuje. Uporabno samo za prenos preko interneta."
 
 msgid "Confirm"
 msgstr "Potrdi"
@@ -1294,7 +1294,7 @@ msgid "Fiji"
 msgstr "Fidži"
 
 msgid "File System Usage"
-msgstr "Uporaba datotečnega sistema"
+msgstr "Zasedenost datotečnega sistema"
 
 msgid "File Systems"
 msgstr "Datotečni sistemi"
@@ -1570,7 +1570,7 @@ msgid "Identify network interface"
 msgstr "Prepoznavanje omrežnega vmesnika"
 
 msgid "Idle"
-msgstr "Brezdelni način"
+msgstr "Mirovanje"
 
 msgid ""
 "If 'Guests allowed' is selected and no login credential is provided, then "
@@ -2084,22 +2084,22 @@ msgid "Monitoring"
 msgstr "Spremljanje"
 
 msgid "Monitoring - CPU usage"
-msgstr "Spremljanje – izkoriščenost procesorja"
+msgstr "Nadzor - Poraba procesorja"
 
 msgid "Monitoring - File systems"
-msgstr "Spremljanje – Datotečni sistemi"
+msgstr "Nadzor - Datotečni sistemi"
 
 msgid "Monitoring - Load average"
-msgstr "Spremljanje – povprečna obremenitev"
+msgstr "Nadzor - Povprečna obremenitev"
 
 msgid "Monitoring - Memory usage"
-msgstr "Spremljanje – Poraba pomnilnika"
+msgstr "Nadzor - Poraba pomnilnika"
 
 msgid "Monitoring - Processes"
-msgstr "Spremljanje – Procesi"
+msgstr "Nadzor - Procesi"
 
 msgid "Monitoring enabled"
-msgstr "Omogočeno spremljanje"
+msgstr "Omogoči spremljanje"
 
 msgid "Month"
 msgstr "Mesec"
@@ -2598,7 +2598,7 @@ msgid ""
 "want.</li><li>Idle - Check the device unless it is in SLEEP, STANDBY or IDLE"
 " mode. In the IDLE state, most disks are still spinning, so this is probably"
 " not what you want.</li></ul>"
-msgstr "Preprečite, da bi se disk zavrtel, ko je periodično preverjan. <ul><li>Never - Preverjanje naprave ne glede na njen način napajanja. To lahko povzroči, da se disk, ki se vrti, ob preverjanju zavrti. </li><li>Sleep - Preverite napravo, razen če je v načinu SLEEP. </li><li>Standby - Preverite napravo, razen če je v načinu SLEEP ali STANDBY. V teh načinih se večina diskov ne vrti, zato če želite preprečiti, da bi se disk zavrtel ob vsakem preverjanju, je to verjetno tisto, kar želite.</li><li>Idle - Preverite napravo, razen če je v načinu SLEEP, STANDBY ali IDLE. V stanju IDLE se večina diskov še vedno vrti, zato to verjetno ni tisto, kar želite. </li></ul> "
+msgstr "Preprečite, da bi se disk zavrtel, ko je periodično preverjan. <ul><li>Nikoli - Preverjanje naprave ne glede na njen način napajanja. To lahko povzroči, da se disk, ki se vrti, ob preverjanju zavrti. </li><li>Spanje - Preverite napravo, razen če je v načinu SLEEP. </li><li>Stanje pripravljenosti - Preverite napravo, razen če je v načinu SLEEP ali STANDBY. V teh načinih se večina diskov ne vrti, zato če želite preprečiti, da bi se disk zavrtel ob vsakem preverjanju, je to verjetno tisto, kar želite.</li><li>Mirovanje - Preverite napravo, razen če je v načinu SLEEP, STANDBY ali IDLE. V stanju IDLE se večina diskov še vedno vrti, zato to verjetno ni tisto, kar želite. </li></ul> "
 
 msgid "Primary"
 msgstr "Primarni"
@@ -3225,7 +3225,7 @@ msgid "Static"
 msgstr "Statičen"
 
 msgid "Statistics collection and monitoring daemon."
-msgstr "Sistemski proces za zbiranje in spremljanje statistik."
+msgstr "Storitev v ozadju za zbiranje statistike in nadzor."
 
 msgid "Status"
 msgstr "Status"
@@ -3311,7 +3311,7 @@ msgstr "Odjemalec in strežnik za sinhronizacijo sistemske ure."
 msgid ""
 "System monitoring is disabled. To enable it, please go to the <a "
 "href='#/system/monitoring'>settings page</a>."
-msgstr "Spremljanje sistema je onemogočeno. Če ga želite omogočiti, pojdite na stran <a href='#/system/monitoring'>nastavitve</a>."
+msgstr "Spremljanje sistema je onemogočeno. Če ga želite omogočiti, pojdite na <a href='#/system/monitoring'>stran z nastavitvami</a>."
 
 msgid "System restart required"
 msgstr "Potreben je ponovni zagon sistema"
@@ -4076,7 +4076,7 @@ msgid "Use chroot"
 msgstr "Uporabi chroot"
 
 msgid "Use global settings"
-msgstr "Uporaba globalnih nastavitev"
+msgstr "Uporabi globalne nastavitve"
 
 msgid "Use sendfile"
 msgstr "Uporabi datoteko sendfile"
@@ -4122,7 +4122,7 @@ msgid ""
 msgstr "Uporabniki morajo biti dodeljeni skupini <em>_ssh</em>, da se lahko prijavijo prek SSH."
 
 msgid "Utilization"
-msgstr "Uporaba"
+msgstr "Izkoriščenost"
 
 msgid "Uzbekistan"
 msgstr "Uzbekistan"
