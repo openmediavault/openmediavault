@@ -15,14 +15,14 @@ describe('NavbarListItemComponent', () => {
   let disconnected: boolean;
 
   // jsdom does not do any layout, so the widths must be faked.
-  const setWidths = (scrollWidth: number, clientWidth: number) => {
+  const setWidths = (textWidth: number, boxWidth: number) => {
     const title: HTMLElement = component.title.nativeElement;
-    Object.defineProperty(title, 'scrollWidth', { configurable: true, value: scrollWidth });
-    Object.defineProperty(title, 'clientWidth', { configurable: true, value: clientWidth });
+    title.getBoundingClientRect = () => ({ width: boxWidth }) as DOMRect;
+    (Range.prototype as any).getBoundingClientRect = () => ({ width: textWidth });
   };
   // Browsers call the observer initially after the layout.
-  const layout = (scrollWidth: number, clientWidth: number) => {
-    setWidths(scrollWidth, clientWidth);
+  const layout = (textWidth: number, boxWidth: number) => {
+    setWidths(textWidth, boxWidth);
     resizeCallback();
   };
   const listItem = (): HTMLElement => fixture.nativeElement.querySelector('mat-list-item');
@@ -66,6 +66,7 @@ describe('NavbarListItemComponent', () => {
     component.tooltip.hide(0);
     tick(500);
     window.ResizeObserver = originalResizeObserver;
+    delete (Range.prototype as any).getBoundingClientRect;
   }));
 
   it('should create', () => {
@@ -116,6 +117,11 @@ describe('NavbarListItemComponent', () => {
       hover();
       expect(tooltipText()).toContain('foo');
     }));
+  });
+
+  it('should detect a truncation by a fraction of a pixel', () => {
+    layout(100.13, 100);
+    expect(component.tooltip.disabled).toBe(false);
   });
 
   it('should show the tooltip on the first hover if the text got truncated later', fakeAsync(() => {

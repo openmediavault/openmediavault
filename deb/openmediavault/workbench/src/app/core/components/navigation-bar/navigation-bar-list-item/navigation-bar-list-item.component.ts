@@ -113,8 +113,13 @@ export class NavigationBarListItemComponent implements OnInit, AfterViewInit, On
    * it is initialized before `ngAfterViewInit` of this component.
    */
   updateTooltip(): void {
+    // `scrollWidth` and `clientWidth` are rounded to integers, so they
+    // miss a truncation by a fraction of a pixel (e.g. 140.13px in a
+    // 140px box), although the ellipsis is displayed.
     const el = this.title.nativeElement;
-    this.tooltip.disabled = el.scrollWidth <= el.clientWidth;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    this.tooltip.disabled = range.getBoundingClientRect().width <= el.getBoundingClientRect().width;
   }
 
   ngAfterViewInit(): void {
