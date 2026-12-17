@@ -1,6 +1,7 @@
 openmediavault (8.9.3-1) stable; urgency=medium
 
-  *
+  * Improve the contrast between the page background and the dialogs
+    in the dark theme of the Workbench.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Thu, 17 Dec 2026 10:04:36 +0100
 

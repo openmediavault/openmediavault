@@ -85,6 +85,14 @@ body.omv-dark-theme {
     )
   );
 
+  // The default dialog color (surface) is identical to the page background of
+  // the dark theme. The M3 specification uses surface container high.
+  @include mat.dialog-overrides(
+    (
+      container-color: var(--mat-sys-surface-container-high)
+    )
+  );
+
   color-scheme: dark;
 }
 
