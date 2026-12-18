@@ -143,6 +143,7 @@ export class UpdateDatatablePageComponent {
               title: gettext('Upgrade system'),
               startOnInit: true,
               uninterruptible: true,
+              successOnConnectionLoss: true,
               buttons: {
                 start: {
                   hidden: true

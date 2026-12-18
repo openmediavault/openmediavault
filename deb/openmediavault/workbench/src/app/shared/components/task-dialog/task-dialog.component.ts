@@ -137,11 +137,11 @@ export class TaskDialogComponent implements OnInit, OnDestroy, DialogCloseHandle
         },
         error: () => {
           this.printTypeWriter('** CONNECTION LOST **');
-          // An uninterruptible task, e.g. a system upgrade, keeps running
-          // in the background and may have changed the UI configuration
-          // (e.g. the YAML files of a plugin). Report success so that the
-          // caller reloads the UI (`successUrl`) when the dialog is closed.
-          if (this.config.uninterruptible) {
+          // The task, e.g. a system upgrade, keeps running in the background
+          // and may have changed the UI configuration (e.g. the YAML files
+          // of a plugin). Report success so that the caller reloads the UI
+          // (`successUrl`) when the dialog is closed.
+          if (this.config.successOnConnectionLoss) {
             this.config.buttons.close.dialogResult = true;
           }
         },
@@ -193,6 +193,7 @@ export class TaskDialogComponent implements OnInit, OnDestroy, DialogCloseHandle
       startOnInit: false,
       showCompletion: true,
       uninterruptible: false,
+      successOnConnectionLoss: false,
       request: {
         maxRetries: 5
       },

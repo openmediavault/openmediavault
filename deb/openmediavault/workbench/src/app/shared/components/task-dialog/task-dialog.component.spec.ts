@@ -63,13 +63,20 @@ describe('TaskDialogComponent', () => {
     });
   });
 
-  it('should set close dialog result to true on error when uninterruptible', () => {
-    component.config.uninterruptible = true;
-    component.config.request = { service: 'Apt', method: 'upgrade' };
-    jest
-      .spyOn(TestBed.inject(RpcService), 'requestTaskOutput')
-      .mockReturnValue(throwError(() => new Error('Connection lost')));
-    component.onStart();
-    expect(component.getDialogResult()).toBe(true);
-  });
+  it.each([
+    [true, true],
+    [false, false]
+  ])(
+    'should set close dialog result on connection loss (successOnConnectionLoss=%s)',
+    (successOnConnectionLoss, result) => {
+      component.config.uninterruptible = true;
+      component.config.successOnConnectionLoss = successOnConnectionLoss;
+      component.config.request = { service: 'Apt', method: 'upgrade' };
+      jest
+        .spyOn(TestBed.inject(RpcService), 'requestTaskOutput')
+        .mockReturnValue(throwError(() => new Error('Connection lost')));
+      component.onStart();
+      expect(component.getDialogResult()).toBe(result);
+    }
+  );
 });

@@ -39,6 +39,11 @@ export type TaskDialogConfig = {
   // by an error page. The 'Stop' button gets hidden automatically.
   // Defaults to `false`.
   uninterruptible?: boolean;
+  // The task is expected to drop the connection, e.g. a system upgrade
+  // that restarts the backend services. A connection loss is then
+  // treated as success, so the close button submits `true`.
+  // Defaults to `false`.
+  successOnConnectionLoss?: boolean;
   // The custom button configurations. They are merged with the
   // default settings.
   // The defaults are:
