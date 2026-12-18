@@ -1,8 +1,10 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { of } from 'rxjs';
 
 import { ComponentsModule } from '~/app/shared/components/components.module';
 import { TaskDialogComponent } from '~/app/shared/components/task-dialog/task-dialog.component';
+import { RpcService } from '~/app/shared/services/rpc.service';
 import { TestingModule } from '~/app/testing.module';
 
 describe('TaskDialogComponent', () => {
@@ -24,5 +26,40 @@ describe('TaskDialogComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should hide the stop button of an uninterruptible task', () => {
+    const dialog = new TaskDialogComponent(null, null, { uninterruptible: true });
+    expect(dialog.config.buttons.stop.hidden).toBe(true);
+    expect(component.config.buttons.stop.hidden).toBe(false);
+  });
+
+  it('should not be closable while an uninterruptible task is running', () => {
+    component.config.uninterruptible = true;
+    component.running = true;
+    expect(component.canClose()).toBe(false);
+    component.running = false;
+    expect(component.canClose()).toBe(true);
+    component.config.uninterruptible = false;
+    component.running = true;
+    expect(component.canClose()).toBe(true);
+  });
+
+  describe('on destroy while running', () => {
+    const destroyWhileRunning = (uninterruptible: boolean) => {
+      const stopTask = jest.spyOn(TestBed.inject(RpcService), 'stopTask').mockReturnValue(of({}));
+      component.config.uninterruptible = uninterruptible;
+      Object.assign(component, { running: true, filename: 'f' });
+      fixture.destroy();
+      return stopTask;
+    };
+
+    it('should stop the task', () => {
+      expect(destroyWhileRunning(false)).toHaveBeenCalledWith('f');
+    });
+
+    it('should leave an uninterruptible task running', () => {
+      expect(destroyWhileRunning(true)).not.toHaveBeenCalled();
+    });
   });
 });

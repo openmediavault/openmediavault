@@ -142,11 +142,9 @@ export class UpdateDatatablePageComponent {
             config: {
               title: gettext('Upgrade system'),
               startOnInit: true,
+              uninterruptible: true,
               buttons: {
                 start: {
-                  hidden: true
-                },
-                stop: {
                   hidden: true
                 },
                 close: {

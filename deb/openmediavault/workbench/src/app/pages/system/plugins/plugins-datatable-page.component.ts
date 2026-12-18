@@ -157,11 +157,9 @@ export class PluginsDatatablePageComponent implements OnInit {
             config: {
               title: gettext('Install plugin'),
               startOnInit: true,
+              uninterruptible: true,
               buttons: {
                 start: {
-                  hidden: true
-                },
-                stop: {
                   hidden: true
                 }
               },
@@ -197,11 +195,9 @@ export class PluginsDatatablePageComponent implements OnInit {
             config: {
               title: gettext('Uninstall plugin'),
               startOnInit: true,
+              uninterruptible: true,
               buttons: {
                 start: {
-                  hidden: true
-                },
-                stop: {
                   hidden: true
                 }
               },

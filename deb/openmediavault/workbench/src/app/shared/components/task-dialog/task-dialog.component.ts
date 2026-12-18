@@ -38,7 +38,7 @@ import { DEFAULT_TEXTS } from '~/app/shared/constants/text.constants';
 import { Icon } from '~/app/shared/enum/icon.enum';
 import { TaskDialogConfig } from '~/app/shared/models/task-dialog-config.type';
 import { AuthSessionService } from '~/app/shared/services/auth-session.service';
-import { DialogResultProvider } from '~/app/shared/services/dialog.service';
+import { DialogCloseHandler } from '~/app/shared/services/dialog.service';
 import { RpcBgResponse, RpcService } from '~/app/shared/services/rpc.service';
 
 /**
@@ -52,7 +52,7 @@ import { RpcBgResponse, RpcService } from '~/app/shared/services/rpc.service';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
-export class TaskDialogComponent implements OnInit, OnDestroy, DialogResultProvider {
+export class TaskDialogComponent implements OnInit, OnDestroy, DialogCloseHandler {
   @HostBinding('class')
   className = 'omv-display-flex omv-flex-column omv-h-100';
 
@@ -97,8 +97,13 @@ export class TaskDialogComponent implements OnInit, OnDestroy, DialogResultProvi
 
   ngOnDestroy(): void {
     // The dialog can be closed while a task is still running, e.g.
-    // via `ESC`. Make sure the task is stopped in this case.
-    this.onStop();
+    // via `ESC`. Make sure the task is stopped in this case, unless
+    // it must not be interrupted.
+    if (this.config.uninterruptible) {
+      this.subscription?.unsubscribe();
+    } else {
+      this.onStop();
+    }
   }
 
   onStart() {
@@ -151,6 +156,10 @@ export class TaskDialogComponent implements OnInit, OnDestroy, DialogResultProvi
     return this.config.buttons.close.dialogResult;
   }
 
+  canClose(): boolean {
+    return !(this.running && this.config.uninterruptible);
+  }
+
   onStop(): void {
     // Unsubscribing resets `running` (see `finalize`), so remember
     // the state beforehand.
@@ -176,6 +185,7 @@ export class TaskDialogComponent implements OnInit, OnDestroy, DialogResultProvi
       autoScroll: true,
       startOnInit: false,
       showCompletion: true,
+      uninterruptible: false,
       buttons: {
         start: {
           text: DEFAULT_TEXTS.start,
@@ -202,6 +212,9 @@ export class TaskDialogComponent implements OnInit, OnDestroy, DialogResultProvi
     });
     if (this.config.startOnInit) {
       this.config.buttons.start.hidden = true;
+    }
+    if (this.config.uninterruptible) {
+      this.config.buttons.stop.hidden = true;
     }
   }
 

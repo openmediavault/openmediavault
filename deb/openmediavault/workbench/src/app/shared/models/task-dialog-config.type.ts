@@ -33,6 +33,12 @@ export type TaskDialogConfig = {
   // Display a message when the request has been completed?
   // Defaults to `true`.
   showCompletion?: boolean;
+  // The task must not be interrupted, e.g. a system upgrade. The
+  // dialog cannot be closed while the task is running and the task
+  // keeps running in the background if the dialog is destroyed, e.g.
+  // by an error page. The 'Stop' button gets hidden automatically.
+  // Defaults to `false`.
+  uninterruptible?: boolean;
   // The custom button configurations. They are merged with the
   // default settings.
   // The defaults are:

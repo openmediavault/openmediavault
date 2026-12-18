@@ -22,19 +22,24 @@ import * as _ from 'lodash';
 import { filter, take } from 'rxjs';
 
 /**
- * Implemented by dialog components that provide the result which is
- * returned when the dialog is closed without using one of its buttons,
- * e.g. by pressing `ESC`.
+ * Implemented by dialog components that control how they are closed
+ * without using one of their buttons, e.g. by pressing `ESC`.
  *
- * This is optional. Dialogs that do not implement it are closed with
- * `undefined` on `ESC`, which is the usual cancel result.
- * It is needed if the caller evaluates the result of the dialog, e.g.
- * the `TaskDialogComponent` reports a successful task via the result,
- * so that the caller can reload data or navigate to another page, no
+ * This is optional. Dialogs that do not implement it are closed on
+ * `ESC` with `undefined`, which is the usual cancel result.
+ *
+ * `getDialogResult()` provides the result of the dialog in this case.
+ * It is needed if the caller evaluates the result, e.g. the
+ * `TaskDialogComponent` reports a successful task via the result, so
+ * that the caller can reload data or navigate to another page, no
  * matter how the dialog is closed.
+ *
+ * `canClose()` can prevent closing the dialog by returning `false`,
+ * e.g. while a task is running that must not be interrupted.
  */
-export interface DialogResultProvider<R = any> {
+export interface DialogCloseHandler<R = any> {
   getDialogResult(): R;
+  canClose?(): boolean;
 }
 
 @Injectable({
@@ -76,13 +81,15 @@ export class DialogService {
     // as result in that case. Callers that evaluate the result (e.g. of
     // the `TaskDialogComponent`) would then misinterpret a successfully
     // finished task as canceled. Therefore the result is requested from
-    // the dialog component if it implements `DialogResultProvider`.
+    // the dialog component if it implements `DialogCloseHandler`.
+    const instance = dialogRef.componentInstance as Partial<DialogCloseHandler>;
     dialogRef
       .keydownEvents()
       .pipe(
         filter(
           (event: KeyboardEvent) =>
             event.key === 'Escape' &&
+            instance?.canClose?.() !== false &&
             !event.defaultPrevented &&
             !event.ctrlKey &&
             !event.altKey &&
@@ -91,10 +98,7 @@ export class DialogService {
         ),
         take(1)
       )
-      .subscribe(() => {
-        const instance = dialogRef.componentInstance as Partial<DialogResultProvider>;
-        dialogRef.close(instance?.getDialogResult?.());
-      });
+      .subscribe(() => dialogRef.close(instance?.getDialogResult?.()));
 
     return dialogRef;
   }
