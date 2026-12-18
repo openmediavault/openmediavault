@@ -1,3 +1,9 @@
+openmediavault (8.9.4-1) stable; urgency=medium
+
+  *
+
+ -- Volker Theile <volker.theile@openmediavault.org>  Fri, 18 Dec 2026 13:15:05 +0100
+
 openmediavault (8.9.3-1) stable; urgency=medium
 
   * Improve the contrast between the page background and the dialogs
