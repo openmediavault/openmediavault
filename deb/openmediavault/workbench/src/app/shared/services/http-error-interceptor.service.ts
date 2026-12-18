@@ -69,7 +69,12 @@ export class HttpErrorInterceptorService implements HttpInterceptor {
           switch (err.status) {
             case 0:
             case 503:
-              this.router.navigate(['/503']);
+              // The redirect can be canceled within 5 milliseconds, e.g.
+              // if the request is retried.
+              const timerId = window.setTimeout(() => this.router.navigate(['/503']), 5);
+              _.set(err, 'preventDefault', () => {
+                window.clearTimeout(timerId);
+              });
               break;
             case 401:
               // Revoke the session and redirect to the login page.

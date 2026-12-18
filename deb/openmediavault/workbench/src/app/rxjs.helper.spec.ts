@@ -7,15 +7,18 @@ import { RpcService } from '~/app/shared/services/rpc.service';
 import { TestingModule } from '~/app/testing.module';
 
 describe('rxjs.helper', () => {
-  const testScheduler = new TestScheduler((actual, expected) => {
-    expect(actual).toEqual(expected);
-  });
+  let testScheduler: TestScheduler;
 
-  beforeEach(() =>
+  beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [TestingModule]
-    })
-  );
+    });
+    // A scheduler must not be reused, its virtual time continues in
+    // the next `run()`.
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
+  });
 
   it('should be created', () => {
     const service: RpcService = TestBed.inject(RpcService);
@@ -57,7 +60,7 @@ describe('rxjs.helper', () => {
     testScheduler.run(({ expectObservable, cold }) => {
       const source = cold('#');
       const result = source.pipe(retryDelayed(1, 10));
-      const expected = '----------------#';
+      const expected = '10ms #';
       expectObservable(result).toBe(expected);
     });
   });
@@ -66,8 +69,15 @@ describe('rxjs.helper', () => {
     testScheduler.run(({ expectObservable, cold }) => {
       const source = cold('#');
       const result = source.pipe(retryDelayed(2, 10));
-      const expected = '------------------------------------#';
+      const expected = '30ms #';
       expectObservable(result).toBe(expected);
+    });
+  });
+
+  it('should test retryDelayed operator with predicate', () => {
+    testScheduler.run(({ expectObservable, cold }) => {
+      const source = cold('#');
+      expectObservable(source.pipe(retryDelayed(2, 10, () => false))).toBe('#');
     });
   });
 });

@@ -146,15 +146,12 @@ export class UpdateDatatablePageComponent {
               buttons: {
                 start: {
                   hidden: true
-                },
-                close: {
-                  dialogResult: true
                 }
               },
               request: {
                 service: 'Apt',
                 method: 'upgrade',
-                maxRetries: 5
+                maxRetries: 25
               }
             },
             successUrl: '/reload'

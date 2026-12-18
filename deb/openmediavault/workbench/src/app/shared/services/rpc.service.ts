@@ -15,11 +15,11 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, NgZone } from '@angular/core';
 import * as _ from 'lodash';
 import { interval, Observable, Subject } from 'rxjs';
-import { concatMap, map, mergeMap, takeWhile } from 'rxjs/operators';
+import { exhaustMap, map, mergeMap, takeWhile } from 'rxjs/operators';
 
 import { retryDelayed, takeWhen } from '~/app/rxjs.helper';
 import { NotificationType } from '~/app/shared/enum/notification-type.enum';
@@ -47,6 +47,29 @@ export type RpcBgResponse = {
 
 export type RpcRequestWithResponse = RpcRequest & RpcResponse;
 
+// The server is temporarily not reachable, e.g. while the web server,
+// PHP or the omv-engined daemon is restarted during a package upgrade.
+const isConnectionError = (err: any): boolean => {
+  if (!(err instanceof HttpErrorResponse)) {
+    return false;
+  }
+  if ([0, 502, 503, 504].includes(err.status)) {
+    return true;
+  }
+  // `rpc.php` is still running if only omv-engined is restarted. It
+  // reports the broken connection to the daemon as HTTP 500, e.g.
+  // `Failed to read from socket: Connection reset by peer` if the
+  // daemon is killed during a request (see `\OMV\Rpc\Rpc::call()`).
+  // The message is located in `error.error` if the HTTP interceptor
+  // did not convert the backend error.
+  const message = err.error?.message ?? err.error?.error?.message;
+  return (
+    err.status === 500 &&
+    _.isString(message) &&
+    /^Failed to (connect to|read from|write to) socket/.test(message)
+  );
+};
+
 @Injectable({
   providedIn: 'root'
 })
@@ -71,7 +94,8 @@ export class RpcService {
    * @param rpcMethod The method name to be executed.
    * @param rpcParams The parameters of the method.
    * @param rpcOptions Optional RPC options.
-   * @param maxRetries Number of retry attempts before failing.
+   * @param maxRetries Number of retry attempts on connection errors
+   *   before failing. Other errors are not retried.
    */
   request(
     rpcService: string,
@@ -91,7 +115,7 @@ export class RpcService {
       body.options = rpcOptions;
     }
     return this.http.post(this.url, body).pipe(
-      retryDelayed(maxRetries),
+      retryDelayed(maxRetries, 1000, isConnectionError),
       map((res: RpcResponse) => {
         // Notify subscribers about the successful request.
         this.requestSource.next({
@@ -115,7 +139,9 @@ export class RpcService {
    * @param rpcParams The parameters of the method.
    * @param rpcOptions Optional RPC options.
    * @param period The poll interval, defaults to 500 milliseconds.
-   * @param maxRetries Number of retry attempts before failing.
+   * @param maxRetries Number of retry attempts of the polling requests
+   *   before failing. The request that starts the task is not retried,
+   *   because it is not idempotent.
    */
   requestTask(
     rpcService: string,
@@ -125,8 +151,8 @@ export class RpcService {
     period?: number,
     maxRetries?: number
   ): Observable<any> {
-    return this.request(rpcService, rpcMethod, rpcParams, rpcOptions, maxRetries).pipe(
-      mergeMap((filename: any) => this.pollTask(filename, period)),
+    return this.request(rpcService, rpcMethod, rpcParams, rpcOptions).pipe(
+      mergeMap((filename: any) => this.pollTask(filename, period, maxRetries)),
       map((res: RpcBgResponse): any => {
         try {
           return JSON.parse(res.output);
@@ -146,7 +172,9 @@ export class RpcService {
    * @param rpcParams The parameters of the method.
    * @param rpcOptions Optional RPC options.
    * @param pollPeriod The poll interval in milliseconds.
-   * @param maxRetries Number of retry attempts before failing.
+   * @param maxRetries Number of retry attempts of the polling requests
+   *   before failing. The request that starts the task is not retried,
+   *   because it is not idempotent.
    */
   requestTaskOutput(
     rpcService: string,
@@ -156,8 +184,8 @@ export class RpcService {
     pollPeriod?: number,
     maxRetries?: number
   ): Observable<RpcBgResponse> {
-    return this.request(rpcService, rpcMethod, rpcParams, rpcOptions, maxRetries).pipe(
-      mergeMap((filename: any) => this.pollTaskOutput(filename, pollPeriod))
+    return this.request(rpcService, rpcMethod, rpcParams, rpcOptions).pipe(
+      mergeMap((filename: any) => this.pollTaskOutput(filename, pollPeriod, maxRetries))
     );
   }
 
@@ -244,7 +272,7 @@ export class RpcService {
   ): Observable<RpcBgResponse> {
     pollPeriod = _.defaultTo(pollPeriod, 500);
     return interval(pollPeriod).pipe(
-      concatMap(() =>
+      exhaustMap(() =>
         this.request(
           'Exec',
           'getOutput',
@@ -276,7 +304,7 @@ export class RpcService {
     let pos = 0;
     pollPeriod = _.defaultTo(pollPeriod, 500);
     return interval(pollPeriod).pipe(
-      concatMap(() =>
+      exhaustMap(() =>
         this.request(
           'Exec',
           'getOutput',

@@ -16,8 +16,8 @@
  * GNU General Public License for more details.
  */
 import * as _ from 'lodash';
-import { iif, interval, Observable, range, throwError, zip } from 'rxjs';
-import { filter, mergeMap, retryWhen, take } from 'rxjs/operators';
+import { MonoTypeOperatorFunction, Observable, throwError, timer } from 'rxjs';
+import { filter, retry, take } from 'rxjs/operators';
 
 /**
  * Returns an Observable that mirrors the source Observable with the
@@ -31,30 +31,27 @@ import { filter, mergeMap, retryWhen, take } from 'rxjs/operators';
  *   emission of the source item is delayed. With every iteration
  *   of `count` the delay will be increased by N * delay.
  *   Defaults to 1000 milliseconds.
+ * @param predicate Optional function that decides whether an error
+ *   is worth a retry. Errors for which it returns `false` are
+ *   propagated immediately. Defaults to retry on every error.
  */
 // eslint-disable-next-line prefer-arrow/prefer-arrow-functions
-export function retryDelayed<T>(count?: number, period: number = 1000) {
-  count = _.defaultTo(count, 0);
-  return (source: Observable<T>): Observable<T> =>
-    source.pipe(
-      retryWhen((errors: Observable<any>) =>
-        zip(range(1, count + 1), errors).pipe(
-          mergeMap(([i, error]) =>
-            iif(
-              () => {
-                const result = i < count + 1;
-                if (result) {
-                  error?.preventDefault?.();
-                }
-                return result;
-              },
-              interval(i * period),
-              throwError(() => error)
-            )
-          )
-        )
-      )
-    );
+export function retryDelayed<T>(
+  count?: number,
+  period: number = 1000,
+  predicate: (error: any) => boolean = () => true
+): MonoTypeOperatorFunction<T> {
+  return retry<T>({
+    count: _.defaultTo(count, 0),
+    delay: (error: any, i: number) => {
+      if (!predicate(error)) {
+        return throwError(() => error);
+      }
+      // Do not show an error notification for an error that is retried.
+      error?.preventDefault?.();
+      return timer(i * period);
+    }
+  });
 }
 
 /**

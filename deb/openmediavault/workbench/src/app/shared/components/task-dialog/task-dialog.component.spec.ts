@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 
 import { ComponentsModule } from '~/app/shared/components/components.module';
 import { TaskDialogComponent } from '~/app/shared/components/task-dialog/task-dialog.component';
@@ -61,5 +61,15 @@ describe('TaskDialogComponent', () => {
     it('should leave an uninterruptible task running', () => {
       expect(destroyWhileRunning(true)).not.toHaveBeenCalled();
     });
+  });
+
+  it('should set close dialog result to true on error when uninterruptible', () => {
+    component.config.uninterruptible = true;
+    component.config.request = { service: 'Apt', method: 'upgrade' };
+    jest
+      .spyOn(TestBed.inject(RpcService), 'requestTaskOutput')
+      .mockReturnValue(throwError(() => new Error('Connection lost')));
+    component.onStart();
+    expect(component.getDialogResult()).toBe(true);
   });
 });

@@ -4,6 +4,10 @@ openmediavault (8.9.4-1) stable; urgency=medium
     installation by pressing `ESC` while it is running. Closing the
     dialog no longer aborts a running system upgrade or plugin
     installation.
+  * Issue #2372: Make the Workbench more tolerant of connection errors
+    while installing updates or plugins. The output of the running
+    task is fetched again for up to 5 minutes, e.g. while the web
+    server or PHP is restarted by the upgrade.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Fri, 18 Dec 2026 13:15:05 +0100
 
