@@ -40,6 +40,7 @@ class OMVRpcServiceSession extends \OMV\Rpc\ServiceAbstract
         $this->registerMethod("login");
         $this->registerMethod("verify");
         $this->registerMethod("logout");
+        $this->registerMethod("getLoginMethods");
     }
 
     /**
@@ -297,6 +298,62 @@ class OMVRpcServiceSession extends \OMV\Rpc\ServiceAbstract
         $session = &\OMV\Session::getInstance();
         $session->validate();
         $session->destroy();
+    }
+
+    /**
+     * Get the additional login methods that are offered on the login page.
+     * This method is callable without authentication.
+     * @param params The method parameters.
+     * @param context The context of the caller.
+     * @return A list of objects with the fields \em text and \em url.
+     */
+    final public function getLoginMethods($params, $context)
+    {
+        $methods = \OMV\Rpc\Rpc::call(
+            "UserMgmt",
+            "getLoginMethods",
+            [],
+            $this->getAdminContext(),
+            \OMV\Rpc\Rpc::MODE_REMOTE
+        );
+        return self::filterLoginMethods(is_array($methods) ? $methods : []);
+    }
+
+    /**
+     * Remove invalid entries from the list of login methods provided by
+     * plugins. The text must not contain template tokens because it is
+     * rendered as a template by the UI, and the URL must be a root-relative
+     * URL so that the browser can not be sent to another site.
+     * @param methods The list of login methods.
+     * @return The list of valid login methods.
+     */
+    public static function filterLoginMethods(array $methods): array
+    {
+        $result = [];
+        foreach ($methods as $methodv) {
+            if (!is_assoc_array($methodv)) {
+                continue;
+            }
+            $text = array_value($methodv, "text");
+            $url = array_value($methodv, "url");
+            if (!is_string($text) || (1 !== preg_match(
+                '/^[^{}\p{Cc}]{1,64}$/u',
+                $text
+            ))) {
+                continue;
+            }
+            if (!is_string($url) || (1 !== preg_match(
+                '/^\/(?![\/\\\\])[^\s\\\\]*$/',
+                $url
+            ))) {
+                continue;
+            }
+            $result[] = [
+                "text" => $text,
+                "url" => $url
+            ];
+        }
+        return $result;
     }
 
     /**

@@ -19,7 +19,8 @@ import { ChangeDetectionStrategy, Component, OnInit, ViewEncapsulation } from '@
 import { ActivatedRoute, PRIMARY_OUTLET, Router } from '@angular/router';
 import { marker as gettext } from '@jsverse/transloco-keys-manager/marker';
 import * as _ from 'lodash';
-import { finalize } from 'rxjs/operators';
+import { of } from 'rxjs';
+import { catchError, finalize } from 'rxjs/operators';
 
 import {
   FormPageButtonConfig,
@@ -28,7 +29,11 @@ import {
 import { translate } from '~/app/i18n.helper';
 import { Icon } from '~/app/shared/enum/icon.enum';
 import { NotificationType } from '~/app/shared/enum/notification-type.enum';
-import { AuthenticationResponse, AuthService } from '~/app/shared/services/auth.service';
+import {
+  AuthenticationResponse,
+  AuthService,
+  LoginMethod
+} from '~/app/shared/services/auth.service';
 import { BlockUiService } from '~/app/shared/services/block-ui.service';
 import { DialogService } from '~/app/shared/services/dialog.service';
 import { LocaleService } from '~/app/shared/services/locale.service';
@@ -46,6 +51,8 @@ export class LoginPageComponent implements OnInit {
   public currentLocale: string;
   public locales: Record<string, string> = {};
   public icon = Icon;
+  // The form is rendered when the additional login methods are known.
+  public ready = false;
 
   public config: FormPageConfig = {
     id: 'login',
@@ -101,6 +108,28 @@ export class LoginPageComponent implements OnInit {
     this.blockUiService.resetGlobal();
     // Ensure all currently opened dialogs are closed.
     this.dialogService.closeAll();
+    // Add the login methods provided by plugins, e.g. a single sign-on.
+    this.authService
+      .getLoginMethods()
+      .pipe(
+        catchError((err) => {
+          // Do not bother the user, the login form is still usable.
+          _.invoke(err, 'preventDefault');
+          return of([]);
+        })
+      )
+      .subscribe((methods: LoginMethod[]) => {
+        _.forEach(_.isArray(methods) ? methods : [], (method: LoginMethod) => {
+          this.config.buttons.push({
+            text: method.text,
+            execute: {
+              type: 'click',
+              click: () => this.onLoginMethod(method.url)
+            }
+          });
+        });
+        this.ready = true;
+      });
   }
 
   onLogin(buttonConfig: FormPageButtonConfig, values: Record<string, any>) {
@@ -129,6 +158,24 @@ export class LoginPageComponent implements OnInit {
           this.handleChallenge(res);
         }
       });
+  }
+
+  onLoginMethod(url: string) {
+    // The URL is provided by a plugin. Only same-origin, root-relative URLs
+    // are followed to prevent open redirects.
+    if (!_.isString(url) || !url.startsWith('/') || url.startsWith('//')) {
+      return;
+    }
+    let target: URL;
+    try {
+      target = new URL(url, window.location.origin);
+    } catch (e) {
+      return;
+    }
+    if (target.origin !== window.location.origin) {
+      return;
+    }
+    this.redirect(target.href);
   }
 
   onSelectLocale(locale: string) {
@@ -196,5 +243,9 @@ export class LoginPageComponent implements OnInit {
     }
 
     this.router.navigateByUrl(challengeUrl);
+  }
+
+  private redirect(href: string) {
+    window.location.assign(href);
   }
 }
