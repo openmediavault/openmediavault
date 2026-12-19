@@ -588,8 +588,12 @@ class Btrfs extends Filesystem
     /**
      * Create a subvolume.
      * @param string $path The path of the subvolume.
+     * @param int $mode The file mode of the subvolume. The kernel derives
+     *   it from the umask of the calling process, so set it explicitly.
+     *   Defaults to 0755.
+     * @throw \OMV\Exception
      */
-    public static function createSubvolume($path)
+    public static function createSubvolume($path, $mode = 0755)
     {
         $cmdArgs = [];
         $cmdArgs[] = "subvolume";
@@ -597,6 +601,14 @@ class Btrfs extends Filesystem
         $cmdArgs[] = escapeshellarg($path);
         $cmd = new \OMV\System\Process("btrfs", $cmdArgs);
         $cmd->execute();
+        if (false === chmod($path, $mode)) {
+            throw new \OMV\Exception(
+                "Failed to set file mode to '%o' for '%s': %s",
+                $mode,
+                $path,
+                last_error_msg()
+            );
+        }
     }
 
     /**

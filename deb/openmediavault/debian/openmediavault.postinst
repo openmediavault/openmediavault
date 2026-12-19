@@ -730,6 +730,19 @@ case "$1" in
 		if dpkg --compare-versions "$2" lt-nl "8.9.0"; then
 			omv_module_set_dirty apt
 		fi
+		if dpkg --compare-versions "$2" lt-nl "8.9.4"; then
+			# Before 8.5.12 the engine ran with umask 0, so the `.snapshots`
+			# subvolumes are most likely world-writable.
+			omv-confdbadm read --filter \
+			  '{"operator":"stringEquals","arg0":"type","arg1":"btrfs"}' \
+			  "conf.system.filesystem.mountpoint" | jq -r '.[].dir' | \
+			  while read -r _dir; do
+				_snapdir="${_dir}/.snapshots"
+				if [ -d "${_snapdir}" ] && [ ! -L "${_snapdir}" ]; then
+					chmod 0755 "${_snapdir}" || :
+				fi
+			  done || :
+		fi
 
 		########################################################################
 		# Restart the daemon that terminates outdated web UI sessions.
