@@ -15,6 +15,9 @@ openmediavault (8.9.4-1) stable; urgency=medium
     one derived from the umask. Fix the mode of existing `.snapshots`
     subvolumes when upgrading, so that only root can write to them.
     Before 8.5.12 they were created world-writable.
+  * Only accept requests with the content type `application/json` for
+    `rpc.php`. Requests via GET, forms or with `text/plain` are rejected
+    with the HTTP status 415.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Fri, 18 Dec 2026 13:15:05 +0100
 

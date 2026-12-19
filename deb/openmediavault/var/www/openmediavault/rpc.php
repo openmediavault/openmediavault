@@ -25,6 +25,22 @@ try {
     require_once("openmediavault/env.inc");
     require_once("openmediavault/functions.inc");
 
+    // Only accept requests with the content type `application/json`.
+    // A cross-origin request can only set it via a CORS preflight, which
+    // is not answered, so other pages (e.g. a web app on another port of
+    // this host, which receives the session cookie) can not trigger RPCs
+    // via forms, images or `text/plain` requests.
+    $contentType = strtolower(trim(explode(
+        ";",
+        array_value($_SERVER, "CONTENT_TYPE", "")
+    )[0]));
+    if ("application/json" !== $contentType) {
+        throw new \OMV\HttpErrorException(
+            415,
+            "The content type must be 'application/json'."
+        );
+    }
+
     // Load and initialize the RPC services that are not handled by the
     // engine daemon.
     $directory = build_path(DIRECTORY_SEPARATOR, \OMV\Environment::get(
