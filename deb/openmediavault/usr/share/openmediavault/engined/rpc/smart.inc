@@ -632,9 +632,11 @@ class Smart extends \OMV\Rpc\ServiceAbstract
 
     /**
      * Set a scheduled test config object.
-     * @param params The method parameters.
+     * @param params The method parameters. Use \em devicefiles instead
+     *   of \em devicefile to create a test for each of the given devices.
      * @param context The context of the caller.
-     * @return The stored configuration object.
+     * @return The stored configuration object, or a list of them if
+     *   multiple devices were given.
      */
     public function setScheduledTest($params, $context)
     {
@@ -644,24 +646,42 @@ class Smart extends \OMV\Rpc\ServiceAbstract
         ]);
         // Validate the parameters of the RPC service method.
         $this->validateMethodParams($params, "rpc.smart.setscheduledtest");
-        // Check if the given device exists.
-        $sd = \OMV\System\Storage\StorageDevice::assertGetStorageDevice(
-            $params['devicefile']
-        );
-        // Ensure that the device has S.M.A.R.T. support.
-        $sd->assertHasSmartSupport();
-        // Use a predictable device file.
-        $params['devicefile'] = $sd->getPredictableDeviceFile();
-        // Prepare the configuration data.
-        $object = new \OMV\Config\ConfigObject(
-            "conf.service.smartmontools.job"
-        );
-        $object->setAssoc($params);
-        // Set the configuration object.
+        $devicefiles = array_unique($params['devicefiles'] ?? []);
+        unset($params['devicefiles']);
+        if (empty($devicefiles)) {
+            $devicefiles = [$params['devicefile'] ?? ""];
+        } elseif ($params['uuid'] !== \OMV\Environment::get("OMV_CONFIGOBJECT_NEW_UUID")) {
+            throw new \InvalidArgumentException(
+                "Multiple devices are only allowed when creating a test."
+            );
+        }
+        // Validate all devices before storing anything.
+        $objects = [];
+        foreach ($devicefiles as $devicefile) {
+            // Check if the given device exists.
+            $sd = \OMV\System\Storage\StorageDevice::assertGetStorageDevice(
+                $devicefile
+            );
+            // Ensure that the device has S.M.A.R.T. support.
+            $sd->assertHasSmartSupport();
+            // Prepare the configuration data. Use a predictable device file.
+            $object = new \OMV\Config\ConfigObject(
+                "conf.service.smartmontools.job"
+            );
+            $object->setAssoc(array_merge($params, [
+                "devicefile" => $sd->getPredictableDeviceFile()
+            ]));
+            $objects[] = $object;
+        }
+        // Set the configuration objects.
         $db = \OMV\Config\Database::getInstance();
-        $db->set($object);
-        // Return the configuration object.
-        return $object->getAssoc();
+        $result = [];
+        foreach ($objects as $object) {
+            $db->set($object);
+            $result[] = $object->getAssoc();
+        }
+        // Return the configuration object(s).
+        return (1 === count($result)) ? $result[0] : $result;
     }
 
     /**
