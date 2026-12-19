@@ -14,6 +14,8 @@ openmediavault (8.9.4-1) stable; urgency=medium
   * Sort the navigation menu items of the Workbench by their translated
     text instead of the English one, respecting the rules of the
     selected language.
+  * Sort tables, drop-down lists and tag inputs of the Workbench by the
+    rules of the selected language and in natural order.
   * Issue #2372: Make the Workbench more tolerant of connection errors
     while installing updates or plugins. The output of the running
     task is fetched again for up to 2 minutes, e.g. while the web

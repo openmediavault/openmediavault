@@ -23,6 +23,7 @@ import { Subscription } from 'rxjs';
 import { DatatablePageConfig } from '~/app/core/components/intuition/models/datatable-page-config.type';
 import { MkfsConfig, MkfsConfigService } from '~/app/core/services/mkfs-config.service';
 import { Unsubscribe } from '~/app/decorators';
+import { LocaleService } from '~/app/shared/services/locale.service';
 
 @Component({
   template: '<omv-intuition-datatable-page [config]="this.config"></omv-intuition-datatable-page>',
@@ -361,9 +362,10 @@ export class FilesystemDatatablePageComponent implements OnInit {
   ngOnInit(): void {
     this.subscriptions.add(
       this.mkfsConfigService.configs$.subscribe((configs: MkfsConfig[]) => {
+        const collator = LocaleService.getCollator();
         // @ts-ignore
         this.config.actions[1].actions = _.chain(configs)
-          .sortBy(['text'])
+          .thru((items) => [...items].sort((a, b) => collator.compare(a.text, b.text)))
           .map((config) => ({
             type: 'button',
             text: config.text,

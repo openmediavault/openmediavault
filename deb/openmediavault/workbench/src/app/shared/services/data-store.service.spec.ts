@@ -149,6 +149,67 @@ describe('DataStoreService', () => {
     });
   });
 
+  it('should sort data using the collator', (done) => {
+    const store: DataStore = {
+      data: [{ n: 'disk10' }, { n: 'Zebra' }, { n: 'disk2' }, { n: 'apple' }, { n: 'Äpfel' }],
+      sorters: [{ dir: 'asc', prop: 'n' }]
+    };
+    service.load(store).subscribe(() => {
+      expect(_.map(store.data, 'n')).toEqual(['Äpfel', 'apple', 'disk2', 'disk10', 'Zebra']);
+      done();
+    });
+  });
+
+  it('should sort data like lodash for non-strings', (done) => {
+    const store: DataStore = {
+      data: [{ n: 3 }, { n: null }, { n: 1 }, {}, { n: NaN }, { n: 2 }],
+      sorters: [{ dir: 'asc', prop: 'n' }]
+    };
+    service.load(store).subscribe(() => {
+      expect(_.map(store.data, 'n')).toEqual([1, 2, 3, null, undefined, NaN]);
+      done();
+    });
+  });
+
+  it('should sort data by multiple fields and directions', (done) => {
+    const store: DataStore = {
+      data: [
+        { a: 'x', b: 1 },
+        { a: 'y', b: 1 },
+        { a: 'x', b: 2 },
+        { a: 'y', b: 2 }
+      ],
+      sorters: [
+        { dir: 'desc', prop: 'a' },
+        { dir: 'asc', prop: 'b' }
+      ]
+    };
+    service.load(store).subscribe(() => {
+      expect(store.data).toEqual([
+        { a: 'y', b: 1 },
+        { a: 'y', b: 2 },
+        { a: 'x', b: 1 },
+        { a: 'x', b: 2 }
+      ]);
+      done();
+    });
+  });
+
+  it('should sort dates stably', (done) => {
+    const store: DataStore = {
+      data: [
+        { d: new Date(5), i: 0 },
+        { d: new Date(1), i: 1 },
+        { d: new Date(5), i: 2 }
+      ],
+      sorters: [{ dir: 'asc', prop: 'd' }]
+    };
+    service.load(store).subscribe(() => {
+      expect(_.map(store.data, 'i')).toEqual([1, 0, 2]);
+      done();
+    });
+  });
+
   it('should assign additional sources', (done) => {
     const store: DataStore = {
       data: ['poweroff', 'hybrid', 'suspendhybrid'],

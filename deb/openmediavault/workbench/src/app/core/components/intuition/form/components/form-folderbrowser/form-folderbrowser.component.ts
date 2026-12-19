@@ -34,6 +34,7 @@ import { catchError, concatMap, map, startWith, takeUntil, tap, toArray } from '
 
 import { AbstractFormFieldComponent } from '~/app/core/components/intuition/form/components/abstract-form-field-component';
 import { Unsubscribe } from '~/app/decorators';
+import { LocaleService } from '~/app/shared/services/locale.service';
 import { RpcService } from '~/app/shared/services/rpc.service';
 
 @Component({
@@ -220,7 +221,7 @@ export class FormFolderbrowserComponent
     const path = this.joinPaths(paths);
     return this.requestData(path).pipe(
       map((res: Array<string>) => {
-        res.sort(Intl.Collator().compare);
+        res.sort(LocaleService.getCollator().compare);
         if (paths.length) {
           res.unshift('..');
         }

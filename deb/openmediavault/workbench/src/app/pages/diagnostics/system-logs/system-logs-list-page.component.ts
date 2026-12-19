@@ -24,6 +24,7 @@ import { DatatablePageConfig } from '~/app/core/components/intuition/models/data
 import { LogConfig, LogConfigService } from '~/app/core/services/log-config.service';
 import { translate } from '~/app/i18n.helper';
 import { DatatableAction } from '~/app/shared/models/datatable-action.type';
+import { LocaleService } from '~/app/shared/services/locale.service';
 import { RpcService } from '~/app/shared/services/rpc.service';
 
 @Component({
@@ -84,12 +85,13 @@ export class SystemLogsListPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.logConfigService.configs$.subscribe((logConfigs: Array<LogConfig>) => {
+      const collator = LocaleService.getCollator();
       this.config.actions[0].store.data = _.chain(logConfigs)
-        .sortBy(['text'])
         .map((systemLogConfig) => ({
           text: translate(systemLogConfig.text),
           value: systemLogConfig.id
         }))
+        .thru((items) => items.sort((a, b) => collator.compare(a.text, b.text)))
         .value();
     });
   }

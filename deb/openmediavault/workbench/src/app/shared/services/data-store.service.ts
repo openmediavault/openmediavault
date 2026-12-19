@@ -26,6 +26,7 @@ import { Constraint } from '~/app/shared/models/constraint.type';
 import { DataStore } from '~/app/shared/models/data-store.type';
 import { Sorter } from '~/app/shared/models/sorter.type';
 import { ConstraintService } from '~/app/shared/services/constraint.service';
+import { LocaleService } from '~/app/shared/services/locale.service';
 import { RpcService } from '~/app/shared/services/rpc.service';
 
 export type DataStoreResponse = {
@@ -195,13 +196,29 @@ export class DataStoreService {
     }
     // Sort data?
     if (_.isArray(store.sorters)) {
-      const fields: Array<string> = [];
-      const orders: Array<'asc' | 'desc'> = [];
-      _.forEach(store.sorters, (sorter: Sorter) => {
-        fields.push(sorter.prop);
-        orders.push(sorter.dir);
+      const collator = LocaleService.getCollator();
+      // Same order as `_.orderBy`: values < null < undefined < NaN.
+      const rank = (v: any): number => (v === undefined ? 2 : v === null ? 1 : v !== v ? 3 : 0);
+      const compare = (x: any, y: any): number => {
+        if (_.isString(x) && _.isString(y)) {
+          return collator.compare(x, y);
+        }
+        const rx = rank(x);
+        const ry = rank(y);
+        if (rx !== ry) {
+          return rx < ry ? -1 : 1;
+        }
+        return rx === 0 ? (x > y ? 1 : x < y ? -1 : 0) : 0;
+      };
+      data = [...data].sort((a, b) => {
+        for (const sorter of store.sorters as Array<Sorter>) {
+          const res = compare(_.get(a, sorter.prop), _.get(b, sorter.prop));
+          if (res !== 0) {
+            return sorter.dir === 'desc' ? -res : res;
+          }
+        }
+        return 0;
       });
-      data = _.orderBy(data, fields, orders);
     }
     // Map data using item templates?
     // This is executed last so that all previous transformations

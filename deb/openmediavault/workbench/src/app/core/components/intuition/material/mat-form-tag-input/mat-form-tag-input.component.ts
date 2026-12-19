@@ -33,6 +33,7 @@ import * as _ from 'lodash';
 import { Subject } from 'rxjs';
 
 import { Icon } from '~/app/shared/enum/icon.enum';
+import { LocaleService } from '~/app/shared/services/locale.service';
 
 let nextUniqueId = 0;
 
@@ -215,7 +216,7 @@ export class MatFormTagInputComponent implements ControlValueAccessor, MatFormFi
     const tag = (event.value || '').trim();
     if (tag) {
       this._value.push(tag);
-      this._value = _.uniq(this._value).sort();
+      this._value = _.uniq(this._value).sort(LocaleService.getCollator().compare);
       this.onChange(this.value);
     }
     event.chipInput?.clear();

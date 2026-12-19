@@ -14,4 +14,14 @@ describe('SortPipe', () => {
   it('transform value (2)', () => {
     expect(pipe.transform(['y', 'a', 'm'])).toEqual(['a', 'm', 'y']);
   });
+
+  it('transform value (3)', () => {
+    expect(pipe.transform(['b', 'A', 'disk10', 'disk2', 'a'])).toEqual([
+      'a',
+      'A',
+      'b',
+      'disk2',
+      'disk10'
+    ]);
+  });
 });

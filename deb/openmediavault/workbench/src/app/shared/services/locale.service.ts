@@ -41,10 +41,17 @@ export class LocaleService {
 
   /**
    * Get a collator for the current locale to compare strings, e.g. to
-   * sort translated texts.
+   * sort translated texts. The collator uses natural sort order by
+   * default: numbers in texts are compared numerically, so `disk2` is
+   * sorted before `disk10`.
+   *
+   * @param options Optional collator options to override the defaults.
    */
-  static getCollator(): Intl.Collator {
-    return new Intl.Collator(LocaleService.getCurrentLocaleObject());
+  static getCollator(options?: Intl.CollatorOptions): Intl.Collator {
+    return new Intl.Collator(LocaleService.getCurrentLocaleObject(), {
+      numeric: true,
+      ...options
+    });
   }
 
   /**
