@@ -170,7 +170,7 @@ export class PluginsDatatablePageComponent implements OnInit {
                 params: {
                   packages: ['{{ _selected[0].name }}']
                 },
-                maxRetries: 25
+                maxRetries: 10
               }
             },
             successUrl: '/reload'
@@ -209,7 +209,7 @@ export class PluginsDatatablePageComponent implements OnInit {
                 params: {
                   packages: ['{{ _selected[0].name }}']
                 },
-                maxRetries: 25
+                maxRetries: 10
               }
             },
             successUrl: '/reload'

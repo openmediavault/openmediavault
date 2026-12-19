@@ -6,7 +6,7 @@ openmediavault (8.9.4-1) stable; urgency=medium
     installation.
   * Issue #2372: Make the Workbench more tolerant of connection errors
     while installing updates or plugins. The output of the running
-    task is fetched again for up to 5 minutes, e.g. while the web
+    task is fetched again for up to 2 minutes, e.g. while the web
     server or PHP is restarted by the upgrade.
   * Issue #2374: Do not wake up sleeping disks by the `Disk Temperatures`
     and `S.M.A.R.T. Status` dashboard widgets. Disks in standby or

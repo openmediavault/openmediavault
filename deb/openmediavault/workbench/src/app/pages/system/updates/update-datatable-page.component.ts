@@ -152,7 +152,7 @@ export class UpdateDatatablePageComponent {
               request: {
                 service: 'Apt',
                 method: 'upgrade',
-                maxRetries: 25
+                maxRetries: 15
               }
             },
             successUrl: '/reload'
