@@ -246,6 +246,39 @@ class test_openmediavault_system_storage_smartinformation extends \PHPUnit\Frame
         $this->assertSame("UNKNOWN", $si->getPowerMode());
     }
 
+    public function testAtaPowerModeActiveOrIdle(): void
+    {
+        // smartctl --nocheck=standby ... (device is not in standby mode)
+        $output = $this->getAtaOutput();
+        array_splice($output, 19, 0, [ "Power mode is:    ACTIVE or IDLE" ]);
+        $si = new FakeSmartInformation($output);
+        $this->assertSame("ACTIVE or IDLE", $si->getPowerMode());
+    }
+
+    public function testPowerModeStandby(): void
+    {
+        // smartctl --nocheck=standby ... (device is in standby mode)
+        $si = new FakeSmartInformation([
+            "smartctl 7.4 2023-08-01 r5530 [x86_64-linux-6.19.10+deb13-amd64] (local build)",
+            "Copyright (C) 2002-23, Bruce Allen, Christian Franke, www.smartmontools.org",
+            "",
+            "Device is in STANDBY mode, exit(2)"
+        ]);
+        $this->assertSame("STANDBY", $si->getPowerMode());
+    }
+
+    public function testPowerModeSleep(): void
+    {
+        // smartctl --nocheck=sleep ... (device is in sleep mode)
+        $si = new FakeSmartInformation([
+            "smartctl 7.4 2023-08-01 r5530 [x86_64-linux-6.19.10+deb13-amd64] (local build)",
+            "Copyright (C) 2002-23, Bruce Allen, Christian Franke, www.smartmontools.org",
+            "",
+            "Device is in SLEEP mode, exit(2)"
+        ]);
+        $this->assertSame("SLEEP", $si->getPowerMode());
+    }
+
     public function testNvmeDeviceModel(): void
     {
         $si = new FakeSmartInformation(
