@@ -742,6 +742,16 @@ case "$1" in
 					chmod 0755 "${_snapdir}" || :
 				fi
 			  done || :
+			# The sticky bit on the shared folder for home directories
+			# is only set when the settings are saved or a user is created.
+			_enable=$(omv-confdbadm read "conf.system.usermngmnt.homedir" | jq -r '.enable') || :
+			if omv_checkyesno "${_enable}"; then
+				_sfref=$(omv-confdbadm read "conf.system.usermngmnt.homedir" | jq -r '.sharedfolderref') || :
+				_path=$(omv_get_sharedfolder_path "${_sfref}") || :
+				if [ -n "${_path}" ] && [ -d "${_path}" ]; then
+					chmod +t "${_path}" || :
+				fi
+			fi
 		fi
 
 		########################################################################
