@@ -25,6 +25,7 @@ data:
           params:
             start: 0
             limit: -1
+            nocheck: standby
           task: true
       sorters:
         - prop: canonicaldevicefile

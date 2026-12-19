@@ -1,5 +1,49 @@
 [{
 	"type": "rpc",
+	"id": "rpc.smart.enumeratedevices",
+	"params": {
+		"type": "object",
+		"properties": {
+			"nocheck": {
+				"type": "string",
+				"enum": [ "never", "sleep", "standby" ],
+				"required": false
+			}
+		}
+	}
+},{
+	"type": "rpc",
+	"id": "rpc.smart.getlist",
+	"params": {
+		"type": "object",
+		"properties": {
+			"start": {
+				"type": "integer",
+				"required": true
+			},
+			"limit": {
+				"type": [ "integer", "null" ],
+				"required": true
+			},
+			"sortfield": {
+				"type": [ "string", "null" ]
+			},
+			"sortdir": {
+				"type": [ "string", "null" ],
+				"enum": [ "asc", "ASC", "desc", "DESC" ]
+			},
+			"search": {
+				"type": [ "string", "integer", "null" ]
+			},
+			"nocheck": {
+				"type": "string",
+				"enum": [ "never", "sleep", "standby" ],
+				"required": false
+			}
+		}
+	}
+},{
+	"type": "rpc",
 	"id": "rpc.smart.setsettings",
 	"params": {
 		"type": "object",

@@ -59,13 +59,19 @@ class Smart extends \OMV\Rpc\ServiceAbstract
 
     /**
      * Enumerate all devices supporting S.M.A.R.T.
-     * @param params The method parameters.
+     * @param params An object containing the following fields:
+     *   \em nocheck The optional `smartctl` `--nocheck` option, e.g.
+     *   `standby`. If set, the S.M.A.R.T. data of devices that are in
+     *   a low-power mode is not read, so they are not woken up. The
+     *   fields \em temperature and \em overallstatus of these devices
+     *   are empty.
      * @param context The context of the caller.
      * @return An array containing disk device objects with the
      *   following fields: \em devicename, \em canonicaldevicefile,
      *   \em devicefile, \em devicelinks, \em model, \em size,
-     *   \em temperature, \em description, \em vendor and
-     *   \em serialnumber.
+     *   \em temperature, \em description, \em vendor,
+     *   \em serialnumber, \em wwn, \em overallstatus and
+     *   \em powermode.
      * @throw \OMV\Exception
      */
     public function enumerateDevices($params, $context)
@@ -74,6 +80,14 @@ class Smart extends \OMV\Rpc\ServiceAbstract
         $this->validateMethodContext($context, [
             "role" => OMV_ROLE_ADMINISTRATOR
         ]);
+        // Validate the parameters of the RPC service method.
+        if (!is_null($params)) {
+            $this->validateMethodParams(
+                $params,
+                "rpc.smart.enumeratedevices"
+            );
+        }
+        $noCheck = $params['nocheck'] ?? null;
         // Get all existing physical disk-like storage devices.
         // Virtual devices (e.g. VirtIO) are intentionally excluded here
         // because they usually do not provide useful SMART data.
@@ -87,7 +101,7 @@ class Smart extends \OMV\Rpc\ServiceAbstract
         $procs = [];
         foreach ($devs as $devk => $devv) {
             // Collect the device information asynchronous.
-            $procs[] = $this->asyncProc(function () use ($devv) {
+            $procs[] = $this->asyncProc(function () use ($devv, $noCheck) {
                 // Get the storage device object.
                 $sd = \OMV\System\Storage\StorageDevice::assertGetStorageDevice($devv);
                 // Skip devices that do not support S.M.A.R.T.
@@ -96,8 +110,23 @@ class Smart extends \OMV\Rpc\ServiceAbstract
                 }
                 // Get the S.M.A.R.T. information about the given device.
                 $si = $sd->getSmartInformation();
+                $powerMode = "UNKNOWN";
+                if (!is_null($noCheck)) {
+                    $si->setNoCheck($noCheck);
+                    // Read the information first. If `smartctl` fails,
+                    // the exception ends this process here, as it does
+                    // without `nocheck`. getPowerMode() would catch and
+                    // log it, and the next call would run `smartctl`
+                    // again.
+                    $si->getInformation();
+                    $powerMode = $si->getPowerMode();
+                }
+                // If the device is in a low-power mode, then `smartctl`
+                // has not read the S.M.A.R.T. data, so that the device is
+                // not woken up. Do not evaluate the missing data.
+                $isSleeping = in_array($powerMode, [ "STANDBY", "SLEEP" ]);
                 // Try to get the device temperature via S.M.A.R.T.
-                $temperature = $si->getTemperature();
+                $temperature = $isSleeping ? false : $si->getTemperature();
                 // Get the device details collected via S.M.A.R.T.
                 $info = $si->getInformation();
                 // Prepare device object
@@ -116,7 +145,9 @@ class Smart extends \OMV\Rpc\ServiceAbstract
                     "serialnumber" => !empty($info['serialnumber']) ?
                         $info['serialnumber'] : $sd->getSerialNumber(),
                     "wwn" => $sd->getWorldWideName(),
-                    "overallstatus" => $si->getOverallStatus()
+                    "overallstatus" => $isSleeping ? "" :
+                        $si->getOverallStatus(),
+                    "powermode" => $powerMode
                 ];
             }, function ($e) use ($devv) {
                 // Try to get as much information as possible about this device.
@@ -138,7 +169,8 @@ class Smart extends \OMV\Rpc\ServiceAbstract
                         "vendor" => $sd->getVendor(),
                         "serialnumber" => $sd->getSerialNumber(),
                         "wwn" => $sd->getWorldWideName(),
-                        "overallstatus" => \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_STATUS
+                        "overallstatus" => \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_STATUS,
+                        "powermode" => "UNKNOWN"
                     ],
                     "error" => false
                 ];
@@ -209,6 +241,8 @@ class Smart extends \OMV\Rpc\ServiceAbstract
      *   \em limit The number of objects to process.
      *   \em sortfield The name of the column used to sort.
      *   \em sortdir The sort direction, ASC or DESC.
+     *   \em nocheck The optional `smartctl` `--nocheck` option, e.g.
+     *   `standby`. See `enumerateDevices`.
      * @param object $context The context of the caller.
      * @return array An array containing the requested objects. The field
      *   \em total contains the total number of objects, \em data contains
@@ -221,9 +255,14 @@ class Smart extends \OMV\Rpc\ServiceAbstract
             "role" => OMV_ROLE_ADMINISTRATOR
         ]);
         // Validate the parameters of the RPC service method.
-        $this->validateMethodParams($params, "rpc.common.getlist");
+        $this->validateMethodParams($params, "rpc.smart.getlist");
         // Enumerate all devices supporting S.M.A.R.T.
-        $objects = $this->callMethod("enumerateDevices", null, $context);
+        $objects = $this->callMethod(
+            "enumerateDevices",
+            array_key_exists("nocheck", $params) ?
+                [ "nocheck" => $params['nocheck'] ] : null,
+            $context
+        );
         // Append additional configuration data.
         foreach ($objects as $objectk => &$objectv) {
             $objectv['uuid'] = \OMV\Environment::get(
