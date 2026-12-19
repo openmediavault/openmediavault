@@ -60,18 +60,26 @@ class Smart extends \OMV\Rpc\ServiceAbstract
     /**
      * Enumerate all devices supporting S.M.A.R.T.
      * @param params An object containing the following fields:
-     *   \em nocheck The optional `smartctl` `--nocheck` option, e.g.
-     *   `standby`. If set, the S.M.A.R.T. data of devices that are in
-     *   a low-power mode is not read, so they are not woken up. The
-     *   fields \em temperature and \em overallstatus of these devices
-     *   are empty.
+     *   \em nocheck The optional `smartctl` `--nocheck` mode. It defines
+     *   in which power modes a device is not read, so that it is not
+     *   woken up. If omitted, `never` is used, which means all devices
+     *   are always read and may be spun up.
+     *   <ul>
+     *   \li never - Always read the device.
+     *   \li sleep - Do not read devices in SLEEP mode.
+     *   \li standby - Do not read devices in SLEEP or STANDBY mode (most
+     *     disks are not spinning then, use this to keep them asleep).
+     *   </ul>
+     *   `idle` is intentionally not supported. Devices that are not read
+     *   have an empty \em temperature and \em overallstatus set to FALSE.
      * @param context The context of the caller.
      * @return An array containing disk device objects with the
      *   following fields: \em devicename, \em canonicaldevicefile,
      *   \em devicefile, \em devicelinks, \em model, \em size,
      *   \em temperature, \em description, \em vendor,
      *   \em serialnumber, \em wwn, \em overallstatus and
-     *   \em powermode.
+     *   \em powermode (`STANDBY`, `SLEEP` or `UNKNOWN` if it has not been
+     *   queried because \em nocheck is not set).
      * @throw \OMV\Exception
      */
     public function enumerateDevices($params, $context)
@@ -87,7 +95,7 @@ class Smart extends \OMV\Rpc\ServiceAbstract
                 "rpc.smart.enumeratedevices"
             );
         }
-        $noCheck = $params['nocheck'] ?? null;
+        $noCheck = array_value($params ?? [], "nocheck");
         // Get all existing physical disk-like storage devices.
         // Virtual devices (e.g. VirtIO) are intentionally excluded here
         // because they usually do not provide useful SMART data.
@@ -145,7 +153,7 @@ class Smart extends \OMV\Rpc\ServiceAbstract
                     "serialnumber" => !empty($info['serialnumber']) ?
                         $info['serialnumber'] : $sd->getSerialNumber(),
                     "wwn" => $sd->getWorldWideName(),
-                    "overallstatus" => $isSleeping ? "" :
+                    "overallstatus" => $isSleeping ? false :
                         $si->getOverallStatus(),
                     "powermode" => $powerMode
                 ];
@@ -241,8 +249,9 @@ class Smart extends \OMV\Rpc\ServiceAbstract
      *   \em limit The number of objects to process.
      *   \em sortfield The name of the column used to sort.
      *   \em sortdir The sort direction, ASC or DESC.
-     *   \em nocheck The optional `smartctl` `--nocheck` option, e.g.
-     *   `standby`. See `enumerateDevices`.
+     *   \em nocheck The optional `smartctl` `--nocheck` mode (`never`,
+     *   `sleep` or `standby`). Defaults to `never`, which may wake up
+     *   sleeping devices. See `enumerateDevices`.
      * @param object $context The context of the caller.
      * @return array An array containing the requested objects. The field
      *   \em total contains the total number of objects, \em data contains

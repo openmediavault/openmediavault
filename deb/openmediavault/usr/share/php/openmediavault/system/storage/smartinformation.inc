@@ -227,10 +227,24 @@ class SmartInformation
     }
 
     /**
-     * Set the `smartctl` `--noCheck` option.
-     * @see https://www.smartmontools.org/browser/trunk/smartmontools/smartctl.8.in#n
-     * @param string $noCheck The `--nocheck` option, e.g. `never`, `sleep`,
-     *   `standby`, `standby,0` or `idle`. Defaults to NULL.
+     * Set the `smartctl` `--nocheck` option. It defines in which power
+     * modes the device is not read, which prevents a sleeping disk from
+     * being spun up. If a device is skipped, no S.M.A.R.T. data is
+     * available, use getPowerMode() to find out the reason.
+     * @see `smartctl(8)`, option `-n`/`--nocheck`
+     * @param string $noCheck The power mode(s) in which the device is
+     *   not read:
+     *   <ul>
+     *   \li never - Always read the device (same as NULL).
+     *   \li sleep - Skip devices in SLEEP mode.
+     *   \li standby - Skip devices in SLEEP or STANDBY mode. Most disks
+     *     are not spinning then, so this is what prevents a spin-up.
+     *   \li idle - Skip devices in SLEEP, STANDBY or IDLE mode. Most
+     *     disks are still spinning when idle, so this is rarely wanted.
+     *   </ul>
+     *   All modes except `never` accept a `,STATUS` suffix (e.g.
+     *   `standby,0`) which overrides the exit status of `smartctl` for
+     *   skipped devices. Defaults to NULL (=> `never`).
      * @return void
      */
     public function setNoCheck($noCheck = null)
@@ -867,7 +881,9 @@ class SmartInformation
     /**
      * Get the power mode of the device.
      * @return string Returns the power mode, e.g. `ACTIVE`, `STANDBY`,
-     *   `IDLE`, `ACTIVE or IDLE`, `UNKNOWN` or `ERROR`.
+     *   `SLEEP`, `IDLE`, `ACTIVE or IDLE`, `UNKNOWN` or `ERROR`. `STANDBY`
+     *   and `SLEEP` are also reported if the device has been skipped
+     *   because of setNoCheck().
      * @see https://www.smartmontools.org/browser/trunk/smartmontools/smartctl.8.in#n
      */
     public function getPowerMode(): string
