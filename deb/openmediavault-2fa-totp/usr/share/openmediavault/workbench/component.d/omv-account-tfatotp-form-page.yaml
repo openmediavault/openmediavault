@@ -31,6 +31,20 @@ data:
         execute:
           type: url
           url: "/account/disable-tfatotp"
+      - text: _("Forget trusted devices")
+        enabledConstraint:
+          operator: truthy
+          arg0:
+            prop: enabled
+        confirmationDialogConfig:
+          template: confirmation
+          message: _("Do you really want to forget all trusted devices? A verification code will be requested again on every device.")
+        execute:
+          type: request
+          request:
+            service: TFATotp
+            method: forgetDevicesByContext
+            successNotification: _("All trusted devices have been forgotten.")
       - template: cancel
         execute:
           type: url
