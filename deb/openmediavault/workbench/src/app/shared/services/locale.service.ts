@@ -40,6 +40,14 @@ export class LocaleService {
   }
 
   /**
+   * Get a collator for the current locale to compare strings, e.g. to
+   * sort translated texts.
+   */
+  static getCollator(): Intl.Collator {
+    return new Intl.Collator(LocaleService.getCurrentLocaleObject());
+  }
+
+  /**
    * Set the current locale.
    */
   static setCurrentLocale(locale: string): void {

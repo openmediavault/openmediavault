@@ -21,8 +21,10 @@ import * as _ from 'lodash';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 
+import { translate } from '~/app/i18n.helper';
 import { Permissions } from '~/app/shared/models/permissions.model';
 import { AuthSessionService } from '~/app/shared/services/auth-session.service';
+import { LocaleService } from '~/app/shared/services/locale.service';
 
 // The structure of a menu item in the 'navigation-config.json' asset file.
 type MenuItem = {
@@ -96,7 +98,14 @@ export class NavigationConfigService {
             }
             result.push(newItem);
           });
-          return result;
+          // Sort by position and the translated text using the collation
+          // rules of the current locale.
+          const collator = LocaleService.getCollator();
+          return result.sort(
+            (a: NavigationMenuItem, b: NavigationMenuItem) =>
+              _.defaultTo(a.position, 0) - _.defaultTo(b.position, 0) ||
+              collator.compare(translate(a.text), translate(b.text))
+          );
         };
         return filterFn(configs);
       })
@@ -158,11 +167,6 @@ export class NavigationConfigService {
             }
             element.hidden = _.defaultTo(menuItemConfig.hidden, false);
           }
-
-          // Sort the menu items.
-          const sorted = _.sortBy(collection, ['position', 'text']);
-          collection.length = 0;
-          collection.push(...sorted);
         };
 
         const navMenuItems: Array<NavigationMenuItem> = [];

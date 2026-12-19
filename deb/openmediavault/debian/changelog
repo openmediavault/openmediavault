@@ -4,13 +4,6 @@ openmediavault (8.9.4-1) stable; urgency=medium
     installation by pressing `ESC` while it is running. Closing the
     dialog no longer aborts a running system upgrade or plugin
     installation.
-  * Issue #2372: Make the Workbench more tolerant of connection errors
-    while installing updates or plugins. The output of the running
-    task is fetched again for up to 2 minutes, e.g. while the web
-    server or PHP is restarted by the upgrade.
-  * Issue #2374: Do not wake up sleeping disks by the `Disk Temperatures`
-    and `S.M.A.R.T. Status` dashboard widgets. Disks in standby or
-    sleep mode are shown as such instead of being read.
   * Create Btrfs subvolumes with an explicit file mode instead of the
     one derived from the umask. Fix the mode of existing `.snapshots`
     subvolumes when upgrading, so that only root can write to them.
@@ -18,6 +11,16 @@ openmediavault (8.9.4-1) stable; urgency=medium
   * Only accept requests with the content type `application/json` for
     `rpc.php`. Requests via GET, forms or with `text/plain` are rejected
     with the HTTP status 415.
+  * Sort the navigation menu items of the Workbench by their translated
+    text instead of the English one, respecting the rules of the
+    selected language.
+  * Issue #2372: Make the Workbench more tolerant of connection errors
+    while installing updates or plugins. The output of the running
+    task is fetched again for up to 2 minutes, e.g. while the web
+    server or PHP is restarted by the upgrade.
+  * Issue #2374: Do not wake up sleeping disks by the `Disk Temperatures`
+    and `S.M.A.R.T. Status` dashboard widgets. Disks in standby or
+    sleep mode are shown as such instead of being read.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Fri, 18 Dec 2026 13:15:05 +0100
 
