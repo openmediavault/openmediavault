@@ -65,188 +65,270 @@ class StorageDeviceStub
 class FakeSmartInformation extends \OMV\System\Storage\SmartInformation
 {
     public function __construct(
-        array $cmdOutput,
+        array $data,
         string $deviceFile = "/dev/sda",
         string $wwn = ""
     ) {
         parent::__construct(new StorageDeviceStub($deviceFile, $wwn));
-        $ref = new \ReflectionClass(parent::class);
-        $prop = $ref->getProperty('cmdOutput');
-        $prop->setAccessible(true);
-        $prop->setValue($this, $cmdOutput);
-        $cached = $ref->getProperty('dataCached');
-        $cached->setAccessible(true);
-        $cached->setValue($this, true);
-        $cachedKind = $ref->getProperty('dataCachedKind');
-        $cachedKind->setAccessible(true);
-        $cachedKind->setValue($this, \OMV\System\Storage\SmartInformation::SMART_INFO_KIND_DEFAULT);
+        $this->setData(json_encode($data));
+    }
+
+    public function setJsonData(array $data): void
+    {
+        $this->setData(json_encode($data));
     }
 }
 
 class test_openmediavault_system_storage_smartinformation extends \PHPUnit\Framework\TestCase
 {
+    private function attr(
+        int $id,
+        string $name,
+        string $flags,
+        bool $prefailure,
+        int $value,
+        int $worst,
+        int $thresh,
+        string $whenFailed,
+        string $raw
+    ): array {
+        return [
+            "id" => $id,
+            "name" => $name,
+            "value" => $value,
+            "worst" => $worst,
+            "thresh" => $thresh,
+            "when_failed" => $whenFailed,
+            "flags" => ["string" => $flags . " ", "prefailure" => $prefailure],
+            "raw" => ["value" => intval($raw), "string" => $raw]
+        ];
+    }
+
+    private function ata(array $attributes): array
+    {
+        return [
+            "smart_status" => ["passed" => true],
+            "ata_smart_attributes" => ["revision" => 16, "table" => $attributes]
+        ];
+    }
+
     private function getAtaOutput(): array
     {
         return [
-            "smartctl 7.4 2023-08-01 r5530 [x86_64-linux-6.19.10+deb13-amd64] (local build)",
-            "Copyright (C) 2002-23, Bruce Allen, Christian Franke, www.smartmontools.org",
-            "",
-            "=== START OF INFORMATION SECTION ===",
-            "Model Family:     Western Digital Gold",
-            "Device Model:     WDC WD8004FRYZ-01VAEB0",
-            "Serial Number:    VGK6VV1G",
-            "LU WWN Device Id: 5 000cca 0beed657e",
-            "Firmware Version: 01.01H01",
-            "User Capacity:    8,001,563,222,016 bytes [8.00 TB]",
-            "Sector Sizes:     512 bytes logical, 4096 bytes physical",
-            "Rotation Rate:    7200 rpm",
-            "Form Factor:      3.5 inches",
-            "Device is:        In smartctl database 7.3/6114",
-            "ATA Version is:   ACS-2, ATA8-ACS T13/1699-D revision 4",
-            "SATA Version is:  SATA 3.2, 6.0 Gb/s (current: 6.0 Gb/s)",
-            "Local Time is:    Sun Apr 12 15:17:10 2026 EEST",
-            "SMART support is: Available - device has SMART capability.",
-            "SMART support is: Enabled",
-            "",
-            "=== START OF READ SMART DATA SECTION ===",
-            "SMART Status not supported: Incomplete response, ATA output registers missing",
-            "SMART overall-health self-assessment test result: PASSED",
-            "Warning: This result is based on an Attribute check.",
-            "",
-            "SMART Attributes Data Structure revision number: 16",
-            "Vendor Specific SMART Attributes with Thresholds:",
-            "ID# ATTRIBUTE_NAME          FLAG     VALUE WORST THRESH TYPE      UPDATED  WHEN_FAILED RAW_VALUE",
-            "  5 Reallocated_Sector_Ct   0x0033   100   100   005    Pre-fail  Always       -       0",
-            "  9 Power_On_Hours          0x0012   099   099   000    Old_age   Always       -       12466",
-            " 12 Power_Cycle_Count       0x0032   100   100   000    Old_age   Always       -       211",
-            "194 Temperature_Celsius     0x0002   096   096   000    Old_age   Always       -       62 (Min/Max 5/62)",
-            "197 Current_Pending_Sector  0x0022   100   100   000    Old_age   Always       -       0",
-            "",
-            "SMART Self-test log structure revision number 1",
-            "Num  Test_Description    Status                  Remaining  LifeTime(hours)  LBA_of_first_error",
-            "# 1  Short offline       Completed without error       00%     12440         -",
+            "smartctl" => [
+                "version" => [7, 4],
+                "exit_status" => 0,
+                "output" => [
+                    "=== START OF INFORMATION SECTION ===",
+                    "Model Family:     Western Digital Gold",
+                    "Device Model:     WDC WD8004FRYZ-01VAEB0",
+                    "Serial Number:    VGK6VV1G",
+                    "Firmware Version: 01.01H01",
+                    "User Capacity:    8,001,563,222,016 bytes [8.00 TB]",
+                    "Rotation Rate:    7200 rpm",
+                    "Power mode is:    ACTIVE or IDLE",
+                    "",
+                    "=== START OF READ SMART DATA SECTION ===",
+                    "SMART overall-health self-assessment test result: PASSED"
+                ]
+            ],
+            "model_family" => "Western Digital Gold",
+            "model_name" => "WDC WD8004FRYZ-01VAEB0",
+            "serial_number" => "VGK6VV1G",
+            "firmware_version" => "01.01H01",
+            "user_capacity" => ["blocks" => 15628053168, "bytes" => 8001563222016],
+            "smart_status" => ["passed" => true],
+            "ata_smart_attributes" => [
+                "revision" => 16,
+                "table" => [
+                    $this->attr(5, "Reallocated_Sector_Ct", "PO--CK", true, 100, 100, 5, "", "0"),
+                    $this->attr(9, "Power_On_Hours", "-O--C-", false, 99, 99, 0, "", "12466"),
+                    $this->attr(12, "Power_Cycle_Count", "-O--CK", false, 100, 100, 0, "", "211"),
+                    $this->attr(194, "Temperature_Celsius", "-O----", false, 96, 96, 0, "", "62 (Min/Max 5/62)"),
+                    $this->attr(197, "Current_Pending_Sector", "-O--C-", false, 100, 100, 0, "", "0")
+                ]
+            ],
+            "power_on_time" => ["hours" => 12466],
+            "power_cycle_count" => 211,
+            "temperature" => ["current" => 62],
+            "ata_smart_self_test_log" => [
+                "standard" => [
+                    "revision" => 1,
+                    "table" => [
+                        [
+                            "type" => ["value" => 1, "string" => "Short offline"],
+                            "status" => ["value" => 0, "string" => "Completed without error", "passed" => true],
+                            "lifetime_hours" => 12440
+                        ],
+                        [
+                            "type" => ["value" => 2, "string" => "Extended offline"],
+                            "status" => ["value" => 121, "string" => "Completed: read failure",
+                                "remaining_percent" => 90, "passed" => false],
+                            "lifetime_hours" => 670,
+                            "lba" => 57217755
+                        ]
+                    ],
+                    "count" => 2
+                ]
+            ]
         ];
     }
 
     private function getNvmeOutput(): array
     {
         return [
-            "smartctl 7.3 2022-02-28 r5338 [x86_64-linux-6.1.0] (local build)",
-            "",
-            "=== START OF INFORMATION SECTION ===",
-            "Model Number:     Samsung SSD 960 PRO 1TB",
-            "Serial Number:    S3EVNX0J603076T",
-            "Firmware Version: 2B6QCXP7",
-            "PCI Vendor/Subsystem ID: 0x144d",
-            "IEEE OUI Identifier: 0x002538",
-            "Total NVM Capacity: 1,024,209,543,168 [1.02 TB]",
-            "Namespace 1 Size/Capacity: 1,024,209,543,168 [1.02 TB]",
-            "Local Time is: Fri Apr 24 07:24:03 2026 CDT",
-            "",
-            "=== START OF SMART DATA SECTION ===",
-            "SMART overall-health self-assessment test result: PASSED",
-            "",
-            "SMART/Health Information (NVMe Log 0x02)",
-            "Critical Warning:                   0x00",
-            "Temperature:                        36 Celsius",
-            "Available Spare:                    100%",
-            "Available Spare Threshold:          10%",
-            "Percentage Used:                    7%",
-            "Data Units Read:                    125,056,648 [64.0 TB]",
-            "Data Units Written:                 110,753,351 [56.7 TB]",
-            "Host Read Commands:                 1,055,460,163",
-            "Host Write Commands:                3,032,068,159",
-            "Controller Busy Time:               14,611",
-            "Power Cycles:                       31",
-            "Power On Hours:                     29,685",
-            "Unsafe Shutdowns:                   21",
-            "Media and Data Integrity Errors:    0",
-            "Error Information Log Entries:      51",
-            "Warning  Comp. Temperature Time:    0",
-            "Critical Comp. Temperature Time:    0",
-            "Temperature Sensor 1:               36 Celsius",
-            "Temperature Sensor 2:               46 Celsius",
+            "model_name" => "Samsung SSD 960 PRO 1TB",
+            "serial_number" => "S3EVNX0J603076T",
+            "firmware_version" => "2B6QCXP7",
+            "user_capacity" => ["blocks" => 2000409264, "bytes" => 1024209543168],
+            "smart_status" => ["passed" => true, "nvme" => ["value" => 0]],
+            "nvme_smart_health_information_log" => [
+                "critical_warning" => 0,
+                "temperature" => 36,
+                "available_spare" => 100,
+                "available_spare_threshold" => 10,
+                "percentage_used" => 7,
+                "power_cycles" => 31,
+                "power_on_hours" => 29685,
+                "media_errors" => 0
+            ],
+            "temperature" => ["current" => 36],
+            "power_cycle_count" => 31,
+            "power_on_time" => ["hours" => 29685]
         ];
     }
 
     private function getSasOutput(): array
     {
         return [
-            "smartctl 7.4 2024-10-15 r5620 [x86_64-linux-6.19.10+deb13-amd64] (local build)",
-            "Copyright (C) 2002-23, Bruce Allen, Christian Franke, www.smartmontools.org",
-            "",
-            "=== START OF INFORMATION SECTION ===",
-            "Vendor:               HITACHI",
-            "Product:              H106060SDSUN600G",
-            "Revision:             A4C0",
-            "Compliance:           SPC-4",
-            "User Capacity:        600,127,266,816 bytes [600 GB]",
-            "Logical block size:   512 bytes",
-            "Rotation Rate:        10020 rpm",
-            "Form Factor:          2.5 inches",
-            "Logical Unit id:      0x5000cca03c587e1c",
-            "Serial number:        001650PKNPTD        PZHKNPTD",
-            "Device type:          disk",
-            "Transport protocol:   SAS (SPL-4)",
-            "Local Time is:        Mon Apr 13 16:24:27 2026 EDT",
-            "SMART support is:     Available - device has SMART capability.",
-            "SMART support is:     Enabled",
-            "Temperature Warning:  Enabled",
-            "",
-            "=== START OF READ SMART DATA SECTION ===",
-            "SMART Health Status: OK",
-            "",
-            "Current Drive Temperature:     28 C",
-            "Drive Trip Temperature:        85 C",
-            "",
-            "Accumulated power on time, hours:minutes 55120:47",
-            "Manufactured in week 50 of year 2016",
-            "Specified cycle count over device lifetime:  50000",
-            "Accumulated start-stop cycles:  34",
-            "Specified load-unload count over device lifetime:  300000",
-            "Accumulated load-unload cycles:  2306",
-            "Elements in grown defect list: 0",
-            "",
-            "Vendor (Seagate Cache) information",
-            "  Blocks sent to initiator = 3406564736106496",
+            "smartctl" => ["output" => [
+                "=== START OF INFORMATION SECTION ===",
+                "Vendor:               HITACHI",
+                "Product:              H106060SDSUN600G",
+                "Revision:             A4C0",
+                "User Capacity:        600,127,266,816 bytes [600 GB]"
+            ]],
+            "scsi_vendor" => "HITACHI",
+            "scsi_product" => "H106060SDSUN600G",
+            "scsi_model_name" => "HITACHI H106060SDSUN600G",
+            "scsi_revision" => "A4C0",
+            "user_capacity" => ["blocks" => 1172123568, "bytes" => 600127266816],
+            "serial_number" => "001650PKNPTD        PZHKNPTD",
+            "smart_status" => ["passed" => true],
+            "temperature" => ["current" => 28, "drive_trip" => 85],
+            "power_on_time" => ["hours" => 55120, "minutes" => 47],
+            "scsi_start_stop_cycle_counter" => [
+                "specified_cycle_count_over_device_lifetime" => 50000,
+                "accumulated_start_stop_cycles" => 34
+            ],
+            "scsi_grown_defect_list" => 0
         ];
     }
 
-    public function testAtaDeviceModel(): void
+    private function assertStatus(string $expected, array $data): void
     {
-        $si = new FakeSmartInformation($this->getAtaOutput());
-        $info = $si->getInformation();
+        $this->assertSame($expected, (new FakeSmartInformation($data))->getOverallStatus());
+    }
+
+    public function testAtaInformation(): void
+    {
+        $info = (new FakeSmartInformation($this->getAtaOutput()))->getInformation();
         $this->assertSame("WDC WD8004FRYZ-01VAEB0", $info['devicemodel']);
-    }
-
-    public function testAtaSerialNumber(): void
-    {
-        $si = new FakeSmartInformation($this->getAtaOutput());
-        $info = $si->getInformation();
+        $this->assertSame("Western Digital Gold", $info['modelfamily']);
         $this->assertSame("VGK6VV1G", $info['serialnumber']);
-    }
-
-    public function testAtaFirmwareVersion(): void
-    {
-        $si = new FakeSmartInformation($this->getAtaOutput());
-        $info = $si->getInformation();
         $this->assertSame("01.01H01", $info['firmwareversion']);
+        $this->assertSame("8,001,563,222,016 bytes [8.00 TB]", $info['usercapacity']);
+        $this->assertSame("7200 rpm", $info['rotationrate']);
+        $this->assertSame("/dev/sda", $info['devicefile']);
     }
 
-    public function testAtaUserCapacity(): void
+    public function testInformationIsCached(): void
     {
         $si = new FakeSmartInformation($this->getAtaOutput());
         $info = $si->getInformation();
-        $this->assertSame("8,001,563,222,016 bytes [8.00 TB]", $info['usercapacity']);
+        $this->assertSame($info, $si->getInformation());
+        $this->assertTrue($si->isCached());
+        // New data must invalidate the cached information.
+        $si->setJsonData($this->getNvmeOutput());
+        $this->assertNotSame(
+            $info['devicemodel'],
+            $si->getInformation()['devicemodel']
+        );
     }
 
-    public function testAtaPowerModeUnknownWhenNotPresent(): void
+    public function testAtaAttributes(): void
+    {
+        $attrs = (new FakeSmartInformation($this->getAtaOutput()))->getAttributes();
+        $this->assertCount(5, $attrs);
+        $this->assertSame([
+            "id" => 194,
+            "attrname" => "Temperature_Celsius",
+            "flags" => "-O----",
+            "value" => 96,
+            "worst" => 96,
+            "threshold" => 0,
+            "whenfailed" => "-",
+            "rawvalue" => "62 (Min/Max 5/62)",
+            "description" => "Current internal temperature of the drive",
+            "prefailure" => false,
+            "assessment" => \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_GOOD
+        ], $attrs[3]);
+    }
+
+    public function testAtaSelfTestLogs(): void
+    {
+        $logs = (new FakeSmartInformation($this->getAtaOutput()))->getSelfTestLogs();
+        $this->assertCount(2, $logs);
+        $this->assertSame([
+            "num" => 2,
+            "description" => "Extended offline",
+            "status" => "Completed: read failure",
+            "remaining" => 90,
+            "lifetime" => 670,
+            "lbaoffirsterror" => 57217755
+        ], $logs[1]);
+        $this->assertSame(0, $logs[0]['remaining']);
+        $this->assertSame("-", $logs[0]['lbaoffirsterror']);
+    }
+
+    public function testAtaCounters(): void
     {
         $si = new FakeSmartInformation($this->getAtaOutput());
-        $this->assertSame("UNKNOWN", $si->getPowerMode());
+        $this->assertSame("62", $si->getTemperature());
+        $this->assertSame("211", $si->getPowerCycleCount());
+        $this->assertSame("12466", $si->getPowerOnHours());
+        $this->assertSame(
+            \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_GOOD,
+            $si->getOverallStatus()
+        );
     }
 
-    public function testNvmeDeviceModel(): void
+    public function testAtaPowerMode(): void
+    {
+        $this->assertSame(
+            "ACTIVE or IDLE",
+            (new FakeSmartInformation($this->getAtaOutput()))->getPowerMode()
+        );
+    }
+
+    public function testPowerModeStandby(): void
+    {
+        $si = new FakeSmartInformation(["smartctl" => ["output" => [
+            "Device is in STANDBY mode, exit(2)"
+        ]]]);
+        $this->assertSame("STANDBY", $si->getPowerMode());
+        $this->assertFalse($si->getTemperature());
+    }
+
+    public function testPowerModeUnknownWhenNotPresent(): void
+    {
+        $this->assertSame(
+            "UNKNOWN",
+            (new FakeSmartInformation($this->getNvmeOutput()))->getPowerMode()
+        );
+    }
+
+    public function testNvme(): void
     {
         $si = new FakeSmartInformation(
             $this->getNvmeOutput(),
@@ -255,312 +337,153 @@ class test_openmediavault_system_storage_smartinformation extends \PHPUnit\Frame
         );
         $info = $si->getInformation();
         $this->assertSame("Samsung SSD 960 PRO 1TB", $info['devicemodel']);
-    }
-
-    public function testNvmeSerialNumber(): void
-    {
-        $si = new FakeSmartInformation($this->getNvmeOutput());
-        $info = $si->getInformation();
         $this->assertSame("S3EVNX0J603076T", $info['serialnumber']);
-    }
-
-    public function testNvmeFirmwareVersion(): void
-    {
-        $si = new FakeSmartInformation($this->getNvmeOutput());
-        $info = $si->getInformation();
         $this->assertSame("2B6QCXP7", $info['firmwareversion']);
-    }
-
-    public function testNvmeTemperatureKey(): void
-    {
-        $si = new FakeSmartInformation($this->getNvmeOutput());
-        $info = $si->getInformation();
-        $this->assertArrayHasKey('temperature', $info);
-        $this->assertSame("36 Celsius", $info['temperature']);
-    }
-
-    public function testNvmePowerCycles(): void
-    {
-        $si = new FakeSmartInformation($this->getNvmeOutput());
-        $info = $si->getInformation();
-        $this->assertArrayHasKey('powercycles', $info);
-        $this->assertSame("31", $info['powercycles']);
-    }
-
-    public function testNvmePowerOnHours(): void
-    {
-        $si = new FakeSmartInformation($this->getNvmeOutput());
-        $info = $si->getInformation();
-        $this->assertArrayHasKey('poweronhours', $info);
-        $this->assertSame("29,685", $info['poweronhours']);
-    }
-
-    public function testNvmeHealthAssessmentGood(): void
-    {
-        $si = new FakeSmartInformation($this->getNvmeOutput());
+        $this->assertSame("eui.0025385671b068e7", $info['wwn']);
+        $this->assertSame("36", $si->getTemperature());
+        $this->assertSame("31", $si->getPowerCycleCount());
+        $this->assertSame("29685", $si->getPowerOnHours());
+        $this->assertSame([], $si->getAttributes());
+        $this->assertSame([], $si->getSelfTestLogs());
         $this->assertSame(
             \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_GOOD,
             $si->getOverallStatus()
         );
     }
 
-    public function testSasVendor(): void
+    public function testSas(): void
     {
         $si = new FakeSmartInformation($this->getSasOutput());
         $info = $si->getInformation();
-        $this->assertSame("HITACHI", $info['vendor']);
-    }
-
-    public function testSasProduct(): void
-    {
-        $si = new FakeSmartInformation($this->getSasOutput());
-        $info = $si->getInformation();
-        $this->assertSame("H106060SDSUN600G", $info['product']);
-    }
-
-    public function testSasFirmwareVersionFromRevision(): void
-    {
-        $si = new FakeSmartInformation($this->getSasOutput());
-        $info = $si->getInformation();
+        $this->assertSame("HITACHI H106060SDSUN600G", $info['devicemodel']);
         $this->assertSame("A4C0", $info['firmwareversion']);
-        $this->assertSame($info['firmwareversion'], $info['revision']);
-    }
-
-    public function testSasUserCapacity(): void
-    {
-        $si = new FakeSmartInformation($this->getSasOutput());
-        $info = $si->getInformation();
         $this->assertSame("600,127,266,816 bytes [600 GB]", $info['usercapacity']);
-    }
-
-    public function testSasCurrentDriveTemperature(): void
-    {
-        $si = new FakeSmartInformation($this->getSasOutput());
-        $info = $si->getInformation();
-        $this->assertArrayHasKey('currentdrivetemperature', $info);
-        $this->assertSame("28 C", $info['currentdrivetemperature']);
-    }
-
-    public function testSasAccumulatedStartStopCycles(): void
-    {
-        $si = new FakeSmartInformation($this->getSasOutput());
-        $info = $si->getInformation();
-        $this->assertArrayHasKey('accumulatedstartstopcycles', $info);
-        $this->assertSame("34", $info['accumulatedstartstopcycles']);
-    }
-
-    public function testSasHealthAssessmentGood(): void
-    {
-        $si = new FakeSmartInformation($this->getSasOutput());
+        $this->assertSame("HITACHI", $info['vendor']);
+        $this->assertSame("28", $si->getTemperature());
+        $this->assertSame("34", $si->getPowerCycleCount());
+        $this->assertSame("55120", $si->getPowerOnHours());
         $this->assertSame(
             \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_GOOD,
             $si->getOverallStatus()
         );
     }
 
-    public function testMultipleSectionsAreParsed(): void
+    public function testMissingValues(): void
     {
-        $output = [
-            "=== START OF INFORMATION SECTION ===",
-            "Device Model:     TestDrive",
-            "Serial Number:    SN123",
-            "",
-            "=== START OF SMART DATA SECTION ===",
-            "Temperature:      45 Celsius",
-        ];
-        $si = new FakeSmartInformation($output);
-        $info = $si->getInformation();
-        $this->assertSame("TestDrive", $info['devicemodel']);
-        $this->assertSame("SN123", $info['serialnumber']);
-        $this->assertSame("45 Celsius", $info['temperature']);
-    }
-
-    public function testGetTemperatureFromAttrId194(): void
-    {
-        $output = [
-            "=== START OF INFORMATION SECTION ===",
-            "Device Model:     TestDrive",
-            "Serial Number:    SN123",
-            "",
-            "=== START OF READ SMART DATA SECTION ===",
-            "ID# ATTRIBUTE_NAME          FLAGS    VALUE WORST THRESH FAIL RAW_VALUE",
-            "194 Temperature_Celsius     -O---K   076   037   ---    -    36 (Min/Max 19/37)",
-        ];
-        $si = new FakeSmartInformation($output);
-        $this->assertSame("36", $si->getTemperature());
-    }
-
-    public function testGetTemperatureFromAttrId190(): void
-    {
-        $output = [
-            "=== START OF READ SMART DATA SECTION ===",
-            "ID# ATTRIBUTE_NAME          FLAGS    VALUE WORST THRESH FAIL RAW_VALUE",
-            "190 Airflow_Temperature_Cel -O---K   065   044   045    Past 35 (0 3 35 35 0)",
-        ];
-        $si = new FakeSmartInformation($output);
-        $this->assertSame("35", $si->getTemperature());
-    }
-
-    public function testGetTemperatureFromCurrentTemperatureLine(): void
-    {
-        $output = [
-            "=== START OF READ SMART DATA SECTION ===",
-            "Current Temperature:                    28 Celsius",
-        ];
-        $si = new FakeSmartInformation($output);
-        $this->assertSame("28", $si->getTemperature());
-    }
-
-    public function testGetTemperatureReturnsFalseWhenNotPresent(): void
-    {
-        $si = new FakeSmartInformation($this->getAtaOutput());
+        $si = new FakeSmartInformation([]);
         $this->assertFalse($si->getTemperature());
-    }
-
-    public function testGetTemperatureNvme(): void
-    {
-        $si = new FakeSmartInformation($this->getNvmeOutput());
-        $this->assertSame("36", $si->getTemperature());
-    }
-
-    public function testGetTemperatureSas(): void
-    {
-        $si = new FakeSmartInformation($this->getSasOutput());
-        $this->assertSame("28", $si->getTemperature());
-    }
-
-    public function testAtaSeverityPriorityFailingNowOverInThePast(): void
-    {
-        $output = [
-            "=== START OF READ SMART DATA SECTION ===",
-            "SMART overall-health self-assessment test result: PASSED",
-            "",
-            "ID# ATTRIBUTE_NAME          FLAGS    VALUE WORST THRESH FAIL RAW_VALUE",
-            "  1 Raw_Read_Error_Rate     POSR-K   100   040   051    In_the_past 0",
-            "  5 Reallocated_Sector_Ct   PO--CK   252   252   010    -           0",
-            "  7 Seek_Error_Rate         POSR-K   001   001   005    FAILING_NOW 100",
-        ];
-        $si = new FakeSmartInformation($output);
-        $this->assertSame(
-            \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_ATTRIBUTE_NOW,
-            $si->getOverallStatus()
-        );
-    }
-
-    public function testAtaZeroThresholdNotFlaggedAsFailing(): void
-    {
-        $output = [
-            "=== START OF READ SMART DATA SECTION ===",
-            "SMART overall-health self-assessment test result: PASSED",
-            "",
-            "ID# ATTRIBUTE_NAME          FLAGS    VALUE WORST THRESH FAIL RAW_VALUE",
-            "  9 Power_On_Hours          PO--CK   100   100   000    -    12345",
-        ];
-        $si = new FakeSmartInformation($output);
-        $this->assertSame(
-            \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_GOOD,
-            $si->getOverallStatus()
-        );
-        $attrs = $si->getAttributes();
-        $this->assertSame(
-            \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_GOOD,
-            $attrs[0]['assessment']
-        );
-    }
-
-    public function testNvmeCriticalWarningTriggersBadStatus(): void
-    {
-        $output = $this->getNvmeOutput();
-        foreach ($output as $k => $v) {
-            if (str_starts_with($v, "Critical Warning:")) {
-                $output[$k] = "Critical Warning:                   0x08";
-                break;
-            }
-        }
-        $si = new FakeSmartInformation($output);
+        $this->assertSame(-1, $si->getPowerCycleCount());
+        $this->assertSame(-1, $si->getPowerOnHours());
+        $this->assertSame("", $si->getInformation()['devicemodel']);
         $this->assertSame(
             \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_STATUS,
             $si->getOverallStatus()
         );
     }
 
+    public function testInvalidJsonThrows(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        new class (new StorageDeviceStub()) extends \OMV\System\Storage\SmartInformation {
+            public function __construct($sd)
+            {
+                parent::__construct($sd);
+                $this->setData("smartctl: not json");
+            }
+        };
+    }
+
+    public function testAtaSeverityPriorityFailingNowOverInThePast(): void
+    {
+        $this->assertStatus(
+            \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_ATTRIBUTE_NOW,
+            $this->ata([
+                $this->attr(1, "Raw_Read_Error_Rate", "POSR-K", true, 100, 40, 51, "past", "0"),
+                $this->attr(5, "Reallocated_Sector_Ct", "PO--CK", true, 252, 252, 10, "", "0"),
+                $this->attr(7, "Seek_Error_Rate", "POSR-K", true, 1, 1, 5, "now", "100")
+            ])
+        );
+    }
+
+    public function testAtaWhenFailed(): void
+    {
+        $attrs = (new FakeSmartInformation($this->ata([
+            $this->attr(1, "Raw_Read_Error_Rate", "POSR-K", true, 100, 40, 51, "past", "0"),
+            $this->attr(7, "Seek_Error_Rate", "POSR-K", true, 1, 1, 5, "now", "100")
+        ])))->getAttributes();
+        $this->assertSame("Past", $attrs[0]['whenfailed']);
+        $this->assertSame(
+            \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_ATTRIBUTE_IN_THE_PAST,
+            $attrs[0]['assessment']
+        );
+        $this->assertSame("NOW", $attrs[1]['whenfailed']);
+    }
+
+    public function testAtaZeroThresholdNotFlaggedAsFailing(): void
+    {
+        $data = $this->ata([$this->attr(9, "Power_On_Hours", "PO--CK", true, 100, 100, 0, "", "12345")]);
+        $this->assertStatus(\OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_GOOD, $data);
+        $this->assertSame(
+            \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_GOOD,
+            (new FakeSmartInformation($data))->getAttributes()[0]['assessment']
+        );
+    }
+
+    public function testAtaReportedUncorrect(): void
+    {
+        $this->assertStatus(
+            \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_ATTRIBUTE_NOW,
+            $this->ata([$this->attr(187, "Reported_Uncorrect", "-O--CK", false, 100, 100, 0, "", "3")])
+        );
+    }
+
+    public function testNvmeCriticalWarningTriggersBadStatus(): void
+    {
+        $data = $this->getNvmeOutput();
+        $data['nvme_smart_health_information_log']['critical_warning'] = 8;
+        $this->assertStatus(\OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_STATUS, $data);
+    }
+
+    public function testFailedSelfAssessmentTriggersBadStatus(): void
+    {
+        $data = $this->getSasOutput();
+        $data['smart_status']['passed'] = false;
+        $this->assertStatus(\OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_STATUS, $data);
+    }
+
     public function testNvmeAvailableSpareBelowThreshold(): void
     {
-        $output = $this->getNvmeOutput();
-        foreach ($output as $k => $v) {
-            if (str_starts_with($v, "Available Spare:")) {
-                $output[$k] = "Available Spare:                    5%";
-                break;
-            }
-        }
-        $si = new FakeSmartInformation($output);
-        $this->assertSame(
-            \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_ATTRIBUTE_NOW,
-            $si->getOverallStatus()
-        );
+        $data = $this->getNvmeOutput();
+        $data['nvme_smart_health_information_log']['available_spare'] = 5;
+        $this->assertStatus(\OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_ATTRIBUTE_NOW, $data);
     }
 
     public function testNvmePercentageUsedExhausted(): void
     {
-        $output = $this->getNvmeOutput();
-        foreach ($output as $k => $v) {
-            if (str_starts_with($v, "Percentage Used:")) {
-                $output[$k] = "Percentage Used:                    105%";
-                break;
-            }
-        }
-        $si = new FakeSmartInformation($output);
-        $this->assertSame(
-            \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_ATTRIBUTE_NOW,
-            $si->getOverallStatus()
-        );
+        $data = $this->getNvmeOutput();
+        $data['nvme_smart_health_information_log']['percentage_used'] = 105;
+        $this->assertStatus(\OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_ATTRIBUTE_NOW, $data);
     }
 
     public function testNvmeMediaErrorsTriggersBadSector(): void
     {
-        $output = $this->getNvmeOutput();
-        foreach ($output as $k => $v) {
-            if (str_starts_with($v, "Media and Data Integrity Errors:")) {
-                $output[$k] = "Media and Data Integrity Errors:    12";
-                break;
-            }
-        }
-        $si = new FakeSmartInformation($output);
-        $this->assertSame(
-            \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_SECTOR,
-            $si->getOverallStatus()
-        );
+        $data = $this->getNvmeOutput();
+        $data['nvme_smart_health_information_log']['media_errors'] = 12;
+        $this->assertStatus(\OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_SECTOR, $data);
     }
 
     public function testScsiGrownDefectListTriggersBadSector(): void
     {
-        $output = $this->getSasOutput();
-        foreach ($output as $k => $v) {
-            if (str_starts_with($v, "Elements in grown defect list:")) {
-                $output[$k] = "Elements in grown defect list: 4";
-                break;
-            }
-        }
-        $si = new FakeSmartInformation($output);
-        $this->assertSame(
-            \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_SECTOR,
-            $si->getOverallStatus()
-        );
+        $data = $this->getSasOutput();
+        $data['scsi_grown_defect_list'] = 4;
+        $this->assertStatus(\OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_SECTOR, $data);
     }
 
     public function testAtaFewBadSectors(): void
     {
-        $output = [
-            "=== START OF READ SMART DATA SECTION ===",
-            "SMART overall-health self-assessment test result: PASSED",
-            "",
-            "ID# ATTRIBUTE_NAME          FLAGS    VALUE WORST THRESH FAIL RAW_VALUE",
-            "  5 Reallocated_Sector_Ct   PO--CK   100   100   005    -    5",
-        ];
-        $si = new FakeSmartInformation($output);
-        $this->assertSame(
+        $this->assertStatus(
             \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_SECTOR,
-            $si->getOverallStatus()
+            $this->ata([$this->attr(5, "Reallocated_Sector_Ct", "PO--CK", true, 100, 100, 5, "", "5")])
         );
     }
 
@@ -569,17 +492,9 @@ class test_openmediavault_system_storage_smartinformation extends \PHPUnit\Frame
         // Following libatasmart upstream commit df3b96ab: when Reallocated_Sector_Ct
         // reaches or exceeds its manufacturer threshold (VALUE <= THRESH, FAILING_NOW),
         // the assessment is BAD_SECTOR_MANY.
-        $output = [
-            "=== START OF READ SMART DATA SECTION ===",
-            "SMART overall-health self-assessment test result: PASSED",
-            "",
-            "ID# ATTRIBUTE_NAME          FLAGS    VALUE WORST THRESH FAIL RAW_VALUE",
-            "  5 Reallocated_Sector_Ct   PO--CK   001   001   005    FAILING_NOW 35000",
-        ];
-        $si = new FakeSmartInformation($output);
-        $this->assertSame(
+        $this->assertStatus(
             \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_SECTOR_MANY,
-            $si->getOverallStatus()
+            $this->ata([$this->attr(5, "Reallocated_Sector_Ct", "PO--CK", true, 1, 1, 5, "now", "35000")])
         );
     }
 
@@ -587,17 +502,9 @@ class test_openmediavault_system_storage_smartinformation extends \PHPUnit\Frame
     {
         // High raw sector count that has not breached the manufacturer threshold
         // returns BAD_SECTOR (not BAD_SECTOR_MANY).
-        $output = [
-            "=== START OF READ SMART DATA SECTION ===",
-            "SMART overall-health self-assessment test result: PASSED",
-            "",
-            "ID# ATTRIBUTE_NAME          FLAGS    VALUE WORST THRESH FAIL RAW_VALUE",
-            "  5 Reallocated_Sector_Ct   PO--CK   100   100   005    -    35000",
-        ];
-        $si = new FakeSmartInformation($output);
-        $this->assertSame(
+        $this->assertStatus(
             \OMV\System\Storage\SmartInformation::SMART_ASSESSMENT_BAD_SECTOR,
-            $si->getOverallStatus()
+            $this->ata([$this->attr(5, "Reallocated_Sector_Ct", "PO--CK", true, 100, 100, 5, "", "35000")])
         );
     }
 }

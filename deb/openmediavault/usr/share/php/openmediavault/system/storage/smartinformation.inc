@@ -32,9 +32,10 @@ class SmartInformation
 {
     protected $sd = null;
     protected $noCheck = null;
-    private $cmdOutput = null;
-    private $dataCached = false;
-    private $dataCachedKind = null;
+    // The decoded `smartctl --json` output.
+    private $data = null;
+    // TRUE if `$data` contains the `smartctl --xall` output.
+    private $dataAll = false;
     private $informationCache = null;
     private $attrDesc = [
         1 => "Frequency of errors while reading raw data from the disk",
@@ -101,9 +102,6 @@ class SmartInformation
     public const SMART_ASSESSMENT_BAD_SECTOR_MANY = "BAD_SECTOR_MANY";
     public const SMART_ASSESSMENT_BAD_STATUS = "BAD_STATUS";
 
-    public const SMART_INFO_KIND_DEFAULT = "default";
-    public const SMART_INFO_KIND_ALL = "all";
-
     /**
      * Constructor
      * @param sd The storage device object. Defaults to NULL.
@@ -115,57 +113,28 @@ class SmartInformation
     }
 
     /**
-     * Get S.M.A.R.T. information.
-     * @private
-     * @oaram string $kind The kind of SMART information. If set to
-     *   `all`, SMART and non-SMART information are requested.
-     *   Defaults to NULL (=> `default`) which requests only SMART
-     *   information.
-     * @return void
+     * Execute `smartctl` with the given arguments.
+     * @param array $args The command arguments.
+     * @return array The command output.
      * @throw \OMV\ExecException
      */
-    private function getData($kind = null)
+    private function execSmartctl(array $args): array
     {
-        if (is_null($kind)) {
-            $kind = self::SMART_INFO_KIND_DEFAULT;
-        }
-
-        if (false !== $this->isCached()) {
-            if ($kind === $this->dataCachedKind) {
-                return;
-            }
-            if (self::SMART_INFO_KIND_ALL === $this->dataCachedKind &&
-                    self::SMART_INFO_KIND_DEFAULT === $kind) {
-                return;
-            }
-        }
-
         // Deny the parallel execution of the smartctl command for
         // this device. This is necessary to prevent an increasing
         // of the ATA error count of the device.
         $mutex = new \OMV\Mutex(__CLASS__.__METHOD__.$this->sd->getDeviceFile());
 
-        // Get the SMART + non-SMART information?
-        $cmdArgs = [];
-        if (self::SMART_INFO_KIND_ALL === $kind) {
-            $cmdArgs[] = "--xall";
-        } else {
-            $cmdArgs[] = "--attributes";
-            $cmdArgs[] = "--format=brief";
-            $cmdArgs[] = "--info";
-            $cmdArgs[] = "--health";
-            $cmdArgs[] = "--log=selftest";
-        }
         if (!is_null($this->noCheck)) {
-            $cmdArgs[] = sprintf("--nocheck=%s", escapeshellarg(
+            $args[] = sprintf("--nocheck=%s", escapeshellarg(
                 $this->noCheck
             ));
         }
         if (!empty($this->sd->getSmartDeviceType())) {
-            $cmdArgs[] = sprintf("--device=%s", $this->sd->getSmartDeviceType());
+            $args[] = sprintf("--device=%s", $this->sd->getSmartDeviceType());
         }
-        $cmdArgs[] = $this->sd->getDeviceFile();
-        $cmd = new \OMV\System\Process("smartctl", $cmdArgs);
+        $args[] = $this->sd->getDeviceFile();
+        $cmd = new \OMV\System\Process("smartctl", $args);
         $cmd->setRedirect2to1();
         $cmd->setQuiet(true);
         $cmd->execute($output, $exitStatus);
@@ -176,43 +145,68 @@ class SmartInformation
         //        mode (see the `--nocheck` option). When `--nocheck` is
         //        configured, Bit 1 is the expected exit code for devices
         //        in standby/sleep mode and must not be treated as an error.
-        if ($exitStatus & 0x01) {
+        //        Differentiate by checking the output for the explicit
+        //        STANDBY/SLEEP message.
+        if (($exitStatus & 0x01) || (($exitStatus & 0x02) && (is_null($this->noCheck) ||
+                1 !== preg_match(
+                    '/Device is in (STANDBY|SLEEP)\S* mode, exit\(\d+\)/i',
+                    implode("\n", $output)
+                )))) {
             throw new \OMV\ExecException($cmd, $output, $exitStatus);
         }
-        if ($exitStatus & 0x02) {
-            // Bit 1 is shared by smartctl: it is set for devices in low-power
-            // mode when --nocheck is used, but ALSO when device open failed
-            // (e.g. device was disconnected or does not exist). Differentiate
-            // by checking the output for the explicit STANDBY/SLEEP message.
-            $isStandby = false;
-            if (!is_null($this->noCheck)) {
-                $regex = '/^Device is in (STANDBY|SLEEP) mode, exit\(\d+\)$/i';
-                foreach ($output as $outputv) {
-                    if (1 == preg_match($regex, $outputv)) {
-                        $isStandby = true;
-                        break;
-                    }
-                }
-            }
-            if (!$isStandby) {
-                throw new \OMV\ExecException($cmd, $output, $exitStatus);
-            }
-        }
-        $this->cmdOutput = $output;
-
-        // Set flag to mark information has been successfully read.
-        $this->dataCached = true;
-        $this->dataCachedKind = $kind;
+        return $output;
     }
 
     /**
-     * Check if the SMART information is cached.
-     * @return boolean Returns TRUE if the SMART information is cached,
-     *   otherwise FALSE.
+     * Get the S.M.A.R.T. information as decoded `smartctl --json` output.
+     * @param bool $all Set to TRUE to get the `smartctl --xall` output,
+     *   which also contains the non-SMART information. Defaults to FALSE.
+     * @return array The decoded JSON output.
+     * @throw \OMV\ExecException
+     */
+    private function getData(bool $all = false): array
+    {
+        // The `--xall` output also contains the default information.
+        if (is_null($this->data) || ($all && !$this->dataAll)) {
+            // The `o` flag adds the plain text output to `smartctl.output`.
+            // It is used for values that are not available as JSON, e.g.
+            // `Power mode is: ACTIVE or IDLE`.
+            $this->setData(implode("\n", $this->execSmartctl($all ?
+                ["--json=co", "--xall"] : ["--json=co", "--attributes",
+                    "--info", "--health", "--log=selftest"])));
+            $this->dataAll = $all;
+        }
+        return $this->data;
+    }
+
+    /**
+     * Set the S.M.A.R.T. information.
+     * @param string $json The `smartctl --json` output.
+     * @return void
+     * @throw \InvalidArgumentException
+     */
+    protected function setData(string $json): void
+    {
+        $data = json_decode($json, true);
+        if (!is_array($data)) {
+            throw new \InvalidArgumentException(sprintf(
+                "Failed to decode the smartctl JSON output of device '%s'.",
+                $this->sd->getDeviceFile()
+            ));
+        }
+        $this->data = $data;
+        $this->dataAll = false;
+        $this->informationCache = null;
+    }
+
+    /**
+     * Check if the S.M.A.R.T. information is cached.
+     * @return boolean Returns TRUE if the S.M.A.R.T. information is
+     *   cached, otherwise FALSE.
      */
     public function isCached()
     {
-        return $this->dataCached;
+        return !is_null($this->data);
     }
 
     /**
@@ -221,9 +215,9 @@ class SmartInformation
      */
     public function refresh()
     {
-        $this->dataCached = false;
-        $this->informationCache = null;
-        $this->getData($this->dataCachedKind);
+        $all = $this->dataAll;
+        $this->data = null;
+        $this->getData($all);
     }
 
     /**
@@ -244,8 +238,7 @@ class SmartInformation
      */
     public function getExtendedInformation()
     {
-        $this->getData(self::SMART_INFO_KIND_ALL);
-        return implode("\n", $this->cmdOutput);
+        return implode("\n", $this->getData(true)['smartctl']['output'] ?? []);
     }
 
     /**
@@ -254,45 +247,29 @@ class SmartInformation
      */
     public function getAttributes(): array
     {
-        $this->getData();
         $result = [];
-        foreach ($this->cmdOutput as $cmdOutputk => $cmdOutputv) {
-            // smartctl 5.41 2011-06-09 r3365
-            // SMART Attributes Data Structure revision number: 16
-            // Vendor Specific SMART Attributes with Thresholds:
-            // ID# ATTRIBUTE_NAME          FLAGS    VALUE WORST THRESH FAIL RAW_VALUE
-            //   1 Raw_Read_Error_Rate     POSR-K   100   100   051    -    48
-            //   2 Throughput_Performance  -OS--K   055   055   000    -    18907
-            //   3 Spin_Up_Time            PO---K   068   068   025    -    9773
-            //   4 Start_Stop_Count        -O--CK   100   100   000    -    795
-            //   5 Reallocated_Sector_Ct   PO--CK   252   252   010    -    0
-            //   7 Seek_Error_Rate         -OSR-K   252   252   051    -    0
-            //  12 Power_Cycle_Count       ------+  100   100   000    -    25
-            // 187 Reported_Uncorrect      -O--CK   100   100   ---    -    0
-            // 194 Temperature_Celsius     ------+  036   036   000    -    36 (Min/Max 19/45)
-            $regex = '/^\s*(\d+)\s+(\S+)\s+([POSRCK-]+[+]?)\s+(\d+)\s+(\d+)\s+'.
-                '(\d+|---)\s+(\S+)\s+(.+)$/i';
-            if (1 == preg_match($regex, $cmdOutputv, $matches)) {
-                $id = intval($matches[1]);
-                $attrData = array(
-                    "id" => $id,
-                    "attrname" => $matches[2],
-                    "flags" => $matches[3],
-                    "value" => intval($matches[4]),
-                    "worst" => intval($matches[5]),
-                    "threshold" => ("---" == $matches[6]) ?
-                      0 : intval($matches[6]),
-                    "whenfailed" => $matches[7],
-                    "rawvalue" => $matches[8],
-                    "description" => array_key_exists($id, $this->attrDesc) ?
-                      $this->attrDesc[$id] : "",
-                    // Additional fields used for the assessment.
-                    "prefailure" => (false !== stripos($matches[3], "P")),
-                    "assessment" => self::SMART_ASSESSMENT_BAD_STATUS
-                );
-                $this->assessAttribute($attrData);
-                $result[] = $attrData;
-            }
+        $table = $this->getData()['ata_smart_attributes']['table'] ?? [];
+        foreach ($table as $row) {
+            $id = intval($row['id']);
+            $attrData = [
+                "id" => $id,
+                "attrname" => $row['name'] ?? "",
+                "flags" => trim($row['flags']['string'] ?? ""),
+                "value" => intval($row['value'] ?? 0),
+                "worst" => intval($row['worst'] ?? 0),
+                "threshold" => intval($row['thresh'] ?? 0),
+                "whenfailed" => [
+                    "now" => "NOW",
+                    "past" => "Past"
+                ][$row['when_failed'] ?? ""] ?? "-",
+                "rawvalue" => strval($row['raw']['string'] ?? ""),
+                "description" => $this->attrDesc[$id] ?? "",
+                // Additional fields used for the assessment.
+                "prefailure" => (true === ($row['flags']['prefailure'] ?? false)),
+                "assessment" => self::SMART_ASSESSMENT_BAD_STATUS
+            ];
+            $this->assessAttribute($attrData);
+            $result[] = $attrData;
         }
         return $result;
     }
@@ -300,6 +277,9 @@ class SmartInformation
     private function assessAttribute(&$attrData)
     {
         $attrData['assessment'] = self::SMART_ASSESSMENT_GOOD;
+        // The raw value string may contain additional information,
+        // e.g. `36 (Min/Max 19/45)`, so use its leading number only.
+        $rawValue = intval($attrData['rawvalue']);
         if (true === $attrData['prefailure']) {
             // Check threshold validity. Per ATA specification, thresholds of
             // 0x00 (always-passing) and 0xFE..0xFF (always-failing/vendor-specific)
@@ -318,7 +298,7 @@ class SmartInformation
             }
             // Check for bad sectors (Reallocated_Sector_Ct and Current_Pending_Sector).
             if ($attrData['id'] == 5 || $attrData['id'] == 197) {
-                if (1 <= $attrData['rawvalue']) {
+                if (1 <= $rawValue) {
                     $attrData['assessment'] = self::SMART_ASSESSMENT_BAD_SECTOR;
                     return;
                 }
@@ -329,7 +309,7 @@ class SmartInformation
                     // https://www.backblaze.com/blog/hard-drive-smart-stats/
                     // Check number of reads that could not be corrected using
                     // hardware ECC.
-                    if (0 < $attrData['rawvalue']) {
+                    if (0 < $rawValue) {
                         $attrData['assessment'] = self::SMART_ASSESSMENT_BAD_ATTRIBUTE_NOW;
                     }
                     break;
@@ -346,17 +326,12 @@ class SmartInformation
      */
     public function getAttribute($id, $default = false)
     {
-        if (false === ($attributes = $this->getAttributes())) {
-            return $default;
-        }
-        $result = $default;
-        foreach ($attributes as $attrk => $attrv) {
+        foreach ($this->getAttributes() as $attrv) {
             if ($attrv['id'] == $id) {
-                $result = $attrv;
-                break;
+                return $attrv;
             }
         }
-        return $result;
+        return $default;
     }
 
     /**
@@ -365,29 +340,28 @@ class SmartInformation
      */
     public function getSelfTestLogs(): array
     {
-        $this->getData();
         $result = [];
-        foreach ($this->cmdOutput as $cmdOutputk => $cmdOutputv) {
-            // SMART Self-test log structure
-            // Parse command output:
-            // Num  Test_Description    Status                  Remaining  LifeTime(hours)  LBA_of_first_error
-            // # 1  Extended offline    Completed: read failure       90%       670         57217755
-            // # 2  Short captive       Interrupted (host reset)      80%      1392         -
-            $regex = '/^#\s*(\d+)\s+(Short offline|Extended offline|'.
-              'Short captive|Extended captive)\s+(.+)\s+(\d+)%\s+(\d+)'.
-              '\s+(.+)$/';
-            if (1 == preg_match($regex, $cmdOutputv, $matches)) {
-                $result[] = array(
-                    "num" => $matches[1],
-                    "description" => $matches[2],
-                    "status" => $matches[3],
-                    "remaining" => $matches[4],
-                    "lifetime" => $matches[5],
-                    "lbaoffirsterror" => $matches[6]
-                );
-            }
+        $table = $this->getData()['ata_smart_self_test_log']['standard']['table'] ?? [];
+        foreach ($table as $index => $row) {
+            $result[] = [
+                "num" => $index + 1,
+                "description" => $row['type']['string'] ?? "",
+                "status" => $row['status']['string'] ?? "",
+                "remaining" => $row['status']['remaining_percent'] ?? 0,
+                "lifetime" => $row['lifetime_hours'] ?? 0,
+                "lbaoffirsterror" => $row['lba'] ?? "-"
+            ];
         }
         return $result;
+    }
+
+    /**
+     * Get the plain text output lines of `smartctl`.
+     * @return array The output lines.
+     */
+    private function getOutputLines(): array
+    {
+        return $this->getData()['smartctl']['output'] ?? [];
     }
 
     /**
@@ -399,10 +373,7 @@ class SmartInformation
         if (!is_null($this->informationCache)) {
             return $this->informationCache;
         }
-        $this->getData();
-        // Initialize with default values. Note, the result list may
-        // contain additional key/value pairs.
-        $this->informationCache = [
+        $result = [
             "devicefile" => $this->sd->getDeviceFile(),
             "devicemodel" => "",
             "serialnumber" => "",
@@ -410,90 +381,40 @@ class SmartInformation
             "firmwareversion" => "",
             "usercapacity" => ""
         ];
-        // INFORMATION SECTION
-        // Parse command output:
-        // === START OF INFORMATION SECTION ===
-        // Model Family:     Western Digital RE3 Serial ATA family
-        // Device Model:     WDC WD2502ABYS-02B7A0
-        // Serial Number:    WD-WCAV1B245569
-        // Firmware Version: 02.03B03
-        // User Capacity:    251,059,544,064 bytes
-        // Device is:        In smartctl database [for details use: -P show]
-        // ATA Version is:   8
-        // ATA Standard is:  Exact ATA specification draft version not indicated
-        // Local Time is:    Tue Mar 11 10:18:42 2014 CET
-        // SMART support is: Available - device has SMART capability.
-        // SMART support is: Enabled
-        // Power mode is:    ACTIVE
-        //
-        // === START OF READ SMART DATA SECTION ===
-        // ...
+        // Collect the key/value lines of the information and SMART data
+        // sections, e.g. `Rotation Rate: 7200 rpm` => `rotationrate`. They
+        // are not all available as JSON values, but plugins may use them.
         $targetSections = [
             "=== START OF INFORMATION SECTION ===",
             "=== START OF READ SMART DATA SECTION ===",
             "=== START OF SMART DATA SECTION ==="
         ];
         $sectionFound = false;
-        foreach ($this->cmdOutput as $cmdOutputk => $cmdOutputv) {
-            $cmdOutputv = trim($cmdOutputv);
-            if (empty($cmdOutputv)) {
+        foreach ($this->getOutputLines() as $line) {
+            $line = trim($line);
+            if (1 === preg_match('/^===.+===$/', $line)) {
+                $sectionFound = in_array($line, $targetSections, true);
                 continue;
             }
-            if (preg_match('/^===.+===$/', $cmdOutputv)) {
-                $sectionFound = in_array($cmdOutputv, $targetSections, true);
-                continue;
-            }
-            if (false === $sectionFound) {
-                continue;
-            }
-            // Parse the information section line:
-            // Device Model:     WDC WD2502ABYS-02B7A0
-            $regex = '/^([^:]+):\s+(.+)$/i';
-            if (1 !== preg_match($regex, $cmdOutputv, $matches)) {
-                // Ignore non key/value lines (e.g. section sub-headlines).
-                continue;
-            }
-            // Convert the attribute name, e.g. 'Device Model' to
-            // 'devicemodel'.
-            $attrKey = mb_strtolower(str_replace([" ", "-"], "", $matches[1]));
-            // Append key/value to result array.
-            $this->informationCache[$attrKey] = $matches[2];
-        }
-        // Map various keys if the user has installed an unsupported
-        // smartmontools version.
-        //
-        // smartctl 7.3 2022-02-28 r5338 ...
-        // ...
-        // === START OF INFORMATION SECTION ===
-        // Model Number:     WDC WD2502ABYS-02B7A0
-        // Serial Number:    WD-WCAV1B245569
-        // Firmware Version: 02.03B03
-        // ...
-        // === START OF SMART DATA SECTION ===
-        // ...
-        //
-        // smartctl 7.4 2024-10-15 r5620 [x86_64-linux-6.19.10+deb13-amd64] (local build)
-        // ...
-        // === START OF INFORMATION SECTION ===
-        // Vendor:               HITACHI
-        // Product:              H106060SDSUN600G
-        // Revision:             A4C0
-        // Compliance:           SPC-4
-        // ...
-        $attrKeyMap = [
-            'modelnumber' => 'devicemodel',
-            'revision' => 'firmwareversion'
-        ];
-        foreach ($attrKeyMap as $attrKeyk => $attrKeyv) {
-            // Copy new attributes only if the origin attribute is empty.
-            if (array_key_exists($attrKeyk, $this->informationCache) &&
-                array_key_exists($attrKeyv, $this->informationCache) &&
-                empty($this->informationCache[$attrKeyv])
-            ) {
-                $this->informationCache[$attrKeyv] = $this->informationCache[$attrKeyk];
+            if ($sectionFound && 1 === preg_match('/^([^:]+):\s+(.+)$/', $line, $matches)) {
+                $result[mb_strtolower(str_replace([" ", "-"], "", $matches[1]))] = $matches[2];
             }
         }
-        return $this->informationCache;
+        // Prefer the JSON values which do not depend on the smartmontools
+        // version and device type, e.g. `Device Model` vs. `Model Number`.
+        // SCSI/SAS devices report `scsi_model_name` and `scsi_revision`.
+        $data = $this->getData();
+        foreach ([
+            "devicemodel" => $data['model_name'] ?? $data['scsi_model_name'] ?? null,
+            "serialnumber" => $data['serial_number'] ?? null,
+            "firmwareversion" => $data['firmware_version'] ?? $data['scsi_revision'] ?? null
+        ] as $key => $value) {
+            if (!is_null($value)) {
+                $result[$key] = strval($value);
+            }
+        }
+        $this->informationCache = $result;
+        return $result;
     }
 
     /**
@@ -502,194 +423,30 @@ class SmartInformation
      */
     public function getTemperature()
     {
-        if (false === ($attributes = $this->getAttributes())) {
-            return false;
-        }
-        $result = 0;
-        $found = false;
-        // Process the attributes to get the temperature value.
-        foreach ($attributes as $attrk => $attrv) {
-            switch ($attrv['id']) {
-                case 190:
-                    // ID# ATTRIBUTE_NAME          FLAG     VALUE WORST THRESH TYPE      UPDATED  WHEN_FAILED RAW_VALUE
-                    // 190 Airflow_Temperature_Cel 0x0022   040   039   045    Old_age   Always   FAILING_NOW 60 (0 209 61 41)
-                    //
-                    // ID# ATTRIBUTE_NAME          FLAGS    VALUE WORST THRESH FAIL RAW_VALUE
-                    // 190 Airflow_Temperature_Cel -O---K   065   044   045    Past 35 (0 3 35 35 0)
-                case 194:
-                    // ID# ATTRIBUTE_NAME          FLAG     VALUE WORST THRESH TYPE      UPDATED  WHEN_FAILED RAW_VALUE
-                    // 194 Temperature_Celsius     0x0002   214   214   000    Old_age   Always       -       28 (Lifetime Min/Max 21/32)
-                    // 194 Temperature_Celsius     0x0022   060   061   000    Old_age   Always       -       60 (0 20 0 0)
-                    // 194 Temperature_Celsius     0x0022   030   055   000    Old_age   Always       -       30 (Min/Max 17/55)
-                    //
-                    // ID# ATTRIBUTE_NAME          FLAGS    VALUE WORST THRESH FAIL RAW_VALUE
-                    // 194 Temperature_Celsius     -O---K   076   037   ---    -    24 (Min/Max 19/37)
-                case 231: // temperature-celsius
-                    // ID# ATTRIBUTE_NAME          FLAG     VALUE WORST THRESH TYPE      UPDATED  WHEN_FAILED RAW_VALUE
-                    // 231 Temperature_Celsius     0x0013   100   100   010    Pre-fail  Always       -       0
-                    if (false === stripos($attrv['attrname'], "temp")) {
-                        continue 2;
-                    }
-                    $regex = '/^(\d+)(\s+(.+))*$/';
-                    if (1 !== preg_match($regex, $attrv['rawvalue'], $matches)) {
-                        continue 2;
-                    }
-                    // Verify temperature.
-                    $temp = intval($matches[1]);
-                    if ((-15 > $temp) || (100 < $temp)) {
-                        continue 2;
-                    }
-                    if (!$found || ($temp > $result)) {
-                        $result = $temp;
-                    }
-                    $found = true;
-                    break;
-            }
-        }
-        // If the SMART attributes are not present then it may be a SAS
-        // or older SCSI device. Then the command output looks like:
-        //
-        // Device: SEAGATE  ST336605LSUN36G  Version: 0238
-        // Serial number: 3FP1J35V00007241EEC7
-        // Device type: disk
-        // Local Time is: Thu Apr  5 15:41:56 2012 CEST
-        // Device supports SMART and is Enabled
-        // Temperature Warning Enabled
-        // SMART Health Status: OK
-        //
-        // Current Drive Temperature:     34 C
-        // Drive Trip Temperature:        65 C
-        // ...
-        //
-        // Alternative output:
-        // ...
-        // SCT Status Version:                  3
-        // SCT Version (vendor specific):       256 (0x0100)
-        // SCT Support Level:                   1
-        // Device State:                        DST executing in background (3)
-        // Current Temperature:                    28 Celsius
-        // Power Cycle Min/Max Temperature:     23/28 Celsius
-        // Lifetime    Min/Max Temperature:     21/32 Celsius
-        // ...
-        //
-        // Alternative output:
-        // ...
-        // Warning  Comp. Temp. Threshold:     73 Celsius
-        // Critical Comp. Temp. Threshold:     76 Celsius
-        // Temperature:                        30 Celsius
-        // Warning  Comp. Temperature Time:    0
-        // Critical Comp. Temperature Time:    0
-        // Temperature Sensor 1:               30 Celsius
-        // Temperature Sensor 2:               35 Celsius
-        // ...
-        if (false === $found) {
-            $info = $this->getInformation();
-            $keys = [
-                'currentdrivetemperature',
-                'currenttemperature',
-                'temperature'
-            ];
-            foreach ($keys as $key) {
-                $temp = array_value($info, $key, false);
-                if (false === $temp) {
-                    continue;
-                }
-                $regex = '/^(\d+)\s+(C|Celsius)$/i';
-                if (1 !== preg_match($regex, $temp, $matches)) {
-                    continue;
-                }
-                $result = $matches[1];
-                $found = true;
-                break;
-            }
-        }
-        return (true === $found) ? strval($result) : false;
+        $temp = $this->getData()['temperature']['current'] ?? null;
+        return is_null($temp) ? false : strval($temp);
     }
 
     /**
      * Get the count of power on/off cycles.
-     * @return int Returns the count of power on/off cycles, otherwise -1.
+     * @return string|int Returns the count of power on/off cycles, otherwise -1.
      */
     public function getPowerCycleCount()
     {
-        // Try to get the `Power_Cycle_Count` attribute.
-        if (false !== ($attrData = $this->getAttribute(12))) {
-            return $attrData['rawvalue'];
-        }
-        // If the SMART attributes are not present then it may be a
-        // NVMe or SAS device.
-        //
-        // - NVMe:
-        // === START OF SMART DATA SECTION ===
-        // ...
-        // Critical Warning:                   0x00
-        // Temperature:                        39 Celsius
-        // Available Spare:                    100%
-        // ...
-        // Power Cycles:                       196
-        // Power On Hours:                     616
-        // ...
-        //
-        // - SAS:
-        // === START OF READ SMART DATA SECTION ===
-        // ...
-        // Accumulated power on time, hours:minutes 55120:47
-        // Manufactured in week 50 of year 2016
-        // Specified cycle count over device lifetime:  50000
-        // Accumulated start-stop cycles:  34
-        // Specified load-unload count over device lifetime:  300000
-        // Accumulated load-unload cycles:  2306
-        // Elements in grown defect list: 0
-        $info = $this->getInformation();
-        if (in_array("powercycles", $info)) {
-            return $info['powercycles'];
-        }
-        if (in_array("accumulatedstartstopcycles", $info)) {
-            return $info['accumulatedstartstopcycles'];
-        }
-        return -1;
+        $data = $this->getData();
+        $value = $data['power_cycle_count'] ??
+            $data['scsi_start_stop_cycle_counter']['accumulated_start_stop_cycles'] ?? null;
+        return is_null($value) ? -1 : strval($value);
     }
 
     /**
      * Get the count of hours in power-on state.
-     * @return int Returns the count of power on/off cycles, otherwise -1.
+     * @return string|int Returns the count of hours in power-on state, otherwise -1.
      */
     public function getPowerOnHours()
     {
-        // Try to get the `Power_On_Hours` attribute.
-        if (false !== ($attrData = $this->getAttribute(9))) {
-            return $attrData['rawvalue'];
-        }
-        // If the SMART attributes are not present then it may be a
-        // NVMe or SAS device.
-        //
-        // - NVMe:
-        // === START OF SMART DATA SECTION ===
-        // ...
-        // Critical Warning:                   0x00
-        // Temperature:                        39 Celsius
-        // Available Spare:                    100%
-        // ...
-        // Power Cycles:                       196
-        // Power On Hours:                     616
-        // ...
-        //
-        // - SAS:
-        // === START OF READ SMART DATA SECTION ===
-        // ...
-        // Accumulated power on time, hours:minutes 55120:47
-        // Manufactured in week 50 of year 2016
-        // Specified cycle count over device lifetime:  50000
-        // Accumulated start-stop cycles:  34
-        // Specified load-unload count over device lifetime:  300000
-        // Accumulated load-unload cycles:  2306
-        // Elements in grown defect list: 0
-        //
-        // Note, the line `Accumulated power on time, hours:minutes 55120:47`
-        // can't be parsed correctly at the moment, so SAS drives are not
-        // supported at the moment.
-        $info = $this->getInformation();
-        return array_value($info, "poweronhours", -1);
+        $value = $this->getData()['power_on_time']['hours'] ?? null;
+        return is_null($value) ? -1 : strval($value);
     }
 
     /**
@@ -707,9 +464,7 @@ class SmartInformation
      */
     public function getOverallStatus()
     {
-        if (false === ($attributes = $this->getAttributes())) {
-            return false;
-        }
+        $attributes = $this->getAttributes();
         // If the SMART attributes are not present, e.g. NVMe and SAS devices,
         // then evaluate the device health from the SMART data section.
         if (empty($attributes)) {
@@ -726,81 +481,27 @@ class SmartInformation
             // SCSI / SAS evaluation is derived from the SCSI Primary Commands (SPC) standard:
             // - Level 1 (BAD_STATUS): Self-assessment failed.
             // - Level 3 (BAD_SECTOR): Grown defect list > 0.
-            //
-            // === START OF READ SMART DATA SECTION ===
-            // SMART Health Status: OK
-            //
-            // Current Drive Temperature:     31 C
-            // ...
-            //
-            // Alternative output:
-            // Temperature Warning Enabled
-            // SMART Health Status: LOGICAL UNIT FAILURE PREDICTION THRESHOLD EXCEEDED [asc=5d, ascq=2]
-            //
-            // Current Drive Temperature:     39 C
-            // ...
-            //
-            // smartctl 6.6 2017-11-05 r4594 [x86_64-linux-5.10.0-0.bpo.9-amd64] (local build)
-            // ...
-            // === START OF READ SMART DATA SECTION ===
-            // SMART overall-health self-assessment test result: PASSED
-            // ...
-            $passed = false;
-            $regexHealth = '/^SMART (Health Status:\s+OK|overall-health self-assessment test result:\s+PASSED)$/i';
-            $regexCritWarn = '/^Critical Warning:\s+0x([0-9a-fA-F]+)/i';
-            $regexAvailSpare = '/^Available Spare:\s+(\d+)%/i';
-            $regexAvailSpareThresh = '/^Available Spare Threshold:\s+(\d+)%/i';
-            $regexPercentageUsed = '/^Percentage Used:\s+(\d+)%/i';
-            $regexMediaErrors = '/^Media and Data Integrity Errors:\s+(\d+)/i';
-            $regexGrownDefect = '/^Elements in grown defect list:\s+(\d+)/i';
-
-            $criticalWarning = 0;
-            $availableSpare = null;
-            $availableSpareThreshold = null;
-            $percentageUsed = null;
-            $mediaErrors = 0;
-            $scsiUncorrected = 0;
-
-            foreach ($this->cmdOutput as $cmdOutputk => $cmdOutputv) {
-                if (1 == preg_match($regexHealth, $cmdOutputv)) {
-                    $passed = true;
-                }
-                if (1 == preg_match($regexCritWarn, $cmdOutputv, $matches)) {
-                    $criticalWarning = hexdec($matches[1]);
-                }
-                if (1 == preg_match($regexAvailSpare, $cmdOutputv, $matches)) {
-                    $availableSpare = intval($matches[1]);
-                }
-                if (1 == preg_match($regexAvailSpareThresh, $cmdOutputv, $matches)) {
-                    $availableSpareThreshold = intval($matches[1]);
-                }
-                if (1 == preg_match($regexPercentageUsed, $cmdOutputv, $matches)) {
-                    $percentageUsed = intval($matches[1]);
-                }
-                if (1 == preg_match($regexMediaErrors, $cmdOutputv, $matches)) {
-                    $mediaErrors += intval($matches[1]);
-                }
-                if (1 == preg_match($regexGrownDefect, $cmdOutputv, $matches)) {
-                    $scsiUncorrected += intval($matches[1]);
-                }
-            }
+            $data = $this->getData();
+            $nvme = $data['nvme_smart_health_information_log'] ?? [];
 
             // Level 1: SelfAssessmentFailed
-            if (!$passed || 0 !== $criticalWarning) {
+            if (true !== ($data['smart_status']['passed'] ?? false) ||
+                    0 !== intval($nvme['critical_warning'] ?? 0)) {
                 return self::SMART_ASSESSMENT_BAD_STATUS;
             }
 
             // Level 2: AttributeFailingNow (NVMe spare below threshold or endurance exhausted)
-            if (!is_null($availableSpare) && !is_null($availableSpareThreshold) &&
-                $availableSpareThreshold > 0 && $availableSpare < $availableSpareThreshold) {
+            if (isset($nvme['available_spare'], $nvme['available_spare_threshold']) &&
+                    $nvme['available_spare_threshold'] > 0 &&
+                    $nvme['available_spare'] < $nvme['available_spare_threshold']) {
                 return self::SMART_ASSESSMENT_BAD_ATTRIBUTE_NOW;
             }
-            if (!is_null($percentageUsed) && $percentageUsed >= 100) {
+            if (($nvme['percentage_used'] ?? 0) >= 100) {
                 return self::SMART_ASSESSMENT_BAD_ATTRIBUTE_NOW;
             }
 
             // Level 3: SectorErrors (NVMe media errors or SCSI grown defects)
-            if ($mediaErrors > 0 || $scsiUncorrected > 0) {
+            if (($nvme['media_errors'] ?? 0) > 0 || ($data['scsi_grown_defect_list'] ?? 0) > 0) {
                 return self::SMART_ASSESSMENT_BAD_SECTOR;
             }
 
@@ -814,14 +515,14 @@ class SmartInformation
         $currentPendingSectorBad = false;
         $attrData = $this->getAttribute(5); // Reallocated_Sector_Ct
         if (is_array($attrData)) {
-            $numSectors += $attrData['rawvalue'];
+            $numSectors += intval($attrData['rawvalue']);
             if (self::SMART_ASSESSMENT_BAD_ATTRIBUTE_NOW === $attrData['assessment']) {
                 $reallocatedSectorBad = true;
             }
         }
         $attrData = $this->getAttribute(197); // Current_Pending_Sector
         if (is_array($attrData)) {
-            $numSectors += $attrData['rawvalue'];
+            $numSectors += intval($attrData['rawvalue']);
             if (self::SMART_ASSESSMENT_BAD_ATTRIBUTE_NOW === $attrData['assessment']) {
                 $currentPendingSectorBad = true;
             }
@@ -873,19 +574,7 @@ class SmartInformation
     public function getPowerMode(): string
     {
         try {
-            $info = $this->getInformation();
-            // smartctl 7.3 2022-02-28 r5338 [x86_64-linux-6.1.0-0.deb11.21-amd64] (local build)
-            // Copyright (C) 2002-22, Bruce Allen, Christian Franke, www.smartmontools.org
-            //
-            // === START OF INFORMATION SECTION ===
-            // Model Family:     Western Digital Caviar Green (AF)
-            // ...
-            // SMART support is: Available - device has SMART capability.
-            // SMART support is: Enabled
-            // Power mode is:    ACTIVE or IDLE
-            if (array_key_exists("powermodeis", $info)) {
-                return $info['powermodeis'];
-            }
+            $this->getData();
         } catch (\Exception $e) {
             syslog(LOG_ERR, sprintf(
                 "Failed to fetch SMART information: %s",
@@ -893,16 +582,15 @@ class SmartInformation
             ));
             return "ERROR";
         }
-        // smartctl 7.3 2022-02-28 r5338 [x86_64-linux-6.1.0-0.deb11.21-amd64] (local build)
-        // Copyright (C) 2002-22, Bruce Allen, Christian Franke, www.smartmontools.org
-        //
+        // smartctl does not provide the power mode as JSON value, so
+        // check the plain text output, e.g.:
+        // Power mode is:    ACTIVE or IDLE
         // Device is in STANDBY mode, exit(2)
-
-        // ...
-        // Device is in SLEEP mode, exit(2)
-        $regex = '/^Device is in (\S+) mode, exit\((\d+)\)$/i';
-        if (1 == preg_match($regex, end($this->cmdOutput), $matches)) {
-            return $matches[1];
+        foreach ($this->getOutputLines() as $line) {
+            if (1 === preg_match('/^(Power mode (is|was):\s+(?<m1>.+)|' .
+                    'Device is in (?<m2>\S+) mode, exit\(\d+\))$/i', trim($line), $matches)) {
+                return trim(($matches['m1'] ?? '') ?: $matches['m2']);
+            }
         }
         return "UNKNOWN";
     }
