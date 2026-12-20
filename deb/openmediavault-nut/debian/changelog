@@ -1,3 +1,10 @@
+openmediavault-nut (8.0.10-1) stable; urgency=medium
+
+  * Issue #2375: Battery date is not displayed in the dashboard
+    widget.
+
+ -- Volker Theile <volker.theile@openmediavault.org>  Sun, 20 Dec 2026 16:04:31 +0100
+
 openmediavault-nut (8.0.9-1) stable; urgency=medium
 
   * Update i18n files.

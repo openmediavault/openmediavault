@@ -41,7 +41,7 @@ data:
         - key: _("Runtime")
           value: "{{ battery_runtime | duration('mmm[m]ss[s]') | notavailable }}"
         - key: _("Battery date")
-          value: "{{ battery_mfr_date | notavailable }}"
+          value: "{{ battery_date | default(battery_mfr_date) | notavailable }}"
         - key: _("Battery low")
           value: "{{ battery_charge_low | notavailable }} %"
         - key: _("Charge warning")
