@@ -1,5 +1,6 @@
 openmediavault (8.9.4-1) stable; urgency=medium
 
+  * Update i18n files.
   * Do not allow closing the dialog of a system upgrade or plugin
     installation by pressing `ESC` while it is running. Closing the
     dialog no longer aborts a running system upgrade or plugin

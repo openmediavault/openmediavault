@@ -23,7 +23,7 @@ msgstr ""
 msgid ""
 "An email message with the command output (if any produced) is sent to the "
 "administrator."
-msgstr ""
+msgstr "S'envia un missatge de correu electrònic amb la sortida de l'ordre (si n'hi ha) a l'administrador."
 
 msgid "Archive"
 msgstr "Fitxer"

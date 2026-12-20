@@ -3,7 +3,7 @@
 # This file is distributed under the same license as the openmediavault package.
 # 
 # Translators:
-# Quim Farriol <qfarriol@valette.cat>, 2020-2025
+# Quim Farriol <qfarriol@valette.cat>, 2020-2026
 # Quim Farriol <qfarriol@valette.cat>, 2017-2018,2020
 # Quim Farriol <qfarriol@valette.cat>, 2016
 # Volker Theile <votdev@gmx.de>, 2026
@@ -13,7 +13,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 05:30+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
-"Last-Translator: Volker Theile <votdev@gmx.de>, 2026\n"
+"Last-Translator: Quim Farriol <qfarriol@valette.cat>, 2020-2026\n"
 "Language-Team: Catalan (Spain) (http://app.transifex.com/openmediavault/openmediavault/language/ca_ES/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,13 +22,13 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "# Members"
-msgstr ""
+msgstr "# Membres"
 
 msgid "%CPU"
-msgstr ""
+msgstr "%CPU"
 
 msgid "%MEM"
-msgstr ""
+msgstr "%MEM"
 
 msgid "%d days"
 msgstr "dies"
@@ -55,7 +55,7 @@ msgid "%s [on %s, %s]"
 msgstr "%s [en %s, %s]"
 
 msgid "%s [on N/A, %s]"
-msgstr ""
+msgstr "%s [on N/A, %s]"
 
 msgid "%s ago"
 msgstr "fa"
@@ -273,7 +273,7 @@ msgid "Access control list"
 msgstr "Llista de control d’accés "
 
 msgid "Account"
-msgstr ""
+msgstr "Compte"
 
 msgid "Act as a WINS server."
 msgstr "Funcionar com a servidor WINS."
@@ -384,17 +384,17 @@ msgstr "S'ha intentat enviar el correu electrònic de prova. Comproveu la vostra
 msgid ""
 "An authentication challenge was required but no challenge information was "
 "provided. Please contact your administrator."
-msgstr ""
+msgstr "Calia una d'autenticació, però no se n'ha proporcionat la informació. Si us plau, poseu-vos en contacte amb l'administrador."
 
 msgid ""
 "An email message with the command output (if any produced) is sent to the "
 "administrator."
-msgstr ""
+msgstr "S'envia un missatge de correu electrònic amb la sortida de l'ordre (si n'hi ha) a l'administrador."
 
 msgid ""
 "An email message with the command output (if any produced) is sent to the "
 "user who performs the job."
-msgstr ""
+msgstr "S'envia un missatge de correu electrònic amb la sortida de l'ordre (si n'hi ha) a l'usuari que executa la tasca."
 
 msgid "Andorra"
 msgstr "Andorra"
@@ -598,7 +598,7 @@ msgid "Burundi"
 msgstr "Burundi"
 
 msgid "COMMAND"
-msgstr ""
+msgstr "COMMAND"
 
 msgid "CPU"
 msgstr "CPU"
@@ -610,7 +610,7 @@ msgid "CPU Utilization"
 msgstr "Ús de la CPU"
 
 msgid "CPU frequency scaling"
-msgstr ""
+msgstr "Escalat de la freqüència de la CPU"
 
 msgid "Cambodia"
 msgstr "Cambodja"
@@ -850,7 +850,7 @@ msgid "Created wireless network connection."
 msgstr "S'ha creat la connexió de xarxa sense fils. "
 
 msgid "Creating"
-msgstr ""
+msgstr "Creant"
 
 msgid "Creation Time"
 msgstr "Temps de Creació"
@@ -889,7 +889,7 @@ msgid "Dashboard"
 msgstr "Panell"
 
 msgid "Database record not found."
-msgstr ""
+msgstr "No s'ha trobat el registre a la base de dades."
 
 msgid "Date & Time"
 msgstr "Data i hora"
@@ -925,7 +925,7 @@ msgid ""
 "Destination address can be either a network IP address (with /mask), an IP "
 "range or a plain IP address. A \"!\" argument before the address "
 "specification inverts the sense of the address."
-msgstr ""
+msgstr "L'adreça de destinació pot ser una adreça IP de xarxa (amb /màscara), un rang d'adreces IP o una adreça IP simple. Un argument «!» abans de l'especificació de l'adreça inverteix el sentit de l'adreça."
 
 msgid "Destination port"
 msgstr "Port destí"
@@ -979,7 +979,7 @@ msgid "Direction"
 msgstr "Direcció"
 
 msgid "Directory does not exist."
-msgstr ""
+msgstr "El directori no existeix."
 
 msgid "Disabled"
 msgstr "Deshabilitat"
@@ -1021,7 +1021,7 @@ msgid "Displays information about the services in a table."
 msgstr "Mostra la informació sobre els serveis en una taula."
 
 msgid "Displays links to help and support pages."
-msgstr ""
+msgstr "Mostra enllaços a pàgines d'ajuda i suport."
 
 msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "Mostra l'estat S.M.A.R.T. de tots els dispositius de disc supervisats."
@@ -1059,7 +1059,7 @@ msgid "Do you really want to install the plugin?"
 msgstr "Segur que voleu instal·lar el connector? "
 
 msgid "Do you really want to log out?"
-msgstr ""
+msgstr "De debò vols tancar la sessió?"
 
 msgid "Do you really want to put the system into standby?"
 msgstr "Realment desitja posar el sistema en standby?"
@@ -1163,7 +1163,7 @@ msgid ""
 "critical.</li><li>performance - Keeps the CPU running at maximum frequency "
 "at all times. Use this when you need consistent peak performance and power "
 "consumption is not a concern.</li></ul>"
-msgstr ""
+msgstr "Activeu la supervisió de l'escalat de freqüència de la CPU per permetre l'ajust dinàmic del rendiment de la CPU en funció de la càrrega del sistema. El regulador de freqüència de la CPU determina com s'ajusta la freqüència de la CPU.<ul><li>schedutil - equilibra el rendiment i l'eficiència energètica ajustant la freqüència de la CPU en funció de l'ús del planificador. Recomanat per a la majoria d'usuaris, ja que proporciona un bon rendiment alhora que estalvia energia quan el sistema està inactiu. </li><li>powersave - manté la CPU funcionant a la freqüència mínima en tot moment per maximitzar l'estalvi d'energia. Feu servir aquesta opció quan el consum d'energia sigui la principal preocupació i el rendiment no sigui crític.</li><li>performance -  manté la CPU funcionant a la freqüència màxima en tot moment. Feu servir aquesta opció quan necessiteu un rendiment màxim constant i el consum d'energia no sigui un problema.</li></ul>"
 
 msgid "Enable NetBIOS"
 msgstr "Habilita NetBIOS"
@@ -1251,7 +1251,7 @@ msgid "Execute only"
 msgstr "Executar sol"
 
 msgid "Expand/Collapse"
-msgstr ""
+msgstr "Expandir/Contraure"
 
 msgid "Extended Information"
 msgstr "Informació ampliada "
@@ -1327,13 +1327,13 @@ msgid ""
 msgstr "Els fitxers que siguin més grans que el nombre especificat no es posaran a la paperera de reciclatge."
 
 msgid "Filesystem is being created."
-msgstr ""
+msgstr "S'està creant el sistema de fitxers."
 
 msgid "Filesystem is detected."
-msgstr ""
+msgstr "S'ha detectat el sistema de fitxers."
 
 msgid "Filesystem is missing."
-msgstr ""
+msgstr "Falta el sistema de fitxers."
 
 msgid "Fingerprint (SHA-1)"
 msgstr "Empremta digital (SHA-1)"
@@ -1587,7 +1587,7 @@ msgid ""
 "system can be mounted <a href='#/storage/filesystems/mount'>here</a>. "
 "Otherwise, please <a href='#/storage/disks'>wipe</a> the device to be able "
 "to reuse it."
-msgstr ""
+msgstr "Si un dispositiu no apareix en aquesta llista, normalment és perquè no està buit; és a dir, ja conté un sistema de fitxers, particions o algun altre tipus de signatura, com ara un element ZFS, LVM, RAID de Linux o LUKS. Es pot muntar un sistema de fitxers existent<a href='#/storage/filesystems/mount'>en aquest punt</a>. En cas contrari,  <a href='#/storage/disks'>esborreu el contingut</a> del dispositiu per poder tornar a utilitzar-lo."
 
 msgid ""
 "If set then the client will be prompted to supply a user name and password "
@@ -1639,7 +1639,7 @@ msgid ""
 "Improve interoperability with macOS clients: correctly handle filenames "
 "using characters reserved in SMB, and apply Samba tuning recommended for "
 "macOS."
-msgstr ""
+msgstr "Millorar la interoperabilitat amb clients macOS: gestionar correctament els noms de fitxer que contenen caràcters reservats a SMB i aplicar els ajustos de Samba recomanats per a macOS."
 
 msgid "India"
 msgstr "Índia"
@@ -1848,7 +1848,7 @@ msgstr "Límit al mes"
 msgid ""
 "Limit the reported disk size, thus preventing Time Machine from using the "
 "whole real disk space for backup."
-msgstr ""
+msgstr "Limiteu la mida del disc notificada, evitant així que Time Machine utilitzi tot l'espai real del disc per a la còpia de seguretat."
 
 msgid "Limit weekly"
 msgstr "Límit a la setmana"
@@ -1884,10 +1884,10 @@ msgid "Log level"
 msgstr "Nivell de Log"
 
 msgid "Log out"
-msgstr ""
+msgstr "Tanca la sessió"
 
 msgid "Logged in as <strong>{{ username }}</strong>"
-msgstr ""
+msgstr "Sessió iniciada com a <strong>{{ username }}</strong>"
 
 msgid "Logout"
 msgstr "Sortir"
@@ -1947,7 +1947,7 @@ msgid "Malta"
 msgstr "Malta"
 
 msgid "Management of CPU frequency scaling."
-msgstr ""
+msgstr "Gestió de la variació de la freqüència de la CPU."
 
 msgid "Management of scheduled tasks."
 msgstr "Gestió de les tasques programades."
@@ -1987,7 +1987,7 @@ msgid "Maximum"
 msgstr "Màxim"
 
 msgid "Maximum disk size"
-msgstr ""
+msgstr "Mida màxima del disc"
 
 msgid "Maximum file size"
 msgstr "Mida màxima del fitxer "
@@ -2029,10 +2029,10 @@ msgid "Mexico"
 msgstr "Mèxic"
 
 msgid "MiB Mem"
-msgstr ""
+msgstr "MiB Mem"
 
 msgid "MiB Swap"
-msgstr ""
+msgstr "MiB Swap"
 
 msgid "Micronesia"
 msgstr "Micronèsia"
@@ -2053,7 +2053,7 @@ msgid "Minute"
 msgstr "Minuts"
 
 msgid "Miscellaneous"
-msgstr ""
+msgstr "Diversos"
 
 msgid "Missing"
 msgstr "Perdut"
@@ -2086,19 +2086,19 @@ msgid "Monitoring"
 msgstr "Monitoratge"
 
 msgid "Monitoring - CPU usage"
-msgstr ""
+msgstr "Monitoratge - Ús de la CPU"
 
 msgid "Monitoring - File systems"
-msgstr ""
+msgstr "Monitoratge - Sistemes de fitxers"
 
 msgid "Monitoring - Load average"
-msgstr ""
+msgstr "Monitoratge - Mitjana de càrrega"
 
 msgid "Monitoring - Memory usage"
-msgstr ""
+msgstr "Monitoratge - Ús de la memòria"
 
 msgid "Monitoring - Processes"
-msgstr ""
+msgstr "Monitoratge - Processos"
 
 msgid "Monitoring enabled"
 msgstr "Monitorització activada"
@@ -2137,13 +2137,13 @@ msgid "Myanmar"
 msgstr "Myanmar"
 
 msgid "N/A"
-msgstr ""
+msgstr "N/A"
 
 msgid "NFS"
 msgstr "NFS"
 
 msgid "NI"
-msgstr ""
+msgstr "NI"
 
 msgid "NTP time servers, separated by comma."
 msgstr "Servidors de temps NTP, separats per comes."
@@ -2257,7 +2257,7 @@ msgid "Not UDP"
 msgstr "No UDP"
 
 msgid "Not a directory."
-msgstr ""
+msgstr "No és un directori."
 
 msgid "Not mounted"
 msgstr "No muntat "
@@ -2279,7 +2279,7 @@ msgid "Notification"
 msgstr "Avis"
 
 msgid "Notification schedule"
-msgstr ""
+msgstr "Programació de notificacions"
 
 msgid "Notifications"
 msgstr "Avisos"
@@ -2305,7 +2305,7 @@ msgid "Offline immediate test"
 msgstr "Prova immediata sense connexió"
 
 msgid "Old Version"
-msgstr ""
+msgstr "Versió antiga"
 
 msgid "Old-age"
 msgstr "Edat"
@@ -2341,7 +2341,7 @@ msgid "PID"
 msgstr "PID"
 
 msgid "PR"
-msgstr ""
+msgstr "PR"
 
 msgid "Pacific Islands Trust Territory"
 msgstr "Territori en Fideïcomís de les Illes del Pacífic"
@@ -2621,7 +2621,7 @@ msgid "Profile"
 msgstr "Perfil"
 
 msgid "Profile Settings"
-msgstr ""
+msgstr "Configuració del perfil"
 
 msgid "Protocol"
 msgstr "Protocol"
@@ -2657,7 +2657,7 @@ msgid "Quota"
 msgstr "Quota"
 
 msgid "RES"
-msgstr ""
+msgstr "RES"
 
 msgid "RSync server"
 msgstr "Servidor rsync"
@@ -2702,7 +2702,7 @@ msgid "Relative path"
 msgstr "Ruta relativa "
 
 msgid "Reliable system and kernel logging daemon."
-msgstr ""
+msgstr "Dimoni de registre del sistema i del nucli fiable."
 
 msgid "Reload"
 msgstr "Recarregar"
@@ -2789,7 +2789,7 @@ msgid "Rwanda"
 msgstr "Ruanda"
 
 msgid "S"
-msgstr ""
+msgstr "S"
 
 msgid "S.M.A.R.T."
 msgstr "S.M.A.R.T."
@@ -2801,7 +2801,7 @@ msgid "S.M.A.R.T. monitoring must be activated for the selected device."
 msgstr "La monitoratge S.M.A.R.T. ha de ser activada per al dispositiu seleccionat."
 
 msgid "SHR"
-msgstr ""
+msgstr "SHR"
 
 msgid "SMB/CIFS"
 msgstr "SMB/CIFS"
@@ -2894,7 +2894,7 @@ msgid "Scheduling"
 msgstr "Programació"
 
 msgid "Search"
-msgstr ""
+msgstr "Cerca"
 
 msgid "Search domains"
 msgstr "Cercar dominis"
@@ -2939,7 +2939,7 @@ msgid "Select a system log ..."
 msgstr "Seleccioneu un registre del sistema ..."
 
 msgid "Select a user ..."
-msgstr ""
+msgstr "Selecciona un usuari ..."
 
 msgid "Select all"
 msgstr "Seleccionar tot"
@@ -3040,7 +3040,7 @@ msgid ""
 " fail to coincide with any of the scheduled test that have been specified. "
 "In this case the scheduled test will be run following the next device "
 "polling."
-msgstr ""
+msgstr "Estableix l'interval entre les comprovacions del disc a N segons. Aneu amb compte si configureu aquest interval de sondeig a més de seixanta minuts. És possible que els moments de sondeig no coincideixin amb cap de les proves programades que s'hagin especificat. En aquest cas, la prova programada s'executarà després del següent sondeig del dispositiu."
 
 msgid "Settings"
 msgstr "Configuració"
@@ -3109,7 +3109,7 @@ msgid "Sleep"
 msgstr "Sleep"
 
 msgid "Sleeping"
-msgstr ""
+msgstr "Dormint"
 
 msgid "Slovakia"
 msgstr "Eslovàquia"
@@ -3139,7 +3139,7 @@ msgid ""
 "Source address can be either a network IP address (with /mask), an IP range "
 "or a plain IP address. A \"!\" argument before the address specification "
 "inverts the sense of the address."
-msgstr ""
+msgstr "L'adreça d'origen pot ser una adreça IP de xarxa (amb /màscara), un rang d'adreces IP o una adreça IP simple. Un argument «!» abans de l'especificació de l'adreça inverteix el sentit de l'adreça."
 
 msgid "Source port"
 msgstr "Port d’origen"
@@ -3197,7 +3197,7 @@ msgstr "Especifica quin esclau és el dispositiu primari."
 
 msgid ""
 "Specify how often to receive notifications about available package updates."
-msgstr ""
+msgstr "Indiqueu amb quina freqüència voleu rebre notificacions sobre les actualitzacions de paquets disponibles."
 
 msgid "Speed"
 msgstr "Velocitat"
@@ -3236,10 +3236,10 @@ msgid "Stop"
 msgstr "Parat"
 
 msgid "Stopped by debugger during trace"
-msgstr ""
+msgstr "Aturat pel depurador durant el seguiment"
 
 msgid "Stopped by job control signal"
-msgstr ""
+msgstr "Aturat per un senyal de control de tasques"
 
 msgid "Storage"
 msgstr "Emmagatzematge"
@@ -3248,7 +3248,7 @@ msgid "Store DOS attributes"
 msgstr "Guardar atributs DOS"
 
 msgid "Submit"
-msgstr ""
+msgstr "Enviar"
 
 msgid "Success"
 msgstr "Èxit"
@@ -3328,7 +3328,7 @@ msgid "TCP forwarding"
 msgstr "Reenviament TCP"
 
 msgid "TIME+"
-msgstr ""
+msgstr "TEMPS+"
 
 msgid "Tags"
 msgstr "Etiquetes"
@@ -3352,7 +3352,7 @@ msgid "Temperature monitoring"
 msgstr "Monitoratge de temperatura"
 
 msgid "Terminate outdated web UI sessions."
-msgstr ""
+msgstr "Finalitza les sessions obsoletes de la interfície web."
 
 msgid "Test"
 msgstr "Prova "
@@ -3361,7 +3361,7 @@ msgid "Thailand"
 msgstr "Tailàndia"
 
 msgid "The HTTP and HTTPS ports must not be the same."
-msgstr ""
+msgstr "Els ports HTTP i HTTPS no han de ser els mateixos."
 
 msgid "The NFS versions provided by the service."
 msgstr "Les versions NFS proporcionades pel servei."
@@ -3382,7 +3382,7 @@ msgid "The action to be done when pressing the power button."
 msgstr "Acció a realitzar quant es premi el botó de \"power\""
 
 msgid "The authentication challenge URL is invalid."
-msgstr ""
+msgstr "L'URL del repte d'autenticació no és vàlid."
 
 msgid ""
 "The dashboard has not yet been configured. To personalize it, please go to "
@@ -3403,7 +3403,7 @@ msgstr "El servidor remot de destí, p.e. [USER@]HOST:DEST, [USER@]HOST::DEST o 
 msgid ""
 "The documentation page provides helpful information about your storage "
 "system."
-msgstr ""
+msgstr "La pàgina de documentació ofereix informació útil sobre el vostre sistema d'emmagatzematge."
 
 msgid ""
 "The domain name of the system. If your system is part of a private network "
@@ -3425,16 +3425,16 @@ msgid "The file system to mount."
 msgstr "El sistema de fitxers a muntar. "
 
 msgid "The following modules have been updated: {{ modules }}"
-msgstr ""
+msgstr "S'han actualitzat els mòduls següents: {{ modules }}"
 
 msgid "The following modules will be updated:"
 msgstr "S'actualitzaran els mòduls següents:"
 
 msgid "The forum page is the best place to ask questions and find answers."
-msgstr ""
+msgstr "La pàgina del fòrum és el millor lloc per fer preguntes i trobar respostes."
 
 msgid "The home of the project and source of news and updates."
-msgstr ""
+msgstr "La seu del projecte i font de notícies i actualitzacions."
 
 msgid "The hostname is a label that identifies the system to the network."
 msgstr "El nom de host es una etiqueta que identifica al sistema a la xarxa."
@@ -3515,7 +3515,7 @@ msgstr "La clau pública en format OpenSSH."
 msgid ""
 "The relative path of the folder to share. Use '/' to share the root of the "
 "file system. The specified folder will be created if it does not exist."
-msgstr ""
+msgstr "La ruta relativa de la carpeta que es vol compartir. Utilitzeu «/» per compartir l'arrel del sistema de fitxers. La carpeta especificada es crearà si no existeix."
 
 msgid ""
 "The repository will be checked for new, removed or upgraded software "
@@ -3525,7 +3525,7 @@ msgstr "El repositori serà recarregat per a cercar nous, eliminats o millorats 
 msgid ""
 "The requested authentication challenge is not supported by this browser "
 "interface. Please contact your administrator."
-msgstr ""
+msgstr "El repte d'autenticació sol·licitat no és compatible amb aquesta interfície del navegador. Si us plau, poseu-vos en contacte amb l'administrador."
 
 msgid "The requested page was not found."
 msgstr "No s'ha trobat la pàgina sol·licitada."
@@ -3567,7 +3567,7 @@ msgstr "El valor no coincideix amb el patró / {{pattern}} /. "
 msgid ""
 "The value must be one of the slave network interfaces {{ slaves | join(\", "
 "\") }}."
-msgstr ""
+msgstr "El valor ha de ser una de les interfícies de xarxa esclaves {{ slaves | join(\", \") }}."
 
 msgid "The value must be one of the slave network interfaces."
 msgstr "El valor ha de ser una de les interfícies de xarxa esclava."
@@ -3604,7 +3604,7 @@ msgstr "Controla si la compartició serà visible a la llista de comparticions d
 msgid ""
 "This field contains invalid characters (e.g. \"\\/[]:+|<>=;,*?) or has "
 "leading/trailing spaces."
-msgstr ""
+msgstr "Aquest camp conté caràcters no vàlids (p. ex. \"\\/[]:+|<>=;,*?) o té espais al principi o al final."
 
 msgid ""
 "This field contains invalid characters, only alphanumeric characters and "
@@ -3623,7 +3623,7 @@ msgid "This field must have the format <hh:mm:ss>."
 msgstr "Aquest camp ha de tenir el format<hh:mm:ss>. "
 
 msgid "This field must match the format SIZE[K|M|G|T|P]."
-msgstr ""
+msgstr "Aquest camp ha de seguir el format SIZE[K|M|G|T|P]."
 
 msgid "This field should be a MAC address, e.g. 00:80:41:ae:fd:7e."
 msgstr "Aquest camp hauria de ser una adreça MAC, p e 00:80:41:ae:fd:7e."
@@ -3665,7 +3665,7 @@ msgid "This field should be an IP address."
 msgstr "Aquest camp hauria de ser una adreça IP. "
 
 msgid "This field should be an IP network address in CIDR notation."
-msgstr ""
+msgstr "Aquest camp ha de ser una adreça de xarxa IP en notació CIDR."
 
 msgid "This field should be an IPv4 address."
 msgstr "Aquest camp hauria de ser una adreça IPv4. "
@@ -3858,7 +3858,7 @@ msgid "UNKNOWN"
 msgstr "Desconegut"
 
 msgid "USER"
-msgstr ""
+msgstr "USUARI"
 
 msgid "UUID"
 msgstr "UUID"
@@ -3870,7 +3870,7 @@ msgid "Ukraine"
 msgstr "Ucrània"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "No disponible"
 
 msgid "Undo"
 msgstr "Desfés "
@@ -3882,7 +3882,7 @@ msgid "Uninstall plugin"
 msgstr "Desinstal·la el connector "
 
 msgid "Uninterruptible sleep"
-msgstr ""
+msgstr "Son ininterromput"
 
 msgid "Union of Soviet Socialist Republics"
 msgstr "Unió de Repúbliques Socialistes Soviètiques"
@@ -4039,7 +4039,7 @@ msgid "Updated user \"{{ name }}\"."
 msgstr "Usuari actualitzat \"{{name}}\"."
 
 msgid "Updated user settings."
-msgstr ""
+msgstr "Configuració d'usuari actualitzada."
 
 msgid "Updated wired network connection \"{{ devicename }}\"."
 msgstr "S'ha actualitzat la connexió de xarxa per cable \"{{devicename}}\"."
@@ -4130,7 +4130,7 @@ msgid "Uzbekistan"
 msgstr "Uzbekistan"
 
 msgid "VIRT"
-msgstr ""
+msgstr "VIRT"
 
 msgid "VLAN"
 msgstr "VLAN"
@@ -4213,7 +4213,7 @@ msgstr "Sàhara Occidental"
 msgid ""
 "While the background task is still running, you can attach the Workbench "
 "terminal dialog to it in the notification bar."
-msgstr ""
+msgstr "Mentre la tasca en segon pla continua executant-se, podeu connectar-hi el diàleg del terminal del Workbench des de la barra de notificacions."
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -4266,7 +4266,7 @@ msgid "You must apply these changes in order for them to take effect."
 msgstr "Heu d'aplicar aquests canvis perquè tinguin efecte."
 
 msgid "You will be logged out due to inactivity in {{ n }} seconds."
-msgstr ""
+msgstr "Se tancarà la sessió per inactivitat d'aquí a {{ n }} segons."
 
 msgid "Zambia"
 msgstr "Zàmbia"
@@ -4275,7 +4275,7 @@ msgid "Zimbabwe"
 msgstr "Zimbabwe"
 
 msgid "Zombie"
-msgstr ""
+msgstr "Zombi"
 
 msgid "a day"
 msgstr "un dia"
@@ -4299,7 +4299,7 @@ msgid "in %s"
 msgstr "en %s"
 
 msgid "macOS compatibility"
-msgstr ""
+msgstr "Compatibilitat amb macOS"
 
 msgid "selected"
 msgstr "seleccionat"
@@ -4308,4 +4308,4 @@ msgid "total"
 msgstr "total"
 
 msgid "{{ percent }}% of {{ total }}"
-msgstr ""
+msgstr "{{ percent }}% del {{ total }}"

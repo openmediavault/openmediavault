@@ -287,7 +287,7 @@ msgid ""
 "Activate S.M.A.R.T. monitoring for this device. Note that only monitored "
 "devices are listed in the scheduled tasks. Monitoring cannot be switched off"
 " as long as there are scheduled tasks for this device."
-msgstr "Omogoči spremljanje S.M.A.R.T. za to napravo. Upoštevajte, da so v načrtovanih opravilih navedene samo spremljane naprave. Spremljanja ni mogoče izklopiti, dokler za to napravo obstajajo načrtovana opravila."
+msgstr "Aktiviraj nadzor S.M.A.R.T. za to napravo. Upoštevaj, da so na seznamu načrtovanih opravil prikazane samo nadzorovane naprave. Nadzora ni mogoče izklopiti, dokler za to napravo obstajajo načrtovana opravila."
 
 msgid "Active"
 msgstr "Aktivno"
@@ -578,7 +578,7 @@ msgid "British Virgin Islands"
 msgstr "Britanski Deviški otoki"
 
 msgid "Browse directory"
-msgstr "Brskanje po imeniku"
+msgstr "Brskanje po mapah"
 
 msgid "Browseable"
 msgstr "Nastavljeno za brskanje"
@@ -764,7 +764,7 @@ msgid "Connections"
 msgstr "Povezave"
 
 msgid "Control and monitor storage systems using S.M.A.R.T."
-msgstr "Nadzor in spremljanje sistemov za shranjevanje z uporabo sistema S.M.A.R.T."
+msgstr "Upravljanje in nadzor sistemov za shranjevanje u uporabo sistema S.M.A.R.T."
 
 msgid "Conveyance self-test"
 msgstr "Samodejni preskus prenosa"
@@ -917,13 +917,13 @@ msgid "Description"
 msgstr "Opis"
 
 msgid "Destination"
-msgstr "Cilj"
+msgstr "Ciljni naslov"
 
 msgid ""
 "Destination address can be either a network IP address (with /mask), an IP "
 "range or a plain IP address. A \"!\" argument before the address "
 "specification inverts the sense of the address."
-msgstr "Naslov prejemnika je lahko omrežni IP-naslov (z /mask), območje IP-naslovov ali navaden IP-naslov. Argument »!« pred navedbo naslova obrne pomen naslova."
+msgstr "Ciljni naslov je lahko omrežni IP-naslov (v obliki naslov/maska), območje naslovov IP ali posamezen naslov IP. Znak »!« pred naslovom negira pogoj (ujemajo se vsi naslovi razen navedenega)."
 
 msgid "Destination port"
 msgstr "Ciljna vrata"
@@ -1022,7 +1022,7 @@ msgid "Displays links to help and support pages."
 msgstr "Prikaže povezave do strani s pomočjo in podporo."
 
 msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
-msgstr "Prikaže stanje S.M.A.R.T. vseh spremljanih diskovnih naprav."
+msgstr "Prikaže stanje S.M.A.R.T. vseh nadzorovanih diskovnih naprav."
 
 msgid "Displays the system time."
 msgstr "Prikaže sistemski čas."
@@ -1258,7 +1258,7 @@ msgid "Extended attributes"
 msgstr "Razširjeni atributi"
 
 msgid "Extra options"
-msgstr "Dodatne nastavitve"
+msgstr "Dodatne možnosti"
 
 msgid "FTP-Proxy"
 msgstr "FTP-Proxy"
@@ -1279,7 +1279,7 @@ msgid "Falkland Islands"
 msgstr "Falklandski otoki"
 
 msgid "Family"
-msgstr "Družina"
+msgstr "Družina naslovov"
 
 msgid "Faroe Islands"
 msgstr "Ferski otoki"
@@ -1603,7 +1603,7 @@ msgid "If this option is set, then any attempted downloads will fail."
 msgstr "Če je ta možnost nastavljena, bodo vsi poskusi prenosa neuspešni."
 
 msgid "If this option is set, then any attempted uploads will fail."
-msgstr "Če je ta možnost nastavljena, bodo vsi poskusi prenosa neuspešni."
+msgstr "Če je ta možnost nastavljena, bodo vsi poskusi nalaganja neuspešni."
 
 msgid ""
 "If this parameter is set, Samba attempts to first read DOS attributes "
@@ -1794,7 +1794,7 @@ msgid "LBA of first error"
 msgstr "LBA prve napake"
 
 msgid "LVM logical volume %s [%s, %s]"
-msgstr "Logični volumen LVM %s [%s, %s]"
+msgstr "Logični nosilec LVM %s [%s, %s]"
 
 msgid "Label"
 msgstr "Oznaka"
@@ -1965,12 +1965,12 @@ msgstr "Martinik"
 msgid ""
 "Match if the destination port is one of the given ports, e.g. 21 or !443 or "
 "1024-65535."
-msgstr "Ujemanje, če so ciljna vrata ena od danih vrat, npr. 21 ali !443 ali 1024-65535."
+msgstr "Pogoj je izpolnjen, če so ciljna vrata ena od navedenih vrat, npr. 21 ali !443 ali 1024-65535."
 
 msgid ""
 "Match if the source port is one of the given ports, e.g. 21 or !443 or "
 "1024-65535."
-msgstr "Ujemanje, če so izvorna vrata ena od danih vrat, npr. 21 ali !443 ali 1024-65535."
+msgstr "Pogoj je izpolnjen, če so izvorna vrata ena od navedenih vrat, npr. 21 ali !443 ali 1024-65535."
 
 msgid "Mauritania"
 msgstr "Mavretanija"
@@ -2006,7 +2006,7 @@ msgid "Memory"
 msgstr "Pomnilnik"
 
 msgid "Memory Usage"
-msgstr "Poraba pomnilnika"
+msgstr "Zasedenost pomnilnika"
 
 msgid "Message"
 msgstr "Sporočilo"
@@ -2084,19 +2084,19 @@ msgid "Monitoring"
 msgstr "Spremljanje"
 
 msgid "Monitoring - CPU usage"
-msgstr "Nadzor - Poraba procesorja"
+msgstr "Spremljanje - Poraba procesorja"
 
 msgid "Monitoring - File systems"
-msgstr "Nadzor - Datotečni sistemi"
+msgstr "Spremljanje - Datotečni sistemi"
 
 msgid "Monitoring - Load average"
-msgstr "Nadzor - Povprečna obremenitev"
+msgstr "Spremljanje - Povprečna obremenitev"
 
 msgid "Monitoring - Memory usage"
-msgstr "Nadzor - Poraba pomnilnika"
+msgstr "Spremljanje - Zasedenost pomnilnika"
 
 msgid "Monitoring - Processes"
-msgstr "Nadzor - Procesi"
+msgstr "Spremljanje - Procesi"
 
 msgid "Monitoring enabled"
 msgstr "Omogoči spremljanje"
@@ -2778,7 +2778,7 @@ msgid "Run scheduled task"
 msgstr "Izvedi načrtovano opravilo"
 
 msgid "Running"
-msgstr "Tečejo"
+msgstr "Teče"
 
 msgid "Russia"
 msgstr "Rusija"
@@ -2796,7 +2796,7 @@ msgid "S.M.A.R.T. Status"
 msgstr "Status S.M.A.R.T."
 
 msgid "S.M.A.R.T. monitoring must be activated for the selected device."
-msgstr "S.M.A.R.T. monitoring mora biti vklopljen za izbrano napravo."
+msgstr "Za izbrano napravo mora biti aktiviran nadzor S.M.A.R.T."
 
 msgid "SHR"
 msgstr "SHR"
@@ -2975,7 +2975,7 @@ msgstr "Dnevniki samopreizkusa"
 msgid ""
 "Send a notification when the used file system capacity exceeds the specified"
 " threshold."
-msgstr "Pošljite obvestilo, ko uporabljena zmogljivost datotečnega sistema preseže določen prag."
+msgstr "Pošlje obvestilo, ko zasedenost datotečnega sistema preseže navedeno mejo."
 
 msgid "Send command output via email"
 msgstr "Pošlji rezultat ukaza preko elektronske pošte"
@@ -3131,16 +3131,16 @@ msgid "Somalia"
 msgstr "Somalija"
 
 msgid "Source"
-msgstr "Izvor"
+msgstr "Izvorni naslov"
 
 msgid ""
 "Source address can be either a network IP address (with /mask), an IP range "
 "or a plain IP address. A \"!\" argument before the address specification "
 "inverts the sense of the address."
-msgstr "Naslov vira je lahko omrežni IP-naslov (z /mask), območje IP-naslovov ali navaden IP-naslov. Argument »!« pred navedbo naslova obrne pomen naslova."
+msgstr "Izvorni naslov je lahko omrežni IP-naslov (v obliki naslov/maska), območje naslovov IP ali posamezen naslov IP. Znak »!« pred naslovom negira pogoj (ujemajo se vsi naslovi razen navedenega)."
 
 msgid "Source port"
-msgstr "Vrata izvora"
+msgstr "Izvorna vrata"
 
 msgid "Source server"
 msgstr "Izvorni strežnik"
@@ -3161,7 +3161,7 @@ msgid "Spain"
 msgstr "Španija"
 
 msgid "Specifies the MII link monitoring frequency in milliseconds."
-msgstr "Določa frekvenco spremljanja povezave MII v milisekundah."
+msgstr "Določa pogostost preverjanja povezave MII v milisekundah."
 
 msgid "Specifies the interface devices."
 msgstr "Določa naprave vmesnika."
@@ -3454,7 +3454,7 @@ msgid ""
 msgstr "Lokacija datotek, ki jih želite dati v skupno rabo. Skupna raba bo dostopna na naslovu /export/<name>."
 
 msgid "The location of the user home directories."
-msgstr "Lokacija uporabniških domačih map."
+msgstr "Lokacija domačih map uporabnikov."
 
 msgid ""
 "The maximum transmission unit in bytes to set for the device. Set to 0 to "
@@ -3758,7 +3758,7 @@ msgid ""
 msgstr "Ta nastavitev določa najmanjšo različico protokola, ki jo bo strežnik dovolil uporabljati odjemalcu."
 
 msgid "This specifies what to do if the packet matches."
-msgstr "To določa, kaj storiti, če se paket ujema."
+msgstr "Določa, kaj se zgodi s paketom, če se ujema s pravilom."
 
 msgid "This will create a recycle bin for each user home directory."
 msgstr "To bo ustvarilo koš za smeti za vsako uporabniško domačo mapo."
@@ -4067,7 +4067,7 @@ msgid "Uruguay"
 msgstr "Urugvaj"
 
 msgid "Usage Warning Threshold"
-msgstr "Prag opozorila o uporabi"
+msgstr "Prag opozorila o zasedenosti"
 
 msgid "Use NTP server"
 msgstr "Uporabi NTP strežnik"
