@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 05:30+0100\n"
+"POT-Creation-Date: 2026-12-20 20:26+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Kostas Moho, 2012-2026\n"
 "Language-Team: Greek (Greece) (http://app.transifex.com/openmediavault/openmediavault/language/el_GR/)\n"
@@ -540,9 +540,6 @@ msgstr "Bermuda"
 msgid "Bhutan"
 msgstr "Bhutan"
 
-msgid "Block layer cache [%s, %s]"
-msgstr "Προσωρινή μνήμη [%s, %s]"
-
 msgid "Bolivia"
 msgstr "Bolivia"
 
@@ -942,9 +939,6 @@ msgstr "Συσκευή"
 msgid "Device Information"
 msgstr "Πληροφορίες συσκευής"
 
-msgid "Device Mapper %s [%s, %s]"
-msgstr "Αντιστόιχιση συσκευής %s [%s, %s]"
-
 msgid "Device Symlinks"
 msgstr "Συντομεύσεις Συσκευής"
 
@@ -980,9 +974,6 @@ msgstr "Ο κατάλογος δεν υπάρχει."
 
 msgid "Disabled"
 msgstr "Ανενεργό"
-
-msgid "Disallow account modification"
-msgstr "Απαγορεύονται μεταβολές λογαριασμού"
 
 msgid "Disallow the user to modify their own account."
 msgstr "Να μην επιτρέπεται στον χρήστη να τροποποιήσει τον λογαριασμό του."
@@ -1346,6 +1337,9 @@ msgstr "Κανόνες ασφαλείας"
 
 msgid "Firmware version"
 msgstr "Έκδοση λογισμικού"
+
+msgid "First page"
+msgstr ""
 
 msgid "Flags"
 msgstr "Σημάνσεις"
@@ -1741,6 +1735,9 @@ msgstr "Ίσως απαιτηθεί κάποιος χρόνος για την α
 msgid "Italy"
 msgstr "Italy"
 
+msgid "Items per page"
+msgstr ""
+
 msgid "Ivory Coast"
 msgstr "Ivory Coast"
 
@@ -1792,9 +1789,6 @@ msgstr "Kyrgyzstan"
 msgid "LBA of first error"
 msgstr "Τοποθεσία πρώτου σφάλματος"
 
-msgid "LVM logical volume %s [%s, %s]"
-msgstr "Λογικός τόμος LVM : %s [%s, %s]"
-
 msgid "Label"
 msgstr "Ετικέτα"
 
@@ -1803,6 +1797,9 @@ msgstr "Γλώσσα"
 
 msgid "Laos"
 msgstr "Laos"
+
+msgid "Last page"
+msgstr ""
 
 msgid "Latvia"
 msgstr "Latvia"
@@ -1894,9 +1891,6 @@ msgstr "Καταγραφή"
 
 msgid "Long self-test"
 msgstr "Αυτοέλεγχος διαρκείας"
-
-msgid "Loop device [%s, %s]"
-msgstr "Συσκευή βρόχου [%s, %s]"
 
 msgid "Luxembourg"
 msgstr "Luxembourg"
@@ -2012,6 +2006,9 @@ msgstr "Μήνυμα"
 
 msgid "Messages"
 msgstr "Μηνύματα"
+
+msgid "Messages from the system for this user are sent to this address."
+msgstr ""
 
 msgid "Method"
 msgstr "Μέθοδος"
@@ -2189,6 +2186,9 @@ msgstr "Υπάρχουν διαθέσιμες για εγκατάσταση νέ
 
 msgid "New password"
 msgstr "Νέος κωδικός"
+
+msgid "Next page"
+msgstr ""
 
 msgid "Nicaragua"
 msgstr "Nicaragua"
@@ -2599,6 +2599,9 @@ msgid ""
 " not what you want.</li></ul>"
 msgstr "Να μην εκκινείται ο δίσκος κατα τον περιοδικό του έλεγχο.<ul><li>Ποτέ - Να ελέγχεται (περιοδικά) η συσκευή ανεξάρτητα από την κατάστασή της. Έτσι μπορεί να εκκινείται κατά τον έλεγχο κάποιος δίσκος που είχε σταματήσει.</li><li>Ύπνος - Να ελέγχεται η συσκευή εκτος αν βρίσκεται σε κατάσταση ύπνου.</li><li>Αναμονή - Να ελέγχεται η συσκευή εκτός αν βρίσκεται σε κατάσταση ύπνου ή αναμονής. Σε αυτές τις καταστάσεις οι περισσότεροι δίσκοι είναι ήδη σταματημένοι, συνεπώς αν στόχος είναι να μην ξεκινάνε κατά τον έλεγχο, αυτή η επιλογή είναι η προτεινόμενη.</li><li>Αδράνεια - Να ελέγχεται η συσκευή, εκτός αν βρίσκεται σε κατάσταση ύπνου, αναμονής ή αδράνειας. Σε κατάσταση αδράνειας οι περισσότεροι δίσκοι είναι ακόμα ενεργοί, συνεπώς αυτή η επιλογή δεν προτείνεται.</li></ul>"
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Primary"
 msgstr "Πρωτεύον"
 
@@ -2634,6 +2637,9 @@ msgstr "Δημόσιο κλειδί"
 
 msgid "Public key authentication"
 msgstr "Πιστοποίηση με δημόσιο κλειδί"
+
+msgid "Public keys that allow this user to log in via SSH without a password."
+msgstr ""
 
 msgid "Puerto Rico"
 msgstr "Puerto Rico"
@@ -2955,6 +2961,9 @@ msgstr "Επιλογή συσκευών διασύνδεσης ..."
 
 msgid "Select members ..."
 msgstr "Επιλογή μελών ..."
+
+msgid "Select page"
+msgstr ""
 
 msgid "Select permissions ..."
 msgstr "Επιλογή δικαιωμάτων ..."
@@ -3430,6 +3439,9 @@ msgstr "Θα αναβαθμιστούν οι ακόλουθες μονάδες :
 msgid "The forum page is the best place to ask questions and find answers."
 msgstr "Η σελίδα συζήτησης είναι το ιδανικό μέρος για κάνεις ερωτήσεις και να βρίσκεις απαντήσεις."
 
+msgid "The groups the user is a member of."
+msgstr ""
+
 msgid "The home of the project and source of news and updates."
 msgstr "Η αρχική μας σελίδα αποτελεί πηγή ειδήσεων και ενημερώσεων."
 
@@ -3543,6 +3555,11 @@ msgid "The shared folder {{ _selected[0].name }} was successfully created."
 msgstr "Ο κοινόχρηστος φάκελος {{ _selected[0].name }} δημιουργήθηκε επιτυχώς."
 
 msgid ""
+"The shell used for console and SSH logins. Select <em>nologin</em> to deny "
+"shell access."
+msgstr ""
+
+msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
 "'{{ _response.sharedfolder }}'."
 msgstr "Δημιουργήθηκε το στιγμιότυπο '{{ _response.name }}' για τον κοινόχρηστο φάκελο '{{ _response.sharedfolder }}'."
@@ -3557,6 +3574,9 @@ msgstr "Το σύστημα θα επανεκκινήσει τώρα. Αυτό �
 
 msgid "The users that are allowed to access this module."
 msgstr "Οι χρήστες που επιτρέπεται να προσπελάσουν αυτό το πρόσθετο."
+
+msgid "The users that belong to this group."
+msgstr ""
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "Η τιμή δεν ταιριάζει με το πρότυπο /{{ pattern }}/."
@@ -4165,9 +4185,6 @@ msgstr "Εκδόσεις"
 msgid "Vietnam"
 msgstr "Vietnam"
 
-msgid "VirtIO device"
-msgstr "VirtIO device"
-
 msgid "WINS server"
 msgstr "Διακομιστής WINS"
 
@@ -4242,9 +4259,6 @@ msgstr "Μόνο εγγραφή"
 msgid "Write/Execute"
 msgstr "Εγγραφή/Εκτέλεση"
 
-msgid "Xen virtual disk device"
-msgstr "Συσκευή εικονικού δίσκου Xen"
-
 msgid "Yearly"
 msgstr "Ετήσια"
 
@@ -4306,3 +4320,6 @@ msgstr "σύνολο"
 
 msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ percent }}% από {{ total }}"
+
+msgid "{{ start }} - {{ end }} of {{ length }}"
+msgstr ""

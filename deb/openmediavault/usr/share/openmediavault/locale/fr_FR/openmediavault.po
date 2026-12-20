@@ -24,7 +24,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 05:30+0100\n"
+"POT-Creation-Date: 2026-12-20 20:26+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Francis Dhumes, 2023,2025-2026\n"
 "Language-Team: French (France) (http://app.transifex.com/openmediavault/openmediavault/language/fr_FR/)\n"
@@ -556,9 +556,6 @@ msgstr "Bermudes"
 msgid "Bhutan"
 msgstr "Bhoutan"
 
-msgid "Block layer cache [%s, %s]"
-msgstr "Cache de la couche bloc [%s, %s]"
-
 msgid "Bolivia"
 msgstr "Bolivie"
 
@@ -958,9 +955,6 @@ msgstr "Périphérique"
 msgid "Device Information"
 msgstr "Informations sur le périphérique"
 
-msgid "Device Mapper %s [%s, %s]"
-msgstr "Correspondance de périphériques (device mapper) %s [%s, %s]"
-
 msgid "Device Symlinks"
 msgstr "Lien symbolique de périphériques"
 
@@ -996,9 +990,6 @@ msgstr "Le répertoire n'existe pas."
 
 msgid "Disabled"
 msgstr "Désactivé"
-
-msgid "Disallow account modification"
-msgstr "Interdire la modification de compte"
 
 msgid "Disallow the user to modify their own account."
 msgstr "Interdire à l'utilisateur de modifier son propre compte."
@@ -1362,6 +1353,9 @@ msgstr "Pare-feu"
 
 msgid "Firmware version"
 msgstr "Version du firmware"
+
+msgid "First page"
+msgstr ""
 
 msgid "Flags"
 msgstr "Drapeaux"
@@ -1757,6 +1751,9 @@ msgstr "La détection du nouveau périphérique peut prendre du temps, il peut d
 msgid "Italy"
 msgstr "Italie"
 
+msgid "Items per page"
+msgstr ""
+
 msgid "Ivory Coast"
 msgstr "Côte d'Ivoire"
 
@@ -1808,9 +1805,6 @@ msgstr "Kirghizistan"
 msgid "LBA of first error"
 msgstr "LBA de la première erreur"
 
-msgid "LVM logical volume %s [%s, %s]"
-msgstr "Volume logique LVM %s [%s, %s]"
-
 msgid "Label"
 msgstr "Étiquette"
 
@@ -1819,6 +1813,9 @@ msgstr "Langue"
 
 msgid "Laos"
 msgstr "Laos"
+
+msgid "Last page"
+msgstr ""
 
 msgid "Latvia"
 msgstr "Lettonie"
@@ -1910,9 +1907,6 @@ msgstr "Journaux"
 
 msgid "Long self-test"
 msgstr "Autotest long"
-
-msgid "Loop device [%s, %s]"
-msgstr "Périphérique en boucle (loop device) [%s, %s]"
 
 msgid "Luxembourg"
 msgstr "Luxembourg"
@@ -2028,6 +2022,9 @@ msgstr "Message"
 
 msgid "Messages"
 msgstr "Messages"
+
+msgid "Messages from the system for this user are sent to this address."
+msgstr ""
 
 msgid "Method"
 msgstr "Méthode"
@@ -2205,6 +2202,9 @@ msgstr "De nouvelles mises à jour sont disponibles pour installation."
 
 msgid "New password"
 msgstr "Nouveau mot de passe"
+
+msgid "Next page"
+msgstr ""
 
 msgid "Nicaragua"
 msgstr "Nicaragua"
@@ -2615,6 +2615,9 @@ msgid ""
 " not what you want.</li></ul>"
 msgstr "Evite qu'un disque soit remis en rotation lorsqu'il est sondé périodiquement.<ul><li>Jamais - Sonde (vérifie) le périphérique quel que soit son mode d'économie d'énergie. Si le disque est arrêté, cela peut alors le remettre en rotation.</li><li>Dormant (sleep) - Sonde le périphérique s'il n'est pas en mode dormant.</li><li>Veille (standby) - Sonde le périphérique s'il n'est pas en mode dormant ni en mode veille. Dans ces modes, la plupart des disques ne sont pas en rotation, c'est probablement la configuration la mieux adaptée si vous voulez éviter de remettre les disques en rotation à chaque sondage.</li><li>Repos (idle) - Sonde le périphérique s'il n'est pas en mode dormant , ni en mode veille, ni en mode repos. En mode repos, la plupart des disques sont encore en rotation. Ce n'est donc probablement pas la configuration la mieux adaptée.</li></ul>"
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Primary"
 msgstr "Primaire"
 
@@ -2650,6 +2653,9 @@ msgstr "Clé publique"
 
 msgid "Public key authentication"
 msgstr "Authentification par clef publique"
+
+msgid "Public keys that allow this user to log in via SSH without a password."
+msgstr ""
 
 msgid "Puerto Rico"
 msgstr "Puerto Rico"
@@ -2971,6 +2977,9 @@ msgstr "Sélectionner les périphériques d'interface ..."
 
 msgid "Select members ..."
 msgstr "Sélectionner les membres ..."
+
+msgid "Select page"
+msgstr ""
 
 msgid "Select permissions ..."
 msgstr "Sélectionner les permissions ..."
@@ -3446,6 +3455,9 @@ msgstr "Les modules suivant vont être mis à jour:"
 msgid "The forum page is the best place to ask questions and find answers."
 msgstr "La page du forum est le meilleur endroit pour poser des questions et trouver des réponses."
 
+msgid "The groups the user is a member of."
+msgstr ""
+
 msgid "The home of the project and source of news and updates."
 msgstr "L'hébergement du projet et source d'informations et mises à jour."
 
@@ -3559,6 +3571,11 @@ msgid "The shared folder {{ _selected[0].name }} was successfully created."
 msgstr "Le dossier partagé {{ _selected[0].name }} a été créé avec succès."
 
 msgid ""
+"The shell used for console and SSH logins. Select <em>nologin</em> to deny "
+"shell access."
+msgstr ""
+
+msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
 "'{{ _response.sharedfolder }}'."
 msgstr "L'instantané '{{ _response.name }}' a été créé pour le dossier partagé '{{ _response.sharedfolder }}'."
@@ -3573,6 +3590,9 @@ msgstr "Le système va maintenant redémarrer. Cela peut prendre un certain temp
 
 msgid "The users that are allowed to access this module."
 msgstr "Les utilisateurs qui sont autorisés à accéder à ce module."
+
+msgid "The users that belong to this group."
+msgstr ""
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "La valeur ne correspond pas au modèle /{{ pattern }}/."
@@ -4181,9 +4201,6 @@ msgstr "Versions"
 msgid "Vietnam"
 msgstr "Vietnam"
 
-msgid "VirtIO device"
-msgstr "Périphérique d'Entrées-Sorties Virtuelles"
-
 msgid "WINS server"
 msgstr "Serveur WINS"
 
@@ -4258,9 +4275,6 @@ msgstr "Écriture seule"
 msgid "Write/Execute"
 msgstr "Ecrire/Exécuter"
 
-msgid "Xen virtual disk device"
-msgstr "Périphérique disque virtuel Xen"
-
 msgid "Yearly"
 msgstr "Annuellement"
 
@@ -4322,3 +4336,6 @@ msgstr "total"
 
 msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ percent }}% sur {{ total }}"
+
+msgid "{{ start }} - {{ end }} of {{ length }}"
+msgstr ""

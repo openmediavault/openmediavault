@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 05:30+0100\n"
+"POT-Creation-Date: 2026-12-20 20:26+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Aitor Salaberria <amento@ni.eus>, 2024\n"
 "Language-Team: Basque (Spain) (http://app.transifex.com/openmediavault/openmediavault/language/eu_ES/)\n"
@@ -540,9 +540,6 @@ msgstr ""
 msgid "Bhutan"
 msgstr ""
 
-msgid "Block layer cache [%s, %s]"
-msgstr ""
-
 msgid "Bolivia"
 msgstr ""
 
@@ -942,9 +939,6 @@ msgstr ""
 msgid "Device Information"
 msgstr ""
 
-msgid "Device Mapper %s [%s, %s]"
-msgstr ""
-
 msgid "Device Symlinks"
 msgstr ""
 
@@ -979,9 +973,6 @@ msgid "Directory does not exist."
 msgstr ""
 
 msgid "Disabled"
-msgstr ""
-
-msgid "Disallow account modification"
 msgstr ""
 
 msgid "Disallow the user to modify their own account."
@@ -1345,6 +1336,9 @@ msgid "Firewall"
 msgstr ""
 
 msgid "Firmware version"
+msgstr ""
+
+msgid "First page"
 msgstr ""
 
 msgid "Flags"
@@ -1741,6 +1735,9 @@ msgstr ""
 msgid "Italy"
 msgstr ""
 
+msgid "Items per page"
+msgstr ""
+
 msgid "Ivory Coast"
 msgstr ""
 
@@ -1792,9 +1789,6 @@ msgstr ""
 msgid "LBA of first error"
 msgstr ""
 
-msgid "LVM logical volume %s [%s, %s]"
-msgstr ""
-
 msgid "Label"
 msgstr ""
 
@@ -1802,6 +1796,9 @@ msgid "Language"
 msgstr ""
 
 msgid "Laos"
+msgstr ""
+
+msgid "Last page"
 msgstr ""
 
 msgid "Latvia"
@@ -1893,9 +1890,6 @@ msgid "Logs"
 msgstr ""
 
 msgid "Long self-test"
-msgstr ""
-
-msgid "Loop device [%s, %s]"
 msgstr ""
 
 msgid "Luxembourg"
@@ -2011,6 +2005,9 @@ msgid "Message"
 msgstr ""
 
 msgid "Messages"
+msgstr ""
+
+msgid "Messages from the system for this user are sent to this address."
 msgstr ""
 
 msgid "Method"
@@ -2188,6 +2185,9 @@ msgid "New package updates are available for installation."
 msgstr ""
 
 msgid "New password"
+msgstr ""
+
+msgid "Next page"
 msgstr ""
 
 msgid "Nicaragua"
@@ -2599,6 +2599,9 @@ msgid ""
 " not what you want.</li></ul>"
 msgstr ""
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Primary"
 msgstr ""
 
@@ -2633,6 +2636,9 @@ msgid "Public key"
 msgstr ""
 
 msgid "Public key authentication"
+msgstr ""
+
+msgid "Public keys that allow this user to log in via SSH without a password."
 msgstr ""
 
 msgid "Puerto Rico"
@@ -2954,6 +2960,9 @@ msgid "Select interface devices ..."
 msgstr ""
 
 msgid "Select members ..."
+msgstr ""
+
+msgid "Select page"
 msgstr ""
 
 msgid "Select permissions ..."
@@ -3430,6 +3439,9 @@ msgstr ""
 msgid "The forum page is the best place to ask questions and find answers."
 msgstr ""
 
+msgid "The groups the user is a member of."
+msgstr ""
+
 msgid "The home of the project and source of news and updates."
 msgstr ""
 
@@ -3543,6 +3555,11 @@ msgid "The shared folder {{ _selected[0].name }} was successfully created."
 msgstr ""
 
 msgid ""
+"The shell used for console and SSH logins. Select <em>nologin</em> to deny "
+"shell access."
+msgstr ""
+
+msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
 "'{{ _response.sharedfolder }}'."
 msgstr ""
@@ -3556,6 +3573,9 @@ msgid "The system will reboot now. This may take some time ..."
 msgstr ""
 
 msgid "The users that are allowed to access this module."
+msgstr ""
+
+msgid "The users that belong to this group."
 msgstr ""
 
 msgid "The value does not match the pattern /{{ pattern }}/."
@@ -4165,9 +4185,6 @@ msgstr ""
 msgid "Vietnam"
 msgstr ""
 
-msgid "VirtIO device"
-msgstr ""
-
 msgid "WINS server"
 msgstr ""
 
@@ -4242,9 +4259,6 @@ msgstr ""
 msgid "Write/Execute"
 msgstr ""
 
-msgid "Xen virtual disk device"
-msgstr ""
-
 msgid "Yearly"
 msgstr ""
 
@@ -4305,4 +4319,7 @@ msgid "total"
 msgstr ""
 
 msgid "{{ percent }}% of {{ total }}"
+msgstr ""
+
+msgid "{{ start }} - {{ end }} of {{ length }}"
 msgstr ""

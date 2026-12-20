@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 05:30+0100\n"
+"POT-Creation-Date: 2026-12-20 20:26+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Quim Farriol <qfarriol@valette.cat>, 2020-2026\n"
 "Language-Team: Catalan (Spain) (http://app.transifex.com/openmediavault/openmediavault/language/ca_ES/)\n"
@@ -543,9 +543,6 @@ msgstr "Bermudes"
 msgid "Bhutan"
 msgstr "Bhutan"
 
-msgid "Block layer cache [%s, %s]"
-msgstr "Block layer cache [%s, %s]"
-
 msgid "Bolivia"
 msgstr "Bolívia"
 
@@ -945,9 +942,6 @@ msgstr "Dispositiu"
 msgid "Device Information"
 msgstr "Informació del dispositiu "
 
-msgid "Device Mapper %s [%s, %s]"
-msgstr "Dispositiu de mapatge %s [%s, %s]"
-
 msgid "Device Symlinks"
 msgstr "Enllaços al dispositiu"
 
@@ -983,9 +977,6 @@ msgstr "El directori no existeix."
 
 msgid "Disabled"
 msgstr "Deshabilitat"
-
-msgid "Disallow account modification"
-msgstr "No permetre la modificació del compte"
 
 msgid "Disallow the user to modify their own account."
 msgstr "No permetre que l'usuari modifiqui el seu propi compte."
@@ -1349,6 +1340,9 @@ msgstr "Tallafoc"
 
 msgid "Firmware version"
 msgstr "Versió del Firmware"
+
+msgid "First page"
+msgstr ""
 
 msgid "Flags"
 msgstr "Banderes"
@@ -1744,6 +1738,9 @@ msgstr "Es pot trigar una estona a detectar els nous dispositius, per la qual co
 msgid "Italy"
 msgstr "Itàlia"
 
+msgid "Items per page"
+msgstr ""
+
 msgid "Ivory Coast"
 msgstr "Costa d'Ivori"
 
@@ -1795,9 +1792,6 @@ msgstr "Kirguizistan"
 msgid "LBA of first error"
 msgstr "LBA del primer error"
 
-msgid "LVM logical volume %s [%s, %s]"
-msgstr "LVM Volum Lògic %s [%s, %s]"
-
 msgid "Label"
 msgstr "Etiqueta"
 
@@ -1806,6 +1800,9 @@ msgstr "Idioma"
 
 msgid "Laos"
 msgstr "Laos"
+
+msgid "Last page"
+msgstr ""
 
 msgid "Latvia"
 msgstr "Letònia"
@@ -1897,9 +1894,6 @@ msgstr "Logs"
 
 msgid "Long self-test"
 msgstr "Auto prova llarga"
-
-msgid "Loop device [%s, %s]"
-msgstr "Dispositiu de Loop [%s, %s]"
 
 msgid "Luxembourg"
 msgstr "Luxemburg"
@@ -2015,6 +2009,9 @@ msgstr "Missatge"
 
 msgid "Messages"
 msgstr "Missatges"
+
+msgid "Messages from the system for this user are sent to this address."
+msgstr ""
 
 msgid "Method"
 msgstr "Mètode"
@@ -2192,6 +2189,9 @@ msgstr "Hi ha noves actualitzacions de paquets disponibles per a la instal·laci
 
 msgid "New password"
 msgstr "Nova contrasenya"
+
+msgid "Next page"
+msgstr ""
 
 msgid "Nicaragua"
 msgstr "Nicaragua"
@@ -2602,6 +2602,9 @@ msgid ""
 " not what you want.</li></ul>"
 msgstr "Eviteu que el disc no s’encengui quan s’interroga periòdicament. <ul><li>Mai-enquesteu (comproveu) el dispositiu independentment del seu mode d’alimentació. Això pot provocar que un disc que estigui girat cap avall es comprengui quan estigui marcat. </li><li>Sleep-comproveu el dispositiu tret que estigui en mode SLEEP. </li><li>Standby-comproveu el dispositiu tret que estigui en mode SLEEP o STANDBY. En aquests modes, la majoria dels discs no giren, de manera que si voleu evitar que un disc faci girar cada enquesta, probablement és el que vulgueu. </li><li>Idle-comproveu el dispositiu tret que estigui en mode SLEEP, STANDBY o IDLE. En estat inactiu, la majoria dels discs encara giren, de manera que probablement no sigui el que voleu. </li></ul>"
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Primary"
 msgstr "Primari"
 
@@ -2637,6 +2640,9 @@ msgstr "Clau pública"
 
 msgid "Public key authentication"
 msgstr "Autentificació de clau pública"
+
+msgid "Public keys that allow this user to log in via SSH without a password."
+msgstr ""
 
 msgid "Puerto Rico"
 msgstr "Puerto Rico"
@@ -2958,6 +2964,9 @@ msgstr "Selecciona dispositius d'interfície ..."
 
 msgid "Select members ..."
 msgstr "Selecciona membres ..."
+
+msgid "Select page"
+msgstr ""
 
 msgid "Select permissions ..."
 msgstr "Selecciona permisos ..."
@@ -3433,6 +3442,9 @@ msgstr "S'actualitzaran els mòduls següents:"
 msgid "The forum page is the best place to ask questions and find answers."
 msgstr "La pàgina del fòrum és el millor lloc per fer preguntes i trobar respostes."
 
+msgid "The groups the user is a member of."
+msgstr ""
+
 msgid "The home of the project and source of news and updates."
 msgstr "La seu del projecte i font de notícies i actualitzacions."
 
@@ -3546,6 +3558,11 @@ msgid "The shared folder {{ _selected[0].name }} was successfully created."
 msgstr "La carpeta compartida {{ _selected[0].name }} s'ha creat correctament."
 
 msgid ""
+"The shell used for console and SSH logins. Select <em>nologin</em> to deny "
+"shell access."
+msgstr ""
+
+msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
 "'{{ _response.sharedfolder }}'."
 msgstr "S'ha creat la instantània '{{ _response.name }}' per a la carpeta compartida '{{ _response.sharedfolder }}'."
@@ -3560,6 +3577,9 @@ msgstr "El sistema es reiniciarà ara. Pot tardar una mica ..."
 
 msgid "The users that are allowed to access this module."
 msgstr "Els usuaris que tenen permís per accedir a aquest mòdul. "
+
+msgid "The users that belong to this group."
+msgstr ""
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "El valor no coincideix amb el patró / {{pattern}} /. "
@@ -4168,9 +4188,6 @@ msgstr "Versions"
 msgid "Vietnam"
 msgstr "Vietnam"
 
-msgid "VirtIO device"
-msgstr "Dispositiu VirtIO."
-
 msgid "WINS server"
 msgstr "Servidor WINS"
 
@@ -4245,9 +4262,6 @@ msgstr "Només d'escriptura"
 msgid "Write/Execute"
 msgstr "Escriure/Executar"
 
-msgid "Xen virtual disk device"
-msgstr "Dispositiu de disc virtual Xen"
-
 msgid "Yearly"
 msgstr "Anualment"
 
@@ -4309,3 +4323,6 @@ msgstr "total"
 
 msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ percent }}% del {{ total }}"
+
+msgid "{{ start }} - {{ end }} of {{ length }}"
+msgstr ""

@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 05:30+0100\n"
+"POT-Creation-Date: 2026-12-20 20:26+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Gyuris Gellért <jobel@ujevangelizacio.hu>, 2021-2026\n"
 "Language-Team: Hungarian (Hungary) (http://app.transifex.com/openmediavault/openmediavault/language/hu_HU/)\n"
@@ -546,9 +546,6 @@ msgstr "Bermuda"
 msgid "Bhutan"
 msgstr "Bhután"
 
-msgid "Block layer cache [%s, %s]"
-msgstr "Réteg cache blokkolás [%s, %s]"
-
 msgid "Bolivia"
 msgstr "Bolívia"
 
@@ -948,9 +945,6 @@ msgstr "Eszköz"
 msgid "Device Information"
 msgstr "Eszközinformáció"
 
-msgid "Device Mapper %s [%s, %s]"
-msgstr "Eszköz mapper %s [%s, %s]"
-
 msgid "Device Symlinks"
 msgstr "Symlink eszköz"
 
@@ -986,9 +980,6 @@ msgstr "Könyvtár nem létezik."
 
 msgid "Disabled"
 msgstr "Letiltva"
-
-msgid "Disallow account modification"
-msgstr "Fiók módosításának tiltása "
 
 msgid "Disallow the user to modify their own account."
 msgstr "Saját felhasználói fiók módosításának tiltása."
@@ -1352,6 +1343,9 @@ msgstr "Tűzfal"
 
 msgid "Firmware version"
 msgstr "Firmware verzió"
+
+msgid "First page"
+msgstr ""
 
 msgid "Flags"
 msgstr "Zászlók"
@@ -1747,6 +1741,9 @@ msgstr "Az új eszközök felismerése eltarthat egy ideig, ezért szükség leh
 msgid "Italy"
 msgstr "Olaszország"
 
+msgid "Items per page"
+msgstr ""
+
 msgid "Ivory Coast"
 msgstr "Elefántcsontpart"
 
@@ -1798,9 +1795,6 @@ msgstr "Kirgizisztán"
 msgid "LBA of first error"
 msgstr "Első LBA hiba"
 
-msgid "LVM logical volume %s [%s, %s]"
-msgstr "LVM logikai kötet %s [%s, %s]"
-
 msgid "Label"
 msgstr "Címke"
 
@@ -1809,6 +1803,9 @@ msgstr "Nyelv"
 
 msgid "Laos"
 msgstr "Laosz"
+
+msgid "Last page"
+msgstr ""
 
 msgid "Latvia"
 msgstr "Lettország"
@@ -1900,9 +1897,6 @@ msgstr "Naplók"
 
 msgid "Long self-test"
 msgstr "Hosszú önteszt"
-
-msgid "Loop device [%s, %s]"
-msgstr "Hurokeszköz [%s, %s]"
 
 msgid "Luxembourg"
 msgstr "Luxemburg"
@@ -2018,6 +2012,9 @@ msgstr "Üzenet"
 
 msgid "Messages"
 msgstr "Üzenetek"
+
+msgid "Messages from the system for this user are sent to this address."
+msgstr ""
 
 msgid "Method"
 msgstr "Módszer"
@@ -2195,6 +2192,9 @@ msgstr "Új csomagfrissítések telepíthetőek."
 
 msgid "New password"
 msgstr "Új jelszó"
+
+msgid "Next page"
+msgstr ""
 
 msgid "Nicaragua"
 msgstr "Nicaragua"
@@ -2605,6 +2605,9 @@ msgid ""
 " not what you want.</li></ul>"
 msgstr "Lemez felpörgésének megakadályozása, az időnkénti elérési lekérdezés miatt.<ul><li>Soha - Lekérdezés (ellenőrzés) figyelmen kívül hagyja a lemez energiagazdálkodási módját. Ez okozhatja a lemez felpörgését és leállását.</li><li>Alvóállapot - Lemez ellenőrzése, kivéve ha ALVÓ üzemmódba van.</li><li>Készenlét - Lemez ellenőrzése, kivéve ha ALVÓ vagy KÉSZENLÉTI üzemmódba van. Ebben a módban a legtöbb lemez nem pörög, ezért ha meg akarja akadályozni a lemez felpörgését az egyes lekérdezések miatt, valószínűleg erre a módra van szüksége.</li><li>Tétlen - Lemez ellenőrzése, kivéve ha ALVÓ, KÉSZENLÉTI vagy TÉTLEN üzemmódba van. Tétlen állapotban a legtöbb lemez pörög, valószínűleg ez nem az amit akar.</li></ul>"
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Primary"
 msgstr "Elsődleges"
 
@@ -2640,6 +2643,9 @@ msgstr "Nyilvános kulcs"
 
 msgid "Public key authentication"
 msgstr "Nyilvános kulcsú hitelesítés"
+
+msgid "Public keys that allow this user to log in via SSH without a password."
+msgstr ""
 
 msgid "Puerto Rico"
 msgstr "Puerto Rico"
@@ -2961,6 +2967,9 @@ msgstr "Interfész eszközök kiválasztása…"
 
 msgid "Select members ..."
 msgstr "Tagok kiválasztása…"
+
+msgid "Select page"
+msgstr ""
 
 msgid "Select permissions ..."
 msgstr "Engedélyek kiválasztása…"
@@ -3436,6 +3445,9 @@ msgstr "A következő modulok frissítve lesznek:"
 msgid "The forum page is the best place to ask questions and find answers."
 msgstr "A fórum oldal a legjobb hely kérdések feltevésére és válaszok keresésére."
 
+msgid "The groups the user is a member of."
+msgstr ""
+
 msgid "The home of the project and source of news and updates."
 msgstr "A projekt otthona, valamint a hírek és frissítések forrása."
 
@@ -3549,6 +3561,11 @@ msgid "The shared folder {{ _selected[0].name }} was successfully created."
 msgstr "A(z) {{ _selected[0].name }} megosztott mappa sikeresen létrehozva."
 
 msgid ""
+"The shell used for console and SSH logins. Select <em>nologin</em> to deny "
+"shell access."
+msgstr ""
+
+msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
 "'{{ _response.sharedfolder }}'."
 msgstr "A(z) '{{ _response.name }}' pillanatkép létrejött a(z) '{{ _response.sharedfolder }}' megosztott mappáról."
@@ -3563,6 +3580,9 @@ msgstr "A rendszer most újraindul. Ez eltarthat egy ideig…"
 
 msgid "The users that are allowed to access this module."
 msgstr "A felhasználók, akik hozzáférhetnek ehhez a modulhoz."
+
+msgid "The users that belong to this group."
+msgstr ""
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "Az érték nem egyezik a mintával /{{ pattern }}/."
@@ -4171,9 +4191,6 @@ msgstr "Verziók"
 msgid "Vietnam"
 msgstr "Vietnám"
 
-msgid "VirtIO device"
-msgstr "VirtIO eszköz"
-
 msgid "WINS server"
 msgstr "WINS szerver"
 
@@ -4248,9 +4265,6 @@ msgstr "Csak-írás"
 msgid "Write/Execute"
 msgstr "Írás/Végrehajtás"
 
-msgid "Xen virtual disk device"
-msgstr "Xen virtuális lemez eszköz"
-
 msgid "Yearly"
 msgstr "Évente"
 
@@ -4312,3 +4326,6 @@ msgstr "kapacitás"
 
 msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ percent }}%-a of {{ total }}"
+
+msgid "{{ start }} - {{ end }} of {{ length }}"
+msgstr ""

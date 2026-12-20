@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 05:30+0100\n"
+"POT-Creation-Date: 2026-12-20 20:26+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Volker Theile <votdev@gmx.de>, 2026\n"
 "Language-Team: Vietnamese (Viet Nam) (http://app.transifex.com/openmediavault/openmediavault/language/vi_VN/)\n"
@@ -541,9 +541,6 @@ msgstr "Bermuda"
 msgid "Bhutan"
 msgstr "Bhutan"
 
-msgid "Block layer cache [%s, %s]"
-msgstr "Khối bộ nhớ lớp đệm [%s,%s]"
-
 msgid "Bolivia"
 msgstr "Bolivia"
 
@@ -943,9 +940,6 @@ msgstr "Thiết bị"
 msgid "Device Information"
 msgstr "Thông tin thiết bị"
 
-msgid "Device Mapper %s [%s, %s]"
-msgstr "Ánh xạ thiết bị %s [%s,%s]"
-
 msgid "Device Symlinks"
 msgstr "Liên kết mềm của thiết bị"
 
@@ -981,9 +975,6 @@ msgstr "Thư mục không tồn tại"
 
 msgid "Disabled"
 msgstr "Đã bị vô hiệu hóa"
-
-msgid "Disallow account modification"
-msgstr "Không cho phép chỉnh sửa tài khoản"
 
 msgid "Disallow the user to modify their own account."
 msgstr "Không cho phép người dùng chỉnh sửa tài khoản của họ"
@@ -1347,6 +1338,9 @@ msgstr "Tường lửa"
 
 msgid "Firmware version"
 msgstr "Phiên bản phần mềm điều khiển"
+
+msgid "First page"
+msgstr ""
 
 msgid "Flags"
 msgstr ""
@@ -1742,6 +1736,9 @@ msgstr "Có thể mất một khoảng thời gian để hệ thống nhận di�
 msgid "Italy"
 msgstr "Ý"
 
+msgid "Items per page"
+msgstr ""
+
 msgid "Ivory Coast"
 msgstr "Bờ Biển Ngà"
 
@@ -1793,9 +1790,6 @@ msgstr "Kyrgyzstan"
 msgid "LBA of first error"
 msgstr "Địa chỉ khối logic của lỗi đầu tiên"
 
-msgid "LVM logical volume %s [%s, %s]"
-msgstr "Phân vùng Logic LVM %s[%s,%s]"
-
 msgid "Label"
 msgstr "Nhãn dán"
 
@@ -1804,6 +1798,9 @@ msgstr "Ngôn ngữ"
 
 msgid "Laos"
 msgstr "Lào"
+
+msgid "Last page"
+msgstr ""
 
 msgid "Latvia"
 msgstr "Latvia"
@@ -1895,9 +1892,6 @@ msgstr "Nhật ký hệ thống"
 
 msgid "Long self-test"
 msgstr "Quy trình tự kiểm tra toàn diện"
-
-msgid "Loop device [%s, %s]"
-msgstr "Thiết bị vòng lặp [%s,%s]"
 
 msgid "Luxembourg"
 msgstr "Luxembourg"
@@ -2013,6 +2007,9 @@ msgstr "Tin nhắn"
 
 msgid "Messages"
 msgstr "Các tin nhắn"
+
+msgid "Messages from the system for this user are sent to this address."
+msgstr ""
 
 msgid "Method"
 msgstr "Phương thức"
@@ -2190,6 +2187,9 @@ msgstr "Các gói cập nhật phần mềm mới đã sẵn sàng để cài đ
 
 msgid "New password"
 msgstr "Mật khẩu mới"
+
+msgid "Next page"
+msgstr ""
 
 msgid "Nicaragua"
 msgstr "Nicaragua"
@@ -2600,6 +2600,9 @@ msgid ""
 " not what you want.</li></ul>"
 msgstr ""
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Primary"
 msgstr "Chính"
 
@@ -2635,6 +2638,9 @@ msgstr "Khóa công khai"
 
 msgid "Public key authentication"
 msgstr "Xác thực khóa công khai"
+
+msgid "Public keys that allow this user to log in via SSH without a password."
+msgstr ""
 
 msgid "Puerto Rico"
 msgstr "Puerto Rico"
@@ -2956,6 +2962,9 @@ msgstr "Chọn giao diện các thiết bị ..."
 
 msgid "Select members ..."
 msgstr "Chọn thành viên ..."
+
+msgid "Select page"
+msgstr ""
 
 msgid "Select permissions ..."
 msgstr "Chọn quyền ..."
@@ -3431,6 +3440,9 @@ msgstr "Các mô đun dưới đây sẽ được cập nhật"
 msgid "The forum page is the best place to ask questions and find answers."
 msgstr "Trang diễn đàn là nơi tốt nhất để đặt câu hỏi và tìm kiếm câu trả lời."
 
+msgid "The groups the user is a member of."
+msgstr ""
+
 msgid "The home of the project and source of news and updates."
 msgstr "Trang chủ của dự án, nơi cung cấp các tin tức, thông báo và các bản cập nhật mới nhất cho hệ thống."
 
@@ -3544,6 +3556,11 @@ msgid "The shared folder {{ _selected[0].name }} was successfully created."
 msgstr ""
 
 msgid ""
+"The shell used for console and SSH logins. Select <em>nologin</em> to deny "
+"shell access."
+msgstr ""
+
+msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
 "'{{ _response.sharedfolder }}'."
 msgstr ""
@@ -3558,6 +3575,9 @@ msgstr "Hệ thống sẽ khởi động lại ngay bây giờ. Việc này sẽ
 
 msgid "The users that are allowed to access this module."
 msgstr "Người dùng được cho phép truy cập mô-đun này "
+
+msgid "The users that belong to this group."
+msgstr ""
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr ""
@@ -4166,9 +4186,6 @@ msgstr "Các phiên bản"
 msgid "Vietnam"
 msgstr "Việt Nam"
 
-msgid "VirtIO device"
-msgstr "VirtIO device"
-
 msgid "WINS server"
 msgstr "Máy chủ WINS"
 
@@ -4243,9 +4260,6 @@ msgstr "Chỉ ghi "
 msgid "Write/Execute"
 msgstr "Ghi/Thực thi"
 
-msgid "Xen virtual disk device"
-msgstr "Thiết bị ổ đĩa ảo Xen"
-
 msgid "Yearly"
 msgstr "Hàng năm"
 
@@ -4307,3 +4321,6 @@ msgstr "tổng cộng"
 
 msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ percent }}% trên {{ total }}"
+
+msgid "{{ start }} - {{ end }} of {{ length }}"
+msgstr ""

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 05:30+0100\n"
+"POT-Creation-Date: 2026-12-20 20:26+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Serhat SUT <serhat.sut@gmail.com>, 2012-2018,2020-2022,2025\n"
 "Language-Team: Turkish (Turkey) (http://app.transifex.com/openmediavault/openmediavault/language/tr_TR/)\n"
@@ -540,9 +540,6 @@ msgstr "Bermuda"
 msgid "Bhutan"
 msgstr "Butan"
 
-msgid "Block layer cache [%s, %s]"
-msgstr "Blok katman arabelleği [%s, %s]"
-
 msgid "Bolivia"
 msgstr "Bolivya"
 
@@ -942,9 +939,6 @@ msgstr "Aygıt"
 msgid "Device Information"
 msgstr "Aygıt Bilgisi"
 
-msgid "Device Mapper %s [%s, %s]"
-msgstr "Aygıt Bağlantılandırıcısı %s [%s, %s]"
-
 msgid "Device Symlinks"
 msgstr "Aygıt Sembolik Linkleri"
 
@@ -980,9 +974,6 @@ msgstr ""
 
 msgid "Disabled"
 msgstr "Kapatılmış"
-
-msgid "Disallow account modification"
-msgstr "Hesap değişikliğine izin verme"
 
 msgid "Disallow the user to modify their own account."
 msgstr ""
@@ -1346,6 +1337,9 @@ msgstr "Güvenlik duvarı"
 
 msgid "Firmware version"
 msgstr "Gömülü yazılım sürümü"
+
+msgid "First page"
+msgstr ""
 
 msgid "Flags"
 msgstr "Flamalar"
@@ -1741,6 +1735,9 @@ msgstr ""
 msgid "Italy"
 msgstr "İtalya"
 
+msgid "Items per page"
+msgstr ""
+
 msgid "Ivory Coast"
 msgstr "Ivory Coast"
 
@@ -1792,9 +1789,6 @@ msgstr "Kırgızistan"
 msgid "LBA of first error"
 msgstr "İlk hata LBA sı"
 
-msgid "LVM logical volume %s [%s, %s]"
-msgstr "LVM mantıksal birimi %s [%s, %s]"
-
 msgid "Label"
 msgstr "Etiket"
 
@@ -1803,6 +1797,9 @@ msgstr "Dil"
 
 msgid "Laos"
 msgstr "Laos"
+
+msgid "Last page"
+msgstr ""
 
 msgid "Latvia"
 msgstr "Letonya"
@@ -1894,9 +1891,6 @@ msgstr "Kayıtlar"
 
 msgid "Long self-test"
 msgstr "uzun otomatik test"
-
-msgid "Loop device [%s, %s]"
-msgstr "Döngü aygıtı [%s, %s]"
 
 msgid "Luxembourg"
 msgstr "Lüksemburg"
@@ -2012,6 +2006,9 @@ msgstr "Mesaj"
 
 msgid "Messages"
 msgstr "Mesajlar"
+
+msgid "Messages from the system for this user are sent to this address."
+msgstr ""
 
 msgid "Method"
 msgstr "Metod"
@@ -2189,6 +2186,9 @@ msgstr ""
 
 msgid "New password"
 msgstr "Yeni şifre"
+
+msgid "Next page"
+msgstr ""
 
 msgid "Nicaragua"
 msgstr "Nikaragua"
@@ -2599,6 +2599,9 @@ msgid ""
 " not what you want.</li></ul>"
 msgstr ""
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Primary"
 msgstr "Birincil"
 
@@ -2634,6 +2637,9 @@ msgstr "Açık anahtar"
 
 msgid "Public key authentication"
 msgstr "Açık anahtar doğrulaması"
+
+msgid "Public keys that allow this user to log in via SSH without a password."
+msgstr ""
 
 msgid "Puerto Rico"
 msgstr "Porto Riko"
@@ -2954,6 +2960,9 @@ msgid "Select interface devices ..."
 msgstr ""
 
 msgid "Select members ..."
+msgstr ""
+
+msgid "Select page"
 msgstr ""
 
 msgid "Select permissions ..."
@@ -3430,6 +3439,9 @@ msgstr ""
 msgid "The forum page is the best place to ask questions and find answers."
 msgstr ""
 
+msgid "The groups the user is a member of."
+msgstr ""
+
 msgid "The home of the project and source of news and updates."
 msgstr ""
 
@@ -3543,6 +3555,11 @@ msgid "The shared folder {{ _selected[0].name }} was successfully created."
 msgstr ""
 
 msgid ""
+"The shell used for console and SSH logins. Select <em>nologin</em> to deny "
+"shell access."
+msgstr ""
+
+msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
 "'{{ _response.sharedfolder }}'."
 msgstr ""
@@ -3556,6 +3573,9 @@ msgid "The system will reboot now. This may take some time ..."
 msgstr "Sistem yeniden başlatılıyor. Bu işlem vakit alabilir ..."
 
 msgid "The users that are allowed to access this module."
+msgstr ""
+
+msgid "The users that belong to this group."
 msgstr ""
 
 msgid "The value does not match the pattern /{{ pattern }}/."
@@ -4165,9 +4185,6 @@ msgstr ""
 msgid "Vietnam"
 msgstr "Vietnam"
 
-msgid "VirtIO device"
-msgstr "VirtIO aygıtı"
-
 msgid "WINS server"
 msgstr "WINS sunucu"
 
@@ -4242,9 +4259,6 @@ msgstr ""
 msgid "Write/Execute"
 msgstr "Yaz/Çalıştır"
 
-msgid "Xen virtual disk device"
-msgstr "Xen sanal disk aygıtı"
-
 msgid "Yearly"
 msgstr "Yılda bir"
 
@@ -4305,4 +4319,7 @@ msgid "total"
 msgstr "total"
 
 msgid "{{ percent }}% of {{ total }}"
+msgstr ""
+
+msgid "{{ start }} - {{ end }} of {{ length }}"
 msgstr ""

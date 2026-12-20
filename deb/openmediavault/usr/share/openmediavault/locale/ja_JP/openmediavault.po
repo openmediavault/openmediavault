@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 05:30+0100\n"
+"POT-Creation-Date: 2026-12-20 20:26+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Toshihiro Kan <kansuke4649@gmail.com>, 2014-2024,2026\n"
 "Language-Team: Japanese (Japan) (http://app.transifex.com/openmediavault/openmediavault/language/ja_JP/)\n"
@@ -540,9 +540,6 @@ msgstr "バミューダ諸島"
 msgid "Bhutan"
 msgstr "ブータン"
 
-msgid "Block layer cache [%s, %s]"
-msgstr "ブロックレイヤキャッシュ [%s, %s]"
-
 msgid "Bolivia"
 msgstr "ボリビア"
 
@@ -942,9 +939,6 @@ msgstr "デバイス"
 msgid "Device Information"
 msgstr "デバイス情報"
 
-msgid "Device Mapper %s [%s, %s]"
-msgstr "デバイスマッパー %s [%s, %s]"
-
 msgid "Device Symlinks"
 msgstr "デバイス シンボリックリンク"
 
@@ -980,9 +974,6 @@ msgstr "ディレクトリが存在しません。"
 
 msgid "Disabled"
 msgstr "無効"
-
-msgid "Disallow account modification"
-msgstr "アカウントの変更を禁止する"
 
 msgid "Disallow the user to modify their own account."
 msgstr "ユーザーが自分のアカウントを変更することを禁止します。"
@@ -1346,6 +1337,9 @@ msgstr "ファイアウォール"
 
 msgid "Firmware version"
 msgstr "ファームウェアのバージョン"
+
+msgid "First page"
+msgstr ""
 
 msgid "Flags"
 msgstr "フラグ"
@@ -1741,6 +1735,9 @@ msgstr "新しいデバイスの検出には時間がかかる場合があるた
 msgid "Italy"
 msgstr "イタリア"
 
+msgid "Items per page"
+msgstr ""
+
 msgid "Ivory Coast"
 msgstr "コートジボワール"
 
@@ -1792,9 +1789,6 @@ msgstr "キルギスタン"
 msgid "LBA of first error"
 msgstr "LBA of first error"
 
-msgid "LVM logical volume %s [%s, %s]"
-msgstr "LVM 論理ボリューム %s [%s, %s]"
-
 msgid "Label"
 msgstr "ラベル"
 
@@ -1803,6 +1797,9 @@ msgstr "言語"
 
 msgid "Laos"
 msgstr "ラオス"
+
+msgid "Last page"
+msgstr ""
 
 msgid "Latvia"
 msgstr "ラトビア"
@@ -1894,9 +1891,6 @@ msgstr "ログ"
 
 msgid "Long self-test"
 msgstr "ロングセルフテスト"
-
-msgid "Loop device [%s, %s]"
-msgstr "Loop デバイス [%s, %s]"
 
 msgid "Luxembourg"
 msgstr "ルクセンブルク"
@@ -2012,6 +2006,9 @@ msgstr "メッセージ"
 
 msgid "Messages"
 msgstr "メッセージ"
+
+msgid "Messages from the system for this user are sent to this address."
+msgstr ""
 
 msgid "Method"
 msgstr "メソッド"
@@ -2189,6 +2186,9 @@ msgstr "新しいパッケージのアップデートをインストールする
 
 msgid "New password"
 msgstr "新しいパスワード"
+
+msgid "Next page"
+msgstr ""
 
 msgid "Nicaragua"
 msgstr "ニカラグア"
@@ -2599,6 +2599,9 @@ msgid ""
 " not what you want.</li></ul>"
 msgstr "ディスクが定期的にポーリングされたときに、ディスクがスピンアップしないようにします。<ul><li>Never - デバイスの電源モードに関係なくポーリング(チェック)します。この設定により、回転停止中のディスクがチェックされたときに回転が停止してしまうことがあります。</li><li>スリープ - SLEEPモードでない限り、デバイスをチェックします。</li><li>スタンバイ-SLEEPまたはSTANDBYモードでない限り、デバイスをチェックします。これらのモードでは、ほとんどのディスクは回転していないため、ポーリングごとにディスクが回転するのを防ぎたい場合は、このモードを使用します。</li><li>アイドル - SLEEP、STANDBYまたはIDLEモードでない限り、デバイスをチェックします。IDLE状態では、ほとんどのディスクは回転しているため、選択する必要はないでしょう。</li></ul>"
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Primary"
 msgstr "プライマリ"
 
@@ -2634,6 +2637,9 @@ msgstr "公開鍵"
 
 msgid "Public key authentication"
 msgstr "公開鍵認証"
+
+msgid "Public keys that allow this user to log in via SSH without a password."
+msgstr ""
 
 msgid "Puerto Rico"
 msgstr "プエルトリコ"
@@ -2955,6 +2961,9 @@ msgstr "インターフェイスデバイスを選択する ..."
 
 msgid "Select members ..."
 msgstr "メンバーを選択 ..."
+
+msgid "Select page"
+msgstr ""
 
 msgid "Select permissions ..."
 msgstr "パーミッションの選択 ..."
@@ -3430,6 +3439,9 @@ msgstr "以下のモジュールが更新されます:"
 msgid "The forum page is the best place to ask questions and find answers."
 msgstr "フォーラムページは、質問をしたり答えを見つけたりするのに最適な場所です。"
 
+msgid "The groups the user is a member of."
+msgstr ""
+
 msgid "The home of the project and source of news and updates."
 msgstr "このプロジェクトの拠点であり、ニュースや最新情報の発信元です。"
 
@@ -3543,6 +3555,11 @@ msgid "The shared folder {{ _selected[0].name }} was successfully created."
 msgstr "共有フォルダ{{ _selected[0].name }}が正常に作成されました。"
 
 msgid ""
+"The shell used for console and SSH logins. Select <em>nologin</em> to deny "
+"shell access."
+msgstr ""
+
+msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
 "'{{ _response.sharedfolder }}'."
 msgstr "共有フォルダ '{{ _response.sharedfolder }} 'に対してスナップショット '{{ _response.name }}' が作成されました。"
@@ -3557,6 +3574,9 @@ msgstr "システムが再起動されます。これにはしばらく時間が
 
 msgid "The users that are allowed to access this module."
 msgstr "このモジュールへのアクセスを許可されたユーザー。"
+
+msgid "The users that belong to this group."
+msgstr ""
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "値がパターンに一致しない /{{ pattern }}/。"
@@ -4165,9 +4185,6 @@ msgstr "バージョン"
 msgid "Vietnam"
 msgstr "ベトナム"
 
-msgid "VirtIO device"
-msgstr "VirtIO デバイス"
-
 msgid "WINS server"
 msgstr "WINSサーバー"
 
@@ -4242,9 +4259,6 @@ msgstr "書き込み専用"
 msgid "Write/Execute"
 msgstr "書き込み/実行"
 
-msgid "Xen virtual disk device"
-msgstr "Xen仮想ディスクデバイス"
-
 msgid "Yearly"
 msgstr "毎年"
 
@@ -4306,3 +4320,6 @@ msgstr "合計"
 
 msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ percent }}% of {{ total }}"
+
+msgid "{{ start }} - {{ end }} of {{ length }}"
+msgstr ""

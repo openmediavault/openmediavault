@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 05:30+0100\n"
+"POT-Creation-Date: 2026-12-20 20:26+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: songming <by@songming.me>, 2013-2024,2026\n"
 "Language-Team: Chinese (China) (http://app.transifex.com/openmediavault/openmediavault/language/zh_CN/)\n"
@@ -549,9 +549,6 @@ msgstr "百慕达"
 msgid "Bhutan"
 msgstr "不丹"
 
-msgid "Block layer cache [%s, %s]"
-msgstr "区块层缓存 [%s, %s]"
-
 msgid "Bolivia"
 msgstr "玻利维亚"
 
@@ -951,9 +948,6 @@ msgstr "设备"
 msgid "Device Information"
 msgstr "设备信息"
 
-msgid "Device Mapper %s [%s, %s]"
-msgstr "设备图 %s [%s, %s]"
-
 msgid "Device Symlinks"
 msgstr "设备符号链接"
 
@@ -989,9 +983,6 @@ msgstr "目录不存在。"
 
 msgid "Disabled"
 msgstr "禁用"
-
-msgid "Disallow account modification"
-msgstr "不允许修改账户"
 
 msgid "Disallow the user to modify their own account."
 msgstr "不允许用户修改自己的账户。"
@@ -1355,6 +1346,9 @@ msgstr "防火墙"
 
 msgid "Firmware version"
 msgstr "固件版本"
+
+msgid "First page"
+msgstr ""
 
 msgid "Flags"
 msgstr "标签"
@@ -1750,6 +1744,9 @@ msgstr "侦测新设备将花费少许时间，也可能会多次加载该表。
 msgid "Italy"
 msgstr "意大利"
 
+msgid "Items per page"
+msgstr ""
+
 msgid "Ivory Coast"
 msgstr "象牙海岸"
 
@@ -1801,9 +1798,6 @@ msgstr "吉尔吉斯斯坦"
 msgid "LBA of first error"
 msgstr "第一个错误的 LBA"
 
-msgid "LVM logical volume %s [%s, %s]"
-msgstr "LVM 逻辑卷 %s [%s, %s]"
-
 msgid "Label"
 msgstr "标签"
 
@@ -1812,6 +1806,9 @@ msgstr "语言"
 
 msgid "Laos"
 msgstr "老挝"
+
+msgid "Last page"
+msgstr ""
 
 msgid "Latvia"
 msgstr "拉脱维亚"
@@ -1903,9 +1900,6 @@ msgstr "日志"
 
 msgid "Long self-test"
 msgstr "长时自检"
-
-msgid "Loop device [%s, %s]"
-msgstr "Loop device [%s, %s]"
 
 msgid "Luxembourg"
 msgstr "卢森堡"
@@ -2021,6 +2015,9 @@ msgstr "消息"
 
 msgid "Messages"
 msgstr "消息"
+
+msgid "Messages from the system for this user are sent to this address."
+msgstr ""
 
 msgid "Method"
 msgstr "方式"
@@ -2198,6 +2195,9 @@ msgstr "新的软件包更新可供安装。"
 
 msgid "New password"
 msgstr "新密码"
+
+msgid "Next page"
+msgstr ""
 
 msgid "Nicaragua"
 msgstr "尼加拉瓜"
@@ -2608,6 +2608,9 @@ msgid ""
 " not what you want.</li></ul>"
 msgstr "测试时磁盘会转动，请选择合适的模式来控制磁盘转动。<ul><li>永远-无论是什么功耗模式下都测试(检查)磁盘，当检查时，这可能会使停转的磁盘开始转动。</li><li>睡眠-处于睡眠模式下不检查设备。</li><li>待机-处于待机和睡眠模式下不检查设备。此模式下磁盘一般不旋转，如果你不想每次检查都转动磁盘，那么这个模式比较适合。</li><li>闲置-处于待机、睡眠、闲置模式下不检查设备，在闲置状态下，大多数磁盘还在转动，所以这可能不适合你。</li></ul>"
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Primary"
 msgstr "主要"
 
@@ -2643,6 +2646,9 @@ msgstr "公钥"
 
 msgid "Public key authentication"
 msgstr "公钥认证"
+
+msgid "Public keys that allow this user to log in via SSH without a password."
+msgstr ""
 
 msgid "Puerto Rico"
 msgstr "波多黎各"
@@ -2964,6 +2970,9 @@ msgstr "选择接口设备……"
 
 msgid "Select members ..."
 msgstr "选择成员……"
+
+msgid "Select page"
+msgstr ""
 
 msgid "Select permissions ..."
 msgstr "选择权限"
@@ -3439,6 +3448,9 @@ msgstr "将更新以下模块："
 msgid "The forum page is the best place to ask questions and find answers."
 msgstr "论坛网页是提出问题与寻找答案的最佳场所。"
 
+msgid "The groups the user is a member of."
+msgstr ""
+
 msgid "The home of the project and source of news and updates."
 msgstr "项目主页，以及新闻与更新的来源。"
 
@@ -3552,6 +3564,11 @@ msgid "The shared folder {{ _selected[0].name }} was successfully created."
 msgstr "共享文件夹 {{ _selected[0].name }} 已成功创建。"
 
 msgid ""
+"The shell used for console and SSH logins. Select <em>nologin</em> to deny "
+"shell access."
+msgstr ""
+
+msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
 "'{{ _response.sharedfolder }}'."
 msgstr "共享文件夹 '{{ _response.sharedfolder }}' 的快照 '{{ _response.name }}' 已创建。"
@@ -3566,6 +3583,9 @@ msgstr "系统将要重启，这需要一些时间 ..."
 
 msgid "The users that are allowed to access this module."
 msgstr "允许访问该模块的用户。"
+
+msgid "The users that belong to this group."
+msgstr ""
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "该值不符合规则/{{ pattern }}/。"
@@ -4174,9 +4194,6 @@ msgstr "版本"
 msgid "Vietnam"
 msgstr "越南"
 
-msgid "VirtIO device"
-msgstr "VirtIO 设备"
-
 msgid "WINS server"
 msgstr "WINS 服务器"
 
@@ -4251,9 +4268,6 @@ msgstr "只写"
 msgid "Write/Execute"
 msgstr "写/执行"
 
-msgid "Xen virtual disk device"
-msgstr "Xen 虚拟磁盘设备"
-
 msgid "Yearly"
 msgstr "每年"
 
@@ -4315,3 +4329,6 @@ msgstr "总计"
 
 msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ total }} 的 {{ percent }}%"
+
+msgid "{{ start }} - {{ end }} of {{ length }}"
+msgstr ""

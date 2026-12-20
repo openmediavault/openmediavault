@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 05:30+0100\n"
+"POT-Creation-Date: 2026-12-20 20:26+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Valentin Korenjak <valentin@korenjak.si>, 2025-2026\n"
 "Language-Team: Slovenian (Slovenia) (http://app.transifex.com/openmediavault/openmediavault/language/sl_SI/)\n"
@@ -541,9 +541,6 @@ msgstr "Bermudi"
 msgid "Bhutan"
 msgstr "Butan"
 
-msgid "Block layer cache [%s, %s]"
-msgstr "Predpomnilnik blokovnega sloja [%s, %s]"
-
 msgid "Bolivia"
 msgstr "Bolivija"
 
@@ -943,9 +940,6 @@ msgstr "Naprava"
 msgid "Device Information"
 msgstr "Informacije o napravi"
 
-msgid "Device Mapper %s [%s, %s]"
-msgstr "Preslikovalnik naprav %s [%s, %s]"
-
 msgid "Device Symlinks"
 msgstr "Simbolične povezave naprave"
 
@@ -981,9 +975,6 @@ msgstr "Mapa ne obstaja."
 
 msgid "Disabled"
 msgstr "Onemogočeno"
-
-msgid "Disallow account modification"
-msgstr "Prepreči spreminjanje računa"
 
 msgid "Disallow the user to modify their own account."
 msgstr "Uporabniku onemogoči spreminjanje lastnega računa."
@@ -1347,6 +1338,9 @@ msgstr "Požarni zid"
 
 msgid "Firmware version"
 msgstr "Različica sistemske programske oreme"
+
+msgid "First page"
+msgstr ""
 
 msgid "Flags"
 msgstr "Zastavice"
@@ -1742,6 +1736,9 @@ msgstr "Zaznavanje novih naprav lahko traja nekaj časa, zato bo tabelo morda po
 msgid "Italy"
 msgstr "Italija"
 
+msgid "Items per page"
+msgstr ""
+
 msgid "Ivory Coast"
 msgstr "Slonokoščena obala"
 
@@ -1793,9 +1790,6 @@ msgstr "Kirgizistan"
 msgid "LBA of first error"
 msgstr "LBA prve napake"
 
-msgid "LVM logical volume %s [%s, %s]"
-msgstr "Logični nosilec LVM %s [%s, %s]"
-
 msgid "Label"
 msgstr "Oznaka"
 
@@ -1804,6 +1798,9 @@ msgstr "Jezik"
 
 msgid "Laos"
 msgstr "Laos"
+
+msgid "Last page"
+msgstr ""
 
 msgid "Latvia"
 msgstr "Latvija"
@@ -1895,9 +1892,6 @@ msgstr "Dnevniške datoteke"
 
 msgid "Long self-test"
 msgstr "Dolgo samotestiranje"
-
-msgid "Loop device [%s, %s]"
-msgstr "Loop naprava [%s, %s]"
 
 msgid "Luxembourg"
 msgstr "Luksemburg"
@@ -2013,6 +2007,9 @@ msgstr "Sporočilo"
 
 msgid "Messages"
 msgstr "Sporočil"
+
+msgid "Messages from the system for this user are sent to this address."
+msgstr ""
 
 msgid "Method"
 msgstr "Metoda"
@@ -2190,6 +2187,9 @@ msgstr "Na voljo so nove posodobitve paketov za namestitev."
 
 msgid "New password"
 msgstr "Novo geslo"
+
+msgid "Next page"
+msgstr ""
 
 msgid "Nicaragua"
 msgstr "Nikaragva"
@@ -2600,6 +2600,9 @@ msgid ""
 " not what you want.</li></ul>"
 msgstr "Preprečite, da bi se disk zavrtel, ko je periodično preverjan. <ul><li>Nikoli - Preverjanje naprave ne glede na njen način napajanja. To lahko povzroči, da se disk, ki se vrti, ob preverjanju zavrti. </li><li>Spanje - Preverite napravo, razen če je v načinu SLEEP. </li><li>Stanje pripravljenosti - Preverite napravo, razen če je v načinu SLEEP ali STANDBY. V teh načinih se večina diskov ne vrti, zato če želite preprečiti, da bi se disk zavrtel ob vsakem preverjanju, je to verjetno tisto, kar želite.</li><li>Mirovanje - Preverite napravo, razen če je v načinu SLEEP, STANDBY ali IDLE. V stanju IDLE se večina diskov še vedno vrti, zato to verjetno ni tisto, kar želite. </li></ul> "
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Primary"
 msgstr "Primarni"
 
@@ -2635,6 +2638,9 @@ msgstr "Javni ključ"
 
 msgid "Public key authentication"
 msgstr "Avtentikacija z javnim ključem"
+
+msgid "Public keys that allow this user to log in via SSH without a password."
+msgstr ""
 
 msgid "Puerto Rico"
 msgstr "Portoriko"
@@ -2956,6 +2962,9 @@ msgstr "Izberi vmesniške naprave ..."
 
 msgid "Select members ..."
 msgstr "Izberi člane ..."
+
+msgid "Select page"
+msgstr ""
 
 msgid "Select permissions ..."
 msgstr "Izberi dovoljenja ..."
@@ -3431,6 +3440,9 @@ msgstr "Posodobljeni bodo naslednji moduli:"
 msgid "The forum page is the best place to ask questions and find answers."
 msgstr "Stran foruma je najboljši kraj za zastavljanje vprašanj in iskanje odgovorov."
 
+msgid "The groups the user is a member of."
+msgstr ""
+
 msgid "The home of the project and source of news and updates."
 msgstr "Domača stran projekta ter vir novic in posodobitev."
 
@@ -3544,6 +3556,11 @@ msgid "The shared folder {{ _selected[0].name }} was successfully created."
 msgstr "Deljena mapa {{ _selected[0].name }} je bila uspešno ustvarjena."
 
 msgid ""
+"The shell used for console and SSH logins. Select <em>nologin</em> to deny "
+"shell access."
+msgstr ""
+
+msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
 "'{{ _response.sharedfolder }}'."
 msgstr "Posnetek '{{ _response.name }}' je bil ustvarjen za deljeno mapo '{{ _response.sharedfolder }}'."
@@ -3558,6 +3575,9 @@ msgstr "Sistem se ponovno zaganja. To lahko traja kar nekaj časa ..."
 
 msgid "The users that are allowed to access this module."
 msgstr "Uporabniki, ki jim je dovoljen dostop do tega modula."
+
+msgid "The users that belong to this group."
+msgstr ""
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "Vrednost se ne ujema z vzorcem /{{ pattern }}/."
@@ -4166,9 +4186,6 @@ msgstr "Različice"
 msgid "Vietnam"
 msgstr "Vietnam"
 
-msgid "VirtIO device"
-msgstr "VirtIO naprava"
-
 msgid "WINS server"
 msgstr "WINS strežnik"
 
@@ -4243,9 +4260,6 @@ msgstr "Samo za pisanje"
 msgid "Write/Execute"
 msgstr "Beri/Izvedi"
 
-msgid "Xen virtual disk device"
-msgstr "Xen navidezni disk"
-
 msgid "Yearly"
 msgstr "Letno"
 
@@ -4307,3 +4321,6 @@ msgstr "skupaj"
 
 msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ percent }}% od {{ total }}"
+
+msgid "{{ start }} - {{ end }} of {{ length }}"
+msgstr ""

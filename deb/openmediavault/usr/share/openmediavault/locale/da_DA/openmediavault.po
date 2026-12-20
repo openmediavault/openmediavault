@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 05:30+0100\n"
+"POT-Creation-Date: 2026-12-20 20:26+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Stefan Thrane Overby <stoverby@gmail.com>, 2012-2018,2020-2023,2025-2026\n"
 "Language-Team: Danish (http://app.transifex.com/openmediavault/openmediavault/language/da/)\n"
@@ -540,9 +540,6 @@ msgstr "Bermuda"
 msgid "Bhutan"
 msgstr "Bhutan"
 
-msgid "Block layer cache [%s, %s]"
-msgstr "Bloker lag cache [%s, %s]"
-
 msgid "Bolivia"
 msgstr "Bolivia"
 
@@ -942,9 +939,6 @@ msgstr "Enhed"
 msgid "Device Information"
 msgstr "Enheds Oplysninger"
 
-msgid "Device Mapper %s [%s, %s]"
-msgstr "Enheds Mapper %s [%s, %s]"
-
 msgid "Device Symlinks"
 msgstr "Enheds Symlinks"
 
@@ -980,9 +974,6 @@ msgstr "Mappe findes ikke."
 
 msgid "Disabled"
 msgstr "Deaktiver"
-
-msgid "Disallow account modification"
-msgstr "Tillad ikke konto ændringer"
 
 msgid "Disallow the user to modify their own account."
 msgstr "Forbyd brugeren, at ændre deres egen konto."
@@ -1346,6 +1337,9 @@ msgstr "Firewall"
 
 msgid "Firmware version"
 msgstr "Firmware version"
+
+msgid "First page"
+msgstr ""
 
 msgid "Flags"
 msgstr "Flag"
@@ -1741,6 +1735,9 @@ msgstr ""
 msgid "Italy"
 msgstr "Italy"
 
+msgid "Items per page"
+msgstr ""
+
 msgid "Ivory Coast"
 msgstr "Ivory Coast"
 
@@ -1792,9 +1789,6 @@ msgstr "Kyrgyzstan"
 msgid "LBA of first error"
 msgstr "LBA af første fejl"
 
-msgid "LVM logical volume %s [%s, %s]"
-msgstr "LVM logisk drev %s [%s, %s]"
-
 msgid "Label"
 msgstr "Label"
 
@@ -1803,6 +1797,9 @@ msgstr "Sprog"
 
 msgid "Laos"
 msgstr "Laos"
+
+msgid "Last page"
+msgstr ""
 
 msgid "Latvia"
 msgstr "Latvia"
@@ -1894,9 +1891,6 @@ msgstr "Logs"
 
 msgid "Long self-test"
 msgstr "Lang selvtest"
-
-msgid "Loop device [%s, %s]"
-msgstr "Loop enhed [%s, %s]"
 
 msgid "Luxembourg"
 msgstr "Luxembourg"
@@ -2012,6 +2006,9 @@ msgstr "Besked"
 
 msgid "Messages"
 msgstr "Beskeder"
+
+msgid "Messages from the system for this user are sent to this address."
+msgstr ""
 
 msgid "Method"
 msgstr "Metode"
@@ -2189,6 +2186,9 @@ msgstr ""
 
 msgid "New password"
 msgstr "Ny adgangskode"
+
+msgid "Next page"
+msgstr ""
 
 msgid "Nicaragua"
 msgstr "Nicaragua"
@@ -2599,6 +2599,9 @@ msgid ""
 " not what you want.</li></ul>"
 msgstr "Forhindre en disk i at blive spundet op, når den periodisk bliver adspurgt.<ul><li>Aldrig - Spørg (kontroller) enheden uanset dens strøm tilstand. Dette kan medføre en disk, der er spundet ned i at blive spundet op, når den kontrolleres.</li><li>Dvale - Kontroller enheden medmindre den er i DVALE tilstand.</li><li>Standby - Kontroller enheden medmindre den er i DVALE eller STANDBY tilstand. I disse tilstande spinder de fleste diske ikke, så hvis du ønsker at forhindre en disk i at spinde op ved hver adspørgelse, er det nok det du vil.</li><li>Ledig - Kontroller enheden medmindre den er i DVALE, STANDBY eller LEDIG tilstand. I LEDIG tilstand, spinder de fleste diske stadig, så det er sandsynligvis nok ikke det du vil.</li></ul>"
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Primary"
 msgstr "Primær"
 
@@ -2634,6 +2637,9 @@ msgstr "Offentlig nøgle"
 
 msgid "Public key authentication"
 msgstr "Offentlig nøgle godkendelse"
+
+msgid "Public keys that allow this user to log in via SSH without a password."
+msgstr ""
 
 msgid "Puerto Rico"
 msgstr "Puerto Rico"
@@ -2954,6 +2960,9 @@ msgid "Select interface devices ..."
 msgstr "Vælg interface enheder ..."
 
 msgid "Select members ..."
+msgstr ""
+
+msgid "Select page"
 msgstr ""
 
 msgid "Select permissions ..."
@@ -3430,6 +3439,9 @@ msgstr ""
 msgid "The forum page is the best place to ask questions and find answers."
 msgstr ""
 
+msgid "The groups the user is a member of."
+msgstr ""
+
 msgid "The home of the project and source of news and updates."
 msgstr ""
 
@@ -3543,6 +3555,11 @@ msgid "The shared folder {{ _selected[0].name }} was successfully created."
 msgstr ""
 
 msgid ""
+"The shell used for console and SSH logins. Select <em>nologin</em> to deny "
+"shell access."
+msgstr ""
+
+msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
 "'{{ _response.sharedfolder }}'."
 msgstr ""
@@ -3556,6 +3573,9 @@ msgid "The system will reboot now. This may take some time ..."
 msgstr "Systemet vil genstarte nu. Dette kan tage noget tid ..."
 
 msgid "The users that are allowed to access this module."
+msgstr ""
+
+msgid "The users that belong to this group."
 msgstr ""
 
 msgid "The value does not match the pattern /{{ pattern }}/."
@@ -4165,9 +4185,6 @@ msgstr ""
 msgid "Vietnam"
 msgstr "Vietnam"
 
-msgid "VirtIO device"
-msgstr "VirtIO enhed"
-
 msgid "WINS server"
 msgstr "WINS server"
 
@@ -4242,9 +4259,6 @@ msgstr "Skrive-beskyttet"
 msgid "Write/Execute"
 msgstr "Skriv/Udfør"
 
-msgid "Xen virtual disk device"
-msgstr "Xen virtuel disk enhed"
-
 msgid "Yearly"
 msgstr "Årligt"
 
@@ -4305,4 +4319,7 @@ msgid "total"
 msgstr "total"
 
 msgid "{{ percent }}% of {{ total }}"
+msgstr ""
+
+msgid "{{ start }} - {{ end }} of {{ length }}"
 msgstr ""

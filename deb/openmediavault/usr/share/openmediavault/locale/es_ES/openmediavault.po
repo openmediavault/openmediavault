@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 05:30+0100\n"
+"POT-Creation-Date: 2026-12-20 20:26+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Heather Freelig, 2026\n"
 "Language-Team: Spanish (Spain) (http://app.transifex.com/openmediavault/openmediavault/language/es_ES/)\n"
@@ -546,9 +546,6 @@ msgstr "Bermudas"
 msgid "Bhutan"
 msgstr "Bután"
 
-msgid "Block layer cache [%s, %s]"
-msgstr "Caché de la capa de bloques [%s, %s]"
-
 msgid "Bolivia"
 msgstr "Bolivia"
 
@@ -948,9 +945,6 @@ msgstr "Dispositivo"
 msgid "Device Information"
 msgstr "Información del dispositivo"
 
-msgid "Device Mapper %s [%s, %s]"
-msgstr "Device Mapper %s [%s, %s]"
-
 msgid "Device Symlinks"
 msgstr "Enlaces simbólicos del dispositivo"
 
@@ -986,9 +980,6 @@ msgstr "El directorio no existe."
 
 msgid "Disabled"
 msgstr "Deshabilitado"
-
-msgid "Disallow account modification"
-msgstr "No permitir la modificación de la cuenta"
 
 msgid "Disallow the user to modify their own account."
 msgstr "No permitir que el usuario modifique su propia cuenta."
@@ -1352,6 +1343,9 @@ msgstr "Cortafuegos"
 
 msgid "Firmware version"
 msgstr "Versión del firmware"
+
+msgid "First page"
+msgstr ""
 
 msgid "Flags"
 msgstr "Opciones"
@@ -1747,6 +1741,9 @@ msgstr "Puede llevar un tiempo detectar los nuevos dispositivos, por lo tanto, p
 msgid "Italy"
 msgstr "Italia"
 
+msgid "Items per page"
+msgstr ""
+
 msgid "Ivory Coast"
 msgstr "Costa de Marfil"
 
@@ -1798,9 +1795,6 @@ msgstr "Kirguistán"
 msgid "LBA of first error"
 msgstr "LBA del primer error"
 
-msgid "LVM logical volume %s [%s, %s]"
-msgstr "Volumen lógico LVM %s [%s, %s]"
-
 msgid "Label"
 msgstr "Etiqueta"
 
@@ -1809,6 +1803,9 @@ msgstr "Idioma"
 
 msgid "Laos"
 msgstr "Laos"
+
+msgid "Last page"
+msgstr ""
 
 msgid "Latvia"
 msgstr "Letonia"
@@ -1900,9 +1897,6 @@ msgstr "Registros"
 
 msgid "Long self-test"
 msgstr "Autoprueba larga"
-
-msgid "Loop device [%s, %s]"
-msgstr "Dispositivo de bucle [%s, %s]"
 
 msgid "Luxembourg"
 msgstr "Luxemburgo"
@@ -2018,6 +2012,9 @@ msgstr "Mensaje"
 
 msgid "Messages"
 msgstr "Mensajes"
+
+msgid "Messages from the system for this user are sent to this address."
+msgstr ""
 
 msgid "Method"
 msgstr "Método"
@@ -2195,6 +2192,9 @@ msgstr "Hay nuevas actualizaciones de paquetes disponibles para su instalación.
 
 msgid "New password"
 msgstr "Nueva contraseña"
+
+msgid "Next page"
+msgstr ""
 
 msgid "Nicaragua"
 msgstr "Nicaragua"
@@ -2605,6 +2605,9 @@ msgid ""
 " not what you want.</li></ul>"
 msgstr "Evita que un disco se active (spin-up) cuando es consultado periódicamente.<ul><li>Never - Consulta el dispositivo independientemente de su modo de energía. Esto puede causar que un disco que está desactivado se active cuando se verifique.</li><li>Sleep - Consulta el dispositivo a menos que esté en modo SLEEP.</li><li>Standby - Consulta el dispositivo a menos que esté en modo SLEEP o STANDBY. En estos modos, la mayoría de los discos no están girando, por lo que si desea evitar que un disco se active en cada consulta, esto es probablemente lo que busca.</li><li>Idle - Consulta el dispositivo a menos que esté en modo SLEEP, STANDBY o IDLE. En el estado IDLE, la mayoría de los discos siguen girando, por lo que probablemente esto no es lo que desea.</li></ul>"
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Primary"
 msgstr "Primaria"
 
@@ -2640,6 +2643,9 @@ msgstr "Clave pública"
 
 msgid "Public key authentication"
 msgstr "Autenticación de clave pública"
+
+msgid "Public keys that allow this user to log in via SSH without a password."
+msgstr ""
 
 msgid "Puerto Rico"
 msgstr "Puerto Rico"
@@ -2961,6 +2967,9 @@ msgstr "Seleccionar dispositivos de red..."
 
 msgid "Select members ..."
 msgstr "Seleccionar miembros..."
+
+msgid "Select page"
+msgstr ""
 
 msgid "Select permissions ..."
 msgstr "Seleccionar permisos ..."
@@ -3436,6 +3445,9 @@ msgstr "Se actualizarán los siguientes módulos:"
 msgid "The forum page is the best place to ask questions and find answers."
 msgstr "La página del foro es el mejor lugar para hacer preguntas y encontrar respuestas."
 
+msgid "The groups the user is a member of."
+msgstr ""
+
 msgid "The home of the project and source of news and updates."
 msgstr "El hogar del proyecto y fuente de noticias y actualizaciones."
 
@@ -3549,6 +3561,11 @@ msgid "The shared folder {{ _selected[0].name }} was successfully created."
 msgstr "La carpeta compartida {{ _selected[0].name }} se creó correctamente."
 
 msgid ""
+"The shell used for console and SSH logins. Select <em>nologin</em> to deny "
+"shell access."
+msgstr ""
+
+msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
 "'{{ _response.sharedfolder }}'."
 msgstr "La instantánea '{{ _response.name }}' se ha creado para la carpeta compartida '{{ _response.sharedfolder }}'."
@@ -3563,6 +3580,9 @@ msgstr "El sistema se reiniciará ahora. Esto puede tardar algún tiempo..."
 
 msgid "The users that are allowed to access this module."
 msgstr "Los usuarios que tienen permitido acceder a este módulo."
+
+msgid "The users that belong to this group."
+msgstr ""
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "El valor no coincide con el patrón /{{ pattern }}/."
@@ -4171,9 +4191,6 @@ msgstr "Versiones"
 msgid "Vietnam"
 msgstr "Vietnam"
 
-msgid "VirtIO device"
-msgstr "Dispositivo VirtIO"
-
 msgid "WINS server"
 msgstr "Servidor WINS"
 
@@ -4248,9 +4265,6 @@ msgstr "Solo escritura"
 msgid "Write/Execute"
 msgstr "Escritura/ejecución"
 
-msgid "Xen virtual disk device"
-msgstr "Dispositivo de disco virtual Xen"
-
 msgid "Yearly"
 msgstr "Anual"
 
@@ -4312,3 +4326,6 @@ msgstr "total"
 
 msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ percent }}% de {{ total }}"
+
+msgid "{{ start }} - {{ end }} of {{ length }}"
+msgstr ""

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 05:30+0100\n"
+"POT-Creation-Date: 2026-12-20 20:26+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Ji-Hyeon Gim <potatogim@potatogim.net>, 2014-2015,2018,2020\n"
 "Language-Team: Korean (Korea) (http://app.transifex.com/openmediavault/openmediavault/language/ko_KR/)\n"
@@ -543,9 +543,6 @@ msgstr "버뮤다"
 msgid "Bhutan"
 msgstr "부탄"
 
-msgid "Block layer cache [%s, %s]"
-msgstr "블록 계층 캐시 [%s, %s]"
-
 msgid "Bolivia"
 msgstr "볼리비아"
 
@@ -945,9 +942,6 @@ msgstr "장치"
 msgid "Device Information"
 msgstr ""
 
-msgid "Device Mapper %s [%s, %s]"
-msgstr "장치 매퍼 %s [%s, %s]"
-
 msgid "Device Symlinks"
 msgstr "장치 심볼릭 링크"
 
@@ -983,9 +977,6 @@ msgstr ""
 
 msgid "Disabled"
 msgstr "비활성화"
-
-msgid "Disallow account modification"
-msgstr ""
 
 msgid "Disallow the user to modify their own account."
 msgstr ""
@@ -1349,6 +1340,9 @@ msgstr "방화벽"
 
 msgid "Firmware version"
 msgstr "펌웨어 버전"
+
+msgid "First page"
+msgstr ""
 
 msgid "Flags"
 msgstr "플래그"
@@ -1744,6 +1738,9 @@ msgstr ""
 msgid "Italy"
 msgstr "이탈리아"
 
+msgid "Items per page"
+msgstr ""
+
 msgid "Ivory Coast"
 msgstr "상아 해안"
 
@@ -1795,9 +1792,6 @@ msgstr "키리기스스탄"
 msgid "LBA of first error"
 msgstr "오류가 시작된 LBA"
 
-msgid "LVM logical volume %s [%s, %s]"
-msgstr "LVM 논리 볼륨 %s [%s, %s]"
-
 msgid "Label"
 msgstr "레이블"
 
@@ -1806,6 +1800,9 @@ msgstr "언어"
 
 msgid "Laos"
 msgstr "라오스"
+
+msgid "Last page"
+msgstr ""
 
 msgid "Latvia"
 msgstr "라트비아"
@@ -1897,9 +1894,6 @@ msgstr "기록"
 
 msgid "Long self-test"
 msgstr "정밀 자가진단"
-
-msgid "Loop device [%s, %s]"
-msgstr "루프 장치 [%s, %s]"
 
 msgid "Luxembourg"
 msgstr "룩셈부르크"
@@ -2015,6 +2009,9 @@ msgstr "메시지"
 
 msgid "Messages"
 msgstr "메시지"
+
+msgid "Messages from the system for this user are sent to this address."
+msgstr ""
 
 msgid "Method"
 msgstr "방법"
@@ -2192,6 +2189,9 @@ msgstr ""
 
 msgid "New password"
 msgstr "새로운 암호"
+
+msgid "Next page"
+msgstr ""
 
 msgid "Nicaragua"
 msgstr "니카라과"
@@ -2602,6 +2602,9 @@ msgid ""
 " not what you want.</li></ul>"
 msgstr ""
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Primary"
 msgstr "주"
 
@@ -2637,6 +2640,9 @@ msgstr "공개 키"
 
 msgid "Public key authentication"
 msgstr "공개 키 인증"
+
+msgid "Public keys that allow this user to log in via SSH without a password."
+msgstr ""
 
 msgid "Puerto Rico"
 msgstr "푸에르토리코"
@@ -2957,6 +2963,9 @@ msgid "Select interface devices ..."
 msgstr ""
 
 msgid "Select members ..."
+msgstr ""
+
+msgid "Select page"
 msgstr ""
 
 msgid "Select permissions ..."
@@ -3433,6 +3442,9 @@ msgstr ""
 msgid "The forum page is the best place to ask questions and find answers."
 msgstr ""
 
+msgid "The groups the user is a member of."
+msgstr ""
+
 msgid "The home of the project and source of news and updates."
 msgstr ""
 
@@ -3546,6 +3558,11 @@ msgid "The shared folder {{ _selected[0].name }} was successfully created."
 msgstr ""
 
 msgid ""
+"The shell used for console and SSH logins. Select <em>nologin</em> to deny "
+"shell access."
+msgstr ""
+
+msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
 "'{{ _response.sharedfolder }}'."
 msgstr ""
@@ -3559,6 +3576,9 @@ msgid "The system will reboot now. This may take some time ..."
 msgstr "시스템이 재시작됩니다. 몇 분이 소요될 수 있습니다 ..."
 
 msgid "The users that are allowed to access this module."
+msgstr ""
+
+msgid "The users that belong to this group."
 msgstr ""
 
 msgid "The value does not match the pattern /{{ pattern }}/."
@@ -4168,9 +4188,6 @@ msgstr ""
 msgid "Vietnam"
 msgstr "베트남"
 
-msgid "VirtIO device"
-msgstr "VirtIO 장치"
-
 msgid "WINS server"
 msgstr "WINS 서버"
 
@@ -4245,9 +4262,6 @@ msgstr ""
 msgid "Write/Execute"
 msgstr "쓰기/실행"
 
-msgid "Xen virtual disk device"
-msgstr "Xen 가상 디스크 장치"
-
 msgid "Yearly"
 msgstr "매년"
 
@@ -4308,4 +4322,7 @@ msgid "total"
 msgstr ""
 
 msgid "{{ percent }}% of {{ total }}"
+msgstr ""
+
+msgid "{{ start }} - {{ end }} of {{ length }}"
 msgstr ""

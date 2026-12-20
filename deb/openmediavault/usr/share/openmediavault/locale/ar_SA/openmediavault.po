@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 05:30+0100\n"
+"POT-Creation-Date: 2026-12-20 20:26+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Volker Theile <votdev@gmx.de>, 2026\n"
 "Language-Team: Arabic (Saudi Arabia) (http://app.transifex.com/openmediavault/openmediavault/language/ar_SA/)\n"
@@ -542,9 +542,6 @@ msgstr "برمودا"
 msgid "Bhutan"
 msgstr "بوتان"
 
-msgid "Block layer cache [%s, %s]"
-msgstr "كتلة طبقة ذاكرة التخزين المؤقت [٪s،٪s]"
-
 msgid "Bolivia"
 msgstr "بوليفيا"
 
@@ -944,9 +941,6 @@ msgstr "الجهاز"
 msgid "Device Information"
 msgstr "معلومات الجهاز"
 
-msgid "Device Mapper %s [%s, %s]"
-msgstr "مُعِّين الجهاز  ٪s [٪ s،٪ s]"
-
 msgid "Device Symlinks"
 msgstr "الروابط الرمزية للجهاز"
 
@@ -982,9 +976,6 @@ msgstr ""
 
 msgid "Disabled"
 msgstr "معطل"
-
-msgid "Disallow account modification"
-msgstr "عدم السماح بتعديل الحساب"
 
 msgid "Disallow the user to modify their own account."
 msgstr ""
@@ -1348,6 +1339,9 @@ msgstr "الجدار الناري"
 
 msgid "Firmware version"
 msgstr "إصدار البرنامج الثابت"
+
+msgid "First page"
+msgstr ""
 
 msgid "Flags"
 msgstr "الأعلام"
@@ -1743,6 +1737,9 @@ msgstr "قد يستغرق اكتشاف الأجهزة الجديدة بعض ال
 msgid "Italy"
 msgstr "إيطاليا"
 
+msgid "Items per page"
+msgstr ""
+
 msgid "Ivory Coast"
 msgstr "ساحل العاج"
 
@@ -1794,9 +1791,6 @@ msgstr "قيرغيزستان"
 msgid "LBA of first error"
 msgstr "LBA أول خطأ في القرص "
 
-msgid "LVM logical volume %s [%s, %s]"
-msgstr "المجلد المنطقي LVM٪ s [٪s،٪s]"
-
 msgid "Label"
 msgstr "علامة"
 
@@ -1805,6 +1799,9 @@ msgstr "اللغة"
 
 msgid "Laos"
 msgstr "لاوس"
+
+msgid "Last page"
+msgstr ""
 
 msgid "Latvia"
 msgstr "لاتفيا"
@@ -1896,9 +1893,6 @@ msgstr "سجلات"
 
 msgid "Long self-test"
 msgstr "الاختبار الذاتي الطويل"
-
-msgid "Loop device [%s, %s]"
-msgstr " جهاز  loop التكرار [٪s،٪s]"
 
 msgid "Luxembourg"
 msgstr "لوكسمبورغ"
@@ -2014,6 +2008,9 @@ msgstr "رسالة"
 
 msgid "Messages"
 msgstr "الرسائل"
+
+msgid "Messages from the system for this user are sent to this address."
+msgstr ""
 
 msgid "Method"
 msgstr "الطريقة"
@@ -2191,6 +2188,9 @@ msgstr "تحديثات جديدة للحزمة متوفرة للتثبيت"
 
 msgid "New password"
 msgstr "كلمة السر الجديدة"
+
+msgid "Next page"
+msgstr ""
 
 msgid "Nicaragua"
 msgstr "نيكاراغوا"
@@ -2601,6 +2601,9 @@ msgid ""
 " not what you want.</li></ul>"
 msgstr "منع أي قرص من  spun-up عندما يتم استطلاعه دوريًا.  <ul> <li> لا تقم أبدا بعملية استطلاع (فحص) للجهاز بصرف النظر عن وضع الطاقة الخاص به. قد يتسبب ذلك في توقف القرص عن التشغيل ليتم تثبيته عند تحديده. </li> <li> السكون - تحقق من الجهاز ما لم يكن في وضع SLEEP. </li> <li> الاستعداد - تحقق من الجهاز ما لم يكن في وضع SLEEP أو STANDBY. في هذه الأوضاع ، لا يتم تدوير معظم الأقراص ، لذلك إذا كنت ترغب في منع أي قرص من الدوران في كل استطلاع ، فربما هذا ما تريده. </li> <li> خامل - تحقق من الجهاز ما لم يكن في وضع SLEEP أو STANDBY أو وضع IDLE. في حالة IDLE ، لا تزال معظم الأقراص تدور ، لذلك ربما ليس هذا ما تريده. </li> </ul> "
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Primary"
 msgstr "أساسي"
 
@@ -2636,6 +2639,9 @@ msgstr "المفتاح العمومي"
 
 msgid "Public key authentication"
 msgstr "مصادقة المفتاح العام"
+
+msgid "Public keys that allow this user to log in via SSH without a password."
+msgstr ""
 
 msgid "Puerto Rico"
 msgstr "بورتوريكو"
@@ -2957,6 +2963,9 @@ msgstr "تحديد أجهزة واجهة الشبكة ..."
 
 msgid "Select members ..."
 msgstr "تحديد أعضاء ..."
+
+msgid "Select page"
+msgstr ""
 
 msgid "Select permissions ..."
 msgstr "تحديد صلاحيات ..."
@@ -3432,6 +3441,9 @@ msgstr "سيتم تحديث الوحدات التالية:"
 msgid "The forum page is the best place to ask questions and find answers."
 msgstr ""
 
+msgid "The groups the user is a member of."
+msgstr ""
+
 msgid "The home of the project and source of news and updates."
 msgstr ""
 
@@ -3545,6 +3557,11 @@ msgid "The shared folder {{ _selected[0].name }} was successfully created."
 msgstr "تم إنشاء المجلد المشترك {{ _selected[0].name }} بنجاح."
 
 msgid ""
+"The shell used for console and SSH logins. Select <em>nologin</em> to deny "
+"shell access."
+msgstr ""
+
+msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
 "'{{ _response.sharedfolder }}'."
 msgstr "نسخة \"{{ _response.name }}\" تم إنشاؤها للمجلد المشترك \"{{ _response.sharedfolder }}\"."
@@ -3559,6 +3576,9 @@ msgstr "سيتم إعادة تشغيل النظام الآن. قد يستغرق 
 
 msgid "The users that are allowed to access this module."
 msgstr "المستخدمون المسموح لهم بالوصول إلى هذه الوحدة."
+
+msgid "The users that belong to this group."
+msgstr ""
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "القيمة لا تطابق النمط /{{ pattern }}/."
@@ -4167,9 +4187,6 @@ msgstr ""
 msgid "Vietnam"
 msgstr "فيتنام"
 
-msgid "VirtIO device"
-msgstr "جهاز VirtIO"
-
 msgid "WINS server"
 msgstr "خادم WINS"
 
@@ -4244,9 +4261,6 @@ msgstr "الكتابة فقط"
 msgid "Write/Execute"
 msgstr "الكتابة / التنفيذ"
 
-msgid "Xen virtual disk device"
-msgstr "Xen disk disk device"
-
 msgid "Yearly"
 msgstr "سنوي"
 
@@ -4307,4 +4321,7 @@ msgid "total"
 msgstr "المجموع"
 
 msgid "{{ percent }}% of {{ total }}"
+msgstr ""
+
+msgid "{{ start }} - {{ end }} of {{ length }}"
 msgstr ""

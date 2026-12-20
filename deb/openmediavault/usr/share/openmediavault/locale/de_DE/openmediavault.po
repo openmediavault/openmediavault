@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 05:30+0100\n"
+"POT-Creation-Date: 2026-12-20 20:26+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Volker Theile <votdev@gmx.de>, 2021-2026\n"
 "Language-Team: German (http://app.transifex.com/openmediavault/openmediavault/language/de/)\n"
@@ -553,9 +553,6 @@ msgstr "Bermuda"
 msgid "Bhutan"
 msgstr "Bhutan"
 
-msgid "Block layer cache [%s, %s]"
-msgstr "Block layer cache [%s, %s]"
-
 msgid "Bolivia"
 msgstr "Bolivien"
 
@@ -955,9 +952,6 @@ msgstr "Gerät"
 msgid "Device Information"
 msgstr "Geräteinformationen"
 
-msgid "Device Mapper %s [%s, %s]"
-msgstr "Device Mapper %s [%s, %s]"
-
 msgid "Device Symlinks"
 msgstr "Gerätesymlinks"
 
@@ -993,9 +987,6 @@ msgstr "Das Verzeichnis existiert nicht."
 
 msgid "Disabled"
 msgstr "Deaktiviert"
-
-msgid "Disallow account modification"
-msgstr "Kontoänderung nicht zulassen"
 
 msgid "Disallow the user to modify their own account."
 msgstr "Der Benutzer darf sein Konto nicht ändern."
@@ -1360,6 +1351,9 @@ msgstr "Firewall"
 msgid "Firmware version"
 msgstr "Firmware Version"
 
+msgid "First page"
+msgstr "Erste Seite"
+
 msgid "Flags"
 msgstr "Flags"
 
@@ -1550,7 +1544,7 @@ msgid "Hungary"
 msgstr "Ungarn"
 
 msgid "Hybrid sleep"
-msgstr ""
+msgstr "Hybride Bereitschaft"
 
 msgid "ID"
 msgstr "ID"
@@ -1754,6 +1748,9 @@ msgstr "Es kann eine Weile dauern, bis die neuen Geräte erkannt werden, daher k
 msgid "Italy"
 msgstr "Italien"
 
+msgid "Items per page"
+msgstr "Einträge pro Seite"
+
 msgid "Ivory Coast"
 msgstr "Elfenbeinküste"
 
@@ -1805,9 +1802,6 @@ msgstr "Kirgisistan"
 msgid "LBA of first error"
 msgstr "LBA des ersten Fehlers"
 
-msgid "LVM logical volume %s [%s, %s]"
-msgstr "LVM logical volume %s [%s, %s]"
-
 msgid "Label"
 msgstr "Datenträgerbezeichnung"
 
@@ -1816,6 +1810,9 @@ msgstr "Sprache"
 
 msgid "Laos"
 msgstr "Laos"
+
+msgid "Last page"
+msgstr "Letzte Seite"
 
 msgid "Latvia"
 msgstr "Lettland"
@@ -1907,9 +1904,6 @@ msgstr "Logs"
 
 msgid "Long self-test"
 msgstr "Ausführlicher Selbstest"
-
-msgid "Loop device [%s, %s]"
-msgstr "Loop device [%s, %s]"
 
 msgid "Luxembourg"
 msgstr "Luxemburg"
@@ -2025,6 +2019,9 @@ msgstr "Nachricht"
 
 msgid "Messages"
 msgstr "Nachrichten"
+
+msgid "Messages from the system for this user are sent to this address."
+msgstr "Systemnachrichten für diesen Benutzer werden an diese Adresse gesendet."
 
 msgid "Method"
 msgstr "Methode"
@@ -2202,6 +2199,9 @@ msgstr "Neue Paketaktualisierungen stehen zur Installation zur Verfügung."
 
 msgid "New password"
 msgstr "Neues Passwort"
+
+msgid "Next page"
+msgstr "Nächste Seite"
 
 msgid "Nicaragua"
 msgstr "Nicaragua"
@@ -2612,6 +2612,9 @@ msgid ""
 " not what you want.</li></ul>"
 msgstr ""
 
+msgid "Previous page"
+msgstr "Vorherige Seite"
+
 msgid "Primary"
 msgstr "Primär"
 
@@ -2647,6 +2650,9 @@ msgstr "Öffentlicher Schlüssel"
 
 msgid "Public key authentication"
 msgstr "Authentifizierung durch öffentliche Schlüssel"
+
+msgid "Public keys that allow this user to log in via SSH without a password."
+msgstr "Öffentliche Schlüssel, mit denen sich dieser Benutzer ohne Passwort über SSH anmelden kann."
 
 msgid "Puerto Rico"
 msgstr "Puerto Rico"
@@ -2969,6 +2975,9 @@ msgstr "Wählen Sie Schnittstellengeräte aus ..."
 msgid "Select members ..."
 msgstr "Wählen Sie Mitglieder aus ..."
 
+msgid "Select page"
+msgstr "Seite auswählen"
+
 msgid "Select permissions ..."
 msgstr "Wählen Sie Berechtigungen aus ..."
 
@@ -3282,7 +3291,7 @@ msgid "Suriname"
 msgstr "Suriname"
 
 msgid "Suspend"
-msgstr ""
+msgstr "Bereitschaft"
 
 msgid "Svalbard and Jan Mayen"
 msgstr "Spitzbergen"
@@ -3443,6 +3452,9 @@ msgstr "Die folgenden Module werden aktualisiert:"
 msgid "The forum page is the best place to ask questions and find answers."
 msgstr "Die Forumseite ist der beste Ort, um Fragen zu stellen und Antworten zu finden."
 
+msgid "The groups the user is a member of."
+msgstr "Die Gruppen, denen der Benutzer angehört."
+
 msgid "The home of the project and source of news and updates."
 msgstr "Die Heimat des Projekts und Quelle für Neuigkeiten und Updates."
 
@@ -3556,6 +3568,11 @@ msgid "The shared folder {{ _selected[0].name }} was successfully created."
 msgstr "Der gemeinsame Ordner {{ _selected[0].name }} wurde erfolgreich erstellt."
 
 msgid ""
+"The shell used for console and SSH logins. Select <em>nologin</em> to deny "
+"shell access."
+msgstr "Die Shell, die für Konsolen- und SSH-Anmeldungen verwendet wird. Wählen Sie <em>nologin</em>, um den Shell-Zugriff zu verweigern."
+
+msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
 "'{{ _response.sharedfolder }}'."
 msgstr "Der Schnappschuss '{{ _response.name }}' wurde für den gemeinsamen Ordner '{{ _response.sharedfolder }}' erstellt."
@@ -3570,6 +3587,9 @@ msgstr "Das System wird neu gestartet. Dies kann einige Zeit in Anspruch nehmen 
 
 msgid "The users that are allowed to access this module."
 msgstr "Die Benutzer, die auf dieses Modul zugreifen dürfen."
+
+msgid "The users that belong to this group."
+msgstr "Die Benutzer, die zu dieser Gruppe gehören."
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "Der Wert stimmt nicht mit dem Muster /{{ pattern }}/ überein."
@@ -4178,9 +4198,6 @@ msgstr "Versionen"
 msgid "Vietnam"
 msgstr "Vietnam"
 
-msgid "VirtIO device"
-msgstr "VirtIO Laufwerk"
-
 msgid "WINS server"
 msgstr "WINS Server"
 
@@ -4255,9 +4272,6 @@ msgstr "Nur schreibbar"
 msgid "Write/Execute"
 msgstr "Schreiben/Ausführen"
 
-msgid "Xen virtual disk device"
-msgstr "Xen virtuelles Laufwerk"
-
 msgid "Yearly"
 msgstr "Jährlich"
 
@@ -4319,3 +4333,6 @@ msgstr "gesamt"
 
 msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ percent }}% von {{ total }}"
+
+msgid "{{ start }} - {{ end }} of {{ length }}"
+msgstr "{{ start }} - {{ end }} von {{ length }}"

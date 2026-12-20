@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 05:30+0100\n"
+"POT-Creation-Date: 2026-12-20 20:26+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Никита Геннадьевич <ex-er-sis@ya.ru>, 2023\n"
 "Language-Team: Russian (Russia) (http://app.transifex.com/openmediavault/openmediavault/language/ru_RU/)\n"
@@ -554,9 +554,6 @@ msgstr "Бермудские острова"
 msgid "Bhutan"
 msgstr "Бутан"
 
-msgid "Block layer cache [%s, %s]"
-msgstr "Кэш блочного слоя [%s, %s]"
-
 msgid "Bolivia"
 msgstr "Боливия"
 
@@ -956,9 +953,6 @@ msgstr "Устройство"
 msgid "Device Information"
 msgstr "Информация об устройстве"
 
-msgid "Device Mapper %s [%s, %s]"
-msgstr "Устройство Device Mapper %s [%s, %s]"
-
 msgid "Device Symlinks"
 msgstr "Символические ссылки на устройства"
 
@@ -994,9 +988,6 @@ msgstr "Каталог не существует."
 
 msgid "Disabled"
 msgstr "Выключено"
-
-msgid "Disallow account modification"
-msgstr "Запретить изменение учетной записи"
 
 msgid "Disallow the user to modify their own account."
 msgstr "Запретить пользователю изменять свою учётную запись."
@@ -1360,6 +1351,9 @@ msgstr "Брандмауэр"
 
 msgid "Firmware version"
 msgstr "Версия прошивки"
+
+msgid "First page"
+msgstr ""
 
 msgid "Flags"
 msgstr "Флаг"
@@ -1755,6 +1749,9 @@ msgstr "Обнаружение новых устройств может заня
 msgid "Italy"
 msgstr "Италия"
 
+msgid "Items per page"
+msgstr ""
+
 msgid "Ivory Coast"
 msgstr "Берег Слоновой Кости"
 
@@ -1806,9 +1803,6 @@ msgstr "Киргистан"
 msgid "LBA of first error"
 msgstr "LBA первой ошибки"
 
-msgid "LVM logical volume %s [%s, %s]"
-msgstr "Логический том LVM %s [%s, %s]"
-
 msgid "Label"
 msgstr "Метка"
 
@@ -1817,6 +1811,9 @@ msgstr "Язык"
 
 msgid "Laos"
 msgstr "Лаос"
+
+msgid "Last page"
+msgstr ""
 
 msgid "Latvia"
 msgstr "Латвия"
@@ -1908,9 +1905,6 @@ msgstr "Журналы"
 
 msgid "Long self-test"
 msgstr "Длительная самопроверка"
-
-msgid "Loop device [%s, %s]"
-msgstr "Устройство Loop [%s, %s]"
 
 msgid "Luxembourg"
 msgstr "Люксембург"
@@ -2026,6 +2020,9 @@ msgstr "Сообщение"
 
 msgid "Messages"
 msgstr "Сообщения"
+
+msgid "Messages from the system for this user are sent to this address."
+msgstr ""
 
 msgid "Method"
 msgstr "Метод"
@@ -2203,6 +2200,9 @@ msgstr "Доступны новые обновления пакетов для �
 
 msgid "New password"
 msgstr "Новый пароль"
+
+msgid "Next page"
+msgstr ""
 
 msgid "Nicaragua"
 msgstr "Никарагуа"
@@ -2613,6 +2613,9 @@ msgid ""
 " not what you want.</li></ul>"
 msgstr "Не допускать раскрутки диска при периодическом опросе.<ul><li>Никогда — опрашивать (проверять) устройство независимо от режима питания. Это может привести к раскрутке остановленного диска при проверке.</li><li>Sleep — проверять устройство, если оно не находится в режиме SLEEP.</li><li>Standby — проверять устройство, если оно не находится в режимах SLEEP или STANDBY. В этих режимах большинство дисков не вращаются, поэтому, если вы хотите, чтобы диск не раскручивался при каждом опросе, скорее всего, вам подходит этот вариант.</li><li>Idle — проверять устройство, если оно не находится в режимах SLEEP, STANDBY или IDLE. В состоянии IDLE большинство дисков всё ещё вращаются, поэтому, вероятно, это не то, что вам нужно.</li></ul>"
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Primary"
 msgstr "Основной"
 
@@ -2648,6 +2651,9 @@ msgstr "Открытый ключ"
 
 msgid "Public key authentication"
 msgstr "Аутентификации с открытым ключом"
+
+msgid "Public keys that allow this user to log in via SSH without a password."
+msgstr ""
 
 msgid "Puerto Rico"
 msgstr "Пуэрто-Рико"
@@ -2969,6 +2975,9 @@ msgstr "Выберите устройство интерфейса..."
 
 msgid "Select members ..."
 msgstr "Выберите участников..."
+
+msgid "Select page"
+msgstr ""
 
 msgid "Select permissions ..."
 msgstr "Выберите разрешения..."
@@ -3444,6 +3453,9 @@ msgstr "Следующие модули будут обновлены:"
 msgid "The forum page is the best place to ask questions and find answers."
 msgstr "Страница форума — лучшее место для вопросов и ответов."
 
+msgid "The groups the user is a member of."
+msgstr ""
+
 msgid "The home of the project and source of news and updates."
 msgstr "Домашняя страница проекта — источник новостей и обновлений."
 
@@ -3557,6 +3569,11 @@ msgid "The shared folder {{ _selected[0].name }} was successfully created."
 msgstr "Общий каталог «{{ _selected[0].name }}» успешно создан."
 
 msgid ""
+"The shell used for console and SSH logins. Select <em>nologin</em> to deny "
+"shell access."
+msgstr ""
+
+msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
 "'{{ _response.sharedfolder }}'."
 msgstr "Снимок «{{ _response.name }}» создан для общего каталога «{{ _response.sharedfolder }}»."
@@ -3571,6 +3588,9 @@ msgstr "Сейчас система будет перезагружена. Эт�
 
 msgid "The users that are allowed to access this module."
 msgstr "Пользователи, которым разрешен доступ к этому модулю."
+
+msgid "The users that belong to this group."
+msgstr ""
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "Значение не соответствует шаблону /{{ pattern }}/."
@@ -4179,9 +4199,6 @@ msgstr "Версии"
 msgid "Vietnam"
 msgstr "Вьетнам"
 
-msgid "VirtIO device"
-msgstr "VirtIO устройство"
-
 msgid "WINS server"
 msgstr "Сервер WINS"
 
@@ -4256,9 +4273,6 @@ msgstr "Только запись"
 msgid "Write/Execute"
 msgstr "Запись/Выполнить"
 
-msgid "Xen virtual disk device"
-msgstr "Дисковое устройство Xen"
-
 msgid "Yearly"
 msgstr "Ежегодно"
 
@@ -4320,3 +4334,6 @@ msgstr "всего"
 
 msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ percent }} % от {{ total }}"
+
+msgid "{{ start }} - {{ end }} of {{ length }}"
+msgstr ""

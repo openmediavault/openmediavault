@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 05:30+0100\n"
+"POT-Creation-Date: 2026-12-20 20:26+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Volker Theile <votdev@gmx.de>, 2026\n"
 "Language-Team: Ukrainian (http://app.transifex.com/openmediavault/openmediavault/language/uk/)\n"
@@ -543,9 +543,6 @@ msgstr "Бермуди"
 msgid "Bhutan"
 msgstr "Бутан"
 
-msgid "Block layer cache [%s, %s]"
-msgstr "Кеш шар блоку [%s, %s]"
-
 msgid "Bolivia"
 msgstr "Болівія"
 
@@ -945,9 +942,6 @@ msgstr "Пристрій"
 msgid "Device Information"
 msgstr "Інформацію про пристрій "
 
-msgid "Device Mapper %s [%s, %s]"
-msgstr "Карта пристрою %s [%s, %s]"
-
 msgid "Device Symlinks"
 msgstr "Пристрій Symlinks"
 
@@ -983,9 +977,6 @@ msgstr ""
 
 msgid "Disabled"
 msgstr "Вимкнено"
-
-msgid "Disallow account modification"
-msgstr "Заборонити зміну облікового запису"
 
 msgid "Disallow the user to modify their own account."
 msgstr ""
@@ -1349,6 +1340,9 @@ msgstr "Брандмауер"
 
 msgid "Firmware version"
 msgstr "Версія прошивки"
+
+msgid "First page"
+msgstr ""
 
 msgid "Flags"
 msgstr "Прапори"
@@ -1744,6 +1738,9 @@ msgstr "Виявлення нових пристроїв може зайняти
 msgid "Italy"
 msgstr "Італія"
 
+msgid "Items per page"
+msgstr ""
+
 msgid "Ivory Coast"
 msgstr "Берег Слонової Кістки"
 
@@ -1795,9 +1792,6 @@ msgstr "Киргизстан"
 msgid "LBA of first error"
 msgstr "LBA першої помилки"
 
-msgid "LVM logical volume %s [%s, %s]"
-msgstr "Логічний розділ LVM %s [%s, %s]"
-
 msgid "Label"
 msgstr "Позначка"
 
@@ -1806,6 +1800,9 @@ msgstr "Мова"
 
 msgid "Laos"
 msgstr "Лаос"
+
+msgid "Last page"
+msgstr ""
 
 msgid "Latvia"
 msgstr "Латвія"
@@ -1897,9 +1894,6 @@ msgstr "Логи"
 
 msgid "Long self-test"
 msgstr "Довга самоперевірка"
-
-msgid "Loop device [%s, %s]"
-msgstr "Пристрій Loop [%s, %s]"
 
 msgid "Luxembourg"
 msgstr "Люксембург"
@@ -2015,6 +2009,9 @@ msgstr "Сповіщення"
 
 msgid "Messages"
 msgstr "Повідомлення"
+
+msgid "Messages from the system for this user are sent to this address."
+msgstr ""
 
 msgid "Method"
 msgstr "Метод"
@@ -2192,6 +2189,9 @@ msgstr ""
 
 msgid "New password"
 msgstr "Новий пароль"
+
+msgid "Next page"
+msgstr ""
 
 msgid "Nicaragua"
 msgstr "Нікарагуа"
@@ -2602,6 +2602,9 @@ msgid ""
 " not what you want.</li></ul>"
 msgstr "Запобігає розкручуванню диска при періодичних запитах. <ul><li> Ніколи - Опитувати (перевіряти) пристрій незалежно від режиму живлення. Це може привести до того, що зупинений диск буде знову розкручений, коли буде перевірений.</li><li>Сон - Перевіряти пристрій, якщо він не знаходиться в режимі СОН.</li><li>Очікування - Перевіряти пристрій, якщо він не знаходиться в режимі СОН або ОЧІКУВАННЯ. У цих режимах більшість дисків не розкручуються, так що якщо Ви хочете запобігти розкручування диска при кожному запиті, швидше за все це той режим, який Вам потрібен.</li><li>Неактивний - Перевіряти пристрій, якщо він не знаходиться в режимі СОН, ОЧІКУВАННЯ або НЕАКТИВНИЙ. У режимі НЕАКТИВНИЙ більшість дисків продовжують розкручуватися, так що швидше за все це не той режим, який Вам потрібен.</li></ul>"
 
+msgid "Previous page"
+msgstr ""
+
 msgid "Primary"
 msgstr "Первинний"
 
@@ -2637,6 +2640,9 @@ msgstr "Відкритий ключ"
 
 msgid "Public key authentication"
 msgstr "Відкритий ключ аутентифікація"
+
+msgid "Public keys that allow this user to log in via SSH without a password."
+msgstr ""
 
 msgid "Puerto Rico"
 msgstr "Пуерто-Ріко"
@@ -2958,6 +2964,9 @@ msgstr "Оберіть пристрої інтерфейсу ..."
 
 msgid "Select members ..."
 msgstr "Оберіть учасників ..."
+
+msgid "Select page"
+msgstr ""
 
 msgid "Select permissions ..."
 msgstr "Оберіть дозволи ..."
@@ -3433,6 +3442,9 @@ msgstr ""
 msgid "The forum page is the best place to ask questions and find answers."
 msgstr ""
 
+msgid "The groups the user is a member of."
+msgstr ""
+
 msgid "The home of the project and source of news and updates."
 msgstr ""
 
@@ -3546,6 +3558,11 @@ msgid "The shared folder {{ _selected[0].name }} was successfully created."
 msgstr ""
 
 msgid ""
+"The shell used for console and SSH logins. Select <em>nologin</em> to deny "
+"shell access."
+msgstr ""
+
+msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
 "'{{ _response.sharedfolder }}'."
 msgstr ""
@@ -3560,6 +3577,9 @@ msgstr "Зараз система буде перезавантажена. Це 
 
 msgid "The users that are allowed to access this module."
 msgstr "Користувачі, яким дозволено доступ до цього модуля."
+
+msgid "The users that belong to this group."
+msgstr ""
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "Значення не відповідає шаблону /{{ pattern }}/."
@@ -4168,9 +4188,6 @@ msgstr "Версії"
 msgid "Vietnam"
 msgstr "В'єтнам"
 
-msgid "VirtIO device"
-msgstr "VirtIO пристрій"
-
 msgid "WINS server"
 msgstr "WINS-сервер"
 
@@ -4245,9 +4262,6 @@ msgstr "Лише запис"
 msgid "Write/Execute"
 msgstr "Записати/Виконати"
 
-msgid "Xen virtual disk device"
-msgstr "Віртуальний дисковий пристрій Xen"
-
 msgid "Yearly"
 msgstr "Щороку"
 
@@ -4308,4 +4322,7 @@ msgid "total"
 msgstr "всього"
 
 msgid "{{ percent }}% of {{ total }}"
+msgstr ""
+
+msgid "{{ start }} - {{ end }} of {{ length }}"
 msgstr ""
