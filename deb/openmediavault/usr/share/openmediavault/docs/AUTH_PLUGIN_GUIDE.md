@@ -307,6 +307,111 @@ This will automatically inject your route into the `AuthenticationLayoutComponen
 
 ---
 
+## Additional Login Methods
+
+Plugins can offer additional login methods on the login page, e.g. a single
+sign-on via an external identity provider (OpenID Connect, SAML, ...). Each
+login method is displayed as a button below the login form. When the button
+is pressed, the browser is sent to the URL of the login method.
+
+### `UserMgmt::getLoginMethods()`
+
+The method returns an empty list by default. Plugins append their login
+methods by registering a mutating method:
+
+```php
+public function initialize()
+{
+    $this->registerMutatingMethod(
+        "getLoginMethods",
+        "UserMgmt",
+        "getLoginMethods"
+    );
+}
+
+final public function getLoginMethods($params, $context, $result)
+{
+    if (!$this->isEnabled()) {
+        return $result;
+    }
+    $result[] = [
+        "text" => "Single Sign-On",  // The text of the button.
+        "url" => "/myauth-login.php" // Root-relative URL.
+    ];
+    return $result;
+}
+```
+
+The login page calls `Session::getLoginMethods()`, which can be called
+without authentication. It drops all entries that do not satisfy the
+following rules:
+
+- `text` is a string of 1 to 64 characters without `{`, `}` and control
+  characters, because the UI renders it as a template.
+- `url` is a root-relative URL, i.e. it starts with `/` but not with `//`
+  or `/\`. Other sites can not be used as target.
+
+Other fields are removed.
+
+### Completing the Login
+
+A login method usually redirects the browser to an external service, which
+sends the browser back to a script of the plugin when the user has been
+authenticated. The login is completed via the 2-step login flow:
+
+1. The script authenticates the user and determines the local user and its
+   permissions. It then stores the pending login in the PHP session:
+   ```php
+   $session = &\OMV\Session::getInstance();
+   $session->start();
+   $session->setPendingAuth($username, ["role" => $role], null);
+   $session->commit();
+   ```
+   Because no challenge is given, `Session::verify` does not call
+   `UserMgmt::verifyChallenge` and logs in the user directly. The script is
+   therefore fully responsible for the authentication. It must only store
+   the pending login after the user has been authenticated successfully.
+2. The script redirects the browser to an authentication route of the plugin
+   (see [Step 3](#step-3-register-authentication-route)), e.g.
+   `/#/myauth/<username>`.
+3. The route displays a form whose submit button calls `Session::verify`.
+   This completes the login as for any other challenge, including the
+   notification email and the system log entry.
+
+```yaml
+version: "1.0"
+type: component
+data:
+  name: omv-myauth-login-form-page
+  type: formPage
+  config:
+    request:
+      service: Session
+      post:
+        method: verify
+    fields:
+      - type: textInput
+        name: username
+        label: _("User name")
+        disabled: true
+        value: "{{ _routeParams.username }}"
+    buttons:
+      - template: submit
+        text: _("Log in")
+        execute:
+          type: url
+          url: "/dashboard"
+      - template: cancel
+        execute:
+          type: url
+          url: "/login"
+```
+
+Note, the session cookie is sent with `SameSite=Strict`. It is not sent when
+an external site redirects the browser back to the plugin, so the script
+starts a new PHP session. Any state that must survive the round trip, e.g. an
+OAuth `state`, has to be kept by the plugin itself.
+
 ## Security Considerations
 
 ### Pending Login State

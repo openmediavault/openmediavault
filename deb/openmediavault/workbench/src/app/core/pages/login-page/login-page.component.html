@@ -18,7 +18,8 @@
     </mat-toolbar>
   </div>
   <div class="content omv-flex-fill">
-    <omv-intuition-form-page class="omv-h-100 omv-display-flex omv-justify-content-center omv-align-items-center"
+    <omv-intuition-form-page *ngIf="ready"
+                             class="omv-h-100 omv-display-flex omv-justify-content-center omv-align-items-center"
                              [config]="config">
     </omv-intuition-form-page>
   </div>
