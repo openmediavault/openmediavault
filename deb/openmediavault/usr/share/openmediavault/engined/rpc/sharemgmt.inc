@@ -1649,11 +1649,13 @@ class ShareMgmt extends \OMV\Rpc\ServiceAbstract
             $meObject->get("dir"),
             ".snapshots"
         );
+        // Note, this is only the prefix of the snapshot path. The timestamp
+        // is appended in the command of the scheduled task.
         $snapshotPath = build_path(
             DIRECTORY_SEPARATOR,
             $snapshotsDir,
             sprintf(
-                "%s@%s_$(date +%%Y%%m%%dT%%H%%M%%S)",
+                "%s@%s_",
                 $sfObject->get("name"),
                 $params['execution']
             )
@@ -1670,9 +1672,9 @@ class ShareMgmt extends \OMV\Rpc\ServiceAbstract
             "enable" => true,
             "execution" => $params['execution'],
             "command" => sprintf(
-                "btrfs subvolume snapshot %s %s",
-                $sfAbsPath,
-                $snapshotPath
+                "btrfs subvolume snapshot %s %s$(date +%%Y%%m%%dT%%H%%M%%S)",
+                escapeshellarg($sfAbsPath),
+                escapeshellarg($snapshotPath)
             ),
             "username" => "root",
             "sendemail" => true,
