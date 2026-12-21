@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrModule } from '@openng/ngx-toastr';
 import { of } from 'rxjs';
+import type { MockInstance } from 'vitest';
 
 import { FormPageComponent } from '~/app/core/components/intuition/form-page/form-page.component';
 import { IntuitionModule } from '~/app/core/components/intuition/intuition.module';
@@ -32,13 +33,13 @@ describe('FormPageComponent', () => {
   });
 
   it('should format the POST request properties on submit using the form values', () => {
-    const request = jest.spyOn(TestBed.inject(RpcService), 'request').mockReturnValue(of({}));
+    const request = vi.spyOn(TestBed.inject(RpcService), 'request').mockReturnValue(of({}));
     component.config.request = {
       service: 'Foo',
       post: { method: 'set{{ name }}', params: { copy: '{{ foo }}' } }
     };
     component.pageContextService.set({ name: 'A' });
-    jest.spyOn(component, 'getFormValues').mockReturnValue({ foo: 'bar' });
+    vi.spyOn(component, 'getFormValues').mockReturnValue({ foo: 'bar' });
     component.onButtonClick({ template: 'submit' });
     // The method uses the page context, the parameters the form values.
     expect(request).toHaveBeenCalledWith('Foo', 'setA', { foo: 'bar', copy: 'bar' });
@@ -47,10 +48,10 @@ describe('FormPageComponent', () => {
   });
 
   describe('returnUrl', () => {
-    let navigateByUrl: jest.SpyInstance;
+    let navigateByUrl: MockInstance;
 
     beforeEach(() => {
-      navigateByUrl = jest.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+      navigateByUrl = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
       component.config.buttons = [{ template: 'cancel', execute: { type: 'url', url: '/foo' } }];
     });
 

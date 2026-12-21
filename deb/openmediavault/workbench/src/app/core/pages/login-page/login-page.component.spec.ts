@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrModule } from '@openng/ngx-toastr';
 import { of } from 'rxjs';
+import type { MockInstance } from 'vitest';
 
 import { LoginPageComponent } from '~/app/core/pages/login-page/login-page.component';
 import { PagesModule } from '~/app/core/pages/pages.module';
@@ -29,16 +30,16 @@ describe('LoginPageComponent', () => {
   });
 
   describe('returnUrl', () => {
-    let navigate: jest.SpyInstance;
-    let navigateByUrl: jest.SpyInstance;
+    let navigate: MockInstance;
+    let navigateByUrl: MockInstance;
 
     beforeEach(() => {
       const router = TestBed.inject(Router);
-      navigate = jest.spyOn(router, 'navigate').mockResolvedValue(true);
-      navigateByUrl = jest.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
-      jest
-        .spyOn(TestBed.inject(AuthService), 'login')
-        .mockReturnValue(of({ status: 'authenticated' } as any));
+      navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+      navigateByUrl = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
+      vi.spyOn(TestBed.inject(AuthService), 'login').mockReturnValue(
+        of({ status: 'authenticated' } as any)
+      );
     });
 
     const login = (returnUrl: string | string[]) => {

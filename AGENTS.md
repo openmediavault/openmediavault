@@ -27,7 +27,7 @@ The project uses a monorepo approach for historical reasons and to facilitate th
 | Scripting | Python, Bash |
 | Dependency Management | Composer (PHP), npm (JS) |
 | CI/CD | GitHub Actions |
-| Testing | PHPUnit, Jest, BATS |
+| Testing | PHPUnit, Vitest, BATS |
 
 ## Build & Run
 
@@ -107,6 +107,6 @@ The configuration is stored in a single XML file. Data models in `usr/share/open
 - You **must** strictly follow the coding standards and conventions outlined in the `CONTRIBUTING.md` file.
 - Ensure all file modifications comply with the rules defined in the `.editorconfig` file.
 - **PHP**: Adhere to PSR-12. Use the provided `make` targets for formatting, linting, and testing. All tests are run automatically in CI.
-- **TypeScript/Angular**: Align with the project's Prettier and ESLint configurations. The UI app uses **Jest** as the unit testing framework.
+- **TypeScript/Angular**: Align with the project's Prettier and ESLint configurations. The UI app uses **Vitest** as the unit testing framework.
 - **Python**: Adhere to PEP 8. Use the provided `make` targets for formatting and linting.
 - **Translations**: Messages are translated in the UI only, never in the backend. The UI looks up the exact message text in its i18n table, so simple messages without placeholders can be translated. A message with placeholders (e.g. `"The path '%s' ..."`) is formatted in the backend before it reaches the UI, finds no entry and stays English. Pass such messages as plain text to the exception, do not wrap them in `gettext()`.

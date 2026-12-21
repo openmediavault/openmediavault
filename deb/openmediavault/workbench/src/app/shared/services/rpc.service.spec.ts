@@ -30,7 +30,7 @@ describe('RpcService', () => {
   });
 
   it('should not retry the request that starts the task', fakeAsync(() => {
-    const error = jest.fn();
+    const error = vi.fn();
     service.requestTaskOutput('Apt', 'upgrade', undefined, undefined, 500, 3).subscribe({ error });
     httpTesting.expectOne('rpc.php').flush(null, { status: 502, statusText: 'Bad Gateway' });
     tick(60000);
@@ -38,8 +38,8 @@ describe('RpcService', () => {
   }));
 
   it('should retry polling on connection errors', fakeAsync(() => {
-    const next = jest.fn();
-    const error = jest.fn();
+    const next = vi.fn();
+    const error = vi.fn();
     service.requestTaskOutput('Apt', 'upgrade', undefined, undefined, 500, 3).subscribe({
       next,
       error
@@ -57,7 +57,7 @@ describe('RpcService', () => {
   }));
 
   it('should not retry polling if the task itself failed', fakeAsync(() => {
-    const error = jest.fn();
+    const error = vi.fn();
     service.requestTaskOutput('Apt', 'upgrade', undefined, undefined, 500, 3).subscribe({ error });
     httpTesting.expectOne('rpc.php').flush(rpcResponse('f'));
     tick(500);
@@ -69,8 +69,8 @@ describe('RpcService', () => {
   }));
 
   it('should retry polling when the engine daemon is restarting', fakeAsync(() => {
-    const next = jest.fn();
-    const error = jest.fn();
+    const next = vi.fn();
+    const error = vi.fn();
     service.requestTaskOutput('Apt', 'upgrade', undefined, undefined, 500, 3).subscribe({
       next,
       error

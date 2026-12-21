@@ -88,6 +88,9 @@
                   "maximumWarning": "160kb"
                 }
               ]
+            },
+            "test": {
+              "aot": false
             }
           }
         },
@@ -110,10 +113,13 @@
           }
         },
         "test": {
-          "builder": "@angular-builders/jest:run",
+          "builder": "@angular/build:unit-test",
           "options": {
+            "buildTarget": "openmediavault-workbench:build:test",
+            "runner": "vitest",
             "tsConfig": "tsconfig.spec.json",
-            "zoneless": false
+            "polyfills": ["zone.js", "zone.js/testing", "zone.js/plugins/vitest-patch"],
+            "setupFiles": ["src/setupTests.ts"]
           }
         },
         "lint": {

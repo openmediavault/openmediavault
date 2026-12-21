@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { from } from 'rxjs';
+import { firstValueFrom, from, lastValueFrom, toArray } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 
 import { retryDelayed, takeWhen } from '~/app/rxjs.helper';
@@ -25,26 +25,19 @@ describe('rxjs.helper', () => {
     expect(service).toBeTruthy();
   });
 
-  it('should test takeWhen operator [1]', (done) => {
-    from([1, 2, 3])
-      .pipe(takeWhen((value) => value % 3 === 0))
-      .subscribe((result) => {
-        expect(result).toBe(3);
-        done();
-      });
+  it('should test takeWhen operator [1]', async () => {
+    const result = await firstValueFrom(from([1, 2, 3]).pipe(takeWhen((value) => value % 3 === 0)));
+    expect(result).toBe(3);
   });
 
-  it('should test takeWhen operator [2]', (done) => {
-    from(['a', 'b', 'c'])
-      .pipe(takeWhen((value) => value === 'd'))
-      .subscribe({
-        next: () => {
-          done.fail('The subscribers next() should not be called.');
-        },
-        complete: () => {
-          done();
-        }
-      });
+  it('should test takeWhen operator [2]', async () => {
+    const result = await lastValueFrom(
+      from(['a', 'b', 'c']).pipe(
+        takeWhen((value) => value === 'd'),
+        toArray()
+      )
+    );
+    expect(result).toEqual([]);
   });
 
   it('should test retryDelayed operator [1]', () => {

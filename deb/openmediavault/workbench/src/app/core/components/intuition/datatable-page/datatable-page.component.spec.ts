@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { ToastrModule } from '@openng/ngx-toastr';
 import * as _ from 'lodash';
 import { of, Subject, throwError } from 'rxjs';
+import type { MockInstance } from 'vitest';
 
 import { DatatablePageComponent } from '~/app/core/components/intuition/datatable-page/datatable-page.component';
 import { IntuitionModule } from '~/app/core/components/intuition/intuition.module';
@@ -36,10 +37,10 @@ describe('DatatablePageComponent', () => {
   });
 
   describe('data loading', () => {
-    let request: jest.SpyInstance;
+    let request: MockInstance;
 
     beforeEach(() => {
-      request = jest
+      request = vi
         .spyOn(TestBed.inject(RpcService), 'request')
         .mockReturnValue(of([{ name: 'a' }]));
       component.config = {
@@ -93,7 +94,7 @@ describe('DatatablePageComponent', () => {
 
   describe('tree mode', () => {
     let dataStoreService: DataStoreService;
-    let load: jest.SpyInstance;
+    let load: MockInstance;
     let omitTreeStatus = false;
 
     const rows = () => component.config.store.data;
@@ -119,7 +120,7 @@ describe('DatatablePageComponent', () => {
         }
       };
       dataStoreService = TestBed.inject(DataStoreService);
-      load = jest.spyOn(dataStoreService, 'load').mockImplementation((store) => {
+      load = vi.spyOn(dataStoreService, 'load').mockImplementation((store) => {
         const path = store.proxy.get.params.path;
         const data = _.get(
           {
