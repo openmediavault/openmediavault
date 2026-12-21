@@ -44,11 +44,11 @@ describe('TextPageComponent', () => {
   describe('content sanitizing', () => {
     beforeEach(() => {
       // Angular warns when the sanitizer strips content, which is expected here.
-      jest.spyOn(console, 'warn').mockImplementation();
+      vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     });
 
     afterEach(() => {
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
 
     const render = (contentFormat: string, value: string): HTMLElement => {

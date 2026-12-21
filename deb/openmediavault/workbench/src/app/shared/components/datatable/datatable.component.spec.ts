@@ -9,6 +9,7 @@ import {
 import { By } from '@angular/platform-browser';
 import { ToastrModule } from '@openng/ngx-toastr';
 import { DatatableComponent as NgxDatatableComponent } from '@siemens/ngx-datatable';
+import type { MockInstance } from 'vitest';
 
 import { ComponentsModule } from '~/app/shared/components/components.module';
 import { DatatableComponent } from '~/app/shared/components/datatable/datatable.component';
@@ -42,7 +43,7 @@ describe('DatatableComponent', () => {
 
     expect(component.columns[0].treeToggleTemplate).toBe(component.treeToggleTpl);
 
-    const treeAction = jest.fn();
+    const treeAction = vi.fn();
     component.treeActionEvent.subscribe(treeAction);
     const datatable: NgxDatatableComponent = fixture.debugElement
       .query(By.directive(NgxDatatableComponent))
@@ -55,7 +56,7 @@ describe('DatatableComponent', () => {
   it('should show a rotating icon in the tree toggle while loading', () => {
     const toggle = (treeStatus: string) => {
       const view = component.treeToggleTpl.createEmbeddedView({
-        cellContext: { treeStatus, onTreeAction: jest.fn() }
+        cellContext: { treeStatus, onTreeAction: vi.fn() }
       });
       view.detectChanges();
       return view.rootNodes[0] as HTMLElement;
@@ -105,7 +106,7 @@ describe('DatatableComponent', () => {
     });
 
     it('should change the page without reloading if paging is local', () => {
-      const reload = jest.spyOn(component, 'reloadData');
+      const reload = vi.spyOn(component, 'reloadData');
       renderRows(30);
       component.onPaginatorPage({ pageIndex: 1, previousPageIndex: 0, pageSize: 25, length: 30 });
       expect(component.offset).toBe(1);
@@ -113,7 +114,7 @@ describe('DatatableComponent', () => {
     });
 
     it('should reload the data if paging is remote', () => {
-      const reload = jest.spyOn(component, 'reloadData');
+      const reload = vi.spyOn(component, 'reloadData');
       component.remotePaging = true;
       component.onPaginatorPage({ pageIndex: 2, previousPageIndex: 1, pageSize: 25, length: 80 });
       expect(component.offset).toBe(2);
@@ -124,7 +125,7 @@ describe('DatatableComponent', () => {
   describe('remote paging and sorting', () => {
     let remoteFixture: ComponentFixture<DatatableComponent>;
     let remote: DatatableComponent;
-    let reload: jest.SpyInstance;
+    let reload: MockInstance;
 
     beforeEach(() => {
       remoteFixture = TestBed.createComponent(DatatableComponent);
@@ -134,7 +135,7 @@ describe('DatatableComponent', () => {
       remote.count = 80;
       remote.remotePaging = true;
       remote.remoteSorting = true;
-      reload = jest.spyOn(remote, 'reloadData');
+      reload = vi.spyOn(remote, 'reloadData');
     });
 
     it('should load the data only once on initialization', fakeAsync(() => {
@@ -168,13 +169,13 @@ describe('DatatableComponent', () => {
   describe('state', () => {
     const key = 'datatable_state_foo';
     let userLocalStorageService: UserLocalStorageService;
-    let getSpy: jest.SpyInstance;
-    let setSpy: jest.SpyInstance;
+    let getSpy: MockInstance;
+    let setSpy: MockInstance;
 
     beforeEach(() => {
       userLocalStorageService = TestBed.inject(UserLocalStorageService);
-      getSpy = jest.spyOn(userLocalStorageService, 'get').mockReturnValue(null);
-      setSpy = jest.spyOn(userLocalStorageService, 'set').mockImplementation();
+      getSpy = vi.spyOn(userLocalStorageService, 'get').mockReturnValue(null);
+      setSpy = vi.spyOn(userLocalStorageService, 'set').mockImplementation(() => undefined);
       component.stateId = 'foo';
       component.limit = 25;
       component.columns = [
@@ -230,7 +231,7 @@ describe('DatatableComponent', () => {
     });
 
     it('should save the state when changing the page size', () => {
-      const reload = jest.spyOn(component, 'reloadData');
+      const reload = vi.spyOn(component, 'reloadData');
       component.onPaginatorPage({ pageIndex: 0, previousPageIndex: 0, pageSize: 50, length: 80 });
       expect(component.limit).toBe(50);
       expect(component.offset).toBe(0);
@@ -239,7 +240,7 @@ describe('DatatableComponent', () => {
     });
 
     it('should reload the data when changing the page size if paging is remote', () => {
-      const reload = jest.spyOn(component, 'reloadData');
+      const reload = vi.spyOn(component, 'reloadData');
       component.remotePaging = true;
       component.onPaginatorPage({ pageIndex: 1, previousPageIndex: 2, pageSize: 50, length: 80 });
       expect(component.limit).toBe(50);

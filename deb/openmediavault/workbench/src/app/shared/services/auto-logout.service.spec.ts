@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { of, Subject } from 'rxjs';
+import type { Mock } from 'vitest';
 
 import { AuthService } from '~/app/shared/services/auth.service';
 import { AutoLogoutService } from '~/app/shared/services/auto-logout.service';
@@ -10,35 +11,35 @@ import { TestingModule } from '~/app/testing.module';
 
 describe('AutoLogoutService', () => {
   let service: AutoLogoutService;
-  let authService: { logout: jest.Mock };
-  let notificationService: { show: jest.Mock };
+  let authService: { logout: Mock };
+  let notificationService: { show: Mock };
   let userLocalStorageService: {
-    buildKey: jest.Mock;
-    set: jest.Mock;
-    remove: jest.Mock;
+    buildKey: Mock;
+    set: Mock;
+    remove: Mock;
   };
   let requestSource: Subject<RpcRequestWithResponse>;
   let rpcService: {
     request$: Subject<RpcRequestWithResponse>;
-    request: jest.Mock;
+    request: Mock;
   };
 
   beforeEach(() => {
     authService = {
-      logout: jest.fn(() => of(undefined))
+      logout: vi.fn(() => of(undefined))
     };
     notificationService = {
-      show: jest.fn()
+      show: vi.fn()
     };
     userLocalStorageService = {
-      buildKey: jest.fn(() => 'admin@lastActivity'),
-      set: jest.fn(),
-      remove: jest.fn()
+      buildKey: vi.fn(() => 'admin@lastActivity'),
+      set: vi.fn(),
+      remove: vi.fn()
     };
     requestSource = new Subject<RpcRequestWithResponse>();
     rpcService = {
       request$: requestSource,
-      request: jest.fn(() => of({ timeout: 5 }))
+      request: vi.fn(() => of({ timeout: 5 }))
     };
 
     TestBed.configureTestingModule({
@@ -51,14 +52,14 @@ describe('AutoLogoutService', () => {
       ]
     });
     service = TestBed.inject(AutoLogoutService);
-    jest.useFakeTimers();
+    vi.useFakeTimers();
   });
 
   afterEach(() => {
     service.stop();
     requestSource.complete();
-    jest.useRealTimers();
-    jest.clearAllMocks();
+    vi.useRealTimers();
+    vi.clearAllMocks();
   });
 
   it('should be created', () => {
@@ -92,15 +93,15 @@ describe('AutoLogoutService', () => {
     (service as any).timeout = 60000;
     service.start();
 
-    jest.advanceTimersByTime(55000);
+    vi.advanceTimersByTime(55000);
     expect(authService.logout).not.toHaveBeenCalled();
 
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', bubbles: true }));
 
-    jest.advanceTimersByTime(59000);
+    vi.advanceTimersByTime(59000);
     expect(authService.logout).not.toHaveBeenCalled();
 
-    jest.advanceTimersByTime(1000);
+    vi.advanceTimersByTime(1000);
     expect(authService.logout).toHaveBeenCalledTimes(1);
   });
 

@@ -9,8 +9,8 @@
     "start": "ng serve --port 4201",
     "build": "ng build",
     "build:prod": "ng build --configuration production --verbose",
-    "test": "ng test --watch --no-cache",
-    "test:ci": "ng test --no-cache --max-workers=4",
+    "test": "ng test --watch",
+    "test:ci": "ng test --watch=false",
     "lint:html": "htmllint src/app/**/*.html && html-linter --config html-linter.config.json",
     "lint:tsc": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.spec.json --noEmit",
     "lint:eslint": "ng lint",
@@ -69,18 +69,13 @@
     "zone.js": "~0.16.4"
   },
   "devDependencies": {
-    "@angular-builders/jest": "^22.0.1",
-    "@angular-devkit/build-angular": "^22.3.2",
-    "@angular-devkit/build-webpack": "^0.2203.2",
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.4",
     "@angular/language-service": "^22.3.4",
-    "@angular/platform-browser-dynamic": "^22.3.4",
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "^10.0.1",
     "@jsverse/transloco-keys-manager": "^8.1.1",
-    "@types/jest": "^30.0.0",
     "@types/lodash": "^4.17.28",
     "@types/node": "^26.6.12",
     "@types/nunjucks": "^3.2.7",
@@ -97,22 +92,16 @@
     "eslint-plugin-unused-imports": "^4.4.1",
     "html-linter": "^1.1.1",
     "htmllint-cli": "^0.0.7",
-    "jest": "^30.5.2",
-    "jest-canvas-mock": "^2.5.8",
-    "jest-environment-jsdom": "^30.5.2",
+    "jsdom": "^31.3.0",
     "npm-check-updates": "^23.1.1",
     "npm-run-all": "^4.1.5",
     "prettier": "^3.10.3",
     "start-server-and-test": "^3.0.13",
     "stylelint": "^18.2.0",
     "stylelint-config-standard-scss": "~18.0.0",
-    "ts-node": "^10.9.2",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.76.0"
-  },
-  "overrides": {
-    "babel-preset-current-node-syntax": {
-      "@babel/core": "^7.0.0 || ^8.0.0"
-    }
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2",
+    "vitest-canvas-mock": "^1.2.0"
   }
 }

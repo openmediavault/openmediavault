@@ -1,27 +1,22 @@
 import dayjs from 'dayjs';
 
-import * as functions from '~/app/functions.helper';
 import { LocaleDatePipe } from '~/app/shared/pipes/locale-date.pipe';
 
 describe('LocaleDatePipe', () => {
   const pipe = new LocaleDatePipe();
 
   beforeEach(() => {
-    jest.spyOn(functions, 'dateToLocale').mockImplementation((date: Date, format: string) => {
-      let result;
-      switch (format) {
-        case 'datetime':
-          result = date.toLocaleString('de-DE', { timeZone: 'Europe/Berlin' });
-          break;
-        case 'time':
-          result = date.toLocaleTimeString('de-DE', { timeZone: 'Europe/Berlin' });
-          break;
-        case 'date':
-          result = date.toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin' });
-          break;
-      }
-      return result;
-    });
+    // Make the output independent of the host locale and time zone.
+    for (const method of ['toLocaleString', 'toLocaleTimeString', 'toLocaleDateString'] as const) {
+      const original = Date.prototype[method];
+      vi.spyOn(Date.prototype, method).mockImplementation(function (this: Date) {
+        return original.call(this, 'de-DE', { timeZone: 'Europe/Berlin' });
+      });
+    }
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   it('create an instance', () => {

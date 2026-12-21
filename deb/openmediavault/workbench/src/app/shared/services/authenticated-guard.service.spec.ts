@@ -1,24 +1,25 @@
 import { TestBed } from '@angular/core/testing';
 import { Router, RouterStateSnapshot } from '@angular/router';
+import type { Mocked } from 'vitest';
 
 import { AuthService } from '~/app/shared/services/auth.service';
 import { AuthenticatedGuardService } from '~/app/shared/services/authenticated-guard.service';
 
 describe('AuthenticatedGuardService', () => {
   let service: AuthenticatedGuardService;
-  let authService: jest.Mocked<AuthService>;
-  let router: jest.Mocked<Router>;
+  let authService: Mocked<AuthService>;
+  let router: Mocked<Router>;
 
   beforeEach(() => {
     const authServiceMock = {
-      authenticate: jest.fn(),
-      logout: jest.fn(),
-      isLoggedIn: jest.fn()
-    } as unknown as jest.Mocked<AuthService>;
+      authenticate: vi.fn(),
+      logout: vi.fn(),
+      isLoggedIn: vi.fn()
+    } as unknown as Mocked<AuthService>;
 
     const routerMock = {
-      navigate: jest.fn()
-    } as unknown as jest.Mocked<Router>;
+      navigate: vi.fn()
+    } as unknown as Mocked<Router>;
 
     TestBed.configureTestingModule({
       providers: [
@@ -29,8 +30,8 @@ describe('AuthenticatedGuardService', () => {
     });
 
     service = TestBed.inject(AuthenticatedGuardService);
-    authService = TestBed.inject(AuthService) as jest.Mocked<AuthService>;
-    router = TestBed.inject(Router) as jest.Mocked<Router>;
+    authService = TestBed.inject(AuthService) as Mocked<AuthService>;
+    router = TestBed.inject(Router) as Mocked<Router>;
   });
 
   it('should be created', () => {

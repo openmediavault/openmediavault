@@ -216,13 +216,13 @@ describe('NavbarListItemComponent', () => {
     });
 
     it('should activate on Enter', () => {
-      const spy = jest.spyOn(component, 'onClick');
+      const spy = vi.spyOn(component, 'onClick');
       listItem().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
       expect(spy).toHaveBeenCalledWith(component.item);
     });
 
     it('should activate on Space and prevent the default page scroll', () => {
-      const spy = jest.spyOn(component, 'onClick');
+      const spy = vi.spyOn(component, 'onClick');
       const event = new KeyboardEvent('keydown', { key: ' ', cancelable: true });
       listItem().dispatchEvent(event);
       expect(spy).toHaveBeenCalledWith(component.item);

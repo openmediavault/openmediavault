@@ -28,7 +28,7 @@ describe('DialogService', () => {
       [true, false]
     ])('should close a running task dialog (uninterruptible=%s): %s', (uninterruptible, closed) => {
       const dialogRef = service.open(TaskDialogComponent, { data: { uninterruptible } });
-      const close = jest.spyOn(dialogRef, 'close');
+      const close = vi.spyOn(dialogRef, 'close');
       Object.assign(dialogRef.componentInstance, { running: true });
       pressEscape();
       expect(close).toHaveBeenCalledTimes(closed ? 1 : 0);

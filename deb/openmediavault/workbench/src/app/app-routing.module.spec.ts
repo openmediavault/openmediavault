@@ -16,10 +16,10 @@ describe('AppRoutingModule', () => {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule, AppRoutingModule],
       providers: [
-        { provide: RpcService, useValue: { download: jest.fn() } },
+        { provide: RpcService, useValue: { download: vi.fn() } },
         {
           provide: RouteConfigService,
-          useValue: { load: () => of([]), injectPublicRoutes: jest.fn() }
+          useValue: { load: () => of([]), injectPublicRoutes: vi.fn() }
         }
       ]
     });
@@ -40,7 +40,7 @@ describe('AppRoutingModule', () => {
     });
     await router.navigateByUrl(downloadUrl);
     expect(rpcService.download).not.toHaveBeenCalled();
-    expect(router.url).toBe('/404');
+    await vi.waitFor(() => expect(router.url).toBe('/404'));
   });
 
   it('should not execute the download if the navigation was triggered externally [2]', async () => {
@@ -50,6 +50,6 @@ describe('AppRoutingModule', () => {
     });
     await router.navigateByUrl(downloadUrl);
     expect(rpcService.download).not.toHaveBeenCalled();
-    expect(router.url).toBe('/404');
+    await vi.waitFor(() => expect(router.url).toBe('/404'));
   });
 });

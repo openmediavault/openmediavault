@@ -25,7 +25,7 @@
     "target": "es2022",
     "esModuleInterop": true,
     "types": [
-      "jest",
+      "vitest/globals",
       "node"
     ],
     "lib": [

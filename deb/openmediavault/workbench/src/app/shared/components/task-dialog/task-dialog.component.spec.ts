@@ -47,7 +47,7 @@ describe('TaskDialogComponent', () => {
 
   describe('on destroy while running', () => {
     const destroyWhileRunning = (uninterruptible: boolean) => {
-      const stopTask = jest.spyOn(TestBed.inject(RpcService), 'stopTask').mockReturnValue(of({}));
+      const stopTask = vi.spyOn(TestBed.inject(RpcService), 'stopTask').mockReturnValue(of({}));
       component.config.uninterruptible = uninterruptible;
       Object.assign(component, { running: true, filename: 'f' });
       fixture.destroy();
@@ -72,9 +72,9 @@ describe('TaskDialogComponent', () => {
       component.config.uninterruptible = true;
       component.config.successOnConnectionLoss = successOnConnectionLoss;
       component.config.request = { service: 'Apt', method: 'upgrade' };
-      jest
-        .spyOn(TestBed.inject(RpcService), 'requestTaskOutput')
-        .mockReturnValue(throwError(() => new Error('Connection lost')));
+      vi.spyOn(TestBed.inject(RpcService), 'requestTaskOutput').mockReturnValue(
+        throwError(() => new Error('Connection lost'))
+      );
       component.onStart();
       expect(component.getDialogResult()).toBe(result);
     }

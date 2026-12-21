@@ -33,7 +33,7 @@ describe('HttpErrorInterceptorService', () => {
   });
 
   it('should redirect to /503 on status 503', fakeAsync(() => {
-    const navigate = jest.spyOn(router, 'navigate').mockImplementation();
+    const navigate = vi.spyOn(router, 'navigate').mockImplementation(() => undefined);
     http.get('/test').subscribe({ error: () => {} });
     httpTesting.expectOne('/test').flush(null, { status: 503, statusText: 'Service Unavailable' });
     tick(5);
@@ -41,7 +41,7 @@ describe('HttpErrorInterceptorService', () => {
   }));
 
   it('should allow canceling the redirect to /503', fakeAsync(() => {
-    const navigate = jest.spyOn(router, 'navigate').mockImplementation();
+    const navigate = vi.spyOn(router, 'navigate').mockImplementation(() => undefined);
     http.get('/test').subscribe({
       error: (err: HttpErrorResponse) => {
         (err as any).preventDefault?.();

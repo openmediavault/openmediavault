@@ -1,6 +1,6 @@
 import { HttpRequest, HttpResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { firstValueFrom, of } from 'rxjs';
 
 import { AuthSessionService } from '~/app/shared/services/auth-session.service';
 import { HttpSessionInterceptorService } from '~/app/shared/services/http-session-interceptor.service';
@@ -19,7 +19,7 @@ describe('HttpSessionInterceptorService', () => {
     authSessionService = TestBed.inject(AuthSessionService);
 
     nextHandler = {
-      handle: jest.fn()
+      handle: vi.fn()
     };
   });
 
@@ -28,7 +28,7 @@ describe('HttpSessionInterceptorService', () => {
   });
 
   describe('Session.login', () => {
-    it('should set session when status is authenticated', (done) => {
+    it('should set session when status is authenticated', async () => {
       const request = new HttpRequest('POST', 'rpc.php', {
         service: 'Session',
         method: 'login',
@@ -48,15 +48,13 @@ describe('HttpSessionInterceptorService', () => {
 
       nextHandler.handle.mockReturnValue(of(response));
 
-      const setSpy = jest.spyOn(authSessionService, 'set');
+      const setSpy = vi.spyOn(authSessionService, 'set');
 
-      httpSessionInterceptorService.intercept(request, nextHandler).subscribe(() => {
-        expect(setSpy).toHaveBeenCalledWith('admin', { role: ['admin'] });
-        done();
-      });
+      await firstValueFrom(httpSessionInterceptorService.intercept(request, nextHandler));
+      expect(setSpy).toHaveBeenCalledWith('admin', { role: ['admin'] });
     });
 
-    it('should NOT set session when status is challengeRequired', (done) => {
+    it('should NOT set session when status is challengeRequired', async () => {
       const request = new HttpRequest('POST', 'rpc.php', {
         service: 'Session',
         method: 'login',
@@ -75,15 +73,13 @@ describe('HttpSessionInterceptorService', () => {
 
       nextHandler.handle.mockReturnValue(of(response));
 
-      const setSpy = jest.spyOn(authSessionService, 'set');
+      const setSpy = vi.spyOn(authSessionService, 'set');
 
-      httpSessionInterceptorService.intercept(request, nextHandler).subscribe(() => {
-        expect(setSpy).not.toHaveBeenCalled();
-        done();
-      });
+      await firstValueFrom(httpSessionInterceptorService.intercept(request, nextHandler));
+      expect(setSpy).not.toHaveBeenCalled();
     });
 
-    it('should NOT set session when username is missing', (done) => {
+    it('should NOT set session when username is missing', async () => {
       const request = new HttpRequest('POST', 'rpc.php', {
         service: 'Session',
         method: 'login'
@@ -100,15 +96,13 @@ describe('HttpSessionInterceptorService', () => {
 
       nextHandler.handle.mockReturnValue(of(response));
 
-      const setSpy = jest.spyOn(authSessionService, 'set');
+      const setSpy = vi.spyOn(authSessionService, 'set');
 
-      httpSessionInterceptorService.intercept(request, nextHandler).subscribe(() => {
-        expect(setSpy).not.toHaveBeenCalled();
-        done();
-      });
+      await firstValueFrom(httpSessionInterceptorService.intercept(request, nextHandler));
+      expect(setSpy).not.toHaveBeenCalled();
     });
 
-    it('should NOT set session when permissions are missing', (done) => {
+    it('should NOT set session when permissions are missing', async () => {
       const request = new HttpRequest('POST', 'rpc.php', {
         service: 'Session',
         method: 'login'
@@ -125,17 +119,15 @@ describe('HttpSessionInterceptorService', () => {
 
       nextHandler.handle.mockReturnValue(of(response));
 
-      const setSpy = jest.spyOn(authSessionService, 'set');
+      const setSpy = vi.spyOn(authSessionService, 'set');
 
-      httpSessionInterceptorService.intercept(request, nextHandler).subscribe(() => {
-        expect(setSpy).not.toHaveBeenCalled();
-        done();
-      });
+      await firstValueFrom(httpSessionInterceptorService.intercept(request, nextHandler));
+      expect(setSpy).not.toHaveBeenCalled();
     });
   });
 
   describe('Session.verify', () => {
-    it('should set session on successful verify', (done) => {
+    it('should set session on successful verify', async () => {
       const request = new HttpRequest('POST', 'rpc.php', {
         service: 'Session',
         method: 'verify',
@@ -155,15 +147,13 @@ describe('HttpSessionInterceptorService', () => {
 
       nextHandler.handle.mockReturnValue(of(response));
 
-      const setSpy = jest.spyOn(authSessionService, 'set');
+      const setSpy = vi.spyOn(authSessionService, 'set');
 
-      httpSessionInterceptorService.intercept(request, nextHandler).subscribe(() => {
-        expect(setSpy).toHaveBeenCalledWith('admin', { role: ['admin'] });
-        done();
-      });
+      await firstValueFrom(httpSessionInterceptorService.intercept(request, nextHandler));
+      expect(setSpy).toHaveBeenCalledWith('admin', { role: ['admin'] });
     });
 
-    it('should NOT set session when username is missing', (done) => {
+    it('should NOT set session when username is missing', async () => {
       const request = new HttpRequest('POST', 'rpc.php', {
         service: 'Session',
         method: 'verify'
@@ -180,15 +170,13 @@ describe('HttpSessionInterceptorService', () => {
 
       nextHandler.handle.mockReturnValue(of(response));
 
-      const setSpy = jest.spyOn(authSessionService, 'set');
+      const setSpy = vi.spyOn(authSessionService, 'set');
 
-      httpSessionInterceptorService.intercept(request, nextHandler).subscribe(() => {
-        expect(setSpy).not.toHaveBeenCalled();
-        done();
-      });
+      await firstValueFrom(httpSessionInterceptorService.intercept(request, nextHandler));
+      expect(setSpy).not.toHaveBeenCalled();
     });
 
-    it('should NOT set session when permissions are missing', (done) => {
+    it('should NOT set session when permissions are missing', async () => {
       const request = new HttpRequest('POST', 'rpc.php', {
         service: 'Session',
         method: 'verify'
@@ -205,17 +193,15 @@ describe('HttpSessionInterceptorService', () => {
 
       nextHandler.handle.mockReturnValue(of(response));
 
-      const setSpy = jest.spyOn(authSessionService, 'set');
+      const setSpy = vi.spyOn(authSessionService, 'set');
 
-      httpSessionInterceptorService.intercept(request, nextHandler).subscribe(() => {
-        expect(setSpy).not.toHaveBeenCalled();
-        done();
-      });
+      await firstValueFrom(httpSessionInterceptorService.intercept(request, nextHandler));
+      expect(setSpy).not.toHaveBeenCalled();
     });
   });
 
   describe('Session.logout', () => {
-    it('should revoke session on logout', (done) => {
+    it('should revoke session on logout', async () => {
       const request = new HttpRequest('POST', 'rpc.php', {
         service: 'Session',
         method: 'logout'
@@ -229,17 +215,15 @@ describe('HttpSessionInterceptorService', () => {
 
       nextHandler.handle.mockReturnValue(of(response));
 
-      const revokeSpy = jest.spyOn(authSessionService, 'revoke');
-      const setSpy = jest.spyOn(authSessionService, 'set');
+      const revokeSpy = vi.spyOn(authSessionService, 'revoke');
+      const setSpy = vi.spyOn(authSessionService, 'set');
 
-      httpSessionInterceptorService.intercept(request, nextHandler).subscribe(() => {
-        expect(revokeSpy).toHaveBeenCalled();
-        expect(setSpy).not.toHaveBeenCalled();
-        done();
-      });
+      await firstValueFrom(httpSessionInterceptorService.intercept(request, nextHandler));
+      expect(revokeSpy).toHaveBeenCalled();
+      expect(setSpy).not.toHaveBeenCalled();
     });
 
-    it('should revoke session even if response is empty', (done) => {
+    it('should revoke session even if response is empty', async () => {
       const request = new HttpRequest('POST', 'rpc.php', {
         service: 'Session',
         method: 'logout'
@@ -251,33 +235,29 @@ describe('HttpSessionInterceptorService', () => {
 
       nextHandler.handle.mockReturnValue(of(response));
 
-      const revokeSpy = jest.spyOn(authSessionService, 'revoke');
+      const revokeSpy = vi.spyOn(authSessionService, 'revoke');
 
-      httpSessionInterceptorService.intercept(request, nextHandler).subscribe(() => {
-        expect(revokeSpy).toHaveBeenCalled();
-        done();
-      });
+      await firstValueFrom(httpSessionInterceptorService.intercept(request, nextHandler));
+      expect(revokeSpy).toHaveBeenCalled();
     });
   });
 
   describe('Other requests', () => {
-    it('should ignore non-RPC requests', (done) => {
+    it('should ignore non-RPC requests', async () => {
       const request = new HttpRequest('GET', '/api/data');
       const response = new HttpResponse({ body: { data: [] } });
 
       nextHandler.handle.mockReturnValue(of(response));
 
-      const setSpy = jest.spyOn(authSessionService, 'set');
-      const revokeSpy = jest.spyOn(authSessionService, 'revoke');
+      const setSpy = vi.spyOn(authSessionService, 'set');
+      const revokeSpy = vi.spyOn(authSessionService, 'revoke');
 
-      httpSessionInterceptorService.intercept(request, nextHandler).subscribe(() => {
-        expect(setSpy).not.toHaveBeenCalled();
-        expect(revokeSpy).not.toHaveBeenCalled();
-        done();
-      });
+      await firstValueFrom(httpSessionInterceptorService.intercept(request, nextHandler));
+      expect(setSpy).not.toHaveBeenCalled();
+      expect(revokeSpy).not.toHaveBeenCalled();
     });
 
-    it('should handle rpc.php with query parameters', (done) => {
+    it('should handle rpc.php with query parameters', async () => {
       const request = new HttpRequest('POST', 'rpc.php?foo=bar', {
         service: 'Session',
         method: 'logout'
@@ -287,15 +267,13 @@ describe('HttpSessionInterceptorService', () => {
 
       nextHandler.handle.mockReturnValue(of(response));
 
-      const revokeSpy = jest.spyOn(authSessionService, 'revoke');
+      const revokeSpy = vi.spyOn(authSessionService, 'revoke');
 
-      httpSessionInterceptorService.intercept(request, nextHandler).subscribe(() => {
-        expect(revokeSpy).toHaveBeenCalled();
-        done();
-      });
+      await firstValueFrom(httpSessionInterceptorService.intercept(request, nextHandler));
+      expect(revokeSpy).toHaveBeenCalled();
     });
 
-    it('should ignore requests with non-string service or method', (done) => {
+    it('should ignore requests with non-string service or method', async () => {
       const request = new HttpRequest('POST', 'rpc.php', {
         service: 123,
         method: null
@@ -305,17 +283,15 @@ describe('HttpSessionInterceptorService', () => {
 
       nextHandler.handle.mockReturnValue(of(response));
 
-      const setSpy = jest.spyOn(authSessionService, 'set');
-      const revokeSpy = jest.spyOn(authSessionService, 'revoke');
+      const setSpy = vi.spyOn(authSessionService, 'set');
+      const revokeSpy = vi.spyOn(authSessionService, 'revoke');
 
-      httpSessionInterceptorService.intercept(request, nextHandler).subscribe(() => {
-        expect(setSpy).not.toHaveBeenCalled();
-        expect(revokeSpy).not.toHaveBeenCalled();
-        done();
-      });
+      await firstValueFrom(httpSessionInterceptorService.intercept(request, nextHandler));
+      expect(setSpy).not.toHaveBeenCalled();
+      expect(revokeSpy).not.toHaveBeenCalled();
     });
 
-    it('should ignore non-Session service RPCs', (done) => {
+    it('should ignore non-Session service RPCs', async () => {
       const request = new HttpRequest('POST', 'rpc.php', {
         service: 'User',
         method: 'getList'
@@ -329,17 +305,15 @@ describe('HttpSessionInterceptorService', () => {
 
       nextHandler.handle.mockReturnValue(of(response));
 
-      const setSpy = jest.spyOn(authSessionService, 'set');
-      const revokeSpy = jest.spyOn(authSessionService, 'revoke');
+      const setSpy = vi.spyOn(authSessionService, 'set');
+      const revokeSpy = vi.spyOn(authSessionService, 'revoke');
 
-      httpSessionInterceptorService.intercept(request, nextHandler).subscribe(() => {
-        expect(setSpy).not.toHaveBeenCalled();
-        expect(revokeSpy).not.toHaveBeenCalled();
-        done();
-      });
+      await firstValueFrom(httpSessionInterceptorService.intercept(request, nextHandler));
+      expect(setSpy).not.toHaveBeenCalled();
+      expect(revokeSpy).not.toHaveBeenCalled();
     });
 
-    it('should ignore other Session methods', (done) => {
+    it('should ignore other Session methods', async () => {
       const request = new HttpRequest('POST', 'rpc.php', {
         service: 'Session',
         method: 'getInfo'
@@ -353,14 +327,12 @@ describe('HttpSessionInterceptorService', () => {
 
       nextHandler.handle.mockReturnValue(of(response));
 
-      const setSpy = jest.spyOn(authSessionService, 'set');
-      const revokeSpy = jest.spyOn(authSessionService, 'revoke');
+      const setSpy = vi.spyOn(authSessionService, 'set');
+      const revokeSpy = vi.spyOn(authSessionService, 'revoke');
 
-      httpSessionInterceptorService.intercept(request, nextHandler).subscribe(() => {
-        expect(setSpy).not.toHaveBeenCalled();
-        expect(revokeSpy).not.toHaveBeenCalled();
-        done();
-      });
+      await firstValueFrom(httpSessionInterceptorService.intercept(request, nextHandler));
+      expect(setSpy).not.toHaveBeenCalled();
+      expect(revokeSpy).not.toHaveBeenCalled();
     });
   });
 });
