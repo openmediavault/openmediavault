@@ -65,13 +65,16 @@ class Exec extends \OMV\Rpc\ServiceAbstract
         $status = new \OMV\Rpc\BgStatus($this->getBgProcStatus(
             $params['filename']
         ));
-        // Kill the background process.
-        $this->debug("Sending SIGTERM to process %d", $status->getPid());
-        if (!posix_kill_ex($status->getPid(), SIGTERM)) {
-            throw new \OMV\Exception(
-                "Failed to kill process (pid=%d).",
-                $status->getPid()
-            );
+        // Kill the background process. The PID of a finished process may
+        // already be used by another one.
+        if ($status->isRunning()) {
+            $this->debug("Sending SIGTERM to process %d", $status->getPid());
+            if (!posix_kill_ex($status->getPid(), SIGTERM)) {
+                throw new \OMV\Exception(
+                    "Failed to kill process (pid=%d).",
+                    $status->getPid()
+                );
+            }
         }
         // Unlink the background process status file.
         $this->unlinkBgProcStatus($params['filename']);
