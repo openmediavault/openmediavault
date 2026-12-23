@@ -66,17 +66,14 @@ class Json
             );
         }
 
-        // Check and update the last accessed time only if the
-        // session is authenticated. Every additional check will be
-        // done later if required. This is because there are several
-        // RPCs that must be executed without an authenticated
-        // session, e.g. the 'Login' RPC.
+        // Update the last accessed time only if the session is
+        // authenticated. Every additional check will be done later
+        // if required. This is because there are several RPCs that
+        // must be executed without an authenticated session, e.g.
+        // the 'Login' RPC.
         $session = &\OMV\Session::getInstance();
-        if ($session->isAuthenticated()) {
-            $session->validateTimeout();
-            if (true === $updateLastAccess) {
-                $session->updateLastAccess();
-            }
+        if ($session->isAuthenticated() && (true === $updateLastAccess)) {
+            $session->updateLastAccess();
         }
 
         // Check if it is a local or remote RPC. If it is a RPC that is

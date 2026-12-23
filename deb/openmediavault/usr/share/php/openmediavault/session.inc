@@ -66,6 +66,11 @@ class Session
                 _("Failed to start session.")
             );
         }
+        // Discard the data of an expired session, so that it is handled
+        // like a request without a session.
+        if ($this->isTimeout()) {
+            session_unset();
+        }
     }
 
     /**
@@ -408,18 +413,6 @@ class Session
     }
 
     /**
-     * Validate the timeout. In case of an error the session is
-     * destroyed and an exception is thrown.
-     */
-    public function validateTimeout()
-    {
-        if ($this->isTimeout()) {
-            $this->destroy();
-            throw new HttpErrorException(401, _("Session expired."));
-        }
-    }
-
-    /**
      * Validate the user. In case of an error the session is
      * destroyed and an exception is thrown.
      */
@@ -477,7 +470,6 @@ class Session
         $this->validateAuthentication();
         // $this->validateIpAddress();
         $this->validateUserAgent();
-        $this->validateTimeout();
         $this->validateUser();
     }
 
