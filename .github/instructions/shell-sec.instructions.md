@@ -17,6 +17,8 @@ When analyzing shell scripts (such as install scripts, helpers, or Debian packag
 - **Error Handling**: Scripts should fail fast. Ensure commands that can fail are checked (e.g., `cmd || exit 1`) or use `set -e`.
 - **Predictable Temporary Files**: Never use hardcoded paths in `/tmp`. Always utilize `mktemp` to create temporary files safely and prevent race conditions.
 - **Input Validation**: Validate all external arguments before using them, especially when constructing file paths, to prevent traversal attacks.
+- **Unsafe Downloads**: Never pipe `curl` or `wget` output into a shell, and verify downloads with a checksum or signature.
+- **Secret Exposure**: Do not print passwords, keys or tokens to stdout, logs or error messages, and do not pass them as command line arguments.
 - **Overly Permissive Rights**: Check that newly created files or directories do not have excessive permissions (like `777`).
 
 ### Best Practices to Enforce
