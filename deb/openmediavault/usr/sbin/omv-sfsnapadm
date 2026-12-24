@@ -22,12 +22,12 @@
 import datetime
 import os
 import re
-import stat
 import subprocess
 import sys
 from collections import namedtuple
 from typing import Dict, List, Literal
 
+import btrfsutil
 import click
 import openmediavault.config
 import openmediavault.log
@@ -46,32 +46,22 @@ SNAPSHOT_KINDS: List[SnapshotKind] = [
     'custom', 'hourly', 'daily', 'weekly', 'monthly', 'yearly']
 
 
-def subvolume_info(path: str) -> Dict[str, str]:
-    """
-    Get the fields of `btrfs subvolume show`, e.g. `UUID`, `Parent UUID`,
-    `Subvolume ID` and `Creation time`. Returns an empty dictionary if
-    the path is not a subvolume.
-    """
-    try:
-        output = openmediavault.procutils.check_output(
-            ['btrfs', 'subvolume', 'show', path],
-            stderr=subprocess.DEVNULL
-        ).decode()
-    except subprocess.CalledProcessError:
-        return {}
-    info: Dict[str, str] = {}
-    # Skip the first line, which contains the path. Only the first
-    # occurrence of a field is used, it belongs to the subvolume itself.
-    for line in output.splitlines()[1:]:
-        matches = re.match(r'^\s+([A-Za-z ]+):\s*(.*?)\s*$', line)
-        if matches is not None and matches.group(1) not in info:
-            info[matches.group(1)] = matches.group(2)
-    return info
-
-
 def list_snapshots(mount_dir: str, mntent_uuid: str, verbose: bool = False) -> Dict[SnapshotName, Dict[SnapshotKind, Dict[UnixTimestamp, Snapshot]]]:
     openmediavault.log.info(f'Searching for snapshots in "{mount_dir}" ...',
                             verbose=verbose)
+    # As root the iterator reads the root tree without opening each
+    # snapshot, which could wake up sleeping disks during hourly cleanup.
+    # A mount point that is not mounted (not Btrfs) has no snapshots.
+    try:
+        if not os.path.isdir(mount_dir) or not btrfsutil.is_subvolume(mount_dir):
+            return {}
+        with btrfsutil.SubvolumeIterator(mount_dir, info=True) as iterator:
+            subvolumes: Dict[str, btrfsutil.SubvolumeInfo] = dict(iterator)
+    except btrfsutil.BtrfsUtilError as e:
+        openmediavault.log.warning(
+            f'Failed to get the snapshots in "{mount_dir}": {e}',
+            verbose=verbose)
+        return {}
     # Get the UUIDs of the subvolumes of the shared folders on this file
     # system. A snapshot is only assigned to a shared folder if it has
     # been taken of that subvolume, i.e. if its parent UUID matches.
@@ -80,37 +70,25 @@ def list_snapshots(mount_dir: str, mntent_uuid: str, verbose: bool = False) -> D
     db: openmediavault.config.Database = openmediavault.config.Database()
     sf_objs: List[openmediavault.config.object.Object] = db.get(
         'conf.system.sharedfolder')
-    sf_uuids: Dict[str, str] = {}
+    sf_uuids: Dict[str, bytes] = {}
     for sf_obj in sf_objs:
         if sf_obj.get('mntentref') != mntent_uuid:
             continue
-        sf_info = subvolume_info(
-            os.path.join(mount_dir, sf_obj.get('reldirpath')))
-        if sf_info.get('UUID', '-') != '-':
-            sf_uuids[sf_obj.get('name')] = sf_info['UUID']
-    # Get the list of Btrfs snapshots from the `.snapshots` subvolume at
-    # the root of the file system, this is where openmediavault creates
-    # them. Do not use the output of `btrfs subvolume list` here: it
-    # contains all snapshots of the file system, including those created
-    # by users anywhere below a shared folder, and the paths are printed
-    # as they are, so a path that contains a newline would add a line of
-    # its own.
+        sf_info = subvolumes.get(os.path.normpath(sf_obj.get('reldirpath')))
+        if sf_info is not None and any(sf_info.uuid):
+            sf_uuids[sf_obj.get('name')] = sf_info.uuid
     snapshots: Dict[SnapshotName, Dict[SnapshotKind,
                                        Dict[UnixTimestamp, Snapshot]]] = {}
-    snapshots_dir: str = os.path.join(mount_dir, '.snapshots')
-    try:
-        if not stat.S_ISDIR(os.lstat(snapshots_dir).st_mode):
-            return snapshots
-    except FileNotFoundError:
-        return snapshots
-    for entry in sorted(os.scandir(snapshots_dir), key=lambda e: e.name):
-        if not entry.is_dir(follow_symlinks=False):
+    for path, info in sorted(subvolumes.items()):
+        # Only consider direct children of the mount point's .snapshots.
+        if os.path.dirname(path) != '.snapshots':
             continue
+        entry_name: str = os.path.basename(path)
         # Analyze the snapshot file name using the openmediavault naming scheme.
         # Examples:
         # - homes@daily_20230228T095758
         # - homes_20230311T120024
-        name_matches = re.match(r'^(.+)_(\d{8}T\d{6})\Z', entry.name)
+        name_matches = re.match(r'^(.+)_(\d{8}T\d{6})\Z', entry_name)
         if name_matches is None:
             continue
         # Get the snapshot name.
@@ -134,23 +112,22 @@ def list_snapshots(mount_dir: str, mntent_uuid: str, verbose: bool = False) -> D
         # Skip everything that is not a snapshot of the shared folder,
         # e.g. a subvolume or snapshot created by a user, whatever its
         # name.
-        info: Dict[str, str] = subvolume_info(entry.path)
-        if info.get('Parent UUID') != sf_uuids[sf_name]:
+        if info.parent_uuid != sf_uuids[sf_name]:
             continue
-        try:
-            snapshot_id = int(info['Subvolume ID'])
-            timestamp: UnixTimestamp = int(datetime.datetime.strptime(
-                info['Creation time'], '%Y-%m-%d %H:%M:%S %z').timestamp())
-        except (KeyError, ValueError):
+        # Skip subvolumes without a creation time (`btrfs subvolume show`
+        # prints `-`), otherwise they would be listed as created in 1970
+        # and be deleted by the cleanup.
+        if not info.otime:
             continue
+        timestamp: UnixTimestamp = int(info.otime)
         if sf_name not in snapshots:
             snapshots[sf_name] = {kind: {} for kind in SNAPSHOT_KINDS}
         snapshots[sf_name][kind][timestamp] = Snapshot(
-            id=snapshot_id,
+            id=info.id,
             otime=datetime.datetime.fromtimestamp(timestamp).strftime(
                 '%Y-%m-%d %H:%M:%S'),
-            name=entry.name,
-            path=os.path.join('.snapshots', entry.name),
+            name=entry_name,
+            path=path,
             mount_dir=mount_dir,
             kind=kind)
     return snapshots
@@ -158,16 +135,15 @@ def list_snapshots(mount_dir: str, mntent_uuid: str, verbose: bool = False) -> D
 
 def delete_snapshot(snapshot: Snapshot, simulate: bool = False) -> None:
     abs_path: str = os.path.join(snapshot.mount_dir, snapshot.path)
-    # Check if the subvolume has childs. In that case abort immediately
-    # otherwise the `btrfs` command will fail because it is not possible
-    # to delete those subvolumes.
-    output = openmediavault.procutils.check_output(
-        ["btrfs", "subvolume", "list", "-o", abs_path]
-    )
-    if output:  # Skip if not empty
-        openmediavault.log.info(
-            f'The snapshot "{abs_path}" has been skipped as it contains subordinate subvolumes.')
-        return
+    # Raises an error if the snapshot does not exist anymore, the iterator
+    # below would silently return nothing.
+    btrfsutil.subvolume_info(snapshot.mount_dir, snapshot.id)
+    with btrfsutil.SubvolumeIterator(
+            snapshot.mount_dir, top=snapshot.id) as iterator:
+        if next(iterator, None) is not None:
+            openmediavault.log.info(
+                f'The snapshot "{abs_path}" has been skipped as it contains subordinate subvolumes.')
+            return
     if not simulate:
         # Delete the subvolume by its ID, not by its path, which could
         # have been changed in the meantime.
