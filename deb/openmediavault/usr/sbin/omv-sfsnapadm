@@ -51,6 +51,10 @@ def list_snapshots(mount_dir: str, mntent_uuid: str, verbose: bool = False) -> D
                             verbose=verbose)
     # As root the iterator reads the root tree without opening each
     # snapshot, which could wake up sleeping disks during hourly cleanup.
+    # This is best effort: Disks still wake up if the metadata is not cached
+    # or expired snapshots have to be deleted. When the latter happens
+    # depends on the snapshot schedules and the configured retention period
+    # and limits.
     # A mount point that is not mounted (not Btrfs) has no snapshots.
     try:
         if not os.path.isdir(mount_dir) or not btrfsutil.is_subvolume(mount_dir):

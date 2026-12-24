@@ -1,7 +1,10 @@
 openmediavault (8.9.6-1) stable; urgency=medium
 
   * Issue #2380: Reduce disk reads when listing and cleaning up Btrfs
-    snapshots.
+    snapshots. Sleeping disks can still wake up, e.g. if expired
+    snapshots have to be deleted. When this happens can be influenced
+    by the snapshot schedules and the retention period and limits in the
+    shared folder snapshot settings.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Thu, 24 Dec 2026 10:55:51 +0100
 
