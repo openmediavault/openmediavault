@@ -20,13 +20,16 @@
 # along with OpenMediaVault. If not, see <https://www.gnu.org/licenses/>.
 
 import datetime
+import fcntl
 import os
 import re
 import stat
+import struct
 import subprocess
 import sys
+import uuid
 from collections import namedtuple
-from typing import Dict, List, Literal
+from typing import Dict, List, Literal, Optional, Tuple
 
 import click
 import openmediavault.config
@@ -45,72 +48,252 @@ UnixTimestamp = int
 SNAPSHOT_KINDS: List[SnapshotKind] = [
     'custom', 'hourly', 'daily', 'weekly', 'monthly', 'yearly']
 
+# See linux/btrfs.h and linux/btrfs_tree.h.
+BTRFS_ROOT_TREE_OBJECTID = 1
+BTRFS_FIRST_FREE_OBJECTID = 256
+BTRFS_LAST_FREE_OBJECTID = 2**64 - 256
+BTRFS_ROOT_ITEM_KEY = 132
+BTRFS_ROOT_BACKREF_KEY = 144
+U64_MAX = 2**64 - 1
+# Offsets in struct btrfs_root_item.
+ROOT_ITEM_UUID = 247
+ROOT_ITEM_PARENT_UUID = 263
+ROOT_ITEM_OTIME = 339
 
-def subvolume_info(path: str) -> Dict[str, str]:
+
+def _btrfs_iowr(nr: int, size: int) -> int:
+    # _IOWR(BTRFS_IOCTL_MAGIC, nr, size) with the generic Linux layout.
+    return (3 << 30) | (size << 16) | (0x94 << 8) | nr
+
+
+# struct btrfs_ioctl_search_args_v2 without the buffer.
+BTRFS_IOC_TREE_SEARCH_V2 = _btrfs_iowr(17, 112)
+# struct btrfs_ioctl_ino_lookup_args
+BTRFS_IOC_INO_LOOKUP = _btrfs_iowr(18, 4096)
+
+Subvolume = namedtuple(
+    'Subvolume', 'id uuid parent_uuid otime parent_id dirid name')
+
+
+def btrfs_ino_lookup(fd: int, tree_id: int,
+                     objectid: int) -> Tuple[int, bytes]:
     """
-    Get the fields of `btrfs subvolume show`, e.g. `UUID`, `Parent UUID`,
-    `Subvolume ID` and `Creation time`. Returns an empty dictionary if
-    the path is not a subvolume.
+    Run BTRFS_IOC_INO_LOOKUP. With a tree ID of 0 the ID of the
+    subvolume of `fd` is returned. Returns a tuple of the tree ID and
+    the path of the inode `objectid` in that tree, e.g. `b'dir/'`.
     """
-    try:
-        output = openmediavault.procutils.check_output(
-            ['btrfs', 'subvolume', 'show', path],
-            stderr=subprocess.DEVNULL
-        ).decode()
-    except subprocess.CalledProcessError:
-        return {}
-    info: Dict[str, str] = {}
-    # Skip the first line, which contains the path. Only the first
-    # occurrence of a field is used, it belongs to the subvolume itself.
-    for line in output.splitlines()[1:]:
-        matches = re.match(r'^\s+([A-Za-z ]+):\s*(.*?)\s*$', line)
-        if matches is not None and matches.group(1) not in info:
-            info[matches.group(1)] = matches.group(2)
-    return info
+    args = bytearray(4096)
+    struct.pack_into('=QQ', args, 0, tree_id, objectid)
+    fcntl.ioctl(fd, BTRFS_IOC_INO_LOOKUP, args)
+    return (struct.unpack_from('=Q', args, 0)[0],
+            bytes(args[16:]).split(b'\0', 1)[0])
+
+
+def btrfs_subvolumes(fd: int) -> Dict[int, Subvolume]:
+    """
+    Get the subvolumes of the Btrfs file system of `fd` from the
+    ROOT_ITEM and ROOT_BACKREF items of its root tree, like
+    `btrfs subvolume list` does. No subvolume is opened, so the trees
+    of the subvolumes and snapshots are not read from the disk. This
+    matters because the command runs hourly and must not wake up
+    sleeping disks.
+    """
+    items: Dict[int, dict] = {}
+    buf_size = 65536
+    min_objectid = BTRFS_FIRST_FREE_OBJECTID
+    min_type = BTRFS_ROOT_ITEM_KEY
+    min_offset = 0
+    while True:
+        args = bytearray(112 + buf_size)
+        # struct btrfs_ioctl_search_key, followed by the buffer size.
+        struct.pack_into(
+            '=7Q4I4QQ', args, 0,
+            BTRFS_ROOT_TREE_OBJECTID,
+            min_objectid, BTRFS_LAST_FREE_OBJECTID,
+            min_offset, U64_MAX,
+            0, U64_MAX,
+            min_type, BTRFS_ROOT_BACKREF_KEY,
+            4096, 0, 0, 0, 0, 0,
+            buf_size)
+        fcntl.ioctl(fd, BTRFS_IOC_TREE_SEARCH_V2, args)
+        nr_items = struct.unpack_from('=I', args, 64)[0]
+        if nr_items == 0:
+            break
+        pos = 112
+        for _ in range(nr_items):
+            # struct btrfs_ioctl_search_header
+            _, objectid, offset, item_type, item_len = struct.unpack_from(
+                '=QQQII', args, pos)
+            data = bytes(args[pos + 32:pos + 32 + item_len])
+            pos += 32 + item_len
+            # The search returns all keys between the minimum and the
+            # maximum key, so other item types must be skipped.
+            if (item_type == BTRFS_ROOT_ITEM_KEY and
+                    len(data) >= ROOT_ITEM_OTIME + 8):
+                items.setdefault(objectid, {}).update({
+                    'uuid': data[ROOT_ITEM_UUID:ROOT_ITEM_UUID + 16],
+                    'parent_uuid': data[ROOT_ITEM_PARENT_UUID:
+                                        ROOT_ITEM_PARENT_UUID + 16],
+                    'otime': struct.unpack_from(
+                        '<Q', data, ROOT_ITEM_OTIME)[0]
+                })
+            elif item_type == BTRFS_ROOT_BACKREF_KEY and len(data) >= 18:
+                # struct btrfs_root_ref, followed by the name. The key
+                # offset is the ID of the parent subvolume.
+                dirid, _, name_len = struct.unpack_from('<QQH', data, 0)
+                items.setdefault(objectid, {}).update({
+                    'parent_id': offset,
+                    'dirid': dirid,
+                    'name': data[18:18 + name_len]
+                })
+        # Continue the search after the last key.
+        if offset < U64_MAX:
+            min_objectid, min_type, min_offset = (
+                objectid, item_type, offset + 1)
+        elif item_type < 255:
+            min_objectid, min_type, min_offset = objectid, item_type + 1, 0
+        elif objectid < BTRFS_LAST_FREE_OBJECTID:
+            min_objectid, min_type, min_offset = objectid + 1, 0, 0
+        else:
+            break
+
+    def uuid_str(value: Optional[bytes]) -> str:
+        if not value or not any(value):
+            return ''
+        return str(uuid.UUID(bytes=value))
+
+    return {
+        objectid: Subvolume(
+            id=objectid,
+            uuid=uuid_str(item.get('uuid')),
+            parent_uuid=uuid_str(item.get('parent_uuid')),
+            otime=item.get('otime'),
+            parent_id=item.get('parent_id'),
+            dirid=item.get('dirid'),
+            name=item.get('name'))
+        for objectid, item in items.items()
+    }
+
+
+def btrfs_find_subvolume(fd: int, subvols: Dict[int, Subvolume],
+                         top_id: int, rel_path: str) -> Optional[Subvolume]:
+    """
+    Get the subvolume at the path relative to the subvolume `top_id`.
+    Returns `None` if the path is not a subvolume below `top_id`.
+    """
+    parts: List[bytes] = [os.fsencode(p) for p in rel_path.split('/')
+                          if p not in ('', '.')]
+    if not parts:
+        return None
+    for subvol in subvols.values():
+        if subvol.name != parts[-1]:
+            continue
+        # Compare the path from the subvolume up to `top_id`. The tree of
+        # a parent subvolume is only read if a subvolume is located in
+        # a subdirectory of it.
+        remaining: List[bytes] = list(parts)
+        current: Optional[Subvolume] = subvol
+        for _ in range(len(subvols)):
+            if (current is None or current.parent_id is None or
+                    not remaining or remaining[-1] != current.name):
+                break
+            remaining.pop()
+            if current.dirid != BTRFS_FIRST_FREE_OBJECTID:
+                if not remaining:
+                    break
+                try:
+                    _, dir_path = btrfs_ino_lookup(
+                        fd, current.parent_id, current.dirid)
+                except OSError:
+                    break
+                dir_parts: List[bytes] = dir_path.rstrip(b'/').split(b'/')
+                if remaining[-len(dir_parts):] != dir_parts:
+                    break
+                del remaining[-len(dir_parts):]
+            if current.parent_id == top_id:
+                if not remaining:
+                    return subvol
+                break
+            current = subvols.get(current.parent_id)
+    return None
 
 
 def list_snapshots(mount_dir: str, mntent_uuid: str, verbose: bool = False) -> Dict[SnapshotName, Dict[SnapshotKind, Dict[UnixTimestamp, Snapshot]]]:
     openmediavault.log.info(f'Searching for snapshots in "{mount_dir}" ...',
                             verbose=verbose)
-    # Get the UUIDs of the subvolumes of the shared folders on this file
-    # system. A snapshot is only assigned to a shared folder if it has
-    # been taken of that subvolume, i.e. if its parent UUID matches.
-    # Users can not take snapshots of the shared folder subvolumes, they
-    # are owned by root.
-    db: openmediavault.config.Database = openmediavault.config.Database()
-    sf_objs: List[openmediavault.config.object.Object] = db.get(
-        'conf.system.sharedfolder')
-    sf_uuids: Dict[str, str] = {}
-    for sf_obj in sf_objs:
-        if sf_obj.get('mntentref') != mntent_uuid:
-            continue
-        sf_info = subvolume_info(
-            os.path.join(mount_dir, sf_obj.get('reldirpath')))
-        if sf_info.get('UUID', '-') != '-':
-            sf_uuids[sf_obj.get('name')] = sf_info['UUID']
-    # Get the list of Btrfs snapshots from the `.snapshots` subvolume at
-    # the root of the file system, this is where openmediavault creates
-    # them. Do not use the output of `btrfs subvolume list` here: it
+    snapshots: Dict[SnapshotName, Dict[SnapshotKind,
+                                       Dict[UnixTimestamp, Snapshot]]] = {}
+    # Get the subvolumes from the root tree of the file system. Do not
+    # use `btrfs subvolume show` or open the subvolumes and snapshots,
+    # that reads their trees from the disk and wakes up sleeping disks.
+    # Do not use the output of `btrfs subvolume list` either: it
     # contains all snapshots of the file system, including those created
     # by users anywhere below a shared folder, and the paths are printed
     # as they are, so a path that contains a newline would add a line of
     # its own.
-    snapshots: Dict[SnapshotName, Dict[SnapshotKind,
-                                       Dict[UnixTimestamp, Snapshot]]] = {}
-    snapshots_dir: str = os.path.join(mount_dir, '.snapshots')
     try:
-        if not stat.S_ISDIR(os.lstat(snapshots_dir).st_mode):
-            return snapshots
-    except FileNotFoundError:
+        fd: int = os.open(mount_dir, os.O_RDONLY | os.O_DIRECTORY)
+    except OSError:
         return snapshots
-    for entry in sorted(os.scandir(snapshots_dir), key=lambda e: e.name):
-        if not entry.is_dir(follow_symlinks=False):
+    try:
+        # The root directory of a mounted Btrfs subvolume always has the
+        # inode number 256. Anything else means that the file system is
+        # not mounted.
+        mount_st = os.fstat(fd)
+        if mount_st.st_ino != BTRFS_FIRST_FREE_OBJECTID:
+            return snapshots
+        top_id, _ = btrfs_ino_lookup(fd, 0, BTRFS_FIRST_FREE_OBJECTID)
+        subvols: Dict[int, Subvolume] = btrfs_subvolumes(fd)
+        # Get the UUIDs of the subvolumes of the shared folders on this
+        # file system. A snapshot is only assigned to a shared folder if
+        # it has been taken of that subvolume, i.e. if its parent UUID
+        # matches. Users can not take snapshots of the shared folder
+        # subvolumes, they are owned by root.
+        db: openmediavault.config.Database = openmediavault.config.Database()
+        sf_objs: List[openmediavault.config.object.Object] = db.get(
+            'conf.system.sharedfolder')
+        sf_uuids: Dict[str, str] = {}
+        for sf_obj in sf_objs:
+            if sf_obj.get('mntentref') != mntent_uuid:
+                continue
+            sf_subvol: Optional[Subvolume] = btrfs_find_subvolume(
+                fd, subvols, top_id, sf_obj.get('reldirpath'))
+            if sf_subvol is not None and sf_subvol.uuid:
+                sf_uuids[sf_obj.get('name')] = sf_subvol.uuid
+        # Only take the entries of the `.snapshots` subvolume at the
+        # root of the file system into account, this is where
+        # openmediavault creates the snapshots.
+        snapshots_subvol: Optional[Subvolume] = btrfs_find_subvolume(
+            fd, subvols, top_id, '.snapshots')
+        if snapshots_subvol is not None:
+            snapshots_dir = (snapshots_subvol.id, BTRFS_FIRST_FREE_OBJECTID)
+        else:
+            # `.snapshots` may also be a directory.
+            try:
+                st = os.lstat(os.path.join(mount_dir, '.snapshots'))
+            except FileNotFoundError:
+                return snapshots
+            if (not stat.S_ISDIR(st.st_mode) or
+                    st.st_dev != mount_st.st_dev or
+                    st.st_ino == BTRFS_FIRST_FREE_OBJECTID):
+                return snapshots
+            snapshots_dir = (top_id, st.st_ino)
+    except OSError as e:
+        openmediavault.log.warning(
+            f'Failed to get the snapshots in "{mount_dir}": {e}',
+            verbose=verbose)
+        return snapshots
+    finally:
+        os.close(fd)
+    for subvol in sorted(subvols.values(), key=lambda s: s.name or b''):
+        if (subvol.parent_id, subvol.dirid) != snapshots_dir:
             continue
+        entry_name: str = os.fsdecode(subvol.name)
         # Analyze the snapshot file name using the openmediavault naming scheme.
         # Examples:
         # - homes@daily_20230228T095758
         # - homes_20230311T120024
-        name_matches = re.match(r'^(.+)_(\d{8}T\d{6})\Z', entry.name)
+        name_matches = re.match(r'^(.+)_(\d{8}T\d{6})\Z', entry_name)
         if name_matches is None:
             continue
         # Get the snapshot name.
@@ -134,23 +317,17 @@ def list_snapshots(mount_dir: str, mntent_uuid: str, verbose: bool = False) -> D
         # Skip everything that is not a snapshot of the shared folder,
         # e.g. a subvolume or snapshot created by a user, whatever its
         # name.
-        info: Dict[str, str] = subvolume_info(entry.path)
-        if info.get('Parent UUID') != sf_uuids[sf_name]:
+        if subvol.parent_uuid != sf_uuids[sf_name]:
             continue
-        try:
-            snapshot_id = int(info['Subvolume ID'])
-            timestamp: UnixTimestamp = int(datetime.datetime.strptime(
-                info['Creation time'], '%Y-%m-%d %H:%M:%S %z').timestamp())
-        except (KeyError, ValueError):
-            continue
+        timestamp: UnixTimestamp = subvol.otime
         if sf_name not in snapshots:
             snapshots[sf_name] = {kind: {} for kind in SNAPSHOT_KINDS}
         snapshots[sf_name][kind][timestamp] = Snapshot(
-            id=snapshot_id,
+            id=subvol.id,
             otime=datetime.datetime.fromtimestamp(timestamp).strftime(
                 '%Y-%m-%d %H:%M:%S'),
-            name=entry.name,
-            path=os.path.join('.snapshots', entry.name),
+            name=entry_name,
+            path=os.path.join('.snapshots', entry_name),
             mount_dir=mount_dir,
             kind=kind)
     return snapshots
@@ -161,10 +338,12 @@ def delete_snapshot(snapshot: Snapshot, simulate: bool = False) -> None:
     # Check if the subvolume has childs. In that case abort immediately
     # otherwise the `btrfs` command will fail because it is not possible
     # to delete those subvolumes.
-    output = openmediavault.procutils.check_output(
-        ["btrfs", "subvolume", "list", "-o", abs_path]
-    )
-    if output:  # Skip if not empty
+    fd: int = os.open(snapshot.mount_dir, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        subvols: Dict[int, Subvolume] = btrfs_subvolumes(fd)
+    finally:
+        os.close(fd)
+    if any(subvol.parent_id == snapshot.id for subvol in subvols.values()):
         openmediavault.log.info(
             f'The snapshot "{abs_path}" has been skipped as it contains subordinate subvolumes.')
         return
