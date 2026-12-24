@@ -12,7 +12,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-20 20:26+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
-"Last-Translator: kochin <kochinc@outlook.com>, 2013-2026\n"
+"Last-Translator: 黃柏諺 <s8321414@gmail.com>, 2021-2026\n"
 "Language-Team: Chinese (Taiwan) (http://app.transifex.com/openmediavault/openmediavault/language/zh_TW/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1341,7 +1341,7 @@ msgid "Firmware version"
 msgstr "韌體版本"
 
 msgid "First page"
-msgstr ""
+msgstr "第一頁"
 
 msgid "Flags"
 msgstr "旗標"
@@ -1738,7 +1738,7 @@ msgid "Italy"
 msgstr "意大利"
 
 msgid "Items per page"
-msgstr ""
+msgstr "每頁的項目數"
 
 msgid "Ivory Coast"
 msgstr "象牙海岸"
@@ -1801,7 +1801,7 @@ msgid "Laos"
 msgstr "寮國"
 
 msgid "Last page"
-msgstr ""
+msgstr "最後一頁"
 
 msgid "Latvia"
 msgstr "拉托維亞"
@@ -2010,7 +2010,7 @@ msgid "Messages"
 msgstr "訊息"
 
 msgid "Messages from the system for this user are sent to this address."
-msgstr ""
+msgstr "系統傳送給此使用者的訊息將寄至此地址。"
 
 msgid "Method"
 msgstr "方式"
@@ -2190,7 +2190,7 @@ msgid "New password"
 msgstr "新密碼"
 
 msgid "Next page"
-msgstr ""
+msgstr "下一頁"
 
 msgid "Nicaragua"
 msgstr "尼加拉瓜"
@@ -2602,7 +2602,7 @@ msgid ""
 msgstr "當做定時查驗時，避免磁碟開始轉動。<ul><li>永不 - 查驗(檢查)裝置，不論它的耗電模式是什麼。當進行檢查時，這可能會造成已經停止轉動的磁碟開始轉動。</li><li>睡眠 - 檢查裝置，除非它正處於睡眠模式。</li><li>待機 - 檢查裝置，除非它正處於睡眠或待機模式。在這些模式下大多數磁碟都沒有轉動，所以如果你想避免磁碟在每次查驗時開始轉動，這可能就是你想要的。</li><li>閒置 - 檢查裝置，除非它正處於睡眠、待機或閒置模式。在閒置狀態下，大多數磁碟都還在轉動，所以這可能不是你想要的。</li></ul>"
 
 msgid "Previous page"
-msgstr ""
+msgstr "上一頁"
 
 msgid "Primary"
 msgstr "主要"
@@ -2641,7 +2641,7 @@ msgid "Public key authentication"
 msgstr "公鑰驗證"
 
 msgid "Public keys that allow this user to log in via SSH without a password."
-msgstr ""
+msgstr "允許此使用者透過 SSH 免密碼登入的公鑰"
 
 msgid "Puerto Rico"
 msgstr "波多黎各"
@@ -2965,7 +2965,7 @@ msgid "Select members ..."
 msgstr "選擇成員 ..."
 
 msgid "Select page"
-msgstr ""
+msgstr "選取頁面"
 
 msgid "Select permissions ..."
 msgstr "選擇權限 ..."
@@ -3442,7 +3442,7 @@ msgid "The forum page is the best place to ask questions and find answers."
 msgstr "論壇網頁是提出問題和尋找答案的最佳場所。"
 
 msgid "The groups the user is a member of."
-msgstr ""
+msgstr "使用者所屬的群組。"
 
 msgid "The home of the project and source of news and updates."
 msgstr "專案網站與新聞與更新的來源。"
@@ -3559,7 +3559,7 @@ msgstr "共享資料夾 {{ _selected[0].name }} 已成功建立。"
 msgid ""
 "The shell used for console and SSH logins. Select <em>nologin</em> to deny "
 "shell access."
-msgstr ""
+msgstr "用作主控台與 SSH 登入的 shell。選取 <em>nologin</em> 可拒絕 shell 存取權限。"
 
 msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
@@ -3578,7 +3578,7 @@ msgid "The users that are allowed to access this module."
 msgstr "允許取用此模組的用戶。"
 
 msgid "The users that belong to this group."
-msgstr ""
+msgstr "屬於此群組的使用者。"
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "該值不符合型樣 /{{ pattern }}/。"
@@ -4324,4 +4324,4 @@ msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ total }} 的 {{ percent }}%"
 
 msgid "{{ start }} - {{ end }} of {{ length }}"
-msgstr ""
+msgstr "{{ start }} - {{ end }} 共 {{ length }}"

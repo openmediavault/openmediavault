@@ -1345,7 +1345,7 @@ msgid "Firmware version"
 msgstr "Versión del firmware"
 
 msgid "First page"
-msgstr ""
+msgstr "Primera página"
 
 msgid "Flags"
 msgstr "Opciones"
@@ -1742,7 +1742,7 @@ msgid "Italy"
 msgstr "Italia"
 
 msgid "Items per page"
-msgstr ""
+msgstr "Elementos por página"
 
 msgid "Ivory Coast"
 msgstr "Costa de Marfil"
@@ -1805,7 +1805,7 @@ msgid "Laos"
 msgstr "Laos"
 
 msgid "Last page"
-msgstr ""
+msgstr "Última página"
 
 msgid "Latvia"
 msgstr "Letonia"
@@ -2014,7 +2014,7 @@ msgid "Messages"
 msgstr "Mensajes"
 
 msgid "Messages from the system for this user are sent to this address."
-msgstr ""
+msgstr "Los mensajes del sistema para este usuario se envían a esta dirección."
 
 msgid "Method"
 msgstr "Método"
@@ -2194,7 +2194,7 @@ msgid "New password"
 msgstr "Nueva contraseña"
 
 msgid "Next page"
-msgstr ""
+msgstr "Página siguiente"
 
 msgid "Nicaragua"
 msgstr "Nicaragua"
@@ -2606,7 +2606,7 @@ msgid ""
 msgstr "Evita que un disco se active (spin-up) cuando es consultado periódicamente.<ul><li>Never - Consulta el dispositivo independientemente de su modo de energía. Esto puede causar que un disco que está desactivado se active cuando se verifique.</li><li>Sleep - Consulta el dispositivo a menos que esté en modo SLEEP.</li><li>Standby - Consulta el dispositivo a menos que esté en modo SLEEP o STANDBY. En estos modos, la mayoría de los discos no están girando, por lo que si desea evitar que un disco se active en cada consulta, esto es probablemente lo que busca.</li><li>Idle - Consulta el dispositivo a menos que esté en modo SLEEP, STANDBY o IDLE. En el estado IDLE, la mayoría de los discos siguen girando, por lo que probablemente esto no es lo que desea.</li></ul>"
 
 msgid "Previous page"
-msgstr ""
+msgstr "Página anterior"
 
 msgid "Primary"
 msgstr "Primaria"
@@ -2645,7 +2645,7 @@ msgid "Public key authentication"
 msgstr "Autenticación de clave pública"
 
 msgid "Public keys that allow this user to log in via SSH without a password."
-msgstr ""
+msgstr "Claves públicas que permiten a este usuario iniciar sesión a través de SSH sin contraseña."
 
 msgid "Puerto Rico"
 msgstr "Puerto Rico"
@@ -2969,7 +2969,7 @@ msgid "Select members ..."
 msgstr "Seleccionar miembros..."
 
 msgid "Select page"
-msgstr ""
+msgstr "Seleccionar página"
 
 msgid "Select permissions ..."
 msgstr "Seleccionar permisos ..."
@@ -3446,7 +3446,7 @@ msgid "The forum page is the best place to ask questions and find answers."
 msgstr "La página del foro es el mejor lugar para hacer preguntas y encontrar respuestas."
 
 msgid "The groups the user is a member of."
-msgstr ""
+msgstr "Los grupos de los que el usuario es miembro."
 
 msgid "The home of the project and source of news and updates."
 msgstr "El hogar del proyecto y fuente de noticias y actualizaciones."
@@ -3563,7 +3563,7 @@ msgstr "La carpeta compartida {{ _selected[0].name }} se creó correctamente."
 msgid ""
 "The shell used for console and SSH logins. Select <em>nologin</em> to deny "
 "shell access."
-msgstr ""
+msgstr "El shell usado para los inicios de sesión de consola y SSH. Seleccione <em>nologin</em> para denegar el acceso al shell."
 
 msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
@@ -3582,7 +3582,7 @@ msgid "The users that are allowed to access this module."
 msgstr "Los usuarios que tienen permitido acceder a este módulo."
 
 msgid "The users that belong to this group."
-msgstr ""
+msgstr "Los usuarios que pertenecen a este grupo."
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "El valor no coincide con el patrón /{{ pattern }}/."
@@ -4328,4 +4328,4 @@ msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ percent }}% de {{ total }}"
 
 msgid "{{ start }} - {{ end }} of {{ length }}"
-msgstr ""
+msgstr "{{ start }} - {{ end }} de {{ length }}"

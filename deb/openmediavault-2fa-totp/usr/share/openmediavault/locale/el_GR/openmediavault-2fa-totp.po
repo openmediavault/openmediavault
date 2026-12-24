@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-2fa-totp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-10-26 17:41+0100\n"
 "PO-Revision-Date: 2026-06-26 17:34+0000\n"
 "Last-Translator: Kostas Moho, 2026\n"
 "Language-Team: Greek (Greece) (https://app.transifex.com/openmediavault/teams/14254/el_GR/)\n"
@@ -41,6 +41,19 @@ msgstr "Ενεργοποίηση 2FA TOTP"
 
 msgid "Enabled"
 msgstr "Ενεργό"
+
+msgid ""
+"Get the authentication code from the two-factor authentication app on your "
+"device."
+msgstr ""
+"Λήψη του κωδικού πιστοποίησης από την εφαρμογή πιστοποίησης δύο παραγόντων "
+"στη συσκευή."
+
+msgid "Log in"
+msgstr "Σύνδεση"
+
+msgid "Must be a 6-digit number."
+msgstr "Απαιτείται 6-ψήφιος αριθμός."
 
 msgid "Name"
 msgstr "Όνομα"
@@ -85,3 +98,6 @@ msgstr "Όνομα χρήστη"
 
 msgid "Verification code"
 msgstr "Κωδικός Επαλήθευσης"
+
+msgid "Verifying authentication code. Please wait..."
+msgstr "Αναμονή για επαλήθευση του κωδικού πιστοποίησης..."

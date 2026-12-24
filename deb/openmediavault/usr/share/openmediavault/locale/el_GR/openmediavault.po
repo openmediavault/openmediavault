@@ -1339,7 +1339,7 @@ msgid "Firmware version"
 msgstr "Έκδοση λογισμικού"
 
 msgid "First page"
-msgstr ""
+msgstr "Πρώτη σελίδα"
 
 msgid "Flags"
 msgstr "Σημάνσεις"
@@ -1736,7 +1736,7 @@ msgid "Italy"
 msgstr "Italy"
 
 msgid "Items per page"
-msgstr ""
+msgstr "Τεμάχια ανά σελίδα"
 
 msgid "Ivory Coast"
 msgstr "Ivory Coast"
@@ -1799,7 +1799,7 @@ msgid "Laos"
 msgstr "Laos"
 
 msgid "Last page"
-msgstr ""
+msgstr "Τελευταία σελίδα"
 
 msgid "Latvia"
 msgstr "Latvia"
@@ -2008,7 +2008,7 @@ msgid "Messages"
 msgstr "Μηνύματα"
 
 msgid "Messages from the system for this user are sent to this address."
-msgstr ""
+msgstr "Τα μηνύματα του συστήματος για αυτόν τον χρήστη θα στέλνονται σε αυτή τη διεύθυνση."
 
 msgid "Method"
 msgstr "Μέθοδος"
@@ -2188,7 +2188,7 @@ msgid "New password"
 msgstr "Νέος κωδικός"
 
 msgid "Next page"
-msgstr ""
+msgstr "Επόμενη σελίδα"
 
 msgid "Nicaragua"
 msgstr "Nicaragua"
@@ -2600,7 +2600,7 @@ msgid ""
 msgstr "Να μην εκκινείται ο δίσκος κατα τον περιοδικό του έλεγχο.<ul><li>Ποτέ - Να ελέγχεται (περιοδικά) η συσκευή ανεξάρτητα από την κατάστασή της. Έτσι μπορεί να εκκινείται κατά τον έλεγχο κάποιος δίσκος που είχε σταματήσει.</li><li>Ύπνος - Να ελέγχεται η συσκευή εκτος αν βρίσκεται σε κατάσταση ύπνου.</li><li>Αναμονή - Να ελέγχεται η συσκευή εκτός αν βρίσκεται σε κατάσταση ύπνου ή αναμονής. Σε αυτές τις καταστάσεις οι περισσότεροι δίσκοι είναι ήδη σταματημένοι, συνεπώς αν στόχος είναι να μην ξεκινάνε κατά τον έλεγχο, αυτή η επιλογή είναι η προτεινόμενη.</li><li>Αδράνεια - Να ελέγχεται η συσκευή, εκτός αν βρίσκεται σε κατάσταση ύπνου, αναμονής ή αδράνειας. Σε κατάσταση αδράνειας οι περισσότεροι δίσκοι είναι ακόμα ενεργοί, συνεπώς αυτή η επιλογή δεν προτείνεται.</li></ul>"
 
 msgid "Previous page"
-msgstr ""
+msgstr "Προηγούμενη σελίδα"
 
 msgid "Primary"
 msgstr "Πρωτεύον"
@@ -2639,7 +2639,7 @@ msgid "Public key authentication"
 msgstr "Πιστοποίηση με δημόσιο κλειδί"
 
 msgid "Public keys that allow this user to log in via SSH without a password."
-msgstr ""
+msgstr "Δημόσια κλειδιά που επιτρέπουν σε αυτόν τον χρήστη να συνδεθεί μέσω SSH χωρίς συνθηματικό."
 
 msgid "Puerto Rico"
 msgstr "Puerto Rico"
@@ -2963,7 +2963,7 @@ msgid "Select members ..."
 msgstr "Επιλογή μελών ..."
 
 msgid "Select page"
-msgstr ""
+msgstr "Επιλογή σελίδας"
 
 msgid "Select permissions ..."
 msgstr "Επιλογή δικαιωμάτων ..."
@@ -3440,7 +3440,7 @@ msgid "The forum page is the best place to ask questions and find answers."
 msgstr "Η σελίδα συζήτησης είναι το ιδανικό μέρος για κάνεις ερωτήσεις και να βρίσκεις απαντήσεις."
 
 msgid "The groups the user is a member of."
-msgstr ""
+msgstr "Οι ομάδες στις οποίες είναι μέλος ο χρήστης."
 
 msgid "The home of the project and source of news and updates."
 msgstr "Η αρχική μας σελίδα αποτελεί πηγή ειδήσεων και ενημερώσεων."
@@ -3557,7 +3557,7 @@ msgstr "Ο κοινόχρηστος φάκελος {{ _selected[0].name }} δη�
 msgid ""
 "The shell used for console and SSH logins. Select <em>nologin</em> to deny "
 "shell access."
-msgstr ""
+msgstr "Το κέλυφος που θα χρησιμοποιείται για την κονσόλα και τις συνδέσεις SSH. Με το <em>nologin</em> θα απορρίπτεται η πρόσβαση."
 
 msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
@@ -3576,7 +3576,7 @@ msgid "The users that are allowed to access this module."
 msgstr "Οι χρήστες που επιτρέπεται να προσπελάσουν αυτό το πρόσθετο."
 
 msgid "The users that belong to this group."
-msgstr ""
+msgstr "Οι χρήστες που ανήκουν σε αυτήν την ομάδα."
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "Η τιμή δεν ταιριάζει με το πρότυπο /{{ pattern }}/."
@@ -4322,4 +4322,4 @@ msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ percent }}% από {{ total }}"
 
 msgid "{{ start }} - {{ end }} of {{ length }}"
-msgstr ""
+msgstr "{{ αρχή }} - {{ τέλος }} από {{ μήκος }}"

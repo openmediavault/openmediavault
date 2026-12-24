@@ -1353,7 +1353,7 @@ msgid "Firmware version"
 msgstr "Версия прошивки"
 
 msgid "First page"
-msgstr ""
+msgstr "Первая страница"
 
 msgid "Flags"
 msgstr "Флаг"
@@ -1750,7 +1750,7 @@ msgid "Italy"
 msgstr "Италия"
 
 msgid "Items per page"
-msgstr ""
+msgstr "Элементов на странице"
 
 msgid "Ivory Coast"
 msgstr "Берег Слоновой Кости"
@@ -1813,7 +1813,7 @@ msgid "Laos"
 msgstr "Лаос"
 
 msgid "Last page"
-msgstr ""
+msgstr "Последняя страница"
 
 msgid "Latvia"
 msgstr "Латвия"
@@ -2022,7 +2022,7 @@ msgid "Messages"
 msgstr "Сообщения"
 
 msgid "Messages from the system for this user are sent to this address."
-msgstr ""
+msgstr "Сообщения системы для этого пользователя отправляются на этот адрес."
 
 msgid "Method"
 msgstr "Метод"
@@ -2202,7 +2202,7 @@ msgid "New password"
 msgstr "Новый пароль"
 
 msgid "Next page"
-msgstr ""
+msgstr "Следующая страница"
 
 msgid "Nicaragua"
 msgstr "Никарагуа"
@@ -2614,7 +2614,7 @@ msgid ""
 msgstr "Не допускать раскрутки диска при периодическом опросе.<ul><li>Никогда — опрашивать (проверять) устройство независимо от режима питания. Это может привести к раскрутке остановленного диска при проверке.</li><li>Sleep — проверять устройство, если оно не находится в режиме SLEEP.</li><li>Standby — проверять устройство, если оно не находится в режимах SLEEP или STANDBY. В этих режимах большинство дисков не вращаются, поэтому, если вы хотите, чтобы диск не раскручивался при каждом опросе, скорее всего, вам подходит этот вариант.</li><li>Idle — проверять устройство, если оно не находится в режимах SLEEP, STANDBY или IDLE. В состоянии IDLE большинство дисков всё ещё вращаются, поэтому, вероятно, это не то, что вам нужно.</li></ul>"
 
 msgid "Previous page"
-msgstr ""
+msgstr "Предыдущая страница"
 
 msgid "Primary"
 msgstr "Основной"
@@ -2653,7 +2653,7 @@ msgid "Public key authentication"
 msgstr "Аутентификации с открытым ключом"
 
 msgid "Public keys that allow this user to log in via SSH without a password."
-msgstr ""
+msgstr "Открытые ключи, позволяющие этому пользователю входить по SSH без пароля."
 
 msgid "Puerto Rico"
 msgstr "Пуэрто-Рико"
@@ -2977,7 +2977,7 @@ msgid "Select members ..."
 msgstr "Выберите участников..."
 
 msgid "Select page"
-msgstr ""
+msgstr "Выберите страницу"
 
 msgid "Select permissions ..."
 msgstr "Выберите разрешения..."
@@ -3454,7 +3454,7 @@ msgid "The forum page is the best place to ask questions and find answers."
 msgstr "Страница форума — лучшее место для вопросов и ответов."
 
 msgid "The groups the user is a member of."
-msgstr ""
+msgstr "Группы, в которые входит пользователь."
 
 msgid "The home of the project and source of news and updates."
 msgstr "Домашняя страница проекта — источник новостей и обновлений."
@@ -3571,7 +3571,7 @@ msgstr "Общий каталог «{{ _selected[0].name }}» успешно с�
 msgid ""
 "The shell used for console and SSH logins. Select <em>nologin</em> to deny "
 "shell access."
-msgstr ""
+msgstr "Оболочка, используемая для входа через консоль и SSH. Выберите <em>nologin</em>, чтобы запретить доступ к оболочке."
 
 msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
@@ -3590,7 +3590,7 @@ msgid "The users that are allowed to access this module."
 msgstr "Пользователи, которым разрешен доступ к этому модулю."
 
 msgid "The users that belong to this group."
-msgstr ""
+msgstr "Пользователи, входящие в эту группу."
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "Значение не соответствует шаблону /{{ pattern }}/."
@@ -4336,4 +4336,4 @@ msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ percent }} % от {{ total }}"
 
 msgid "{{ start }} - {{ end }} of {{ length }}"
-msgstr ""
+msgstr "{{ start }} - {{ end }} из {{ length }}"

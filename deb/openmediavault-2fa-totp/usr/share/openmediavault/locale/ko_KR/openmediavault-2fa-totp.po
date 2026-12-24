@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-2fa-totp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-10-26 17:41+0100\n"
 "PO-Revision-Date: 2026-06-26 17:34+0000\n"
 "Language-Team: Korean (Korea) (https://app.transifex.com/openmediavault/teams/14254/ko_KR/)\n"
 "MIME-Version: 1.0\n"
@@ -36,6 +36,17 @@ msgid "Enable 2FA TOTP"
 msgstr ""
 
 msgid "Enabled"
+msgstr ""
+
+msgid ""
+"Get the authentication code from the two-factor authentication app on your "
+"device."
+msgstr ""
+
+msgid "Log in"
+msgstr ""
+
+msgid "Must be a 6-digit number."
 msgstr ""
 
 msgid "Name"
@@ -71,4 +82,7 @@ msgid "User name"
 msgstr ""
 
 msgid "Verification code"
+msgstr ""
+
+msgid "Verifying authentication code. Please wait..."
 msgstr ""

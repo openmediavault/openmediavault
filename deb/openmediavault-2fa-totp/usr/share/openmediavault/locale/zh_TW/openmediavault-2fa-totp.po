@@ -5,15 +5,16 @@
 # 
 # Translators:
 # kochin <kochinc@outlook.com>, 2026
+# 黃柏諺 <s8321414@gmail.com>, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-2fa-totp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-10-26 17:41+0100\n"
 "PO-Revision-Date: 2026-06-26 17:34+0000\n"
-"Last-Translator: kochin <kochinc@outlook.com>, 2026\n"
+"Last-Translator: 黃柏諺 <s8321414@gmail.com>, 2026\n"
 "Language-Team: Chinese (Taiwan) (https://app.transifex.com/openmediavault/teams/14254/zh_TW/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -41,6 +42,17 @@ msgstr "啟用 2FA TOTP"
 
 msgid "Enabled"
 msgstr "已啟用"
+
+msgid ""
+"Get the authentication code from the two-factor authentication app on your "
+"device."
+msgstr "在您的裝置上的雙因素驗證應用程式取得驗證碼。"
+
+msgid "Log in"
+msgstr "登入"
+
+msgid "Must be a 6-digit number."
+msgstr "必須為 6 位數數字"
 
 msgid "Name"
 msgstr "名稱"
@@ -80,3 +92,6 @@ msgstr "用戶名稱"
 
 msgid "Verification code"
 msgstr "驗證碼"
+
+msgid "Verifying authentication code. Please wait..."
+msgstr "正在驗證驗證碼。請稍候⋯⋯"

@@ -1345,7 +1345,7 @@ msgid "Firmware version"
 msgstr "Firmware verzió"
 
 msgid "First page"
-msgstr ""
+msgstr "Első oldal"
 
 msgid "Flags"
 msgstr "Zászlók"
@@ -1742,7 +1742,7 @@ msgid "Italy"
 msgstr "Olaszország"
 
 msgid "Items per page"
-msgstr ""
+msgstr "Elemek száma oldalonként"
 
 msgid "Ivory Coast"
 msgstr "Elefántcsontpart"
@@ -1805,7 +1805,7 @@ msgid "Laos"
 msgstr "Laosz"
 
 msgid "Last page"
-msgstr ""
+msgstr "Utolsó oldal"
 
 msgid "Latvia"
 msgstr "Lettország"
@@ -2014,7 +2014,7 @@ msgid "Messages"
 msgstr "Üzenetek"
 
 msgid "Messages from the system for this user are sent to this address."
-msgstr ""
+msgstr "A rendszer által ennek a felhasználónak küldött üzenetek erre a címre érkeznek."
 
 msgid "Method"
 msgstr "Módszer"
@@ -2194,7 +2194,7 @@ msgid "New password"
 msgstr "Új jelszó"
 
 msgid "Next page"
-msgstr ""
+msgstr "Következő oldal"
 
 msgid "Nicaragua"
 msgstr "Nicaragua"
@@ -2606,7 +2606,7 @@ msgid ""
 msgstr "Lemez felpörgésének megakadályozása, az időnkénti elérési lekérdezés miatt.<ul><li>Soha - Lekérdezés (ellenőrzés) figyelmen kívül hagyja a lemez energiagazdálkodási módját. Ez okozhatja a lemez felpörgését és leállását.</li><li>Alvóállapot - Lemez ellenőrzése, kivéve ha ALVÓ üzemmódba van.</li><li>Készenlét - Lemez ellenőrzése, kivéve ha ALVÓ vagy KÉSZENLÉTI üzemmódba van. Ebben a módban a legtöbb lemez nem pörög, ezért ha meg akarja akadályozni a lemez felpörgését az egyes lekérdezések miatt, valószínűleg erre a módra van szüksége.</li><li>Tétlen - Lemez ellenőrzése, kivéve ha ALVÓ, KÉSZENLÉTI vagy TÉTLEN üzemmódba van. Tétlen állapotban a legtöbb lemez pörög, valószínűleg ez nem az amit akar.</li></ul>"
 
 msgid "Previous page"
-msgstr ""
+msgstr "Előző oldal"
 
 msgid "Primary"
 msgstr "Elsődleges"
@@ -2645,7 +2645,7 @@ msgid "Public key authentication"
 msgstr "Nyilvános kulcsú hitelesítés"
 
 msgid "Public keys that allow this user to log in via SSH without a password."
-msgstr ""
+msgstr "Nyilvános kulcsok, amelyek lehetővé teszik ennek a felhasználónak, hogy jelszó nélkül jelentkezzen be SSH-n keresztül."
 
 msgid "Puerto Rico"
 msgstr "Puerto Rico"
@@ -2903,7 +2903,7 @@ msgid "Scheduling"
 msgstr "Ütemezés"
 
 msgid "Search"
-msgstr ""
+msgstr "Keresés"
 
 msgid "Search domains"
 msgstr "Domainek keresése"
@@ -2969,7 +2969,7 @@ msgid "Select members ..."
 msgstr "Tagok kiválasztása…"
 
 msgid "Select page"
-msgstr ""
+msgstr "Oldal kijelölése"
 
 msgid "Select permissions ..."
 msgstr "Engedélyek kiválasztása…"
@@ -3364,7 +3364,7 @@ msgid "Temperature monitoring"
 msgstr "Hőmérséklet-figyelés"
 
 msgid "Terminate outdated web UI sessions."
-msgstr ""
+msgstr "Elavult webes felhasználói felületi munkamenetek lezárása."
 
 msgid "Test"
 msgstr "Teszt"
@@ -3446,7 +3446,7 @@ msgid "The forum page is the best place to ask questions and find answers."
 msgstr "A fórum oldal a legjobb hely kérdések feltevésére és válaszok keresésére."
 
 msgid "The groups the user is a member of."
-msgstr ""
+msgstr "Csoportok, amelyeknek a felhasználó tagja."
 
 msgid "The home of the project and source of news and updates."
 msgstr "A projekt otthona, valamint a hírek és frissítések forrása."
@@ -3563,7 +3563,7 @@ msgstr "A(z) {{ _selected[0].name }} megosztott mappa sikeresen létrehozva."
 msgid ""
 "The shell used for console and SSH logins. Select <em>nologin</em> to deny "
 "shell access."
-msgstr ""
+msgstr "A konzol- és SSH-bejelentkezésekhez használt parancssor. A <em>nologin</em> beállítással letiltható a parancssorhoz való hozzáférés."
 
 msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
@@ -3582,7 +3582,7 @@ msgid "The users that are allowed to access this module."
 msgstr "A felhasználók, akik hozzáférhetnek ehhez a modulhoz."
 
 msgid "The users that belong to this group."
-msgstr ""
+msgstr "Felhasználók, akik ehhez a csoporthoz tartoznak."
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "Az érték nem egyezik a mintával /{{ pattern }}/."
@@ -4328,4 +4328,4 @@ msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ percent }}%-a of {{ total }}"
 
 msgid "{{ start }} - {{ end }} of {{ length }}"
-msgstr ""
+msgstr "{{ start }} - {{ end }} / {{ length }}"

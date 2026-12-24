@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-2fa-totp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-10-26 17:41+0100\n"
 "PO-Revision-Date: 2026-06-26 17:34+0000\n"
 "Last-Translator: Stephan Paternotte <stephan@paternottes.net>, 2026\n"
 "Language-Team: Dutch (Netherlands) (https://app.transifex.com/openmediavault/teams/14254/nl_NL/)\n"
@@ -41,6 +41,18 @@ msgstr "2FA-TOTP inschakelen"
 
 msgid "Enabled"
 msgstr "Ingeschakeld"
+
+msgid ""
+"Get the authentication code from the two-factor authentication app on your "
+"device."
+msgstr ""
+"Haal de authenticatiecode uit de tweefactorauthenticatie-app op uw apparaat."
+
+msgid "Log in"
+msgstr "Inloggen"
+
+msgid "Must be a 6-digit number."
+msgstr "Moet een getal van 6 cijfers zijn."
 
 msgid "Name"
 msgstr "Naam"
@@ -84,3 +96,6 @@ msgstr "Gebruikersnaam"
 
 msgid "Verification code"
 msgstr "Verificatiecode"
+
+msgid "Verifying authentication code. Please wait..."
+msgstr "Verificatiecode verifiëren. Even geduld…"

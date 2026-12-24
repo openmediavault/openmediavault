@@ -1347,7 +1347,7 @@ msgid "Firmware version"
 msgstr "Firmware-versie"
 
 msgid "First page"
-msgstr ""
+msgstr "Eerste pagina"
 
 msgid "Flags"
 msgstr "Vlaggen"
@@ -1744,7 +1744,7 @@ msgid "Italy"
 msgstr "Italië"
 
 msgid "Items per page"
-msgstr ""
+msgstr "Items per pagina"
 
 msgid "Ivory Coast"
 msgstr "Ivoorkust"
@@ -1807,7 +1807,7 @@ msgid "Laos"
 msgstr "Laos"
 
 msgid "Last page"
-msgstr ""
+msgstr "Laatste pagina"
 
 msgid "Latvia"
 msgstr "Letland"
@@ -2016,7 +2016,7 @@ msgid "Messages"
 msgstr "Berichten"
 
 msgid "Messages from the system for this user are sent to this address."
-msgstr ""
+msgstr "Berichten van het systeem voor deze gebruiker worden naar dit adres verzonden."
 
 msgid "Method"
 msgstr "Methode"
@@ -2196,7 +2196,7 @@ msgid "New password"
 msgstr "Nieuw wachtwoord"
 
 msgid "Next page"
-msgstr ""
+msgstr "Volgende pagina"
 
 msgid "Nicaragua"
 msgstr "Nicaragua"
@@ -2608,7 +2608,7 @@ msgid ""
 msgstr "Voorkomen dat een schijf wordt opgestart wanneer deze periodiek wordt gepolst.<ul><li>Nooit - Het apparaat wordt ongeacht de energiemodus gepolst (gecontroleerd). Dit kan ertoe leiden dat een schijf die is uitgeschakeld, wordt opgestart wanneer deze wordt gecontroleerd.</li><li>Slaapstand - Het apparaat wordt gecontroleerd tenzij het in de SLAAP-stand staat.</li><li>Stand-by - Het apparaat wordt gecontroleerd tenzij het in de SLAAP- of STAND-BY-stand staat. In deze modi draaien de meeste schijven niet, dus als u wilt voorkomen dat een schijf bij elke polsing opstart, is dit waarschijnlijk wat u wilt.</li><li>Pauzestand - Het apparaat wordt gecontroleerd tenzij het in de SLAAP-, STAND-BY- of PAUZESTAND staat. In de PAUZESTAND draaien de meeste schijven nog steeds, dus dit is waarschijnlijk niet wat u wilt.</li></ul>"
 
 msgid "Previous page"
-msgstr ""
+msgstr "Vorige pagina"
 
 msgid "Primary"
 msgstr "Primair"
@@ -2647,7 +2647,7 @@ msgid "Public key authentication"
 msgstr "Authenticatie met publieke sleutel"
 
 msgid "Public keys that allow this user to log in via SSH without a password."
-msgstr ""
+msgstr "Openbare sleutels waarmee deze gebruiker zonder wachtwoord via SSH kan inloggen."
 
 msgid "Puerto Rico"
 msgstr "Puerto Rico"
@@ -2971,7 +2971,7 @@ msgid "Select members ..."
 msgstr "Selecteer leden…"
 
 msgid "Select page"
-msgstr ""
+msgstr "Selecteer pagina"
 
 msgid "Select permissions ..."
 msgstr "Selecteer machtigingen…"
@@ -3448,7 +3448,7 @@ msgid "The forum page is the best place to ask questions and find answers."
 msgstr "De forumpagina is de beste plek om vragen te stellen en antwoorden te krijgen."
 
 msgid "The groups the user is a member of."
-msgstr ""
+msgstr "De groepen waarvan de gebruiker lid is."
 
 msgid "The home of the project and source of news and updates."
 msgstr "De thuisbasis van het project en bron van nieuws en updates."
@@ -3542,7 +3542,7 @@ msgstr "De opslagplaats wordt gecontroleerd op nieuwe, bijgewerkte of verwijderd
 msgid ""
 "The requested authentication challenge is not supported by this browser "
 "interface. Please contact your administrator."
-msgstr "De gevraagde authenticatie-uitdaging wordt niet ondersteund door deze browserinterface. Neem dan contact op met uw beheerder."
+msgstr "De gevraagde authenticatie-uitdaging wordt niet ondersteund door deze browserinterface. Neem dan contact op met uw administrator."
 
 msgid "The requested page was not found."
 msgstr "De opgevraagde pagina is niet gevonden."
@@ -3565,7 +3565,7 @@ msgstr "De gedeelde map {{ _selected[0].name }} is met succes aangemaakt."
 msgid ""
 "The shell used for console and SSH logins. Select <em>nologin</em> to deny "
 "shell access."
-msgstr ""
+msgstr "De shell die wordt gebruikt voor console - en SSH-logins. Selecteer <em>nologin</em> om shell-toegang te weigeren."
 
 msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
@@ -3584,7 +3584,7 @@ msgid "The users that are allowed to access this module."
 msgstr "De gebruikers die toegang hebben tot deze module."
 
 msgid "The users that belong to this group."
-msgstr ""
+msgstr "De gebruikers die tot deze groep behoren."
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "De waarde komt niet overeen met het patroon /{{ pattern }}/."
@@ -4330,4 +4330,4 @@ msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ percent }}% van {{ total }}"
 
 msgid "{{ start }} - {{ end }} of {{ length }}"
-msgstr ""
+msgstr "{{ start }} - {{ end }} van {{ length }}"

@@ -1348,7 +1348,7 @@ msgid "Firmware version"
 msgstr "固件版本"
 
 msgid "First page"
-msgstr ""
+msgstr "第一頁"
 
 msgid "Flags"
 msgstr "标签"
@@ -1745,7 +1745,7 @@ msgid "Italy"
 msgstr "意大利"
 
 msgid "Items per page"
-msgstr ""
+msgstr "每頁的項目數"
 
 msgid "Ivory Coast"
 msgstr "象牙海岸"
@@ -1808,7 +1808,7 @@ msgid "Laos"
 msgstr "老挝"
 
 msgid "Last page"
-msgstr ""
+msgstr "最後一頁"
 
 msgid "Latvia"
 msgstr "拉脱维亚"
@@ -2017,7 +2017,7 @@ msgid "Messages"
 msgstr "消息"
 
 msgid "Messages from the system for this user are sent to this address."
-msgstr ""
+msgstr "系統傳送給此使用者的訊息將寄至此地址。"
 
 msgid "Method"
 msgstr "方式"
@@ -2197,7 +2197,7 @@ msgid "New password"
 msgstr "新密码"
 
 msgid "Next page"
-msgstr ""
+msgstr "下一頁"
 
 msgid "Nicaragua"
 msgstr "尼加拉瓜"
@@ -2609,7 +2609,7 @@ msgid ""
 msgstr "测试时磁盘会转动，请选择合适的模式来控制磁盘转动。<ul><li>永远-无论是什么功耗模式下都测试(检查)磁盘，当检查时，这可能会使停转的磁盘开始转动。</li><li>睡眠-处于睡眠模式下不检查设备。</li><li>待机-处于待机和睡眠模式下不检查设备。此模式下磁盘一般不旋转，如果你不想每次检查都转动磁盘，那么这个模式比较适合。</li><li>闲置-处于待机、睡眠、闲置模式下不检查设备，在闲置状态下，大多数磁盘还在转动，所以这可能不适合你。</li></ul>"
 
 msgid "Previous page"
-msgstr ""
+msgstr "上一頁"
 
 msgid "Primary"
 msgstr "主要"
@@ -2648,7 +2648,7 @@ msgid "Public key authentication"
 msgstr "公钥认证"
 
 msgid "Public keys that allow this user to log in via SSH without a password."
-msgstr ""
+msgstr "允許此使用者透過 SSH 免密碼登入的公鑰"
 
 msgid "Puerto Rico"
 msgstr "波多黎各"
@@ -2972,7 +2972,7 @@ msgid "Select members ..."
 msgstr "选择成员……"
 
 msgid "Select page"
-msgstr ""
+msgstr "選取頁面"
 
 msgid "Select permissions ..."
 msgstr "选择权限"
@@ -3449,7 +3449,7 @@ msgid "The forum page is the best place to ask questions and find answers."
 msgstr "论坛网页是提出问题与寻找答案的最佳场所。"
 
 msgid "The groups the user is a member of."
-msgstr ""
+msgstr "使用者所屬的群組"
 
 msgid "The home of the project and source of news and updates."
 msgstr "项目主页，以及新闻与更新的来源。"
@@ -3566,7 +3566,7 @@ msgstr "共享文件夹 {{ _selected[0].name }} 已成功创建。"
 msgid ""
 "The shell used for console and SSH logins. Select <em>nologin</em> to deny "
 "shell access."
-msgstr ""
+msgstr "用作主控台與 SSH 登入的 shell。選取 <em>nologin</em> 可拒絕 shell 存取權限。"
 
 msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
@@ -3585,7 +3585,7 @@ msgid "The users that are allowed to access this module."
 msgstr "允许访问该模块的用户。"
 
 msgid "The users that belong to this group."
-msgstr ""
+msgstr "屬於此群組的使用者。"
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "该值不符合规则/{{ pattern }}/。"
@@ -4331,4 +4331,4 @@ msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ total }} 的 {{ percent }}%"
 
 msgid "{{ start }} - {{ end }} of {{ length }}"
-msgstr ""
+msgstr "{{ start }} - {{ end }} 共 {{ length }}"

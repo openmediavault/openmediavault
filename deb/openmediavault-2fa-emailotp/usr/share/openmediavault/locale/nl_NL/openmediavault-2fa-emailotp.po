@@ -67,7 +67,7 @@ msgid ""
 "administrator."
 msgstr ""
 "Meldingen moeten op dit systeem worden ingeschakeld. Neem contact op met de "
-"beheerder."
+"administrator."
 
 msgid "Two-Factor Authentication"
 msgstr "Tweefactorauthenticatie "

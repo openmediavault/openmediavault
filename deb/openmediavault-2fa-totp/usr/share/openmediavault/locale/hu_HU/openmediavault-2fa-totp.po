@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-2fa-totp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-10-26 17:41+0100\n"
 "PO-Revision-Date: 2026-06-26 17:34+0000\n"
 "Last-Translator: Gyuris Gellért <jobel@ujevangelizacio.hu>, 2026\n"
 "Language-Team: Hungarian (Hungary) (https://app.transifex.com/openmediavault/teams/14254/hu_HU/)\n"
@@ -42,6 +42,19 @@ msgstr "2FA TOTP engedélyezésee"
 
 msgid "Enabled"
 msgstr "Engedélyezve"
+
+msgid ""
+"Get the authentication code from the two-factor authentication app on your "
+"device."
+msgstr ""
+"A kétfaktoros hitelesítéshez szükséges kódot a saját eszközén lévő "
+"hitelesítési alkalmazásból kell beszereznie."
+
+msgid "Log in"
+msgstr "Belépés"
+
+msgid "Must be a 6-digit number."
+msgstr "6 számjegyből kell állnia."
 
 msgid "Name"
 msgstr "Név"
@@ -86,3 +99,6 @@ msgstr "Felhasználó neve"
 
 msgid "Verification code"
 msgstr "Ellenőrző kód"
+
+msgid "Verifying authentication code. Please wait..."
+msgstr "A hitelesítési kód ellenőrzése folyamatban van. Kérjük, várjon..."

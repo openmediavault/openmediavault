@@ -1348,7 +1348,7 @@ msgid "Firmware version"
 msgstr "Versione del firmware"
 
 msgid "First page"
-msgstr ""
+msgstr "Prima pagina"
 
 msgid "Flags"
 msgstr "Flag"
@@ -1745,7 +1745,7 @@ msgid "Italy"
 msgstr "Italia"
 
 msgid "Items per page"
-msgstr ""
+msgstr "Elementi per pagina"
 
 msgid "Ivory Coast"
 msgstr "Costa d'Avorio"
@@ -1808,7 +1808,7 @@ msgid "Laos"
 msgstr "Laos"
 
 msgid "Last page"
-msgstr ""
+msgstr "Ultima pagina"
 
 msgid "Latvia"
 msgstr "Lettonia"
@@ -2017,7 +2017,7 @@ msgid "Messages"
 msgstr "Messaggi"
 
 msgid "Messages from the system for this user are sent to this address."
-msgstr ""
+msgstr "I messaggi di sistema per questo utente vengono inviati a questo indirizzo."
 
 msgid "Method"
 msgstr "Metodo"
@@ -2197,7 +2197,7 @@ msgid "New password"
 msgstr "Nuova password"
 
 msgid "Next page"
-msgstr ""
+msgstr "Pagina successiva"
 
 msgid "Nicaragua"
 msgstr "Nicaragua"
@@ -2609,7 +2609,7 @@ msgid ""
 msgstr "Impedisce che un disco venga riattivato durante le interrogazioni periodiche.<ul><li>Mai - Interroga (controlla) il dispositivo indipendentemente dalla sua modalità di risparmio energetico. Ciò può causare la riattivazione di un disco arrestato nel momento in cui viene controllato.</li><li>Sospensione - Controlla il dispositivo, a meno che non si trovi in modalità SOSPENSIONE.</li><li>Standby - Controlla il dispositivo, a meno che non si trovi in modalità SOSPENSIONE o STANDBY. In queste modalità, la maggior parte dei dischi non è in rotazione, quindi, se desideri evitare che un disco si riattivi ad ogni interrogazione, probabilmente questa è l’opzione più adatta.</li><li>Inattivo - Controlla il dispositivo, a meno che non si trovi in modalità SOSPENSIONE, STANDBY o INATTIVO. Nello stato INATTIVO, la maggior parte dei dischi è ancora in rotazione, quindi probabilmente questa non è l’opzione desiderata.</li></ul>"
 
 msgid "Previous page"
-msgstr ""
+msgstr "Pagina precedente"
 
 msgid "Primary"
 msgstr "Primario"
@@ -2648,7 +2648,7 @@ msgid "Public key authentication"
 msgstr "Autenticazione tramite chiave pubblica"
 
 msgid "Public keys that allow this user to log in via SSH without a password."
-msgstr ""
+msgstr "Chiavi pubbliche che consentono a questo utente di accedere tramite SSH senza password."
 
 msgid "Puerto Rico"
 msgstr "Porto Rico"
@@ -2972,7 +2972,7 @@ msgid "Select members ..."
 msgstr "Seleziona i membri..."
 
 msgid "Select page"
-msgstr ""
+msgstr "Seleziona pagina"
 
 msgid "Select permissions ..."
 msgstr "Seleziona i permessi..."
@@ -3449,7 +3449,7 @@ msgid "The forum page is the best place to ask questions and find answers."
 msgstr "La pagina del forum è il posto migliore per porre domande e trovare risposte."
 
 msgid "The groups the user is a member of."
-msgstr ""
+msgstr "I gruppi di cui l'utente è membro."
 
 msgid "The home of the project and source of news and updates."
 msgstr "Il sito ufficiale del progetto con notizie e aggiornamenti."
@@ -3566,7 +3566,7 @@ msgstr "La cartella condivisa {{ _selected[0].name }} è stata creata correttame
 msgid ""
 "The shell used for console and SSH logins. Select <em>nologin</em> to deny "
 "shell access."
-msgstr ""
+msgstr "La shell usata per gli accessi da console e SSH. Seleziona <em>nologin</em> per negare l'accesso alla shell."
 
 msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
@@ -3585,7 +3585,7 @@ msgid "The users that are allowed to access this module."
 msgstr "Gli utenti autorizzati ad accedere a questo modulo."
 
 msgid "The users that belong to this group."
-msgstr ""
+msgstr "Gli utenti che appartengono a questo gruppo."
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "Il valore non corrisponde al pattern /{{ pattern }}/."
@@ -4331,4 +4331,4 @@ msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ percent }}% di {{ total }}"
 
 msgid "{{ start }} - {{ end }} of {{ length }}"
-msgstr ""
+msgstr "{{ start }} - {{ end }} di {{ length }}"
