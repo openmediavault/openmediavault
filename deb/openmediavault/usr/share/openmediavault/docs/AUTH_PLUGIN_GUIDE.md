@@ -98,6 +98,20 @@ Plugins can include any fields in the challenge returned from `authUser()`. The 
 method will expose only `kind` and `redirecturl` to the client, while storing the full challenge 
 server-side for later verification.
 
+### Trusted Devices
+
+A plugin can let the user skip its challenge on a trusted device:
+
+- If `verifyChallenge()` returns a `devicetoken` (string), `Session::verify`
+  stores it in an HttpOnly cookie that expires at `devicetokenexpires`
+  (Unix timestamp, `0` for a session cookie).
+- On the next login, `Session::login` passes the cookie value as the
+  `devicetoken` parameter to `UserMgmt::authUser()`, so the plugin can omit
+  the challenge if the token is valid for that user.
+
+The token is an opaque secret; the plugin is responsible for creating,
+validating, expiring and revoking it (store only a hash of it).
+
 ---
 
 ## Implementing an Auth Plugin

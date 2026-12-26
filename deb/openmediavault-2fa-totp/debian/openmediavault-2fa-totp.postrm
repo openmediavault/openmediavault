@@ -39,6 +39,7 @@ case "$1" in
 		# configuration.
 		echo "Cleaning up configuration database ..."
 		omv_config_delete "/config/system/tfatotp"
+		rm -f /var/lib/openmediavault/tfatotp-trusted-devices.json
 	;;
 
 	remove)

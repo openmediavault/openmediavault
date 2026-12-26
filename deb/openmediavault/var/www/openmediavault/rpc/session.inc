@@ -81,6 +81,15 @@ class OMVRpcServiceSession extends \OMV\Rpc\ServiceAbstract
             );
         }
 
+        // Pass the token of a trusted device to the authentication
+        // plugins, e.g. to skip a challenge on this device. Only the
+        // cookie is accepted, never a token sent as RPC parameter.
+        unset($params['devicetoken']);
+        $deviceToken = array_value($_COOKIE, $this->getDeviceCookieName());
+        if (is_string($deviceToken) && !empty($deviceToken)) {
+            $params['devicetoken'] = $deviceToken;
+        }
+
         $authResult = \OMV\Rpc\Rpc::call(
             "UserMgmt",
             "authUser",
@@ -256,6 +265,22 @@ class OMVRpcServiceSession extends \OMV\Rpc\ServiceAbstract
                 }
 
                 $session->finishPendingAuthAttempt($username, $token, true);
+
+                // Remember this device if the authentication plugin
+                // issued a token for it.
+                $deviceToken = array_value($verifyResult, "devicetoken");
+                if (is_string($deviceToken) && !empty($deviceToken)) {
+                    setcookie($this->getDeviceCookieName(), $deviceToken, [
+                        'expires' => array_value(
+                            $verifyResult,
+                            "devicetokenexpires",
+                            0
+                        ),
+                        'secure' => ("on" === array_value($_SERVER, "HTTPS")),
+                        'httponly' => true,
+                        'samesite' => 'Strict'
+                    ]);
+                }
             } catch (\OMV\HttpErrorException $e) {
                 throw $e;
             } catch (\Exception $e) {
@@ -464,6 +489,16 @@ class OMVRpcServiceSession extends \OMV\Rpc\ServiceAbstract
                 'samesite' => 'Strict'
             ]);
         }
+    }
+
+    /**
+     * Get the name of the cookie that stores the token of a trusted device.
+     * @return The cookie name, e.g. `OPENMEDIAVAULT-DEVICE`.
+     */
+    private function getDeviceCookieName()
+    {
+        $prd = new \OMV\ProductInfo();
+        return mb_strtoupper(sprintf("%s-DEVICE", $prd->getName()));
     }
 
     /**

@@ -42,6 +42,7 @@ class TFATotp extends \OMV\Rpc\ServiceAbstract
         $this->registerMethod("preEnableByContext");
         $this->registerMethod("enableByContext");
         $this->registerMethod("disableByContext");
+        $this->registerMethod("forgetDevicesByContext");
     }
 
     final public function authUser($params, $context, $result)
@@ -51,6 +52,13 @@ class TFATotp extends \OMV\Rpc\ServiceAbstract
         }
 
         if (!$this->isEnabled($result['username'])) {
+            return $result;
+        }
+
+        if ($this->isTrustedDevice(
+            $result['username'],
+            array_value($params, "devicetoken", "")
+        )) {
             return $result;
         }
 
@@ -72,6 +80,45 @@ class TFATotp extends \OMV\Rpc\ServiceAbstract
         $challengeResponse = $params['challengeresponse'];
 
         $result['verified'] = $this->verifyCode($username, $challengeResponse['code']);
+
+        if ($result['verified'] && (true === array_value(
+            $challengeResponse,
+            "rememberdevice",
+            false
+        ))) {
+            $days = \OMV\Environment::getInteger(
+                "OMV_TFATOTP_TRUSTED_DEVICE_DAYS",
+                30
+            );
+            if ($days > 0) {
+                $token = bin2hex(random_bytes(32));
+                $expires = time() + ($days * 86400);
+                try {
+                    $this->updateTrustedDevices(function ($devices) use (
+                        $username,
+                        $token,
+                        $expires
+                    ) {
+                        $devices[] = [
+                            "username" => $username,
+                            "hash" => hash("sha256", $token),
+                            "expires" => $expires
+                        ];
+                        return $devices;
+                    });
+                    $result['devicetoken'] = $token;
+                    $result['devicetokenexpires'] = $expires;
+                } catch (\Exception $e) {
+                    // The login must not fail because the device can
+                    // not be remembered.
+                    syslog(LOG_ERR, sprintf(
+                        "Failed to remember the device of user '%s': %s",
+                        $username,
+                        $e->getMessage()
+                    ));
+                }
+            }
+        }
 
         return $result;
     }
@@ -119,6 +166,8 @@ class TFATotp extends \OMV\Rpc\ServiceAbstract
 
     public function deleteItem($params, $context)
     {
+        $object = $this->getItem($params, $context);
+        $this->forgetTrustedDevices($object['name']);
         return \OMV\Rpc\Rpc::call("Config", "delete", [
             "id" => "conf.system.tfatotp",
             "uuid" => $params['uuid']
@@ -181,6 +230,7 @@ class TFATotp extends \OMV\Rpc\ServiceAbstract
             "secret" => $params['secret'],
             "enabled" => true
         ]);
+        $this->forgetTrustedDevices($context['username']);
 
         $db = \OMV\Config\Database::getInstance();
         $db->set($object);
@@ -209,9 +259,98 @@ class TFATotp extends \OMV\Rpc\ServiceAbstract
 
         $object->set("enabled", false);
         $object->reset("secret");
+        $this->forgetTrustedDevices($context['username']);
 
         $db = \OMV\Config\Database::getInstance();
         $db->set($object);
+    }
+
+    public function forgetDevicesByContext($params, $context)
+    {
+        $this->validateMethodContext($context, [
+            "role" => OMV_ROLE_EVERYONE
+        ]);
+
+        $this->forgetTrustedDevices($context['username']);
+    }
+
+    /**
+     * Check if the token identifies a trusted device of the given user.
+     *
+     * @param string $username The username.
+     * @param string $token    The token stored on the device.
+     * @return bool TRUE if the device is trusted, otherwise FALSE.
+     */
+    private function isTrustedDevice(string $username, string $token): bool
+    {
+        if (empty($token)) {
+            return false;
+        }
+        $hash = hash("sha256", $token);
+        $result = false;
+        try {
+            $this->updateTrustedDevices(function ($devices) use (
+                $username,
+                $hash,
+                &$result
+            ) {
+                foreach ($devices as $device) {
+                    if (($device['username'] === $username) &&
+                            hash_equals($device['hash'], $hash)) {
+                        $result = true;
+                    }
+                }
+                return $devices;
+            });
+        } catch (\Exception $e) {
+            // Fail safe: request the verification code if the list of
+            // trusted devices can not be read.
+            syslog(LOG_ERR, sprintf(
+                "Failed to read the trusted devices: %s",
+                $e->getMessage()
+            ));
+            return false;
+        }
+        return $result;
+    }
+
+    /**
+     * Forget all trusted devices of the given user.
+     *
+     * @param string $username The username.
+     * @return void
+     */
+    private function forgetTrustedDevices(string $username): void
+    {
+        $this->updateTrustedDevices(function ($devices) use ($username) {
+            return array_filter($devices, function ($device) use ($username) {
+                return $device['username'] !== $username;
+            });
+        });
+    }
+
+    /**
+     * Modify the list of trusted devices. Expired devices are removed.
+     *
+     * @param callable $callback The function that gets and returns the
+     *   list of trusted devices.
+     * @return void
+     */
+    private function updateTrustedDevices(callable $callback): void
+    {
+        $filename = \OMV\Environment::get(
+            "OMV_TFATOTP_TRUSTED_DEVICES_FILE",
+            "/var/lib/openmediavault/tfatotp-trusted-devices.json"
+        );
+        $jsonFile = new \OMV\Json\File($filename);
+        $jsonFile->open("c+");
+        chmod($filename, 0600);
+        $devices = $jsonFile->isEmpty() ? [] : $jsonFile->read();
+        $devices = array_filter($devices, function ($device) {
+            return $device['expires'] > time();
+        });
+        $jsonFile->write(array_values($callback($devices)));
+        $jsonFile->close();
     }
 
     /**
