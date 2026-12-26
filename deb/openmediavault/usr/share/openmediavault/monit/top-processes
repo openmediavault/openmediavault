@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+#
+# This file is part of OpenMediaVault.
+#
+# @license   https://www.gnu.org/licenses/gpl.html GPL Version 3
+# @author    Volker Theile <volker.theile@openmediavault.org>
+# @copyright Copyright (c) 2009-2026 Volker Theile
+#
+# OpenMediaVault is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# any later version.
+#
+# OpenMediaVault is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with OpenMediaVault. If not, see <https://www.gnu.org/licenses/>.
+
+# Send the processes with the highest usage of the given resource, e.g.
+# `%cpu` or `%mem`, to root. Executed by monit, which sets MONIT_DESCRIPTION.
+
+set -e
+
+ps -eo pid,user,%cpu,%mem,rss,etime,args --sort="-${1:-%cpu}" | head -n 6 | cut -c 1-200 | \
+  mail -E -s "Top processes on $(hostname): ${MONIT_DESCRIPTION:-resource limit matched}" root
