@@ -4,15 +4,14 @@ This document provides a comprehensive overview of the openmediavault project fo
 
 ## Repository Layout
 
-The project uses a monorepo approach for historical reasons and to facilitate the sharing of build scripts. The main directories are structured as follows:
+The project uses a monorepo approach for historical reasons. Plugins can also live in their own repository, e.g. `openmediavault-mcp`. The build, format and lint targets (`omv_*`) and the shared GitHub workflow for all packages come from the separate [openmediavault-build-tools](https://github.com/openmediavault/openmediavault-build-tools) repository. The main directories are structured as follows:
 
 ```
 .
 ├── deb/                  # Source code for all Debian packages
 │   ├── openmediavault/   # The 'core' package
 │   ├── openmediavault-*/ # Official plugins
-│   ├── php-pam/          # Example of an essential, maintained package
-│   └── openmediavault.mk # Shared Make script for building packages
+│   └── php-pam/          # Example of an essential, maintained package
 ├── pbuilder/             # Scripts for building packages for different platforms
 └── vagrant/              # Vagrant boxes for development and testing
 ```
@@ -34,6 +33,13 @@ The project uses a monorepo approach for historical reasons and to facilitate th
 All build and maintenance tasks are managed via `make` from within a specific package directory (e.g., `deb/openmediavault-ftp/`) or via `npm` for the UI.
 
 ```bash
+# Install the shared build tools once to build packages
+git clone https://github.com/openmediavault/openmediavault-build-tools.git
+cd openmediavault-build-tools && sudo make install
+
+# Optional: install the tools needed to format and lint the code
+make install_deps
+
 # Build a Debian package for a plugin
 cd deb/openmediavault-someplugin/
 fakeroot debian/rules clean binary
@@ -49,6 +55,10 @@ fakeroot debian/rules omv_fix_php
 
 # Lint PHP code in a plugin
 fakeroot debian/rules omv_lint_php
+
+# Check PO files and Salt templates in a plugin
+fakeroot debian/rules omv_lint_i18n
+fakeroot debian/rules omv_lint_salt
 
 # Test PHP code in a plugin
 fakeroot debian/rules omv_test_php
