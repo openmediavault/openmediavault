@@ -25,6 +25,37 @@ try {
     require_once("openmediavault/env.inc");
     require_once("openmediavault/functions.inc");
 
+    // Only accept requests with the content type `application/json`.
+    // A cross-origin request can only set it via a CORS preflight, which
+    // is not answered, so other pages (e.g. a web app on another port of
+    // this host, which receives the session cookie) can not trigger RPCs
+    // via forms or `text/plain` requests.
+    // GET requests are needed for the RRD graphs (`<img>` tags) and can not
+    // set the content type. Reject them if the browser reports that they
+    // were not initiated by the web UI itself.
+    if ("GET" === array_value($_SERVER, "REQUEST_METHOD", "")) {
+        // shortcut: clients without `Sec-Fetch-Site` (old browsers, curl)
+        // are not checked, they do not send the session cookie cross-site.
+        $fetchSite = array_value($_SERVER, "HTTP_SEC_FETCH_SITE", "same-origin");
+        if (!in_array($fetchSite, ["same-origin", "none"])) {
+            throw new \OMV\HttpErrorException(
+                403,
+                "Cross-site requests are not allowed."
+            );
+        }
+    } else {
+        $contentType = strtolower(trim(explode(
+            ";",
+            array_value($_SERVER, "CONTENT_TYPE", "")
+        )[0]));
+        if ("application/json" !== $contentType) {
+            throw new \OMV\HttpErrorException(
+                415,
+                "The content type must be 'application/json'."
+            );
+        }
+    }
+
     function exception_error_handler(
         $errno,
         $errstr,

@@ -225,6 +225,7 @@ export class RpcService {
       }
       const request = new XMLHttpRequest();
       request.open('POST', 'download.php', true);
+      request.setRequestHeader('Content-Type', 'application/json');
       request.responseType = 'blob';
       request.onreadystatechange = () => {
         if (request.readyState === 4 && request.status === 200) {
