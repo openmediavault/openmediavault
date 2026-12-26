@@ -35,6 +35,10 @@ All files must adhere to the rules defined in the `.editorconfig` file at the ro
 
 For readability, please try to keep lines at a maximum of 120 characters.
 
+### Build Tools
+
+The `omv_*` targets used below are provided by [openmediavault-build-tools](https://github.com/openmediavault/openmediavault-build-tools). Install them once with `sudo make install`. The tools to format and lint the code are not required for that, `make install_deps` installs them (optional). Without the build tools the packages can still be built, only the `omv_*` targets are missing.
+
 ### PHP
 
 The PHP code follows the [PSR-12](https://www.php-fig.org/psr/psr-12/) standard. Please make sure your code adheres to this standard. To automatically format the code and check for issues, you can use the following commands from within a package directory (e.g. `deb/openmediavault`):

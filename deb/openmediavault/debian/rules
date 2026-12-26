@@ -3,7 +3,7 @@
 # Uncomment this to turn on verbose mode.
 #export DH_VERBOSE=1
 
-include ../openmediavault.mk
+include $(wildcard /usr/local/share/openmediavault-build-tools/openmediavault.mk)
 
 %:
 	dh $@
