@@ -307,7 +307,14 @@ def cleanup_cmd(ctx: Context, simulate: bool):
                     # Deleting the snapshots, starting with the oldest ones.
                     for timestamp in candidates[limits[kind]:]:
                         snapshot: Snapshot = snapshots[sf_name][kind][timestamp]
-                        delete_snapshot(snapshot, simulate)
+                        try:
+                            delete_snapshot(snapshot, simulate)
+                        except (btrfsutil.BtrfsUtilError,
+                                subprocess.CalledProcessError) as e:
+                            # A single broken snapshot must not abort the
+                            # cleanup of the remaining ones.
+                            openmediavault.log.warning(
+                                f'Failed to delete the snapshot "{os.path.join(snapshot.mount_dir, snapshot.path)}": {e}')
     sys.exit(0)
 
 
