@@ -201,6 +201,9 @@ class Rsync extends \OMV\Rpc\ServiceAbstract
         // Prepare the configuration data.
         $object = new \OMV\Config\ConfigObject("conf.service.rsync.job");
         $object->setAssoc($params, true, true);
+        if (false === $object->get("sendemail")) {
+            $object->set("onlyonerror", false);
+        }
         switch ($params['type']) {
             case "local":
                 $object->setFlatAssoc([

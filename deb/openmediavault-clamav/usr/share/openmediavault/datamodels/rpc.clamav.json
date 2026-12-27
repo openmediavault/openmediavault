@@ -195,6 +195,10 @@
 				"type": "boolean",
 				"required": true
 			},
+			"onlyonerror": {
+				"type": "boolean",
+				"default": false
+			},
 			"onaccess": {
 				"type": "boolean",
 				"required": true

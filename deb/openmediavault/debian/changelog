@@ -8,6 +8,9 @@ openmediavault (8.9.7-1) stable; urgency=medium
     the content type `application/json`, GET requests used by the RRD
     graphs must come from the web UI itself. This prevents other pages on
     the same host from triggering downloads.
+  * Add the option `onlyonerror` to cron and rsync jobs to send the
+    email only if the job failed. Rsync jobs now report an already
+    running job, which results in an email if `sendemail` is set.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Sat, 26 Dec 2026 19:48:43 +0100
 

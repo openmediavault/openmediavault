@@ -71,6 +71,7 @@ set -e
 #           <month>[01-12|*]</month>
 #           <dayofweek>[1-7|*]</dayofweek>
 #           <sendemail>0|1</sendemail>
+#           <onlyonerror>0|1</onlyonerror>
 #           <onaccess>0|1</onaccess>
 #           <virusaction>nothing|quarantine|delete</virusaction>
 #           <verbose>0|1</verbose>

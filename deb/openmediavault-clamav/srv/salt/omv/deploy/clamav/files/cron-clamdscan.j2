@@ -7,15 +7,22 @@ SHELL=/usr/bin/sh
 PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 # m h dom mon dow user    command
 {%- for job in jobs | selectattr('enable') %}
+{% set script = scripts_dir | path_join(script_prefix ~ job.uuid) -%}
 {% if job.everynminute | to_bool %}*/{{ job.minute }}{% else %}{{ job.minute }}{% endif -%}
 {{ separator }}{% if job.everynhour | to_bool %}*/{{ job.hour }}{% else %}{{ job.hour }}{% endif -%}
 {{ separator }}{% if job.everyndayofmonth | to_bool %}*/{{ job.dayofmonth }}{% else %}{{ job.dayofmonth }}{% endif -%}
 {{ separator }}{{ job.month }}{{ separator }}{{ job.dayofweek -}}
 {{ separator }}{{ user -}}
-{{ separator }}{{ scripts_dir | path_join(script_prefix ~ job.uuid) -}}
-{%- if not job.sendemail | to_bool -%}
-{{ separator }}>/dev/null 2>&1
+{{ separator -}}
+{%- if job.sendemail | to_bool -%}
+{% set subject = 'ClamAV' ~ (' - ' ~ job.comment | default('Scan summary', true) | replace('\n', ' ')) -%}
+{% set mail_cmd = 'mail -E -s "' ~ subject ~ '" -a "From: Cron Daemon <' ~ user ~ '>" ' ~ user -%}
+{% if job.onlyonerror | to_bool -%}
+outfile=$(mktemp) || exit 1; trap 'rm -f "$outfile"' 0; {{ script }} >"$outfile" 2>&1; status=$?; [ $status -eq 0 ] || { cat "$outfile"; echo "Exit status: $status"; } | {{ mail_cmd }} >/dev/null 2>&1
 {%- else -%}
-{{ separator }}2>&1 | mail -E -s "ClamAV{{ ' - ' ~ job.comment | default('Scan summary', true) | replace('\n', ' ') }}" -a "From: Cron Daemon <{{ user }}>" {{ user }} >/dev/null 2>&1
+{{ script }} 2>&1 | {{ mail_cmd }} >/dev/null 2>&1
+{%- endif -%}
+{%- else -%}
+{{ script }}{{ separator }}>/dev/null 2>&1
 {%- endif -%}
 {%- endfor -%}

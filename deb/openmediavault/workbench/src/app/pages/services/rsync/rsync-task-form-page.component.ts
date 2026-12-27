@@ -709,15 +709,6 @@ export class RsyncTaskFormPageComponent extends BaseFormPageComponent {
       },
       {
         type: 'checkbox',
-        name: 'sendemail',
-        label: gettext('Send command output via email'),
-        value: false,
-        hint: gettext(
-          'An email message with the command output (if any produced) is sent to the administrator.'
-        )
-      },
-      {
-        type: 'checkbox',
         name: 'optiondryrun',
         label: gettext('Trial run'),
         hint: gettext('Perform a trial run with no changes made'),
@@ -882,6 +873,40 @@ export class RsyncTaskFormPageComponent extends BaseFormPageComponent {
           'Please check the <a href="https://download.samba.org/pub/rsync/rsync.1" target="_blank">manual page</a> for more details.'
         ),
         value: ''
+      },
+      {
+        type: 'container',
+        fields: [
+          {
+            type: 'checkbox',
+            name: 'sendemail',
+            label: gettext('Send command output via email'),
+            value: false,
+            hint: gettext(
+              'An email message with the command output (if any produced) is sent to the administrator.'
+            )
+          },
+          {
+            type: 'checkbox',
+            name: 'onlyonerror',
+            label: gettext('Send only on error'),
+            value: false,
+            hint: gettext(
+              'Send the email only if the command failed, i.e. its exit status is not 0.'
+            ),
+            modifiers: [
+              {
+                type: 'unchecked',
+                opposite: false,
+                constraint: { operator: 'falsy', arg0: { prop: 'sendemail' } }
+              },
+              {
+                type: 'disabled',
+                constraint: { operator: 'falsy', arg0: { prop: 'sendemail' } }
+              }
+            ]
+          }
+        ]
       },
       {
         type: 'tagInput',

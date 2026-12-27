@@ -6,6 +6,7 @@ SHELL=/bin/sh
 PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 # m h dom mon dow user    command
 {%- for job in jobs | selectattr('enable') %}
+{% set script = scripts_dir | path_join(userdefined_prefix ~ job.uuid) -%}
 {% if job.execution == "exactly" -%}
 {% if job.everynminute | to_bool %}*/{{ job.minute }}{% else %}{{ job.minute }}{% endif -%}
 {{ separator }}{% if job.everynhour | to_bool %}*/{{ job.hour }}{% else %}{{ job.hour }}{% endif -%}
@@ -14,10 +15,16 @@ PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 {%- else -%}
 @{{ job.execution }}
 {%- endif -%}
-{{ separator }}{{ job.username }}{{ separator }}{{ scripts_dir | path_join(userdefined_prefix ~ job.uuid) }}
-{%- if not job.sendemail | to_bool -%}
-{{ separator }}>/dev/null 2>&1
+{{ separator }}{{ job.username }}{{ separator }}
+{%- if job.sendemail | to_bool -%}
+{% set subject = 'Cron' ~ (' - ' ~ job.comment | replace('\n', ' ') if job.comment | length > 0 else '') -%}
+{% set mail_cmd = 'mail -E -s "' ~ subject ~ '" -a "From: Cron Daemon <' ~ job.username ~ '>" ' ~ job.username -%}
+{% if job.onlyonerror | to_bool -%}
+outfile=$(mktemp) || exit 1; trap 'rm -f "$outfile"' 0; {{ script }} >"$outfile" 2>&1; status=$?; [ $status -eq 0 ] || { cat "$outfile"; echo "Exit status: $status"; } | {{ mail_cmd }} >/dev/null 2>&1
 {%- else -%}
-{{ separator }}2>&1 | mail -E -s "Cron{{ ' - ' ~ job.comment | replace('\n', ' ') if job.comment | length > 0 else '' }}" -a "From: Cron Daemon <{{ job.username }}>" {{ job.username }} >/dev/null 2>&1
+{{ script }} 2>&1 | {{ mail_cmd }} >/dev/null 2>&1
+{%- endif -%}
+{%- else -%}
+{{ script }}{{ separator }}>/dev/null 2>&1
 {%- endif -%}
 {%- endfor -%}

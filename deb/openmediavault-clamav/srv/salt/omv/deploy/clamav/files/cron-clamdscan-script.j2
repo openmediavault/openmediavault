@@ -19,7 +19,10 @@ cleanup() {
     rm -f "{{ runfile }}"
     exit ${status}
 }
-[ -e "{{ runfile }}" ] && exit 1
+if [ -e "{{ runfile }}" ]; then
+    omv_error "The job is already running."
+    exit 1
+fi
 if ! omv_is_mounted "{{ sharedfolder_mount_path }}" ; then
      omv_error "Shared folder storage device not mounted at <{{ sharedfolder_mount_path }}>!"
      exit 1
