@@ -61,6 +61,10 @@
 				"type": "boolean",
 				"required": true
 			},
+			"onlyonerror": {
+				"type": "boolean",
+				"default": false
+			},
 			"comment": {
 				"type": "string",
 				"required": true

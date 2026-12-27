@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:26+0100\n"
+"POT-Creation-Date: 2026-12-27 20:45+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2867,6 +2867,12 @@ msgstr ""
 msgid "Send notifications about pending package updates."
 msgstr ""
 
+msgid "Send only on error"
+msgstr ""
+
+msgid "Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr ""
+
 msgid "Sender email"
 msgstr ""
 
@@ -2895,9 +2901,6 @@ msgid "Service disabled"
 msgstr ""
 
 msgid "Services"
-msgstr ""
-
-msgid "Session expired."
 msgstr ""
 
 msgid "Session not authenticated."

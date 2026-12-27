@@ -1678,6 +1678,7 @@ class ShareMgmt extends \OMV\Rpc\ServiceAbstract
             ),
             "username" => "root",
             "sendemail" => true,
+            "onlyonerror" => true,
             "comment" => sprintf(
                 "Snapshot,%s,%s",
                 ucfirst($params['execution']),

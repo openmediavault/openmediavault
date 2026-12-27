@@ -11,7 +11,7 @@
 #!/bin/sh
 {{ pillar['headers']['multiline'] -}}
 . /usr/share/openmediavault/scripts/helper-functions
-outfile=$(mktemp)
+outfile=
 cleanup() {
     # Preserve the result of the backup or signal handler through cleanup.
     status=$?
@@ -22,7 +22,7 @@ cleanup() {
     omv_kill_children $$
     # Remove temporary files.
     rm -f "{{ runfile }}"
-    rm -f "${outfile}"
+    [ -z "${outfile}" ] || rm -f "${outfile}"
     # Umount the storage device.
     if omv_is_mounted "{{ mount_path }}"; then
         # Flush the specific file system buffers before unmounting.
@@ -60,16 +60,25 @@ trap cleanup 0
 # Let cleanup perform the unmount while retaining a failing service status.
 trap 'exit 1' 1 2 5 15
 touch "{{ runfile }}"
+outfile=$(mktemp) || exit 1
 # Execute the rsync backup scripts.
 omv_beep_start
 {%- for job in jobs %}
 # Do not use a pipeline here: it would replace the rsync script exit status
-# with tee's exit status and make failed backup jobs appear successful.
+# with the exit status of the last command and make failed backup jobs appear
+# successful.
 {{ usbbackup_scripts_dir | path_join(usbbackup_rsync_script_prefix ~ job.uuid) }} >"${outfile}" 2>&1
 status=$?
 cat "${outfile}"
 {%- if job.sendemail | to_bool %}
-mail -E -s "USB Backup (shared folder={{ salt['omv_conf.get_sharedfolder_name'](job.sharedfolderref) }}, device={{ devicefile }}){{ ' - ' ~ job.comment | replace('\n', ' ') if job.comment | length > 0 else '' }}" -a "From: USB Backup <root>" root <${outfile}
+{%- set mail_cmd = 'mail -E -s "USB Backup (shared folder=' ~ salt['omv_conf.get_sharedfolder_name'](job.sharedfolderref) ~ ', device=' ~ devicefile ~ ')' ~ (' - ' ~ job.comment | replace('\n', ' ') if job.comment | length > 0 else '') ~ '" -a "From: USB Backup <root>" root' %}
+{%- if job.onlyonerror | to_bool %}
+if [ ${status} -ne 0 ]; then
+    { cat "${outfile}"; echo "Exit status: ${status}"; } | {{ mail_cmd }}
+fi
+{%- else %}
+{{ mail_cmd }} < "${outfile}"
+{%- endif %}
 {%- endif %}
 if [ ${status} -ne 0 ]; then
     omv_beep_error

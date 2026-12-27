@@ -25,6 +25,10 @@
 			"type": "boolean",
 			"default": false
 		},
+		"onlyonerror": {
+			"type": "boolean",
+			"default": false
+		},
 		"comment": {
 			"type": "string",
 			"default": ""

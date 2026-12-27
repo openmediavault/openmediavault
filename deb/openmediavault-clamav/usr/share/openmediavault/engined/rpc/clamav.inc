@@ -228,6 +228,9 @@ class OMVRpcServiceClamAV extends \OMV\Rpc\ServiceAbstract
         // Prepare the configuration object.
         $object = new \OMV\Config\ConfigObject("conf.service.clamav.job");
         $object->setAssoc($params);
+        if (false === $object->get("sendemail")) {
+            $object->set("onlyonerror", false);
+        }
         // Do some validations:
         // - Check if quarantine shared folder exists when it is referenced.
         $db = \OMV\Config\Database::getInstance();

@@ -34,6 +34,7 @@ set -e
 #           <enable>0|1</enable>
 #           <mode>push|pull</mode>
 #           <sendemail>0|1<sendemail>
+#           <onlyonerror>0|1</onlyonerror>
 #           <comment>xxx</comment>
 #           <devicefile>xxx</devicefile>
 #           <sharedfolderref>xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</sharedfolderref>

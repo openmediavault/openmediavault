@@ -137,6 +137,9 @@ class Cron extends \OMV\Rpc\ServiceAbstract
         // Prepare the configuration object.
         $object = new \OMV\Config\ConfigObject("conf.system.cron.job");
         $object->setAssoc($params);
+        if (false === $object->get("sendemail")) {
+            $object->set("onlyonerror", false);
+        }
         // Set the configuration object.
         $db = \OMV\Config\Database::getInstance();
         $db->set($object);

@@ -183,6 +183,10 @@
 								"type": "boolean",
 								"default": false
 							},
+							"onlyonerror": {
+								"type": "boolean",
+								"default": false
+							},
 							"onaccess": {
 								"type": "boolean",
 								"default": false
