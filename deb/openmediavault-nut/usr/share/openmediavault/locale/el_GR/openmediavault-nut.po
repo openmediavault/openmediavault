@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-28 07:42+0100\n"
 "PO-Revision-Date: 2012-03-17 01:51+0000\n"
 "Last-Translator: Kostas Moho, 2012-2014,2020-2021,2026\n"
 "Language-Team: Greek (Greece) (http://app.transifex.com/openmediavault/openmediavault/language/el_GR/)\n"
@@ -30,6 +30,9 @@ msgstr "Ημερομηνία μπαταρίας"
 
 msgid "Battery low"
 msgstr "Χαμηλή μπαταρία"
+
+msgid "Battery manufacturing date"
+msgstr ""
 
 msgid "Battery type"
 msgstr "Τύπος μπαταρίας"
@@ -100,17 +103,11 @@ msgstr "Κωδικός του πελάτη"
 msgid "Netclient user name"
 msgstr "Όνομα χρήστη του πελάτη"
 
-msgid "PID"
-msgstr "PID"
-
 msgid "Password"
 msgstr "Κωδικός"
 
 msgid "Powervalue"
 msgstr "Τιμή ισχύος"
-
-msgid "Program"
-msgstr "Πρόγραμμα"
 
 msgid "Remote monitoring"
 msgstr "Απομακρυσμένη επίβλεψη"

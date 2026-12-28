@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-28 07:42+0100\n"
 "PO-Revision-Date: 2012-03-17 01:51+0000\n"
 "Last-Translator: Toshihiro Kan <kansuke4649@gmail.com>, 2014,2020-2021\n"
 "Language-Team: Japanese (Japan) (http://app.transifex.com/openmediavault/openmediavault/language/ja_JP/)\n"
@@ -29,6 +29,9 @@ msgid "Battery date"
 msgstr ""
 
 msgid "Battery low"
+msgstr ""
+
+msgid "Battery manufacturing date"
 msgstr ""
 
 msgid "Battery type"
@@ -100,17 +103,11 @@ msgstr "Netclient パスワード"
 msgid "Netclient user name"
 msgstr "Netclient ユーザー名"
 
-msgid "PID"
-msgstr "PID"
-
 msgid "Password"
 msgstr "パスワード"
 
 msgid "Powervalue"
 msgstr "Powervalue"
-
-msgid "Program"
-msgstr "プログラム"
 
 msgid "Remote monitoring"
 msgstr "リモート監視"

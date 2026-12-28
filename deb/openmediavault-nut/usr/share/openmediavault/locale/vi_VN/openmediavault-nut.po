@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-28 07:42+0100\n"
 "PO-Revision-Date: 2012-03-17 01:51+0000\n"
 "Last-Translator: Dung Ba Minh, 2026\n"
 "Language-Team: Vietnamese (Viet Nam) (http://app.transifex.com/openmediavault/openmediavault/language/vi_VN/)\n"
@@ -29,6 +29,9 @@ msgid "Battery date"
 msgstr ""
 
 msgid "Battery low"
+msgstr ""
+
+msgid "Battery manufacturing date"
 msgstr ""
 
 msgid "Battery type"
@@ -100,17 +103,11 @@ msgstr ""
 msgid "Netclient user name"
 msgstr ""
 
-msgid "PID"
-msgstr "PID"
-
 msgid "Password"
 msgstr "Mật khẩu"
 
 msgid "Powervalue"
 msgstr "Giá trị năng lượng"
-
-msgid "Program"
-msgstr "Chương trình"
 
 msgid "Remote monitoring"
 msgstr "Giám sát từ xa"

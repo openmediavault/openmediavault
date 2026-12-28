@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-28 07:42+0100\n"
 "PO-Revision-Date: 2012-03-17 01:51+0000\n"
 "Last-Translator: zubr139, 2013,2015,2021\n"
 "Language-Team: Ukrainian (http://app.transifex.com/openmediavault/openmediavault/language/uk/)\n"
@@ -29,6 +29,9 @@ msgid "Battery date"
 msgstr ""
 
 msgid "Battery low"
+msgstr ""
+
+msgid "Battery manufacturing date"
 msgstr ""
 
 msgid "Battery type"
@@ -100,17 +103,11 @@ msgstr "Пароль Netclient"
 msgid "Netclient user name"
 msgstr "Ім'я користувача Netclient"
 
-msgid "PID"
-msgstr "PID"
-
 msgid "Password"
 msgstr "Пароль"
 
 msgid "Powervalue"
 msgstr "Значення потужності"
-
-msgid "Program"
-msgstr "Програма"
 
 msgid "Remote monitoring"
 msgstr "Віддалений моніторинг"

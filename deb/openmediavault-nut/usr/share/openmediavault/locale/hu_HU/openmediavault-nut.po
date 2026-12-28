@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-28 07:42+0100\n"
 "PO-Revision-Date: 2012-03-17 01:51+0000\n"
 "Last-Translator: Gyuris Gellért <jobel@ujevangelizacio.hu>, 2026\n"
 "Language-Team: Hungarian (Hungary) (http://app.transifex.com/openmediavault/openmediavault/language/hu_HU/)\n"
@@ -35,6 +35,9 @@ msgstr "Akkumulátor gyártási dátuma"
 
 msgid "Battery low"
 msgstr "Az akkumulátor töltöttségi szintje alacsony"
+
+msgid "Battery manufacturing date"
+msgstr ""
 
 msgid "Battery type"
 msgstr "Akkumulátor típusa"
@@ -105,17 +108,11 @@ msgstr "Hálózati kliens jelszava"
 msgid "Netclient user name"
 msgstr "Netclient felhasználói név"
 
-msgid "PID"
-msgstr "PID"
-
 msgid "Password"
 msgstr "Jelszó"
 
 msgid "Powervalue"
 msgstr "Áramérték"
-
-msgid "Program"
-msgstr "Program"
 
 msgid "Remote monitoring"
 msgstr "Távfelügyelet"

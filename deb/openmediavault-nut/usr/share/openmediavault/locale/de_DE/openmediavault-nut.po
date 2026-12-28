@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-28 07:42+0100\n"
 "PO-Revision-Date: 2012-03-17 01:51+0000\n"
 "Last-Translator: Volker Theile <votdev@gmx.de>, 2023,2026\n"
 "Language-Team: German (http://app.transifex.com/openmediavault/openmediavault/language/de/)\n"
@@ -25,12 +25,15 @@ msgid ""
 msgstr ""
 
 msgid "Battery charge with the low-battery shutdown threshold marked."
-msgstr ""
+msgstr "Akkuladung mit markierter Abschalt-Schwelle bei niedrigem Akkustand."
 
 msgid "Battery date"
 msgstr ""
 
 msgid "Battery low"
+msgstr ""
+
+msgid "Battery manufacturing date"
 msgstr ""
 
 msgid "Battery type"
@@ -102,17 +105,11 @@ msgstr ""
 msgid "Netclient user name"
 msgstr ""
 
-msgid "PID"
-msgstr "PID"
-
 msgid "Password"
 msgstr "Passwort"
 
 msgid "Powervalue"
 msgstr ""
-
-msgid "Program"
-msgstr "Programm"
 
 msgid "Remote monitoring"
 msgstr "Fernüberwachung"

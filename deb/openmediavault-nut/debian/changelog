@@ -1,3 +1,10 @@
+openmediavault-nut (8.0.11-1) stable; urgency=medium
+
+  * Issue #2386: Display battery date and battery manufacturing date
+    separately in the dashboard widget.
+
+ -- Volker Theile <volker.theile@openmediavault.org>  Mon, 28 Dec 2026 07:40:04 +0100
+
 openmediavault-nut (8.0.10-1) stable; urgency=medium
 
   * Issue #2375: Battery date is not displayed in the dashboard

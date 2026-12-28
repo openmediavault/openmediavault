@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-nut\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-26 17:41+0100\n"
+"POT-Creation-Date: 2026-12-28 07:42+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27,6 +27,9 @@ msgid "Battery date"
 msgstr ""
 
 msgid "Battery low"
+msgstr ""
+
+msgid "Battery manufacturing date"
 msgstr ""
 
 msgid "Battery type"
@@ -98,16 +101,10 @@ msgstr ""
 msgid "Netclient user name"
 msgstr ""
 
-msgid "PID"
-msgstr ""
-
 msgid "Password"
 msgstr ""
 
 msgid "Powervalue"
-msgstr ""
-
-msgid "Program"
 msgstr ""
 
 msgid "Remote monitoring"
