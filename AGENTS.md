@@ -117,6 +117,7 @@ The configuration is stored in a single XML file. Data models in `usr/share/open
 - You **must** strictly follow the coding standards and conventions outlined in the `CONTRIBUTING.md` file.
 - Ensure all file modifications comply with the rules defined in the `.editorconfig` file.
 - **PHP**: Adhere to PSR-12. Use the provided `make` targets for formatting, linting, and testing. All tests are run automatically in CI.
+- **No business logic in the PHP library**: `usr/share/php/openmediavault/` contains only reusable framework and infrastructure classes (`OMV\*`), such as the RPC framework, schema validation, the configuration database and wrappers for system tools. Application logic like RPC services and engine modules lives under `usr/share/openmediavault/`, e.g. `engined/rpc/` and `engined/module/`.
 - **TypeScript/Angular**: Align with the project's Prettier and ESLint configurations. The UI app uses **Vitest** as the unit testing framework.
 - **Python**: Adhere to PEP 8. Use the provided `make` targets for formatting and linting.
 - **Translations**: Messages are translated in the UI only, never in the backend. The UI looks up the exact message text in its i18n table, so simple messages without placeholders can be translated. A message with placeholders (e.g. `"The path '%s' ..."`) is formatted in the backend before it reaches the UI, finds no entry and stays English. Pass such messages as plain text to the exception, do not wrap them in `gettext()`.
