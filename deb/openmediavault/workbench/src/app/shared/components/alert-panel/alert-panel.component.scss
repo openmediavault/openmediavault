@@ -3,6 +3,11 @@ mat-card {
     margin-right: 16px;
   }
 
+  .content-wrapper {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   mat-card-content {
     padding: 0;
   }
@@ -13,6 +18,12 @@ mat-card {
   // and `flex-direction` of `mat-card-actions`.
   mat-card-actions {
     align-items: flex-start;
+    margin: 0 0 0 16px;
+    padding: 0;
+
+    .alert-action-button {
+      margin: 0;
+    }
 
     @media only screen and (width <= 599px) {
       flex-direction: column-reverse;
