@@ -1,5 +1,6 @@
 openmediavault-nut (8.0.11-1) stable; urgency=medium
 
+  * Use the `dataSource` configuration in the dashboard widgets.
   * Issue #2386: Display battery date and battery manufacturing date
     separately in the dashboard widget.
 

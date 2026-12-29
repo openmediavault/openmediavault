@@ -9,15 +9,16 @@ data:
   description: _("Battery charge with the low-battery shutdown threshold marked.")
   type: chart
   reloadPeriod: 30000
+  dataSource:
+    kind: request
+    service: Nut
+    method: getVariables
   chart:
     type: advanced-gauge
     maxHeight: "150px"
     maxWidth: "150px"
     min: 0
     max: 100
-    request:
-      service: Nut
-      method: getVariables
     label:
       formatter: template
       formatterConfig: "{{ value | tofixed(0) }}%"

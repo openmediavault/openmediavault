@@ -1,3 +1,9 @@
+openmediavault-k8s (8.2.10-1) stable; urgency=medium
+
+  * Use the `dataSource` configuration in the dashboard widgets.
+
+ -- Volker Theile <volker.theile@openmediavault.org>  Tue, 29 Dec 2026 15:01:31 +0100
+
 openmediavault-k8s (8.2.9-1) stable; urgency=medium
 
   * Use K3S v1.36.6+k3s1 on new installations. Existing installations won't
