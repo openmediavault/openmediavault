@@ -25,9 +25,6 @@ describe('DashboardWidgetGridComponent', () => {
       grid: {
         item: {
           title: 'baz'
-        },
-        store: {
-          data: []
         }
       }
     };

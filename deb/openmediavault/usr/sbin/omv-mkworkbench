@@ -198,8 +198,8 @@ def dashboard(ctx):
             'data': {'type': 'object', 'properties': {
                 'id': {'type': 'string', 'format': 'uuidv4', 'required': True},
                 'type': {'type': 'string', 'enum': [
-                    'grid', 'datatable', 'rrd', 'chart', 'text', 'value',
-                    'system-information', 'filesystems-status'
+                    'grid', 'datatable', 'rrd', 'chart', 'livechart', 'text',
+                    'value', 'system-information', 'filesystems-status'
                 ], 'required': True},
                 'title': {'type': 'string', 'required': True},
                 'description': {'type': 'string', 'required': False},
@@ -208,6 +208,7 @@ def dashboard(ctx):
                     'role': {'type': 'array', 'items': {'type': 'string', 'enum': ['admin', 'user']}}
                 }},
                 'chart': {'type': 'object', 'properties': {}},
+                'livechart': {'type': 'object', 'properties': {}},
                 'grid': {'type': 'object', 'properties': {}},
                 'datatable': {'type': 'object', 'properties': {}},
                 'rrd': {'type': 'object', 'properties': {}}

@@ -1,0 +1,32 @@
+version: "1.0"
+type: dashboard-widget
+data:
+  id: f98b9c5d-a100-4fbf-8ed2-ae9c999f4190
+  type: livechart
+  title: _("CPU & Memory")
+  description: _("Displays the live CPU and memory usage.")
+  permissions:
+    role:
+      - admin
+  dataSource:
+    kind: service
+    name: system-information
+  livechart:
+    series:
+      - prop: cpuBusyTicks
+        per: cpuTotalTicks
+        kind: ratio
+        scale: 100
+        color: "#5dacdf"
+        label: _("CPU")
+      - prop: memUtilization
+        scale: 100
+        color: "#f78f00"
+        label: _("Memory")
+        text: '{{ "Available" | translate }}: {{ memAvailable | binaryunit }}'
+    chart:
+      window: 300
+      min: 0
+      max: 100
+      ticks:
+        value: '{{ value | tofixed(0) }} %'

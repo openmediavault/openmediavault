@@ -18,6 +18,9 @@
 import { Constraint } from '~/app/shared/models/constraint.type';
 import { Sorter } from '~/app/shared/models/sorter.type';
 
+// A list of items and the pipeline that processes it (`transform`, `filters`,
+// `sorters`, ...). The items are loaded inline (`data`), via RPC (`proxy`) or
+// via HTTP (`url`). A single object is converted to a list of items.
 export type DataStore = {
   // An array of data to load inline. If the data is a dict/object,
   // then it will be auto-converted into an array with the specified

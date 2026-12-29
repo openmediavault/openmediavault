@@ -1,5 +1,4 @@
 <omv-dashboard-widget [config]="config"
-                      [loadData]="loadData.bind(this)"
                       (dataChangedEvent)="dataChanged($event)">
   <div *ngIf="data"
        class="widget-content omv-grid omv-gap-1"

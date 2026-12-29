@@ -5,10 +5,10 @@ data:
   title: _("System Time")
   description: _("Displays the system time.")
   type: value
+  dataSource:
+    kind: service
+    name: system-information
   value:
     icon: "clock"
     title: _("System time")
     value: "{{ time }}"
-    request:
-      service: System
-      method: getInformation

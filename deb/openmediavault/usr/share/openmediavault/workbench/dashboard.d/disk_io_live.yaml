@@ -1,0 +1,40 @@
+version: "1.0"
+type: dashboard-widget
+data:
+  id: 24fc5f06-bf6b-4ed0-bfd3-0715e6407e3b
+  type: livechart
+  title: _("Disk I/O")
+  description: _("Displays the live throughput of the busiest disk.")
+  reloadPeriod: 5000
+  permissions:
+    role:
+      - admin
+  dataSource:
+    kind: datastore
+    proxy:
+      service: DiskMgmt
+      get:
+        method: getIoStats
+  livechart:
+    keyProp: devicename
+    subTitle: '<strong>{{ devicename }}</strong>'
+    series:
+      - prop: read_bytes
+        kind: counter
+        plot: above
+        color: "#5dacdf"
+        label: _("Read")
+      - prop: write_bytes
+        kind: counter
+        plot: below
+        color: "#f78f00"
+        label: _("Write")
+    chart:
+      window: 300
+      ticks:
+        value: '{{ value | binaryunit }}/s'
+    selection:
+      mode: auto
+      window: 300
+      hysteresis: 1.5
+    selectable: true

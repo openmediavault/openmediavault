@@ -29,4 +29,11 @@ describe('DashboardWidgetSystemInformationComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should convert the uptime without modifying the data', () => {
+    const info = { ts: 0, time: '', hostname: 'foo', uptime: 100 };
+    component.dataChanged(info);
+    expect(component.data.uptime).toBeGreaterThan(100);
+    expect(info.uptime).toBe(100);
+  });
 });

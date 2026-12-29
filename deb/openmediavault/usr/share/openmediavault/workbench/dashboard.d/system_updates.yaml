@@ -8,12 +8,11 @@ data:
   title: _("Updates Available")
   description: _("Indicates whether updates are available.")
   type: value
-  reloadPeriod: 120000
+  dataSource:
+    kind: service
+    name: system-information
   value:
     icon: "mdi:download"
     title: _("Updates available")
     value: "{{ availablePkgUpdates | isequal(0) | not | yesno | translate}}"
     url: "/system/updatemgmt/updates"
-    request:
-      service: System
-      method: getInformation

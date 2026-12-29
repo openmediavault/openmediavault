@@ -5,7 +5,9 @@ data:
   title: _("System Information")
   description: _("Displays various system information.")
   type: system-information
-  reloadPeriod: 5000
+  dataSource:
+    kind: service
+    name: system-information
   permissions:
     role:
     - admin

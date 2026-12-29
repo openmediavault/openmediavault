@@ -74,6 +74,16 @@ class Cpu
     }
 
     /**
+     * Get the number of ticks the CPU was busy. The time spent waiting
+     * for I/O is counted as idle time.
+     * @param array $stat The statistics returned by `stats()`.
+     */
+    public static function busyTicks(array $stat): int
+    {
+        return $stat['total'] - $stat['idle'] - $stat['iowait'];
+    }
+
+    /**
      * Get the content of `/proc/cpuinfo` as an array.
      */
     public static function info(): array
@@ -111,8 +121,8 @@ class Cpu
         sleep($interval);
         $stat = self::stats();
 
-        $lastBusy = $lastStat['total'] - $lastStat['idle'] - $lastStat['iowait'];
-        $busy = $stat['total'] - $stat['idle'] - $stat['iowait'];
+        $lastBusy = self::busyTicks($lastStat);
+        $busy = self::busyTicks($stat);
         $busyDiff = $busy - $lastBusy;
 
         if ($busyDiff <= 0.0) {

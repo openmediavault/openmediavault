@@ -1,0 +1,19 @@
+.widget-content {
+  .selector {
+    align-self: flex-start;
+  }
+
+  .readout {
+    border-left: 3px solid;
+  }
+
+  .readout-label,
+  .readout-text {
+    font-size: var(--mat-sys-body-small-size);
+  }
+
+  .readout-value {
+    font-size: var(--mat-sys-body-medium-size);
+    line-height: 1.2;
+  }
+}

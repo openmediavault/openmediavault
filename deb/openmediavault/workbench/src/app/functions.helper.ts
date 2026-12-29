@@ -172,6 +172,20 @@ export const formatDeep = (value: any, data: Record<any, any>): Record<any, any>
 };
 
 /**
+ * Add fields to an object or overwrite existing ones. The new values are
+ * templates that are rendered with the object itself. This is useful to
+ * derive or reformat values, e.g. `{ memUsed: '{{ memTotal - memAvailable }}' }`,
+ * without modifying the original data, which may be shared.
+ *
+ * @param data The source object.
+ * @param transform The field names and their templates.
+ * @return Returns a modified copy of `data`, or `data` itself if
+ *   `transform` is not given.
+ */
+export const mergeFormatted = (data: any, transform?: Record<string, string>): any =>
+  _.isPlainObject(transform) ? _.merge(_.cloneDeep(data), formatDeep(transform, data)) : data;
+
+/**
  * Allows you to define a tokenized URI and pass an object
  * to replace the tokens. The URI parameters will be encoded.
  *

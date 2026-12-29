@@ -8,6 +8,12 @@ data:
   permissions:
     role:
     - admin
+  dataSource:
+    kind: datastore
+    proxy:
+      service: Services
+      get:
+        method: getStatus
   datatable:
     columns:
     - name: _("Service")
@@ -24,11 +30,6 @@ data:
       flexGrow: 1
       sortable: true
       cellTemplateName: checkIcon
-    store:
-      proxy:
-        service: Services
-        get:
-          method: getStatus
     sorters:
     - dir: asc
       prop: title

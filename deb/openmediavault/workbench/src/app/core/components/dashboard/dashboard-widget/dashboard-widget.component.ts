@@ -7,13 +7,15 @@ import {
   Output
 } from '@angular/core';
 import * as _ from 'lodash';
-import { EMPTY, Observable, Subscription, timer } from 'rxjs';
+import { EMPTY, identity, Observable, of, Subscription, throwError, timer } from 'rxjs';
 import { catchError, finalize, map, take } from 'rxjs/operators';
 
 import { DashboardWidgetConfig } from '~/app/core/components/dashboard/models/dashboard-widget-config.model';
 import { Unsubscribe } from '~/app/decorators';
-import { formatDeep } from '~/app/functions.helper';
+import { mergeFormatted } from '~/app/functions.helper';
+import { DataStoreService } from '~/app/shared/services/data-store.service';
 import { RpcService } from '~/app/shared/services/rpc.service';
+import { SystemInformationService } from '~/app/shared/services/system-information.service';
 
 @Component({
   selector: 'omv-dashboard-widget',
@@ -26,9 +28,6 @@ export class DashboardWidgetComponent implements OnInit {
   @Input()
   config: DashboardWidgetConfig;
 
-  @Input()
-  loadData?: () => Observable<any>;
-
   @Output()
   readonly dataChangedEvent = new EventEmitter<any>();
 
@@ -39,7 +38,11 @@ export class DashboardWidgetComponent implements OnInit {
   public firstLoad = true;
   public error: any | boolean = false;
 
-  constructor(private rpcService: RpcService) {}
+  constructor(
+    private dataStoreService: DataStoreService,
+    private rpcService: RpcService,
+    private systemInformationService: SystemInformationService
+  ) {}
 
   ngOnInit(): void {
     this.sanitizeConfig();
@@ -57,34 +60,37 @@ export class DashboardWidgetComponent implements OnInit {
   }
 
   protected getLoadData(): Observable<any> {
-    if (_.isFunction(this.loadData)) {
-      return this.loadData();
-    }
-    if (!_.isPlainObject(this.config)) {
+    const dataSource = this.config?.dataSource;
+    if (!_.isPlainObject(dataSource)) {
       return EMPTY;
     }
-    const type = this.config.type;
-    const request: Record<string, any> = _.get(this.config, `${type}.request`);
-    if (!_.isPlainObject(request)) {
-      return EMPTY;
-    }
-    return this.rpcService[request.task ? 'requestTask' : 'request'](
-      request.service,
-      request.method,
-      request.params
-    ).pipe(
-      map((res) => {
-        if (_.isPlainObject(request.transform)) {
-          const tmp = formatDeep(request.transform, res);
-          _.merge(res, tmp);
+    switch (dataSource.kind) {
+      case 'none':
+        return of(undefined);
+      case 'datastore':
+        // The store applies `transform` to every item itself.
+        return this.dataStoreService.load(dataSource);
+      case 'request':
+        return this.rpcService[dataSource.task ? 'requestTask' : 'request'](
+          dataSource.service,
+          dataSource.method,
+          dataSource.params
+        ).pipe(map((res) => mergeFormatted(res, dataSource.transform)));
+      case 'service':
+        if (dataSource.name === 'system-information') {
+          return this.systemInformationService.systemInfo$.pipe(
+            map((res) => mergeFormatted(res, dataSource.transform))
+          );
         }
-        return res;
-      })
-    );
+        break;
+    }
+    return throwError(() => new Error('Unsupported data source.'));
   }
 
   protected reloadData(): void {
     this.loading = true;
+    // A service pushes new data itself, so stay subscribed.
+    const isPushed = this.config?.dataSource?.kind === 'service';
     // Store the subscription to clean it up correctly when the
     // component is destroyed before the subscription completes.
     // `take(1)` will unsubscribe the subscription automatically
@@ -102,7 +108,7 @@ export class DashboardWidgetComponent implements OnInit {
             this.loading = false;
             this.firstLoad = false;
             // Reload the data after N seconds?
-            if (this.isAutoReloadable()) {
+            if (!isPushed && this.isAutoReloadable()) {
               // Store the timer subscription to unsubscribe
               // correctly when the widget component is destroyed
               // before the subscription completes.
@@ -115,9 +121,11 @@ export class DashboardWidgetComponent implements OnInit {
               );
             }
           }),
-          take(1)
+          isPushed ? identity : take(1)
         )
         .subscribe((data: any) => {
+          this.loading = false;
+          this.firstLoad = false;
           this.error = false;
           this.dataChangedEvent.emit(data);
         })

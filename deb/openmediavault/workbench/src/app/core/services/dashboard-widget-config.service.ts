@@ -59,6 +59,7 @@ export class DashboardWidgetConfigService {
           widget.permissions = Permissions.fromObject(
             widget.permissions ? widget.permissions : { role: _.values(Roles) }
           );
+          this.convertLegacyDataSource(widget);
           // Append the widget if the privileges of the logged in user
           // match those of the widget.
           if (Permissions.validate(widget.permissions, this.authSessionService.getPermissions())) {
@@ -92,5 +93,20 @@ export class DashboardWidgetConfigService {
   public setEnabled(ids: Array<string>) {
     const value = JSON.stringify(ids);
     this.userLocalStorageService.set('dashboard_widgets', value);
+  }
+
+  // Plugins may still use `<type>.request` or `<type>.store` instead of
+  // `dataSource`.
+  private convertLegacyDataSource(widget: DashboardWidgetConfig): void {
+    if (widget.dataSource) {
+      return;
+    }
+    const request = _.get(widget, [widget.type, 'request']);
+    const store = _.get(widget, [widget.type, 'store']);
+    if (request) {
+      widget.dataSource = { ...request, kind: 'request' };
+    } else if (store) {
+      widget.dataSource = { ...store, kind: 'datastore' };
+    }
   }
 }

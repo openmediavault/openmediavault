@@ -1,0 +1,48 @@
+<omv-dashboard-widget [config]="config"
+                      (dataChangedEvent)="dataChanged($event)">
+  <div class="widget-content omv-px omv-pb omv-pt-z omv-display-flex omv-flex-column omv-gap-4">
+    <div *ngIf="subTitle || showSelect"
+         class="header omv-display-flex omv-flex-row omv-justify-content-between omv-gap-4">
+      <div *ngIf="subTitle"
+           class="subtitle omv-color-secondary-text omv-flex-1 omv-display-flex omv-align-items-center omv-overflow-hidden">
+        <span class="omv-text-wrap"
+              [innerHTML]="subTitle | sanitizeHtml"></span>
+      </div>
+      <mat-form-field *ngIf="showSelect"
+                      class="selector omv-w-50"
+                      subscriptSizing="dynamic">
+        <mat-select [value]="selectedKey ?? ''"
+                    [attr.aria-label]="'Selection' | transloco"
+                    (selectionChange)="onSelect($event.value || null)">
+          <mat-option value="">
+            {{ 'Auto' | transloco }}
+          </mat-option>
+          <mat-option *ngFor="let key of keys"
+                      [value]="key">
+            {{ key }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="readouts omv-grid omv-gap-2"
+         [ngClass]="readouts.length > 2 ? 'omv-grid-cols-3' : 'omv-grid-cols-2'">
+      <div *ngFor="let readout of readouts"
+           class="readout omv-flex-column omv-pl-h"
+           [style.border-left-color]="readout.color"
+           [style.border-left-style]="readout.lineStyle">
+        <div class="readout-label omv-color-secondary-text omv-text-truncate">{{ readout.label | transloco }}</div>
+        <div class="readout-value omv-text-truncate">{{ readout.value }}</div>
+        <div *ngIf="readout.text"
+             class="readout-text omv-color-secondary-text omv-text-truncate"
+             [innerHTML]="readout.text | sanitizeHtml"></div>
+      </div>
+    </div>
+    <div class="chart"
+         [style.height]="config.livechart.chart.height">
+      <canvas #chartCtx
+              role="img"
+              [attr.aria-label]="config.title | transloco">
+      </canvas>
+    </div>
+  </div>
+</omv-dashboard-widget>

@@ -8,15 +8,16 @@ data:
   title: _("CPU Utilization")
   type: chart
   reloadPeriod: 5000
+  dataSource:
+    kind: request
+    service: System
+    method: getCpuStats
   chart:
     type: gauge
     maxHeight: "150px"
     min: 0
     max: 100
     displayValue: true
-    request:
-      service: System
-      method: getCpuStats
     label:
       formatter: template
       formatterConfig: "{{ value | tofixed(1) }}%"

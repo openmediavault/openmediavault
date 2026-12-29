@@ -8,6 +8,7 @@ import {
   formatDeep,
   isFormatable,
   isUUID,
+  mergeFormatted,
   notAvailable,
   toBoolean,
   toBytes,
@@ -366,5 +367,12 @@ describe('functions.helper', () => {
 
   it('should be not available [6]', () => {
     expect(notAvailable(10)).toBe(10);
+  });
+
+  it('should transform a copy of the data', () => {
+    const data = { a: 1 };
+    expect(mergeFormatted(data, { b: '{{ a + 1 }}' })).toEqual({ a: 1, b: '2' });
+    expect(data).toEqual({ a: 1 });
+    expect(mergeFormatted(data)).toBe(data);
   });
 });
