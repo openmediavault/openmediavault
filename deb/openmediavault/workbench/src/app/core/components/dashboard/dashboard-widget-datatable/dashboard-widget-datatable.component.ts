@@ -17,11 +17,10 @@
  */
 import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
 import * as _ from 'lodash';
-import { Observable } from 'rxjs';
 
 import { DashboardWidgetConfig } from '~/app/core/components/dashboard/models/dashboard-widget-config.model';
+import { DatatableData } from '~/app/shared/models/datatable-data.type';
 import { DataStoreResponse } from '~/app/shared/services/data-store.service';
-import { DataStoreService } from '~/app/shared/services/data-store.service';
 
 @Component({
   selector: 'omv-dashboard-widget-datatable',
@@ -34,31 +33,30 @@ export class DashboardWidgetDatatableComponent implements OnInit {
   @Input()
   config: DashboardWidgetConfig;
 
-  public data: DataStoreResponse;
-
-  constructor(private dataStoreService: DataStoreService) {}
+  public rows: DatatableData[] = [];
 
   ngOnInit(): void {
     this.sanitizeConfig();
   }
 
-  public loadData(): Observable<DataStoreResponse> {
-    return this.dataStoreService.load(this.config.datatable.store);
+  public dataChanged(data: DataStoreResponse): void {
+    this.rows = data.data;
   }
 
   protected sanitizeConfig() {
     _.defaultsDeep(this.config, {
       reloadPeriod: 10000,
+      dataSource: {
+        kind: 'datastore',
+        data: []
+      },
       datatable: {
         columnMode: 'flex',
         hasHeader: true,
         hasFooter: false,
         columns: [],
         sorters: [],
-        sortType: 'single',
-        store: {
-          data: []
-        }
+        sortType: 'single'
       }
     });
   }

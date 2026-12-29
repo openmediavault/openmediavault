@@ -47,6 +47,7 @@ class DiskMgmt extends \OMV\Rpc\ServiceAbstract
         $this->registerMethod("setHdParm");
         $this->registerMethod("wipe");
         $this->registerMethod("rescan");
+        $this->registerMethod("getIoStats");
     }
 
     /**
@@ -383,5 +384,22 @@ class DiskMgmt extends \OMV\Rpc\ServiceAbstract
           "do echo 1 > \${devicedir}/device/rescan; done"
         );
         $script->execute();
+    }
+
+    /**
+     * Get the I/O statistics of all disk devices.
+     * @param params The method parameters.
+     * @param context The context of the caller.
+     * @return An array containing the disk devices with the fields
+     *   \em devicename, \em read_bytes and \em write_bytes. The values are
+     *   counters since boot in bytes.
+     */
+    public function getIoStats($params, $context)
+    {
+        // Validate the RPC caller context.
+        $this->validateMethodContext($context, [
+            "role" => OMV_ROLE_ADMINISTRATOR
+        ]);
+        return \OMV\System\System::getDiskIoStats();
     }
 }

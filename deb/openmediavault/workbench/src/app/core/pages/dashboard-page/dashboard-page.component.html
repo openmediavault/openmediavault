@@ -36,6 +36,11 @@
       </omv-dashboard-widget-chart>
     </ng-template>
 
+    <ng-template [ngSwitchCase]="'livechart'">
+      <omv-dashboard-widget-livechart [config]="widget">
+      </omv-dashboard-widget-livechart>
+    </ng-template>
+
     <ng-template [ngSwitchCase]="'text'">
       <omv-dashboard-widget-text [config]="widget">
       </omv-dashboard-widget-text>

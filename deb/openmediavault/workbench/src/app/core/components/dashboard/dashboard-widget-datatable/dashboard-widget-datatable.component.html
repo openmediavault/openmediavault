@@ -1,5 +1,5 @@
 <omv-dashboard-widget [config]="config"
-                      [loadData]="loadData.bind(this)">
+                      (dataChangedEvent)="dataChanged($event)">
   <div class="widget-content omv-scrollable-xy">
     <omv-datatable [selectionType]="'none'"
                    [limit]="0"
@@ -8,7 +8,7 @@
                    [hasHeader]="config.datatable?.hasHeader"
                    [hasFooter]="config.datatable?.hasFooter"
                    [stateId]="config.id"
-                   [data]="config.datatable?.store.data"
+                   [data]="rows"
                    [columns]="config.datatable?.columns"
                    [columnMode]="config.datatable?.columnMode"
                    [autoLoad]="false"

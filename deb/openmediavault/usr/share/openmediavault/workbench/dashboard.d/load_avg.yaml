@@ -6,14 +6,15 @@ data:
     role:
     - admin
   title: _("Load Average")
+  description: _("Displays the current load average.")
   type: chart
+  dataSource:
+    kind: service
+    name: system-information
   chart:
     type: advanced-gauge
     maxHeight: "150px"
     maxWidth: "150px"
-    request:
-      service: System
-      method: getInformation
     label:
       formatter: template
       formatterConfig: "{{ value | tofixed(2) }}"

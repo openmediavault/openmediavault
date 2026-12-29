@@ -21,7 +21,7 @@ import * as _ from 'lodash';
 import { EMPTY, Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 
-import { formatDeep } from '~/app/functions.helper';
+import { formatDeep, mergeFormatted } from '~/app/functions.helper';
 import { Constraint } from '~/app/shared/models/constraint.type';
 import { DataStore } from '~/app/shared/models/data-store.type';
 import { Sorter } from '~/app/shared/models/sorter.type';
@@ -179,10 +179,7 @@ export class DataStoreService {
     }
     // Transform data?
     if (_.isPlainObject(store.transform)) {
-      _.forEach(data, (item) => {
-        const tmp = formatDeep(store.transform, item);
-        _.merge(item, tmp);
-      });
+      data = _.map(data, (item) => mergeFormatted(item, store.transform));
     }
     // Filter data?
     if (_.isArray(store.filters)) {

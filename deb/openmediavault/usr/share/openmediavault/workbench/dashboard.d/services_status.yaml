@@ -14,24 +14,25 @@ data:
   i18n:
     - _("Running")
     - _("Not running")
+  dataSource:
+    kind: datastore
+    proxy:
+      service: Services
+      get:
+        method: getStatus
+        params:
+          start: 0
+          limit: -1
+    filters:
+      - operator: truthy
+        arg0:
+          prop: enabled
+    sorters:
+      - prop: title
+        dir: asc
   grid:
     item:
       content: '{{ title }}'
       tooltip: '{% if running %}{{ "Running" | translate }}{% else %}{{ "Not running" | translate }}{% endif %}'
       class: 'omv-text-center omv-text-nowrap {% if running %}omv-background-color-pair-success{% else %}omv-background-color-pair-error{% endif %}'
       contentClass: 'omv-text-truncate'
-    store:
-      proxy:
-        service: Services
-        get:
-          method: getStatus
-          params:
-            start: 0
-            limit: -1
-      filters:
-        - operator: truthy
-          arg0:
-            prop: enabled
-      sorters:
-        - prop: title
-          dir: asc

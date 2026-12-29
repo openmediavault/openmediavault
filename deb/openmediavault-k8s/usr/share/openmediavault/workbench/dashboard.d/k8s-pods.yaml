@@ -9,17 +9,18 @@ data:
   permissions:
     role:
       - admin
+  dataSource:
+    kind: request
+    service: Kubectl
+    method: getStats
+    params:
+      associative: true
+      resources:
+        - pods
   chart:
     type: advanced-doughnut
     maxHeight: "150px"
     maxWidth: "150px"
-    request:
-      service: Kubectl
-      method: getStats
-      params:
-        associative: true
-        resources:
-          - pods
     label:
       display: true
     dataConfig:

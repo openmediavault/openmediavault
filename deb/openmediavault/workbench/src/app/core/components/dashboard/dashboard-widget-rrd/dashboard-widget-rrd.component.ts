@@ -17,7 +17,6 @@
  */
 import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
 import * as _ from 'lodash';
-import { Observable, of } from 'rxjs';
 
 import { DashboardWidgetConfig } from '~/app/core/components/dashboard/models/dashboard-widget-config.model';
 import { unixTimeStamp } from '~/app/functions.helper';
@@ -41,19 +40,17 @@ export class DashboardWidgetRrdComponent implements OnInit {
     this.sanitizeConfig();
   }
 
-  public loadData(): Observable<number> {
-    // Angular CD will detect this and redraws the widget using the
-    // latest graph image.
-    return of(unixTimeStamp());
-  }
-
-  public dataChanged(time: number): void {
-    this.time = time;
+  public dataChanged(): void {
+    // A new URL makes the browser reload the graph image.
+    this.time = unixTimeStamp();
   }
 
   protected sanitizeConfig() {
     _.defaultsDeep(this.config, {
       reloadPeriod: 60000,
+      dataSource: {
+        kind: 'none'
+      },
       rrd: {
         name: 'undefined.png'
       }

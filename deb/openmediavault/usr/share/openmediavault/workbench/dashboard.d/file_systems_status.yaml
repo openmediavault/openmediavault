@@ -9,3 +9,16 @@ data:
   description: _("Displays information about the file systems in a grid.")
   type: filesystems-status
   reloadPeriod: 10000
+  dataSource:
+    kind: datastore
+    proxy:
+      service: FileSystemMgmt
+      get:
+        method: getListBg
+        params:
+          start: 0
+          limit: -1
+        task: true
+    sorters:
+      - prop: canonicaldevicefile
+        dir: asc

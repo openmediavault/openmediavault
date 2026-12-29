@@ -8,6 +8,15 @@ data:
   permissions:
     role:
     - admin
+  dataSource:
+    kind: datastore
+    proxy:
+      service: Network
+      get:
+        method: enumerateDevicesList
+        params:
+          start: 0
+          limit: -1
   datatable:
     columns:
     - name: _("Device")
@@ -54,14 +63,6 @@ data:
       flexGrow: 1
       sortable: true
       cellTemplateName: checkIcon
-    store:
-      proxy:
-        service: Network
-        get:
-          method: enumerateDevicesList
-          params:
-            start: 0
-            limit: -1
     sorters:
     - dir: asc
       prop: devicefile

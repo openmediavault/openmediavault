@@ -470,6 +470,8 @@ class System extends \OMV\Rpc\ServiceAbstract
                 ),
                 "cpuModelName" => $cpuStats['modelname'],
                 "cpuUtilization" => $cpuStats['utilization'],
+                "cpuBusyTicks" => $cpuStats['busyticks'],
+                "cpuTotalTicks" => $cpuStats['totalticks'],
                 "cpuCores" => $cpuStats['cores'],
                 "cpuMhz" => $cpuStats['mhz'],
                 "memTotal" => $memStats['mem']['total'],

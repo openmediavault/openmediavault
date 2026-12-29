@@ -17,15 +17,9 @@
  */
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import dayjs from 'dayjs';
-import * as _ from 'lodash';
-import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
 
 import { DashboardWidgetConfig } from '~/app/core/components/dashboard/models/dashboard-widget-config.model';
-import {
-  SystemInformation,
-  SystemInformationService
-} from '~/app/shared/services/system-information.service';
+import { SystemInformation } from '~/app/shared/services/system-information.service';
 
 @Component({
   selector: 'omv-dashboard-widget-system-information',
@@ -40,19 +34,8 @@ export class DashboardWidgetSystemInformationComponent {
 
   public data: SystemInformation;
 
-  constructor(private systemInformationService: SystemInformationService) {}
-
-  public loadData(): Observable<SystemInformation> {
-    return this.systemInformationService.systemInfo$.pipe(
-      map((data) => {
-        const result = _.cloneDeep(data);
-        result.uptime = dayjs().unix() - result.uptime;
-        return result;
-      })
-    );
-  }
-
-  public dataChanged(data: any): void {
-    this.data = data;
+  public dataChanged(data: SystemInformation): void {
+    // The template needs the boot time instead of the uptime.
+    this.data = { ...data, uptime: dayjs().unix() - data.uptime };
   }
 }

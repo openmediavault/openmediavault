@@ -11,22 +11,23 @@ data:
   description: _("Displays the temperature of all disk devices.")
   i18n:
     - _("N/A")
+  dataSource:
+    kind: datastore
+    proxy:
+      service: Smart
+      get:
+        method: getListBg
+        params:
+          start: 0
+          limit: -1
+          nocheck: standby
+        task: true
+    sorters:
+      - prop: canonicaldevicefile
+        dir: asc
   grid:
     item:
       content: '{{ canonicaldevicefile }}<br>{{ temperature | notavailable }}{% if temperature %}°C{% endif %}'
       class: 'omv-cursor-pointer omv-text-center omv-text-nowrap omv-background-color-muted'
       tooltip: '{{ devicefile }}'
       url: '/storage/smart/devices/details/{{ devicefile | encodeuricomponent }}'
-    store:
-      proxy:
-        service: Smart
-        get:
-          method: getListBg
-          params:
-            start: 0
-            limit: -1
-            nocheck: standby
-          task: true
-      sorters:
-        - prop: canonicaldevicefile
-          dir: asc

@@ -20,6 +20,24 @@ data:
     - _("Device was used outside of design parameters in the past.")
     - _("Device has a few bad sectors.")
     - _("Device has many bad sectors.")
+  dataSource:
+    kind: datastore
+    proxy:
+      service: Smart
+      get:
+        method: getListBg
+        params:
+          start: 0
+          limit: -1
+          nocheck: standby
+        task: true
+    sorters:
+      - prop: canonicaldevicefile
+        dir: asc
+    filters:
+      - operator: "truthy"
+        arg0:
+          prop: "monitor"
   grid:
     item:
       content: '{{ canonicaldevicefile }}'
@@ -27,20 +45,3 @@ data:
       tooltip: '{% set overallStatusText = { "GOOD": "Good", "BAD_STATUS": "Unknown", "BAD_ATTRIBUTE_NOW": "Device is being used outside design parameters.", "BAD_ATTRIBUTE_IN_THE_PAST": "Device was used outside of design parameters in the past.", "BAD_SECTOR": "Device has a few bad sectors.", "BAD_SECTOR_MANY": "Device has many bad sectors.", "STANDBY": "Standby", "SLEEP": "Sleep" } %}{{ overallStatusText[overallstatus or powermode] | translate }}'
       url: '/storage/smart/devices/details/{{ devicefile | encodeuricomponent }}'
     emptyMessage: _("No monitored devices.")
-    store:
-      proxy:
-        service: Smart
-        get:
-          method: getListBg
-          params:
-            start: 0
-            limit: -1
-            nocheck: standby
-          task: true
-      sorters:
-        - prop: canonicaldevicefile
-          dir: asc
-      filters:
-        - operator: "truthy"
-          arg0:
-            prop: "monitor"

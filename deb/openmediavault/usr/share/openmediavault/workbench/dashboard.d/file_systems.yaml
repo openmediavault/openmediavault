@@ -8,6 +8,12 @@ data:
   permissions:
     role:
     - admin
+  dataSource:
+    kind: datastore
+    proxy:
+      service: FileSystemMgmt
+      get:
+        method: enumerateMountedFilesystems
   datatable:
     columns:
     - name: _("Device")
@@ -37,11 +43,6 @@ data:
         text: '{{ used | tobytes | binaryunit | notavailable("-") }}'
         warningThreshold: '{{ usagewarnthreshold | default(0) }}'
         decimalPlaces: 0
-    store:
-      proxy:
-        service: FileSystemMgmt
-        get:
-          method: enumerateMountedFilesystems
     sorters:
     - dir: asc
       prop: canonicaldevicefile

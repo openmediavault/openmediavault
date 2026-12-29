@@ -25,6 +25,7 @@ import { DashboardWidgetChartComponent } from '~/app/core/components/dashboard/d
 import { DashboardWidgetDatatableComponent } from '~/app/core/components/dashboard/dashboard-widget-datatable/dashboard-widget-datatable.component';
 import { DashboardWidgetFilesystemsStatusComponent } from '~/app/core/components/dashboard/dashboard-widget-filesystems-status/dashboard-widget-filesystems-status.component';
 import { DashboardWidgetGridComponent } from '~/app/core/components/dashboard/dashboard-widget-grid/dashboard-widget-grid.component';
+import { DashboardWidgetLivechartComponent } from '~/app/core/components/dashboard/dashboard-widget-livechart/dashboard-widget-livechart.component';
 import { DashboardWidgetRrdComponent } from '~/app/core/components/dashboard/dashboard-widget-rrd/dashboard-widget-rrd.component';
 import { DashboardWidgetSystemInformationComponent } from '~/app/core/components/dashboard/dashboard-widget-system-information/dashboard-widget-system-information.component';
 import { DashboardWidgetTextComponent } from '~/app/core/components/dashboard/dashboard-widget-text/dashboard-widget-text.component';
@@ -41,6 +42,7 @@ import { SharedModule } from '~/app/shared/shared.module';
     DashboardWidgetChartComponent,
     DashboardWidgetFilesystemsStatusComponent,
     DashboardWidgetGridComponent,
+    DashboardWidgetLivechartComponent,
     DashboardWidgetTextComponent,
     DashboardWidgetValueComponent
   ],
@@ -51,6 +53,7 @@ import { SharedModule } from '~/app/shared/shared.module';
     DashboardWidgetChartComponent,
     DashboardWidgetFilesystemsStatusComponent,
     DashboardWidgetGridComponent,
+    DashboardWidgetLivechartComponent,
     DashboardWidgetTextComponent,
     DashboardWidgetValueComponent
   ],

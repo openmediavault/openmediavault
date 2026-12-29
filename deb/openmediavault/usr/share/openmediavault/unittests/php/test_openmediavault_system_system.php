@@ -62,4 +62,15 @@ class test_openmediavault_system_system extends \PHPUnit\Framework\TestCase
     {
         $this->assertFalse(SystemTest::isRootDeviceFile("/dev/sdb2"));
     }
+
+    public function testGetDiskIoStats(): void
+    {
+        $stats = \OMV\System\System::getDiskIoStats();
+        $this->assertIsArray($stats);
+        foreach ($stats as $stat) {
+            $this->assertRegExp("/^\w+$/", $stat["devicename"]);
+            $this->assertRegExp("/^\d+$/", $stat["read_bytes"]);
+            $this->assertRegExp("/^\d+$/", $stat["write_bytes"]);
+        }
+    }
 }

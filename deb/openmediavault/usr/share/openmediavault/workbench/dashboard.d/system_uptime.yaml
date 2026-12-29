@@ -8,11 +8,10 @@ data:
   title: _("Uptime")
   description: _("Displays the system uptime.")
   type: value
-  reloadPeriod: 60000
+  dataSource:
+    kind: service
+    name: system-information
   value:
     icon: "clock"
     title: _("Uptime")
     value: "{{ (moment('X') - uptime) | localedate('relative', true) }}"
-    request:
-      service: System
-      method: getInformation

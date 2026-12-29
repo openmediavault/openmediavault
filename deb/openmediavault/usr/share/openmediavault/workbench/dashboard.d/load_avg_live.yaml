@@ -1,0 +1,29 @@
+version: "1.0"
+type: dashboard-widget
+data:
+  id: 72a2c25c-1095-4367-9ed7-1457a3a420c0
+  type: livechart
+  title: _("Load Average")
+  description: _("Displays the load average over time.")
+  permissions:
+    role:
+      - admin
+  dataSource:
+    kind: service
+    name: system-information
+  livechart:
+    series:
+      - prop: loadAverage.1min
+        label: _("1 min")
+        color: "#ff9d00"
+      - prop: loadAverage.5min
+        label: _("5 min")
+        color: "#bc5090"
+      - prop: loadAverage.15min
+        label: _("15 min")
+        color: "#5dacdf"
+    chart:
+      window: 300
+      min: 0
+      ticks:
+        value: '{{ value | tofixed(2) }}'

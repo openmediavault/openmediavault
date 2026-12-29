@@ -1,0 +1,53 @@
+version: "1.0"
+type: dashboard-widget
+data:
+  id: 72ad3441-b34c-4dfc-a6b2-a1611c681200
+  type: livechart
+  title: _("Network Traffic")
+  description: _("Displays the live throughput of the busiest network interface.")
+  reloadPeriod: 5000
+  permissions:
+    role:
+      - admin
+  dataSource:
+    kind: datastore
+    proxy:
+      service: Network
+      get:
+        method: enumerateDevicesList
+        params:
+          start: 0
+          limit: -1
+    filters:
+      - operator: truthy
+        arg0:
+          prop: link
+      - operator: not
+        arg0:
+          operator: regex
+          arg0:
+            prop: devicename
+          arg1: '^(lo$|docker|br-|veth|virbr|cni|flannel|cali)'
+  livechart:
+    keyProp: devicename
+    subTitle: "<strong>{{ devicename }}</strong><br>{{ address }}"
+    series:
+      - prop: stats.rx_bytes
+        kind: counter
+        plot: above
+        color: "#5dacdf"
+        label: _("Received")
+      - prop: stats.tx_bytes
+        kind: counter
+        plot: below
+        color: "#f78f00"
+        label: _("Sent")
+    chart:
+      window: 300
+      ticks:
+        value: '{{ value | binaryunit }}/s'
+    selection:
+      mode: auto
+      window: 300
+      hysteresis: 1.5
+    selectable: true

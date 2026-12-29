@@ -9,6 +9,15 @@ data:
       - admin
   title: _("Kubernetes - Resources")
   description: _("Show the total number of several resources.")
+  dataSource:
+    kind: datastore
+    proxy:
+      service: Kubectl
+      get:
+        method: getStats
+    sorters:
+      - prop: name
+        dir: asc
   grid:
     item:
       class: 'omv-text-center omv-text-nowrap omv-background-color-muted'
@@ -16,11 +25,3 @@ data:
       titleClass: 'omv-text-truncate'
       content: '{{ total }}'
       contentClass: 'omv-text-truncate'
-    store:
-      proxy:
-        service: Kubectl
-        get:
-          method: getStats
-      sorters:
-        - prop: name
-          dir: asc

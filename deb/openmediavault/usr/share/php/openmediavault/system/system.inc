@@ -411,14 +411,54 @@ class System
     }
 
     /**
+     * Get the I/O statistics of all disk devices. The values are counters
+     * since boot in bytes and returned as strings. Note, the kernel always
+     * reports 512-byte sectors independently of the device block size.
+     * @return An array containing the disk devices with the fields
+     *   \em devicename, \em read_bytes and \em write_bytes.
+     */
+    public static function getDiskIoStats(): array
+    {
+        $result = [];
+        $lines = @file("/proc/diskstats", FILE_IGNORE_NEW_LINES |
+            FILE_SKIP_EMPTY_LINES);
+        if (false === $lines) {
+            return $result;
+        }
+        foreach ($lines as $line) {
+            $fields = preg_split("/\s+/", trim($line));
+            if (count($fields) < 10) {
+                continue;
+            }
+            $name = $fields[2];
+            // Skip partitions and devices like loop, device mapper and RAID.
+            if (!file_exists("/sys/block/{$name}/device")) {
+                continue;
+            }
+            $result[] = [
+                "devicename" => $name,
+                "read_bytes" => bcmul($fields[5], "512"),
+                "write_bytes" => bcmul($fields[9], "512")
+            ];
+        }
+        return $result;
+    }
+
+    /**
      * Get CPU statistics.
      * @return The CPU statistics as an array.
      *   array(
      *     mhz => "2792.999"
      *     cores => 4
      *     modelname => "Intel(R) Core(TM) i7 CPU         860  @ 2.80GHz",
-     *     utilization => 12
+     *     utilization => 12,
+     *     busyticks => 1234567,
+     *     totalticks => 9876543
      *   )
+     *   The fields `busyticks` and `totalticks` are the CPU time counters
+     *   since boot.
+     *   The utilization between two readings is the difference of
+     *   `busyticks` divided by the difference of `totalticks`.
      */
     public static function getCpuStats()
     {
@@ -455,11 +495,17 @@ class System
                 break;
             }
         }
+        // Read the counters after `utilization()`, which blocks for a
+        // second, so they are as fresh as the time the reply is received.
+        $utilization = \OMV\System\Cpu::utilization();
+        $cpuStat = \OMV\System\Cpu::stats();
         return [
             "modelname" => $modelName,
             "mhz" => $cpuInfo->get("cpu_mhz"),
             "cores" => $cpuInfo->get("cpu_cores"),
-            "utilization" => \OMV\System\Cpu::utilization()
+            "utilization" => $utilization,
+            "busyticks" => \OMV\System\Cpu::busyTicks($cpuStat),
+            "totalticks" => $cpuStat['total']
         ];
     }
 

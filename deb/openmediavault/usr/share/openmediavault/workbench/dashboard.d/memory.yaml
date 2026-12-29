@@ -7,15 +7,15 @@ data:
   permissions:
     role:
     - admin
+  dataSource:
+    kind: service
+    name: system-information
+    transform:
+      memUsed: '{{ memTotal - memAvailable }}'
   chart:
     type: advanced-doughnut
     maxHeight: "150px"
     maxWidth: "150px"
-    request:
-      service: System
-      method: getInformation
-      transform:
-        memUsed: '{{ memTotal - memAvailable }}'
     label:
       display: true
       formatter: template
@@ -24,6 +24,6 @@ data:
     - label: _("Used")
       prop: memUsed
       backgroundColor: "#ff3b30"
-    - label: _("Free")
+    - label: _("Available")
       prop: memAvailable
       backgroundColor: "#4cd964"
