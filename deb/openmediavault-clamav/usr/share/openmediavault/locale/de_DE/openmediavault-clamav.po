@@ -4,7 +4,7 @@
 # 
 # Translators:
 # Thomas Melka, 2022-2023
-# Volker Theile <votdev@gmx.de>, 2022-2023
+# Volker Theile <votdev@gmx.de>, 2022-2023,2026
 # Volker Theile <votdev@gmx.de>, 2014,2016-2017
 # Volker Theile <votdev@gmx.de>, 2012
 # warhog <warhog@gmx.de>, 2012
@@ -12,9 +12,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:34+0200\n"
+"POT-Creation-Date: 2026-12-27 20:45+0100\n"
 "PO-Revision-Date: 2012-05-18 22:06+0000\n"
-"Last-Translator: Volker Theile <votdev@gmx.de>, 2022-2023\n"
+"Last-Translator: Volker Theile <votdev@gmx.de>, 2022-2023,2026\n"
 "Language-Team: German (http://app.transifex.com/openmediavault/openmediavault/language/de/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -76,7 +76,7 @@ msgid "Detect broken executables"
 msgstr "Erkenne defekte ausführbare Dateien"
 
 msgid "Detect broken media"
-msgstr ""
+msgstr "Beschädigte Medien erkennen"
 
 msgid "Edit"
 msgstr "Bearbeiten"
@@ -105,7 +105,7 @@ msgid "Enable the detection of broken executables (both PE and ELF)."
 msgstr "Aktiviere die Erkennung von defekten ausführbaren Dateien (PE und ELF)."
 
 msgid "Enable the detection of broken media files (JPEG, TIFF, PNG, GIF)."
-msgstr ""
+msgstr "Aktivieren Sie die Erkennung beschädigter Mediendateien (JPEG, TIFF, PNG, GIF)."
 
 msgid "Enable the detection of possibly unwanted applications."
 msgstr "Aktiviere die Erkennung von \"possibly unwanted applications\"."
@@ -254,6 +254,13 @@ msgstr "Terminplanung"
 msgid "Send email"
 msgstr "Sende E-Mail"
 
+msgid "Send only on error"
+msgstr "Nur bei einem Fehler senden"
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr "Sende die E-Mail nur, wenn der Befehl fehlgeschlagen ist, d. h. wenn sein Exit-Status nicht 0 ist."
+
 msgid "September"
 msgstr "September"
 
@@ -295,6 +302,9 @@ msgstr "Zeitpunkt der Ausführung"
 
 msgid "Tuesday"
 msgstr "Dienstag"
+
+msgid "Updated Antivirus settings."
+msgstr "Antivirus-Einstellungen aktualisiert."
 
 msgid "Updated on-access scan."
 msgstr "On-Access-Scan wurde aktualisiert."

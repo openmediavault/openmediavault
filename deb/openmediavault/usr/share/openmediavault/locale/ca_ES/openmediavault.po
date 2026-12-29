@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:26+0100\n"
+"POT-Creation-Date: 2026-12-29 15:21+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Quim Farriol <qfarriol@valette.cat>, 2020-2026\n"
 "Language-Team: Catalan (Spain) (http://app.transifex.com/openmediavault/openmediavault/language/ca_ES/)\n"
@@ -483,6 +483,9 @@ msgstr "Autentificació"
 msgid "Authentication required"
 msgstr "Cal autentificació"
 
+msgid "Auto"
+msgstr "Auto"
+
 msgid "Automatic"
 msgstr "Automàtic"
 
@@ -599,6 +602,9 @@ msgstr "COMMAND"
 
 msgid "CPU"
 msgstr "CPU"
+
+msgid "CPU & Memory"
+msgstr ""
 
 msgid "CPU Usage"
 msgstr "Ús de la CPU"
@@ -981,6 +987,9 @@ msgstr "Deshabilitat"
 msgid "Disallow the user to modify their own account."
 msgstr "No permetre que l'usuari modifiqui el seu propi compte."
 
+msgid "Disk I/O"
+msgstr ""
+
 msgid "Disk Temperatures"
 msgstr "Temperatures del disc"
 
@@ -1016,6 +1025,21 @@ msgstr "Mostra enllaços a pàgines d'ajuda i suport."
 
 msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "Mostra l'estat S.M.A.R.T. de tots els dispositius de disc supervisats."
+
+msgid "Displays the current load average."
+msgstr ""
+
+msgid "Displays the live CPU and memory usage."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest disk."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest network interface."
+msgstr ""
+
+msgid "Displays the load average over time."
+msgstr ""
 
 msgid "Displays the system time."
 msgstr "Mostra l'hora del sistema."
@@ -1367,9 +1391,6 @@ msgstr "Marc per al Multicast DNS Service Discovery."
 
 msgid "France"
 msgstr "França"
-
-msgid "Free"
-msgstr "Lliure"
 
 msgid "French Guiana"
 msgstr "Guinea Francesa"
@@ -2172,6 +2193,9 @@ msgstr "Xarxa"
 msgid "Network Interfaces"
 msgstr "Interfícies de xarxa"
 
+msgid "Network Traffic"
+msgstr ""
+
 msgid "Neutral Zone"
 msgstr "Zona neutral"
 
@@ -2671,6 +2695,9 @@ msgstr "Servidor rsync"
 msgid "Raw value"
 msgstr "Valor en brut"
 
+msgid "Read"
+msgstr ""
+
 msgid "Read only"
 msgstr "Només lectura"
 
@@ -2688,6 +2715,9 @@ msgstr "Lectura/Escriptura/Execució"
 
 msgid "Reboot"
 msgstr "Reiniciar"
+
+msgid "Received"
+msgstr ""
 
 msgid "Recipient"
 msgstr "Destinatari"
@@ -2980,6 +3010,9 @@ msgstr "Seleccioneu el dispositiu que s'utilitzarà per crear el sistema de fitx
 msgid "Select the devices that will be used to create the file system."
 msgstr "Seleccioneu els dispositius que s'utilitzaran per crear el sistema de fitxers."
 
+msgid "Selection"
+msgstr ""
+
 msgid "Self-Test Logs"
 msgstr "Registres d’autotest "
 
@@ -2994,11 +3027,21 @@ msgstr "Enviar la sortida de la comanda per email"
 msgid "Send notifications about pending package updates."
 msgstr "Envia notificacions sobre actualitzacions de paquets pendents."
 
+msgid "Send only on error"
+msgstr ""
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr ""
+
 msgid "Sender email"
 msgstr "E-mail enviat"
 
 msgid "Senegal"
 msgstr "Senegal"
+
+msgid "Sent"
+msgstr ""
 
 msgid "September"
 msgstr "Setembre"
@@ -3023,9 +3066,6 @@ msgstr "Servei desactivat"
 
 msgid "Services"
 msgstr "Serveis"
-
-msgid "Session expired."
-msgstr "Sessió expirada"
 
 msgid "Session not authenticated."
 msgstr "Sesió no autenticada"
@@ -4253,6 +4293,9 @@ msgstr "Workgroup"
 msgid "Worst"
 msgstr "Pitjor"
 
+msgid "Write"
+msgstr ""
+
 msgid "Write only"
 msgstr "Només escriptura"
 
@@ -4314,6 +4357,9 @@ msgstr "en %s"
 
 msgid "macOS compatibility"
 msgstr "Compatibilitat amb macOS"
+
+msgid "now"
+msgstr ""
 
 msgid "selected"
 msgstr "seleccionat"

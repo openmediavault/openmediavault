@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:26+0100\n"
+"POT-Creation-Date: 2026-12-29 15:21+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Valentin Korenjak <valentin@korenjak.si>, 2025-2026\n"
 "Language-Team: Slovenian (Slovenia) (http://app.transifex.com/openmediavault/openmediavault/language/sl_SI/)\n"
@@ -481,6 +481,9 @@ msgstr "Avtentikacija"
 msgid "Authentication required"
 msgstr "Zahtevana je avtentikacija"
 
+msgid "Auto"
+msgstr ""
+
 msgid "Automatic"
 msgstr "Avtomatsko"
 
@@ -597,6 +600,9 @@ msgstr "UKAZ"
 
 msgid "CPU"
 msgstr "CPE"
+
+msgid "CPU & Memory"
+msgstr ""
 
 msgid "CPU Usage"
 msgstr "Poraba CPE"
@@ -979,6 +985,9 @@ msgstr "Onemogočeno"
 msgid "Disallow the user to modify their own account."
 msgstr "Uporabniku onemogoči spreminjanje lastnega računa."
 
+msgid "Disk I/O"
+msgstr ""
+
 msgid "Disk Temperatures"
 msgstr "Temperature diskov"
 
@@ -1014,6 +1023,21 @@ msgstr "Prikaže povezave do strani s pomočjo in podporo."
 
 msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "Prikaže stanje S.M.A.R.T. vseh nadzorovanih diskovnih naprav."
+
+msgid "Displays the current load average."
+msgstr ""
+
+msgid "Displays the live CPU and memory usage."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest disk."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest network interface."
+msgstr ""
+
+msgid "Displays the load average over time."
+msgstr ""
 
 msgid "Displays the system time."
 msgstr "Prikaže sistemski čas."
@@ -1340,7 +1364,7 @@ msgid "Firmware version"
 msgstr "Različica sistemske programske oreme"
 
 msgid "First page"
-msgstr ""
+msgstr "Prva stran"
 
 msgid "Flags"
 msgstr "Zastavice"
@@ -1365,9 +1389,6 @@ msgstr "Orodje za odkrivanje Multicast DNS storitev."
 
 msgid "France"
 msgstr "Francija"
-
-msgid "Free"
-msgstr "Prosto"
 
 msgid "French Guiana"
 msgstr "Francoska Gvajana"
@@ -1737,7 +1758,7 @@ msgid "Italy"
 msgstr "Italija"
 
 msgid "Items per page"
-msgstr ""
+msgstr "Število elementov na strani"
 
 msgid "Ivory Coast"
 msgstr "Slonokoščena obala"
@@ -1800,7 +1821,7 @@ msgid "Laos"
 msgstr "Laos"
 
 msgid "Last page"
-msgstr ""
+msgstr "Zadnja stran"
 
 msgid "Latvia"
 msgstr "Latvija"
@@ -2009,7 +2030,7 @@ msgid "Messages"
 msgstr "Sporočil"
 
 msgid "Messages from the system for this user are sent to this address."
-msgstr ""
+msgstr "Sporočila iz sistema za tega uporabnika se pošiljajo na ta naslov."
 
 msgid "Method"
 msgstr "Metoda"
@@ -2170,6 +2191,9 @@ msgstr "Omrežje"
 msgid "Network Interfaces"
 msgstr "Omrežni Vmesniki"
 
+msgid "Network Traffic"
+msgstr ""
+
 msgid "Neutral Zone"
 msgstr "Nevtralna cona"
 
@@ -2189,7 +2213,7 @@ msgid "New password"
 msgstr "Novo geslo"
 
 msgid "Next page"
-msgstr ""
+msgstr "Naslednja stran"
 
 msgid "Nicaragua"
 msgstr "Nikaragva"
@@ -2601,7 +2625,7 @@ msgid ""
 msgstr "Preprečite, da bi se disk zavrtel, ko je periodično preverjan. <ul><li>Nikoli - Preverjanje naprave ne glede na njen način napajanja. To lahko povzroči, da se disk, ki se vrti, ob preverjanju zavrti. </li><li>Spanje - Preverite napravo, razen če je v načinu SLEEP. </li><li>Stanje pripravljenosti - Preverite napravo, razen če je v načinu SLEEP ali STANDBY. V teh načinih se večina diskov ne vrti, zato če želite preprečiti, da bi se disk zavrtel ob vsakem preverjanju, je to verjetno tisto, kar želite.</li><li>Mirovanje - Preverite napravo, razen če je v načinu SLEEP, STANDBY ali IDLE. V stanju IDLE se večina diskov še vedno vrti, zato to verjetno ni tisto, kar želite. </li></ul> "
 
 msgid "Previous page"
-msgstr ""
+msgstr "Prejšnja stran"
 
 msgid "Primary"
 msgstr "Primarni"
@@ -2640,7 +2664,7 @@ msgid "Public key authentication"
 msgstr "Avtentikacija z javnim ključem"
 
 msgid "Public keys that allow this user to log in via SSH without a password."
-msgstr ""
+msgstr "Javni ključi, ki temu uporabniku omogočajo prijavo prek SSH brez gesla."
 
 msgid "Puerto Rico"
 msgstr "Portoriko"
@@ -2669,6 +2693,9 @@ msgstr "RSync strežnik"
 msgid "Raw value"
 msgstr "Surova vrednost"
 
+msgid "Read"
+msgstr ""
+
 msgid "Read only"
 msgstr "Samo za branje"
 
@@ -2686,6 +2713,9 @@ msgstr "Beri/Piši/Izvajaj"
 
 msgid "Reboot"
 msgstr "Ponovni zagon"
+
+msgid "Received"
+msgstr ""
 
 msgid "Recipient"
 msgstr "Prejemnik"
@@ -2964,7 +2994,7 @@ msgid "Select members ..."
 msgstr "Izberi člane ..."
 
 msgid "Select page"
-msgstr ""
+msgstr "Izberi stran"
 
 msgid "Select permissions ..."
 msgstr "Izberi dovoljenja ..."
@@ -2977,6 +3007,9 @@ msgstr "Izberi napravo, ki bo uporabljena za ustvarjanje datotečnega sistema."
 
 msgid "Select the devices that will be used to create the file system."
 msgstr "Izberite naprave, ki bodo uporabljene za ustvarjanje datotečnega sistema."
+
+msgid "Selection"
+msgstr ""
 
 msgid "Self-Test Logs"
 msgstr "Dnevniki samopreizkusa"
@@ -2992,11 +3025,21 @@ msgstr "Pošlji rezultat ukaza preko elektronske pošte"
 msgid "Send notifications about pending package updates."
 msgstr "Pošiljanje obvestil o čakajočih posodobitvah paketov."
 
+msgid "Send only on error"
+msgstr "Pošlji le ob napaki"
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr "E-poštno sporočilo pošlji le, če je ukaz spodletel, tj. če njegov izhodni status ni 0."
+
 msgid "Sender email"
 msgstr "Pošiljatelj elektronskega sporočila"
 
 msgid "Senegal"
 msgstr "Senegal"
+
+msgid "Sent"
+msgstr ""
 
 msgid "September"
 msgstr "September"
@@ -3021,9 +3064,6 @@ msgstr "Storitev onemogočena"
 
 msgid "Services"
 msgstr "Storitve"
-
-msgid "Session expired."
-msgstr "Seja je potekla."
 
 msgid "Session not authenticated."
 msgstr "Seja ni avtenticirana."
@@ -3441,7 +3481,7 @@ msgid "The forum page is the best place to ask questions and find answers."
 msgstr "Stran foruma je najboljši kraj za zastavljanje vprašanj in iskanje odgovorov."
 
 msgid "The groups the user is a member of."
-msgstr ""
+msgstr "Skupine, katerih član je uporabnik."
 
 msgid "The home of the project and source of news and updates."
 msgstr "Domača stran projekta ter vir novic in posodobitev."
@@ -3466,7 +3506,7 @@ msgid ""
 msgstr "Lokacija datotek, ki jih želite dati v skupno rabo. Skupna raba bo dostopna na naslovu /export/<name>."
 
 msgid "The location of the user home directories."
-msgstr "Lokacija domačih map uporabnikov."
+msgstr "Lokacija uporabniških domačih map."
 
 msgid ""
 "The maximum transmission unit in bytes to set for the device. Set to 0 to "
@@ -3558,7 +3598,7 @@ msgstr "Deljena mapa {{ _selected[0].name }} je bila uspešno ustvarjena."
 msgid ""
 "The shell used for console and SSH logins. Select <em>nologin</em> to deny "
 "shell access."
-msgstr ""
+msgstr "Okolje, ki se uporablja za prijavo v konzolo in prek SSH. Izberite <em>nologin</em>, če želite onemogočiti dostop do okolja."
 
 msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
@@ -3577,7 +3617,7 @@ msgid "The users that are allowed to access this module."
 msgstr "Uporabniki, ki jim je dovoljen dostop do tega modula."
 
 msgid "The users that belong to this group."
-msgstr ""
+msgstr "Uporabniki, ki pripadajo tej skupini."
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "Vrednost se ne ujema z vzorcem /{{ pattern }}/."
@@ -4251,6 +4291,9 @@ msgstr "Delovna skupina"
 msgid "Worst"
 msgstr "Najslabše"
 
+msgid "Write"
+msgstr ""
+
 msgid "Write only"
 msgstr "Samo za pisanje"
 
@@ -4313,6 +4356,9 @@ msgstr "v %s"
 msgid "macOS compatibility"
 msgstr "Združljivost z macOS"
 
+msgid "now"
+msgstr ""
+
 msgid "selected"
 msgstr "izbran"
 
@@ -4323,4 +4369,4 @@ msgid "{{ percent }}% of {{ total }}"
 msgstr "{{ percent }}% od {{ total }}"
 
 msgid "{{ start }} - {{ end }} of {{ length }}"
-msgstr ""
+msgstr "{{ start }} - {{ end }} od {{ length }}"

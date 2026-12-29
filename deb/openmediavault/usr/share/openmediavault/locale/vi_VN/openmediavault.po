@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:26+0100\n"
+"POT-Creation-Date: 2026-12-29 15:21+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Volker Theile <votdev@gmx.de>, 2026\n"
 "Language-Team: Vietnamese (Viet Nam) (http://app.transifex.com/openmediavault/openmediavault/language/vi_VN/)\n"
@@ -481,6 +481,9 @@ msgstr "Sự xác thực"
 msgid "Authentication required"
 msgstr "Yêu cầu cần xác thực"
 
+msgid "Auto"
+msgstr ""
+
 msgid "Automatic"
 msgstr "Tự động"
 
@@ -597,6 +600,9 @@ msgstr "LỆNH"
 
 msgid "CPU"
 msgstr "Bộ xử lý trung tâm (CPU)"
+
+msgid "CPU & Memory"
+msgstr ""
 
 msgid "CPU Usage"
 msgstr "Mức sử dụng CPU"
@@ -979,6 +985,9 @@ msgstr "Đã bị vô hiệu hóa"
 msgid "Disallow the user to modify their own account."
 msgstr "Không cho phép người dùng chỉnh sửa tài khoản của họ"
 
+msgid "Disk I/O"
+msgstr ""
+
 msgid "Disk Temperatures"
 msgstr "Nhiệt độ ổ đĩa"
 
@@ -1014,6 +1023,21 @@ msgstr "Hiển thị các liên kết đến cá trang trợ giúp và hỗ tr�
 
 msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "Hiển thị trạng thái S.M.A.R.T. của tất cả các thiết bị ổ đĩa đã được giám sát"
+
+msgid "Displays the current load average."
+msgstr ""
+
+msgid "Displays the live CPU and memory usage."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest disk."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest network interface."
+msgstr ""
+
+msgid "Displays the load average over time."
+msgstr ""
 
 msgid "Displays the system time."
 msgstr "Hiển thị thời gian hệ thống"
@@ -1365,9 +1389,6 @@ msgstr "Framework cho Multicast DNS Service Discovery."
 
 msgid "France"
 msgstr "Pháp"
-
-msgid "Free"
-msgstr "Còn trống"
 
 msgid "French Guiana"
 msgstr "Guiana thuộc Pháp"
@@ -2170,6 +2191,9 @@ msgstr "Kết nối mạng"
 msgid "Network Interfaces"
 msgstr "Giao diện kết nối mạng"
 
+msgid "Network Traffic"
+msgstr ""
+
 msgid "Neutral Zone"
 msgstr "Vùng trung lập "
 
@@ -2669,6 +2693,9 @@ msgstr "Máy chủ Rsync"
 msgid "Raw value"
 msgstr "Giá trị thô"
 
+msgid "Read"
+msgstr ""
+
 msgid "Read only"
 msgstr "Chỉ đọc"
 
@@ -2686,6 +2713,9 @@ msgstr "Đọc/Ghi/Thực thi"
 
 msgid "Reboot"
 msgstr "Khởi động lại"
+
+msgid "Received"
+msgstr ""
 
 msgid "Recipient"
 msgstr "Người nhận"
@@ -2978,6 +3008,9 @@ msgstr "Chọn thiết bị sẽ được sử dụng để tạo hệ thống t
 msgid "Select the devices that will be used to create the file system."
 msgstr "Chọn các thiết bị sẽ được sử dụng để tạo hệ thống tập tin"
 
+msgid "Selection"
+msgstr ""
+
 msgid "Self-Test Logs"
 msgstr "Nhật ký hệ thống tự kiểm tra "
 
@@ -2992,11 +3025,21 @@ msgstr "Gửi kết quả câu lệnh qua địa chỉ thư điện tử"
 msgid "Send notifications about pending package updates."
 msgstr "Gửi thông báo về các gói phần mềm đang chờ cập nhật"
 
+msgid "Send only on error"
+msgstr ""
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr ""
+
 msgid "Sender email"
 msgstr "Thư điện tử người gửi"
 
 msgid "Senegal"
 msgstr "Senegal"
+
+msgid "Sent"
+msgstr ""
 
 msgid "September"
 msgstr "Tháng Chín"
@@ -3021,9 +3064,6 @@ msgstr "Dịch vụ đã bị vô hiệu hóa"
 
 msgid "Services"
 msgstr "Các dịch vụ"
-
-msgid "Session expired."
-msgstr "Phiên làm việc hết hạn"
 
 msgid "Session not authenticated."
 msgstr "Phiên không được xác thực"
@@ -4251,6 +4291,9 @@ msgstr "Nhóm làm việc"
 msgid "Worst"
 msgstr "Tệ nhất"
 
+msgid "Write"
+msgstr ""
+
 msgid "Write only"
 msgstr "Chỉ ghi"
 
@@ -4311,6 +4354,9 @@ msgid "in %s"
 msgstr "trong %s"
 
 msgid "macOS compatibility"
+msgstr ""
+
+msgid "now"
 msgstr ""
 
 msgid "selected"

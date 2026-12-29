@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:26+0100\n"
+"POT-Creation-Date: 2026-12-29 15:21+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Volker Theile <votdev@gmx.de>, 2026\n"
 "Language-Team: Ukrainian (http://app.transifex.com/openmediavault/openmediavault/language/uk/)\n"
@@ -483,6 +483,9 @@ msgstr "Аутентифікація"
 msgid "Authentication required"
 msgstr "Потрібна аутентифікація"
 
+msgid "Auto"
+msgstr "Авто"
+
 msgid "Automatic"
 msgstr ""
 
@@ -599,6 +602,9 @@ msgstr ""
 
 msgid "CPU"
 msgstr "ЦП"
+
+msgid "CPU & Memory"
+msgstr ""
 
 msgid "CPU Usage"
 msgstr "Завантаження ЦП"
@@ -981,6 +987,9 @@ msgstr "Вимкнено"
 msgid "Disallow the user to modify their own account."
 msgstr ""
 
+msgid "Disk I/O"
+msgstr ""
+
 msgid "Disk Temperatures"
 msgstr ""
 
@@ -1015,6 +1024,21 @@ msgid "Displays links to help and support pages."
 msgstr ""
 
 msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
+msgstr ""
+
+msgid "Displays the current load average."
+msgstr ""
+
+msgid "Displays the live CPU and memory usage."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest disk."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest network interface."
+msgstr ""
+
+msgid "Displays the load average over time."
 msgstr ""
 
 msgid "Displays the system time."
@@ -1367,9 +1391,6 @@ msgstr ""
 
 msgid "France"
 msgstr "Франція"
-
-msgid "Free"
-msgstr "Вільно"
 
 msgid "French Guiana"
 msgstr "Французька Гвіана"
@@ -2172,6 +2193,9 @@ msgstr "Мережа"
 msgid "Network Interfaces"
 msgstr "Мережеві інтерфейси"
 
+msgid "Network Traffic"
+msgstr ""
+
 msgid "Neutral Zone"
 msgstr "Нейтральна зона"
 
@@ -2671,6 +2695,9 @@ msgstr "RSync сервер"
 msgid "Raw value"
 msgstr "Сире значення"
 
+msgid "Read"
+msgstr ""
+
 msgid "Read only"
 msgstr "Лише для читання"
 
@@ -2688,6 +2715,9 @@ msgstr "Читання /Запис/Виконання"
 
 msgid "Reboot"
 msgstr "Перезавантажити"
+
+msgid "Received"
+msgstr ""
 
 msgid "Recipient"
 msgstr "Отримувач"
@@ -2980,6 +3010,9 @@ msgstr "Оберіть пристрій, який буде використан�
 msgid "Select the devices that will be used to create the file system."
 msgstr ""
 
+msgid "Selection"
+msgstr ""
+
 msgid "Self-Test Logs"
 msgstr "Журнали самоперевірки"
 
@@ -2994,11 +3027,21 @@ msgstr "Надіслати команду виведення електронн�
 msgid "Send notifications about pending package updates."
 msgstr ""
 
+msgid "Send only on error"
+msgstr ""
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr ""
+
 msgid "Sender email"
 msgstr "Надіслати email"
 
 msgid "Senegal"
 msgstr "Сенегал"
+
+msgid "Sent"
+msgstr ""
 
 msgid "September"
 msgstr "Вересень"
@@ -3023,9 +3066,6 @@ msgstr "Служба вимкнення"
 
 msgid "Services"
 msgstr "Служби"
-
-msgid "Session expired."
-msgstr "Сесія протермінована."
 
 msgid "Session not authenticated."
 msgstr "Сесія не пройшла перевірку автентичності."
@@ -4253,6 +4293,9 @@ msgstr "Робоча група"
 msgid "Worst"
 msgstr "Найгірше"
 
+msgid "Write"
+msgstr ""
+
 msgid "Write only"
 msgstr "Лише для запису"
 
@@ -4313,6 +4356,9 @@ msgid "in %s"
 msgstr "в %s"
 
 msgid "macOS compatibility"
+msgstr ""
+
+msgid "now"
 msgstr ""
 
 msgid "selected"

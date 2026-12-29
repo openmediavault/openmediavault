@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:34+0200\n"
+"POT-Creation-Date: 2026-12-27 20:45+0100\n"
 "PO-Revision-Date: 2012-05-18 22:06+0000\n"
 "Last-Translator: 杨宇哲, 2026\n"
 "Language-Team: Chinese (China) (http://app.transifex.com/openmediavault/openmediavault/language/zh_CN/)\n"
@@ -253,6 +253,13 @@ msgstr "计划"
 msgid "Send email"
 msgstr "发送 Email"
 
+msgid "Send only on error"
+msgstr "僅在發生錯誤時傳送"
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr "僅在命令失敗時寄送電子郵件，例如其結束狀態不是 0。"
+
 msgid "September"
 msgstr "九月"
 
@@ -294,6 +301,9 @@ msgstr "执行的时间"
 
 msgid "Tuesday"
 msgstr "星期二"
+
+msgid "Updated Antivirus settings."
+msgstr "已更新防毒軟體設定。"
 
 msgid "Updated on-access scan."
 msgstr "已更新的实时扫描"

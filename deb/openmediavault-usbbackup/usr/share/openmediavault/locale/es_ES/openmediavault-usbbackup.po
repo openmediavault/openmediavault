@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-27 20:45+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: Heather Freelig, 2026\n"
 "Language-Team: Spanish (Spain) (http://app.transifex.com/openmediavault/openmediavault/language/es_ES/)\n"
@@ -130,6 +130,13 @@ msgstr "Selecciona un dispositivo ..."
 
 msgid "Send email"
 msgstr "Enviar correo electrónico"
+
+msgid "Send only on error"
+msgstr "Enviar solo en caso de error"
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr "Enviar el correo electrónico solo si el comando falló, es decir, si su estado de salida no es 0."
 
 msgid ""
 "Set the destination permissions to be the same as the source permissions."

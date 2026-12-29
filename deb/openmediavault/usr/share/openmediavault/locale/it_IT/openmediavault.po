@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:26+0100\n"
+"POT-Creation-Date: 2026-12-29 15:21+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Giovanni Scafora <scafora.giovanni@gmail.com>, 2025-2026\n"
 "Language-Team: Italian (http://app.transifex.com/openmediavault/openmediavault/language/it/)\n"
@@ -489,6 +489,9 @@ msgstr "Autenticazione"
 msgid "Authentication required"
 msgstr "Autenticazione obbligatoria"
 
+msgid "Auto"
+msgstr "Auto"
+
 msgid "Automatic"
 msgstr "Automatico"
 
@@ -605,6 +608,9 @@ msgstr "COMANDO"
 
 msgid "CPU"
 msgstr "CPU"
+
+msgid "CPU & Memory"
+msgstr ""
 
 msgid "CPU Usage"
 msgstr "Utilizzo della CPU"
@@ -987,6 +993,9 @@ msgstr "Disabilitato"
 msgid "Disallow the user to modify their own account."
 msgstr "Non consentire all'utente di modificare il proprio account."
 
+msgid "Disk I/O"
+msgstr ""
+
 msgid "Disk Temperatures"
 msgstr "Temperature dei dispositivi"
 
@@ -1022,6 +1031,21 @@ msgstr "Mostra i collegamenti alle pagine di aiuto e supporto."
 
 msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "Visualizza lo stato S.M.A.R.T. di tutti i dispositivi di archiviazione monitorati."
+
+msgid "Displays the current load average."
+msgstr ""
+
+msgid "Displays the live CPU and memory usage."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest disk."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest network interface."
+msgstr ""
+
+msgid "Displays the load average over time."
+msgstr ""
 
 msgid "Displays the system time."
 msgstr "Visualizza l'ora di sistema."
@@ -1373,9 +1397,6 @@ msgstr "Framework per il rilevamento dei servizi tramite Multicast DNS."
 
 msgid "France"
 msgstr "Francia"
-
-msgid "Free"
-msgstr "Libero"
 
 msgid "French Guiana"
 msgstr "Guiana francese"
@@ -2178,6 +2199,9 @@ msgstr "Rete"
 msgid "Network Interfaces"
 msgstr "Interfacce di rete"
 
+msgid "Network Traffic"
+msgstr ""
+
 msgid "Neutral Zone"
 msgstr "Zona neutrale"
 
@@ -2677,6 +2701,9 @@ msgstr "Server rsync"
 msgid "Raw value"
 msgstr "Valore grezzo"
 
+msgid "Read"
+msgstr ""
+
 msgid "Read only"
 msgstr "Sola lettura"
 
@@ -2694,6 +2721,9 @@ msgstr "Lettura/Scrittura/Esecuzione"
 
 msgid "Reboot"
 msgstr "Riavvia"
+
+msgid "Received"
+msgstr ""
 
 msgid "Recipient"
 msgstr "Destinatario"
@@ -2986,6 +3016,9 @@ msgstr "Seleziona il dispositivo che verrà utilizzato per creare il file system
 msgid "Select the devices that will be used to create the file system."
 msgstr "Seleziona i dispositivi che verranno utilizzati per creare il file system."
 
+msgid "Selection"
+msgstr ""
+
 msgid "Self-Test Logs"
 msgstr "Log degli autotest"
 
@@ -3000,11 +3033,21 @@ msgstr "Invia l'output del comando via email"
 msgid "Send notifications about pending package updates."
 msgstr "Invia notifiche sugli aggiornamenti dei pacchetti in sospeso."
 
+msgid "Send only on error"
+msgstr "Invia solo in caso di errore"
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr "Invia l'e-mail solo se il comando non è riuscito, ovvero se lo stato di uscita è diverso da 0."
+
 msgid "Sender email"
 msgstr "Email del mittente"
 
 msgid "Senegal"
 msgstr "Senegal"
+
+msgid "Sent"
+msgstr ""
 
 msgid "September"
 msgstr "Settembre"
@@ -3029,9 +3072,6 @@ msgstr "Servizio disabilitato"
 
 msgid "Services"
 msgstr "Servizi"
-
-msgid "Session expired."
-msgstr "Sessione scaduta."
 
 msgid "Session not authenticated."
 msgstr "Sessione non autenticata."
@@ -4259,6 +4299,9 @@ msgstr "Gruppo di lavoro"
 msgid "Worst"
 msgstr "Peggiore"
 
+msgid "Write"
+msgstr ""
+
 msgid "Write only"
 msgstr "Sola scrittura"
 
@@ -4320,6 +4363,9 @@ msgstr "in %s"
 
 msgid "macOS compatibility"
 msgstr "Compatibilità con macOS"
+
+msgid "now"
+msgstr ""
 
 msgid "selected"
 msgstr "selezionato"

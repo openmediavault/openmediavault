@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:26+0100\n"
+"POT-Creation-Date: 2026-12-29 15:21+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Serhat SUT <serhat.sut@gmail.com>, 2012-2018,2020-2022,2025\n"
 "Language-Team: Turkish (Turkey) (http://app.transifex.com/openmediavault/openmediavault/language/tr_TR/)\n"
@@ -480,6 +480,9 @@ msgstr "Onaylama"
 msgid "Authentication required"
 msgstr "Onaylama gereklidir"
 
+msgid "Auto"
+msgstr "Otomatik"
+
 msgid "Automatic"
 msgstr "Otomatik"
 
@@ -596,6 +599,9 @@ msgstr "KOMUT"
 
 msgid "CPU"
 msgstr "CPU"
+
+msgid "CPU & Memory"
+msgstr ""
 
 msgid "CPU Usage"
 msgstr "CPU Kullanımı"
@@ -978,6 +984,9 @@ msgstr "Kapatılmış"
 msgid "Disallow the user to modify their own account."
 msgstr ""
 
+msgid "Disk I/O"
+msgstr ""
+
 msgid "Disk Temperatures"
 msgstr "Disk Sıcaklıkları"
 
@@ -1013,6 +1022,21 @@ msgstr ""
 
 msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "İzlenen tüm disk cihazlarının S.M.A.R.T. durumunu gösterir."
+
+msgid "Displays the current load average."
+msgstr ""
+
+msgid "Displays the live CPU and memory usage."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest disk."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest network interface."
+msgstr ""
+
+msgid "Displays the load average over time."
+msgstr ""
 
 msgid "Displays the system time."
 msgstr "Sistem zamanını gösterir."
@@ -1364,9 +1388,6 @@ msgstr ""
 
 msgid "France"
 msgstr "Fransa"
-
-msgid "Free"
-msgstr "Boş"
 
 msgid "French Guiana"
 msgstr "Fransız Guyanası"
@@ -2169,6 +2190,9 @@ msgstr "Ağ"
 msgid "Network Interfaces"
 msgstr "Ağ arabirimleri"
 
+msgid "Network Traffic"
+msgstr ""
+
 msgid "Neutral Zone"
 msgstr "Tarafsız Bölge"
 
@@ -2668,6 +2692,9 @@ msgstr "Rsync sunucu"
 msgid "Raw value"
 msgstr "İşlem görmemiş değer"
 
+msgid "Read"
+msgstr ""
+
 msgid "Read only"
 msgstr "Sadece okunabilir"
 
@@ -2685,6 +2712,9 @@ msgstr "Oku/Yaz/Çalıştır"
 
 msgid "Reboot"
 msgstr "Yeniden başlat"
+
+msgid "Received"
+msgstr ""
 
 msgid "Recipient"
 msgstr "Alıcı"
@@ -2977,6 +3007,9 @@ msgstr ""
 msgid "Select the devices that will be used to create the file system."
 msgstr ""
 
+msgid "Selection"
+msgstr ""
+
 msgid "Self-Test Logs"
 msgstr ""
 
@@ -2991,11 +3024,21 @@ msgstr "Komut çıktısını e-posta ile gönder"
 msgid "Send notifications about pending package updates."
 msgstr ""
 
+msgid "Send only on error"
+msgstr ""
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr ""
+
 msgid "Sender email"
 msgstr "Göndericinin e-maili"
 
 msgid "Senegal"
 msgstr "Senegal"
+
+msgid "Sent"
+msgstr ""
 
 msgid "September"
 msgstr "Eylül"
@@ -3020,9 +3063,6 @@ msgstr "Hizmet kapatıldı"
 
 msgid "Services"
 msgstr "Servisler"
-
-msgid "Session expired."
-msgstr "Oturum zaman aşımına uğradı"
 
 msgid "Session not authenticated."
 msgstr "Oturum onaylanmadı"
@@ -4250,6 +4290,9 @@ msgstr "Çalışma grubu"
 msgid "Worst"
 msgstr "En kötü"
 
+msgid "Write"
+msgstr ""
+
 msgid "Write only"
 msgstr "Sadece yazılabilir"
 
@@ -4310,6 +4353,9 @@ msgid "in %s"
 msgstr ""
 
 msgid "macOS compatibility"
+msgstr ""
+
+msgid "now"
 msgstr ""
 
 msgid "selected"

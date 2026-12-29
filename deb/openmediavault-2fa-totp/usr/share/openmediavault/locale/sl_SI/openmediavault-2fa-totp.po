@@ -40,7 +40,7 @@ msgid "Enable 2FA TOTP"
 msgstr ""
 
 msgid "Enabled"
-msgstr ""
+msgstr "Omogočeno"
 
 msgid ""
 "Get the authentication code from the two-factor authentication app on your "
@@ -54,7 +54,7 @@ msgid "Must be a 6-digit number."
 msgstr ""
 
 msgid "Name"
-msgstr ""
+msgstr "Ime"
 
 msgid "QR code"
 msgstr ""

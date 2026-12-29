@@ -1,5 +1,6 @@
 openmediavault-clamav (8.1.0-1) stable; urgency=medium
 
+  * Update i18n files.
   * Add the option `onlyonerror` to scan jobs to send the email only
     if the scan failed or found a virus. Report an already running scan,
     which results in an email if `sendemail` is set.

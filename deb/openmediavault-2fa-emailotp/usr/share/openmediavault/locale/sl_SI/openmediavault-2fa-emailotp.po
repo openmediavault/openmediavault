@@ -50,10 +50,10 @@ msgid "Enable 2FA Email OTP"
 msgstr ""
 
 msgid "Enabled"
-msgstr ""
+msgstr "Omogočeno"
 
 msgid "Name"
-msgstr ""
+msgstr "Ime"
 
 msgid "No email address is configured for this account."
 msgstr ""

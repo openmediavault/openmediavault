@@ -35,7 +35,7 @@ msgid "Battery low"
 msgstr "Batería baja"
 
 msgid "Battery manufacturing date"
-msgstr ""
+msgstr "Fecha de fabricación de la batería"
 
 msgid "Battery type"
 msgstr "Tipo de batería"
@@ -59,13 +59,13 @@ msgid "Defines when the shutdown is initiated."
 msgstr "Define cuándo se inicia el apagado."
 
 msgid "Driver configuration directives"
-msgstr "Directivas de configuración del driver"
+msgstr "Directivas de configuración del controlador"
 
 msgid "Enable remote monitoring of the local connected UPS."
 msgstr "Habilitar la monitorización remota del SAI local conectado."
 
 msgid "Enabled"
-msgstr "Habilitado"
+msgstr "Activado"
 
 msgid "Identifier"
 msgstr "Identificador"
@@ -98,10 +98,10 @@ msgid "Netclient"
 msgstr "Netclient"
 
 msgid "Netclient hostname"
-msgstr "Netclient hostname"
+msgstr "Nombre de host del Netclient"
 
 msgid "Netclient password"
-msgstr "Netclient password"
+msgstr "Contraseña del Netclient"
 
 msgid "Netclient user name"
 msgstr "Nombre de usuario del Netclient"
@@ -113,7 +113,7 @@ msgid "Powervalue"
 msgstr "Powervalue"
 
 msgid "Remote monitoring"
-msgstr "Control remoto"
+msgstr "Monitorización remota"
 
 msgid "Runtime"
 msgstr "Autonomía"

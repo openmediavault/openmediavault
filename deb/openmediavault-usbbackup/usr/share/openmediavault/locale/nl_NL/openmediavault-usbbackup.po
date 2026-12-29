@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-27 20:45+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: Stephan Paternotte <stephan@paternottes.net>, 2025-2026\n"
 "Language-Team: Dutch (Netherlands) (http://app.transifex.com/openmediavault/openmediavault/language/nl_NL/)\n"
@@ -131,6 +131,13 @@ msgstr "Selecteer een apparaat…"
 
 msgid "Send email"
 msgstr "E-mail verzenden"
+
+msgid "Send only on error"
+msgstr "Alleen verzenden bij fout"
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr "Stuur de e-mail alleen als de opdracht is mislukt, dat wil zeggen dat de afsluitstatus niet 0 is."
 
 msgid ""
 "Set the destination permissions to be the same as the source permissions."

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-27 20:45+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: kochin <kochinc@outlook.com>, 2013-2014,2017,2019,2021,2024,2026\n"
 "Language-Team: Chinese (Taiwan) (http://app.transifex.com/openmediavault/openmediavault/language/zh_TW/)\n"
@@ -129,6 +129,13 @@ msgstr "選擇一個裝置 ..."
 
 msgid "Send email"
 msgstr "發送電子郵件"
+
+msgid "Send only on error"
+msgstr "僅在發生錯誤時傳送"
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr "僅在命令失敗時寄送電子郵件，例如其結束狀態不是 0。"
 
 msgid ""
 "Set the destination permissions to be the same as the source permissions."

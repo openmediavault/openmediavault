@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:26+0100\n"
+"POT-Creation-Date: 2026-12-29 15:21+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Volker Theile <votdev@gmx.de>, 2021-2026\n"
 "Language-Team: German (http://app.transifex.com/openmediavault/openmediavault/language/de/)\n"
@@ -493,6 +493,9 @@ msgstr "Authentifizierung"
 msgid "Authentication required"
 msgstr "Authentifizierung erforderlich"
 
+msgid "Auto"
+msgstr "Auto"
+
 msgid "Automatic"
 msgstr "Automatisch"
 
@@ -609,6 +612,9 @@ msgstr "COMMAND"
 
 msgid "CPU"
 msgstr "CPU"
+
+msgid "CPU & Memory"
+msgstr "CPU & Speicher"
 
 msgid "CPU Usage"
 msgstr "CPU Auslastung"
@@ -991,6 +997,9 @@ msgstr "Deaktiviert"
 msgid "Disallow the user to modify their own account."
 msgstr "Der Benutzer darf sein Konto nicht ändern."
 
+msgid "Disk I/O"
+msgstr "Disk I/O"
+
 msgid "Disk Temperatures"
 msgstr "Festplatten-Temperaturen"
 
@@ -1026,6 +1035,21 @@ msgstr "Zeigt Links zu Hilfe- und Support-Seiten an."
 
 msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "Zeigt den S.M.A.R.T.-Status aller überwachten Laufwerke an."
+
+msgid "Displays the current load average."
+msgstr "Zeigt den aktuellen Lastdurchschnitt an."
+
+msgid "Displays the live CPU and memory usage."
+msgstr "Zeigt die aktuelle CPU- und Speicherauslastung an."
+
+msgid "Displays the live throughput of the busiest disk."
+msgstr "Zeigt den aktuellen Durchsatz der am stärksten ausgelasteten Festplatte an."
+
+msgid "Displays the live throughput of the busiest network interface."
+msgstr "Zeigt den aktuellen Durchsatz der am stärksten ausgelasteten Netzwerkschnittstelle an."
+
+msgid "Displays the load average over time."
+msgstr "Zeigt die durchschnittliche Auslastung im Zeitverlauf an."
 
 msgid "Displays the system time."
 msgstr "Zeigt die Systemzeit an."
@@ -1377,9 +1401,6 @@ msgstr "Framework für Multicast DNS Service Discovery."
 
 msgid "France"
 msgstr "Frankreich"
-
-msgid "Free"
-msgstr "Frei"
 
 msgid "French Guiana"
 msgstr "Französisch-Guayana"
@@ -2182,6 +2203,9 @@ msgstr "Netzwerk"
 msgid "Network Interfaces"
 msgstr "Netzwerkschnittstellen"
 
+msgid "Network Traffic"
+msgstr "Netzwerkverkehr"
+
 msgid "Neutral Zone"
 msgstr "Neutrale Zone"
 
@@ -2681,6 +2705,9 @@ msgstr "Rsync Server"
 msgid "Raw value"
 msgstr "Rohwert"
 
+msgid "Read"
+msgstr "Lesen"
+
 msgid "Read only"
 msgstr "Nur lesen"
 
@@ -2698,6 +2725,9 @@ msgstr "Lesen/Schreiben/Ausführen"
 
 msgid "Reboot"
 msgstr "Neu starten"
+
+msgid "Received"
+msgstr "Empfangen"
 
 msgid "Recipient"
 msgstr "Empfänger"
@@ -2990,6 +3020,9 @@ msgstr "Wählen Sie das Gerät aus, das zur Erstellung des Dateisystems verwende
 msgid "Select the devices that will be used to create the file system."
 msgstr "Wählen Sie die Geräte aus, die zur Erstellung des Dateisystems verwendet werden sollen."
 
+msgid "Selection"
+msgstr "Auswahl"
+
 msgid "Self-Test Logs"
 msgstr "Selbsttest Logs"
 
@@ -3004,11 +3037,21 @@ msgstr "Sende Kommandoausgabe per E-Mail"
 msgid "Send notifications about pending package updates."
 msgstr "Benachrichtigungen über anstehende Paketaktualisierungen senden."
 
+msgid "Send only on error"
+msgstr "Nur bei einem Fehler senden"
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr "Sende die E-Mail nur, wenn der Befehl fehlgeschlagen ist, d. h. wenn sein Exit-Status nicht 0 ist."
+
 msgid "Sender email"
 msgstr "E-Mail Absender"
 
 msgid "Senegal"
 msgstr "Senegal"
+
+msgid "Sent"
+msgstr "Gesendet"
 
 msgid "September"
 msgstr "September"
@@ -3033,9 +3076,6 @@ msgstr "Service deaktiviert"
 
 msgid "Services"
 msgstr "Dienste"
-
-msgid "Session expired."
-msgstr "Sitzungszeit abgelaufen."
 
 msgid "Session not authenticated."
 msgstr "Sitzung nicht authentifiziert."
@@ -3188,7 +3228,7 @@ msgid "Specifies the interface devices."
 msgstr "Gibt die Schnittstellengeräte an."
 
 msgid "Specifies the slave devices."
-msgstr ""
+msgstr "Legt die Slave-Geräte fest."
 
 msgid ""
 "Specifies the time, in milliseconds, to wait before disabling a slave after "
@@ -4263,6 +4303,9 @@ msgstr "Workgroup"
 msgid "Worst"
 msgstr "schlechteste"
 
+msgid "Write"
+msgstr "Schreiben"
+
 msgid "Write only"
 msgstr "Nur schreiben"
 
@@ -4324,6 +4367,9 @@ msgstr "in %s"
 
 msgid "macOS compatibility"
 msgstr "Kompatibilität mit macOS"
+
+msgid "now"
+msgstr "jetzt"
 
 msgid "selected"
 msgstr "ausgewählt"

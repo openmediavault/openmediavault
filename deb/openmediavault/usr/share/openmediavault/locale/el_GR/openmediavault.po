@@ -9,9 +9,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:26+0100\n"
+"POT-Creation-Date: 2026-12-29 15:21+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
-"Last-Translator: Volker Theile <votdev@gmx.de>, 2026\n"
+"Last-Translator: Kostas Moho, 2012-2026\n"
 "Language-Team: Greek (Greece) (http://app.transifex.com/openmediavault/openmediavault/language/el_GR/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -481,6 +481,9 @@ msgstr "Πιστοποίηση"
 msgid "Authentication required"
 msgstr "Απαιτείται πιστοποίηση"
 
+msgid "Auto"
+msgstr "Αυτόματο"
+
 msgid "Automatic"
 msgstr "Αυτόματα"
 
@@ -597,6 +600,9 @@ msgstr "ΕΝΤΟΛΗ"
 
 msgid "CPU"
 msgstr "Επεξεργαστής"
+
+msgid "CPU & Memory"
+msgstr ""
 
 msgid "CPU Usage"
 msgstr "Χρήση επεξεργαστή"
@@ -979,6 +985,9 @@ msgstr "Ανενεργό"
 msgid "Disallow the user to modify their own account."
 msgstr "Να μην επιτρέπεται στον χρήστη να τροποποιήσει τον λογαριασμό του."
 
+msgid "Disk I/O"
+msgstr ""
+
 msgid "Disk Temperatures"
 msgstr "Θερμοκρασίες Δίσκων"
 
@@ -1014,6 +1023,21 @@ msgstr "Εμφανίζει συνδέσμους για σελίδες βοήθε
 
 msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "Εμφάνιση πληροφοριών S.M.A.R.T. όλων των παρακολουθούμενων συσκευών (δίσκων)."
+
+msgid "Displays the current load average."
+msgstr ""
+
+msgid "Displays the live CPU and memory usage."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest disk."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest network interface."
+msgstr ""
+
+msgid "Displays the load average over time."
+msgstr ""
 
 msgid "Displays the system time."
 msgstr "Εμφανίζει την ώρα του συστήματος."
@@ -1365,9 +1389,6 @@ msgstr "Πλαίσιο εργασίας για Ανακάλυψη Υπηρεσι
 
 msgid "France"
 msgstr "France"
-
-msgid "Free"
-msgstr "Διαθέσιμο"
 
 msgid "French Guiana"
 msgstr "French Guiana"
@@ -2170,6 +2191,9 @@ msgstr "Δίκτυο"
 msgid "Network Interfaces"
 msgstr "Διασυνδέσεις δικτύου"
 
+msgid "Network Traffic"
+msgstr ""
+
 msgid "Neutral Zone"
 msgstr "Ουδέτερη ζώνη"
 
@@ -2669,6 +2693,9 @@ msgstr "Διακομιστής απομακρυσμένου συγχρονισμ
 msgid "Raw value"
 msgstr "Απλή τιμή"
 
+msgid "Read"
+msgstr ""
+
 msgid "Read only"
 msgstr "Μόνο ανάγνωση"
 
@@ -2686,6 +2713,9 @@ msgstr "Ανάγνωση/Εγγραφή/Εκτέλεση"
 
 msgid "Reboot"
 msgstr "Επανεκκίνηση"
+
+msgid "Received"
+msgstr ""
 
 msgid "Recipient"
 msgstr "Παραλήπτης"
@@ -2978,6 +3008,9 @@ msgstr "Επιλογή συσκευής για την δημιουργία συ�
 msgid "Select the devices that will be used to create the file system."
 msgstr "Επιλογή συσκευών για την δημιουργία συστήματος αρχείων."
 
+msgid "Selection"
+msgstr ""
+
 msgid "Self-Test Logs"
 msgstr "Καταγραφές Αυτοελέγχων"
 
@@ -2992,11 +3025,21 @@ msgstr "Αποστολή αποτελέσματος εντολής με μήνυ
 msgid "Send notifications about pending package updates."
 msgstr "Αποστολή ειδοποιήσεων για εκκρεμείς ενημερώσεις πακέτων."
 
+msgid "Send only on error"
+msgstr "Ειδοποίηση μόνο για σφάλμα"
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr "Αποστολή μηνύματος μόνο αν η εντολή απέτυχε, δηλαδή δεν επέστρεψε 0 στην έξοδο."
+
 msgid "Sender email"
 msgstr "Διεύθυνση αποστολέα"
 
 msgid "Senegal"
 msgstr "Senegal"
+
+msgid "Sent"
+msgstr ""
 
 msgid "September"
 msgstr "Σεπτέμβριος"
@@ -3021,9 +3064,6 @@ msgstr "Ανενεργή υπηρεσία"
 
 msgid "Services"
 msgstr "Υπηρεσίες"
-
-msgid "Session expired."
-msgstr "Η συνεδρία έληξε."
 
 msgid "Session not authenticated."
 msgstr "Η συνεδρία δεν πιστοποιήθηκε."
@@ -4251,6 +4291,9 @@ msgstr "Ομάδα εργασίας"
 msgid "Worst"
 msgstr "Χειρότερο"
 
+msgid "Write"
+msgstr ""
+
 msgid "Write only"
 msgstr "Μόνο εγγραφή"
 
@@ -4312,6 +4355,9 @@ msgstr "σε %s"
 
 msgid "macOS compatibility"
 msgstr "Συμβατότητα macOS"
+
+msgid "now"
+msgstr ""
 
 msgid "selected"
 msgstr "επιλεγμένα"

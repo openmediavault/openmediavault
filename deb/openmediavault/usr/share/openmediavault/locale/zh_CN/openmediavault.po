@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:26+0100\n"
+"POT-Creation-Date: 2026-12-29 15:21+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: songming <by@songming.me>, 2013-2024,2026\n"
 "Language-Team: Chinese (China) (http://app.transifex.com/openmediavault/openmediavault/language/zh_CN/)\n"
@@ -489,6 +489,9 @@ msgstr "验证"
 msgid "Authentication required"
 msgstr "需要验证"
 
+msgid "Auto"
+msgstr "自动"
+
 msgid "Automatic"
 msgstr "自动"
 
@@ -605,6 +608,9 @@ msgstr "命令"
 
 msgid "CPU"
 msgstr "中央处理器"
+
+msgid "CPU & Memory"
+msgstr ""
 
 msgid "CPU Usage"
 msgstr "CPU 使用率"
@@ -987,6 +993,9 @@ msgstr "禁用"
 msgid "Disallow the user to modify their own account."
 msgstr "不允许用户修改自己的账户。"
 
+msgid "Disk I/O"
+msgstr ""
+
 msgid "Disk Temperatures"
 msgstr "硬盘温度"
 
@@ -1022,6 +1031,21 @@ msgstr "显示帮助和支持网页的链接。"
 
 msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "显示所有被监测磁盘的 S.M.A.R.T. 状态。"
+
+msgid "Displays the current load average."
+msgstr ""
+
+msgid "Displays the live CPU and memory usage."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest disk."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest network interface."
+msgstr ""
+
+msgid "Displays the load average over time."
+msgstr ""
 
 msgid "Displays the system time."
 msgstr "显示系统时间。"
@@ -1373,9 +1397,6 @@ msgstr "多播 DNS 发现服务框架。"
 
 msgid "France"
 msgstr "法国"
-
-msgid "Free"
-msgstr "空闲"
 
 msgid "French Guiana"
 msgstr "法属圭亚那"
@@ -2178,6 +2199,9 @@ msgstr "网络"
 msgid "Network Interfaces"
 msgstr "网络接口"
 
+msgid "Network Traffic"
+msgstr ""
+
 msgid "Neutral Zone"
 msgstr "中立区"
 
@@ -2677,6 +2701,9 @@ msgstr "RSync 服务器"
 msgid "Raw value"
 msgstr "实测值"
 
+msgid "Read"
+msgstr ""
+
 msgid "Read only"
 msgstr "只读"
 
@@ -2694,6 +2721,9 @@ msgstr "读/写/执行"
 
 msgid "Reboot"
 msgstr "重启"
+
+msgid "Received"
+msgstr ""
 
 msgid "Recipient"
 msgstr "收件人"
@@ -2986,6 +3016,9 @@ msgstr "选择用于新建文件系统的设备。"
 msgid "Select the devices that will be used to create the file system."
 msgstr "选择要创建文件系统的磁盘。"
 
+msgid "Selection"
+msgstr ""
+
 msgid "Self-Test Logs"
 msgstr "自检日志"
 
@@ -3000,11 +3033,21 @@ msgstr "命令输出用 Email 发送"
 msgid "Send notifications about pending package updates."
 msgstr "发送关于待处理软件包更新的通知。"
 
+msgid "Send only on error"
+msgstr "僅在發生錯誤時傳送"
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr "僅在命令失敗時寄送電子郵件，例如其結束狀態不是 0。"
+
 msgid "Sender email"
 msgstr "发送 Email "
 
 msgid "Senegal"
 msgstr "塞内加尔"
+
+msgid "Sent"
+msgstr ""
 
 msgid "September"
 msgstr "九月"
@@ -3029,9 +3072,6 @@ msgstr "服务被禁用"
 
 msgid "Services"
 msgstr "服务"
-
-msgid "Session expired."
-msgstr "会话过期。"
 
 msgid "Session not authenticated."
 msgstr "会话未通过验证。"
@@ -4259,6 +4299,9 @@ msgstr "工作组"
 msgid "Worst"
 msgstr "最差"
 
+msgid "Write"
+msgstr ""
+
 msgid "Write only"
 msgstr "只写"
 
@@ -4320,6 +4363,9 @@ msgstr "在%s内"
 
 msgid "macOS compatibility"
 msgstr "macOS 兼容性"
+
+msgid "now"
+msgstr ""
 
 msgid "selected"
 msgstr "已选中"

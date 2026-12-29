@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:26+0100\n"
+"POT-Creation-Date: 2026-12-29 15:21+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Никита Геннадьевич <ex-er-sis@ya.ru>, 2023\n"
 "Language-Team: Russian (Russia) (http://app.transifex.com/openmediavault/openmediavault/language/ru_RU/)\n"
@@ -494,6 +494,9 @@ msgstr "Аутентификация"
 msgid "Authentication required"
 msgstr "Требуется аутентификация"
 
+msgid "Auto"
+msgstr "Автоматически"
+
 msgid "Automatic"
 msgstr "Автоматически"
 
@@ -610,6 +613,9 @@ msgstr "COMMAND"
 
 msgid "CPU"
 msgstr "Процессор"
+
+msgid "CPU & Memory"
+msgstr ""
 
 msgid "CPU Usage"
 msgstr "Использование процессора"
@@ -992,6 +998,9 @@ msgstr "Выключено"
 msgid "Disallow the user to modify their own account."
 msgstr "Запретить пользователю изменять свою учётную запись."
 
+msgid "Disk I/O"
+msgstr ""
+
 msgid "Disk Temperatures"
 msgstr "Температура дисков"
 
@@ -1027,6 +1036,21 @@ msgstr "Отображает ссылки на страницы справки �
 
 msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "Отображает статус S.M.A.R.T. всех контролируемых дисковых устройств."
+
+msgid "Displays the current load average."
+msgstr ""
+
+msgid "Displays the live CPU and memory usage."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest disk."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest network interface."
+msgstr ""
+
+msgid "Displays the load average over time."
+msgstr ""
 
 msgid "Displays the system time."
 msgstr "Отображать системное время"
@@ -1378,9 +1402,6 @@ msgstr "Фреймворк для обнаружения служб Multicast DN
 
 msgid "France"
 msgstr "Франция"
-
-msgid "Free"
-msgstr "Свободно"
 
 msgid "French Guiana"
 msgstr "Французская Гвиана"
@@ -2183,6 +2204,9 @@ msgstr "Сеть"
 msgid "Network Interfaces"
 msgstr "Сетевые интерфейсы"
 
+msgid "Network Traffic"
+msgstr ""
+
 msgid "Neutral Zone"
 msgstr "Нейтральная зона"
 
@@ -2682,6 +2706,9 @@ msgstr "Сервер RSync"
 msgid "Raw value"
 msgstr "Необработанное значение"
 
+msgid "Read"
+msgstr ""
+
 msgid "Read only"
 msgstr "Только для чтения"
 
@@ -2699,6 +2726,9 @@ msgstr "Чтение/Запись/Выполнить"
 
 msgid "Reboot"
 msgstr "Перезагрузка"
+
+msgid "Received"
+msgstr ""
 
 msgid "Recipient"
 msgstr "Получатель"
@@ -2991,6 +3021,9 @@ msgstr "Выберите устройство, которое будет исп�
 msgid "Select the devices that will be used to create the file system."
 msgstr "Выберите устройства, которые будут использоваться для создания файловой системы."
 
+msgid "Selection"
+msgstr ""
+
 msgid "Self-Test Logs"
 msgstr "Журналы самопроверки"
 
@@ -3005,11 +3038,21 @@ msgstr "Отправить вывод команды по электронной
 msgid "Send notifications about pending package updates."
 msgstr "Отправлять уведомления о доступных обновлениях пакетов."
 
+msgid "Send only on error"
+msgstr "Отправлять только при ошибке"
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr "Отправлять электронное сообщение только если команда завершилась с ошибкой, т. е. её код возврата не равен 0."
+
 msgid "Sender email"
 msgstr "Отправитель email"
 
 msgid "Senegal"
 msgstr "Сенегал"
+
+msgid "Sent"
+msgstr ""
 
 msgid "September"
 msgstr "Сентябрь"
@@ -3034,9 +3077,6 @@ msgstr "Служба отключена"
 
 msgid "Services"
 msgstr "Службы"
-
-msgid "Session expired."
-msgstr "Сессия истекла."
 
 msgid "Session not authenticated."
 msgstr "Сессия не прошла проверку подлинности"
@@ -4264,6 +4304,9 @@ msgstr "Рабочая группа"
 msgid "Worst"
 msgstr "Худший"
 
+msgid "Write"
+msgstr ""
+
 msgid "Write only"
 msgstr "Только запись"
 
@@ -4325,6 +4368,9 @@ msgstr "через %s"
 
 msgid "macOS compatibility"
 msgstr "Совместимость с macOS"
+
+msgid "now"
+msgstr ""
 
 msgid "selected"
 msgstr "выбрано"

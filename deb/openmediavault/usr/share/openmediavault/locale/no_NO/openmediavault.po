@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:26+0100\n"
+"POT-Creation-Date: 2026-12-29 15:21+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: runesudden <runesudden@gmail.com>, 2013\n"
 "Language-Team: Norwegian (http://app.transifex.com/openmediavault/openmediavault/language/no/)\n"
@@ -481,6 +481,9 @@ msgstr "Godkjenning"
 msgid "Authentication required"
 msgstr "Autentisering kreves"
 
+msgid "Auto"
+msgstr ""
+
 msgid "Automatic"
 msgstr ""
 
@@ -596,6 +599,9 @@ msgid "COMMAND"
 msgstr ""
 
 msgid "CPU"
+msgstr ""
+
+msgid "CPU & Memory"
 msgstr ""
 
 msgid "CPU Usage"
@@ -979,6 +985,9 @@ msgstr "Deaktivert"
 msgid "Disallow the user to modify their own account."
 msgstr ""
 
+msgid "Disk I/O"
+msgstr ""
+
 msgid "Disk Temperatures"
 msgstr ""
 
@@ -1013,6 +1022,21 @@ msgid "Displays links to help and support pages."
 msgstr ""
 
 msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
+msgstr ""
+
+msgid "Displays the current load average."
+msgstr ""
+
+msgid "Displays the live CPU and memory usage."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest disk."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest network interface."
+msgstr ""
+
+msgid "Displays the load average over time."
 msgstr ""
 
 msgid "Displays the system time."
@@ -1365,9 +1389,6 @@ msgstr ""
 
 msgid "France"
 msgstr "Frankrike"
-
-msgid "Free"
-msgstr "Ledig"
 
 msgid "French Guiana"
 msgstr "Fransk Guyana"
@@ -2170,6 +2191,9 @@ msgstr "Nettverk"
 msgid "Network Interfaces"
 msgstr ""
 
+msgid "Network Traffic"
+msgstr ""
+
 msgid "Neutral Zone"
 msgstr "Nøytral sone"
 
@@ -2669,6 +2693,9 @@ msgstr "RSync server"
 msgid "Raw value"
 msgstr "Raw verdi"
 
+msgid "Read"
+msgstr ""
+
 msgid "Read only"
 msgstr "Kun lesing"
 
@@ -2686,6 +2713,9 @@ msgstr ""
 
 msgid "Reboot"
 msgstr "Omstart"
+
+msgid "Received"
+msgstr ""
 
 msgid "Recipient"
 msgstr "Mottager"
@@ -2978,6 +3008,9 @@ msgstr ""
 msgid "Select the devices that will be used to create the file system."
 msgstr ""
 
+msgid "Selection"
+msgstr ""
+
 msgid "Self-Test Logs"
 msgstr ""
 
@@ -2992,11 +3025,21 @@ msgstr "Send kommandoens utput via epost"
 msgid "Send notifications about pending package updates."
 msgstr ""
 
+msgid "Send only on error"
+msgstr ""
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr ""
+
 msgid "Sender email"
 msgstr "Sender epost"
 
 msgid "Senegal"
 msgstr "Senegal"
+
+msgid "Sent"
+msgstr ""
 
 msgid "September"
 msgstr "September"
@@ -3021,9 +3064,6 @@ msgstr "Tjeneste deaktivert"
 
 msgid "Services"
 msgstr "Tjenester"
-
-msgid "Session expired."
-msgstr "Sesjon utgått."
 
 msgid "Session not authenticated."
 msgstr "Sesjon ikke autentisert."
@@ -4251,6 +4291,9 @@ msgstr "Arbeidsgruppe"
 msgid "Worst"
 msgstr "Dårligste"
 
+msgid "Write"
+msgstr ""
+
 msgid "Write only"
 msgstr "Kun skrive"
 
@@ -4311,6 +4354,9 @@ msgid "in %s"
 msgstr ""
 
 msgid "macOS compatibility"
+msgstr ""
+
+msgid "now"
 msgstr ""
 
 msgid "selected"

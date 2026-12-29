@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:34+0200\n"
+"POT-Creation-Date: 2026-12-27 20:45+0100\n"
 "PO-Revision-Date: 2012-05-18 22:06+0000\n"
 "Last-Translator: zubr139, 2013-2014,2016-2017,2021,2025\n"
 "Language-Team: Ukrainian (http://app.transifex.com/openmediavault/openmediavault/language/uk/)\n"
@@ -250,6 +250,13 @@ msgstr "Планування"
 msgid "Send email"
 msgstr "Відправити лист"
 
+msgid "Send only on error"
+msgstr ""
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr ""
+
 msgid "September"
 msgstr "Вересень"
 
@@ -291,6 +298,9 @@ msgstr "Час виконання"
 
 msgid "Tuesday"
 msgstr "Вівторок"
+
+msgid "Updated Antivirus settings."
+msgstr ""
 
 msgid "Updated on-access scan."
 msgstr "Оновлено сканування під час доступу."

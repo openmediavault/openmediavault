@@ -34,7 +34,7 @@ msgid "Battery low"
 msgstr "低電量"
 
 msgid "Battery manufacturing date"
-msgstr ""
+msgstr "電池製造日期"
 
 msgid "Battery type"
 msgstr "電池類型"

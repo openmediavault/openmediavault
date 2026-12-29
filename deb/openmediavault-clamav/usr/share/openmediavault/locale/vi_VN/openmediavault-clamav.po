@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:34+0200\n"
+"POT-Creation-Date: 2026-12-27 20:45+0100\n"
 "PO-Revision-Date: 2012-05-18 22:06+0000\n"
 "Last-Translator: Dung Ba Minh, 2026\n"
 "Language-Team: Vietnamese (Viet Nam) (http://app.transifex.com/openmediavault/openmediavault/language/vi_VN/)\n"
@@ -250,6 +250,13 @@ msgstr "Đang lên lịch"
 msgid "Send email"
 msgstr "Gửi e mail"
 
+msgid "Send only on error"
+msgstr ""
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr ""
+
 msgid "September"
 msgstr "Tháng Chín"
 
@@ -291,6 +298,9 @@ msgstr "Thời gian thực thi"
 
 msgid "Tuesday"
 msgstr "Thứ ba"
+
+msgid "Updated Antivirus settings."
+msgstr ""
 
 msgid "Updated on-access scan."
 msgstr "Đã cập nhật cấu hình hoặc trạng thái cho chế độ quét khi truy cập."

@@ -32,7 +32,7 @@ msgid "Battery low"
 msgstr "Χαμηλή μπαταρία"
 
 msgid "Battery manufacturing date"
-msgstr ""
+msgstr "Ημερομηνία κατασκευής μπαταρίας"
 
 msgid "Battery type"
 msgstr "Τύπος μπαταρίας"

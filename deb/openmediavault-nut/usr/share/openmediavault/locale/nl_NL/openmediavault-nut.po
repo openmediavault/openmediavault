@@ -35,13 +35,13 @@ msgid "Battery low"
 msgstr "Batterij laag niveau"
 
 msgid "Battery manufacturing date"
-msgstr ""
+msgstr "Productiedatum van de batterij"
 
 msgid "Battery type"
-msgstr "Batterij type"
+msgstr "Batterij-type"
 
 msgid "Battery voltage"
-msgstr "Batterij voltage"
+msgstr "Batterij-voltage"
 
 msgid "Charge"
 msgstr "Opladen"

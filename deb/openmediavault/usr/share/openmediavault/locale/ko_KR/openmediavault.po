@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:26+0100\n"
+"POT-Creation-Date: 2026-12-29 15:21+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Ji-Hyeon Gim <potatogim@potatogim.net>, 2014-2015,2018,2020\n"
 "Language-Team: Korean (Korea) (http://app.transifex.com/openmediavault/openmediavault/language/ko_KR/)\n"
@@ -483,6 +483,9 @@ msgstr "인증"
 msgid "Authentication required"
 msgstr "인증 요구"
 
+msgid "Auto"
+msgstr "자동"
+
 msgid "Automatic"
 msgstr ""
 
@@ -598,6 +601,9 @@ msgid "COMMAND"
 msgstr ""
 
 msgid "CPU"
+msgstr ""
+
+msgid "CPU & Memory"
 msgstr ""
 
 msgid "CPU Usage"
@@ -981,6 +987,9 @@ msgstr "비활성화"
 msgid "Disallow the user to modify their own account."
 msgstr ""
 
+msgid "Disk I/O"
+msgstr ""
+
 msgid "Disk Temperatures"
 msgstr ""
 
@@ -1015,6 +1024,21 @@ msgid "Displays links to help and support pages."
 msgstr ""
 
 msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
+msgstr ""
+
+msgid "Displays the current load average."
+msgstr ""
+
+msgid "Displays the live CPU and memory usage."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest disk."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest network interface."
+msgstr ""
+
+msgid "Displays the load average over time."
 msgstr ""
 
 msgid "Displays the system time."
@@ -1367,9 +1391,6 @@ msgstr ""
 
 msgid "France"
 msgstr "프랑스"
-
-msgid "Free"
-msgstr "여유"
 
 msgid "French Guiana"
 msgstr "프랑스령 기아나"
@@ -2172,6 +2193,9 @@ msgstr "네트워크"
 msgid "Network Interfaces"
 msgstr "네트워크 인터페이스"
 
+msgid "Network Traffic"
+msgstr ""
+
 msgid "Neutral Zone"
 msgstr "뉴트럴 존"
 
@@ -2671,6 +2695,9 @@ msgstr "RSync 서버"
 msgid "Raw value"
 msgstr "Raw 값"
 
+msgid "Read"
+msgstr ""
+
 msgid "Read only"
 msgstr "읽기 전용"
 
@@ -2688,6 +2715,9 @@ msgstr "읽기/쓰기/실행"
 
 msgid "Reboot"
 msgstr "재시작"
+
+msgid "Received"
+msgstr ""
 
 msgid "Recipient"
 msgstr "수신자"
@@ -2980,6 +3010,9 @@ msgstr ""
 msgid "Select the devices that will be used to create the file system."
 msgstr ""
 
+msgid "Selection"
+msgstr ""
+
 msgid "Self-Test Logs"
 msgstr ""
 
@@ -2994,11 +3027,21 @@ msgstr "전자우편으로 명령 결과 전송"
 msgid "Send notifications about pending package updates."
 msgstr ""
 
+msgid "Send only on error"
+msgstr ""
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr ""
+
 msgid "Sender email"
 msgstr "송신자 전자우편 주소"
 
 msgid "Senegal"
 msgstr "세네갈"
+
+msgid "Sent"
+msgstr ""
 
 msgid "September"
 msgstr "9월"
@@ -3023,9 +3066,6 @@ msgstr "서비스 비활성화됨"
 
 msgid "Services"
 msgstr "서비스"
-
-msgid "Session expired."
-msgstr "세션 만료됨."
 
 msgid "Session not authenticated."
 msgstr "세션 인증되지 않음."
@@ -4253,6 +4293,9 @@ msgstr "작업 그룹"
 msgid "Worst"
 msgstr "최악"
 
+msgid "Write"
+msgstr ""
+
 msgid "Write only"
 msgstr "쓰기 전용"
 
@@ -4313,6 +4356,9 @@ msgid "in %s"
 msgstr ""
 
 msgid "macOS compatibility"
+msgstr ""
+
+msgid "now"
 msgstr ""
 
 msgid "selected"

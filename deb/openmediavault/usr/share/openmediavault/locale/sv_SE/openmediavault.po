@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:26+0100\n"
+"POT-Creation-Date: 2026-12-29 15:21+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Jonatan Nyberg, 2026\n"
 "Language-Team: Swedish (http://app.transifex.com/openmediavault/openmediavault/language/sv/)\n"
@@ -487,6 +487,9 @@ msgstr "Autentisering"
 msgid "Authentication required"
 msgstr "Autentisering krävs"
 
+msgid "Auto"
+msgstr "Automatisk"
+
 msgid "Automatic"
 msgstr "Automatisk"
 
@@ -603,6 +606,9 @@ msgstr "KOMMANDO"
 
 msgid "CPU"
 msgstr "CPU"
+
+msgid "CPU & Memory"
+msgstr ""
 
 msgid "CPU Usage"
 msgstr "CPU-användning"
@@ -985,6 +991,9 @@ msgstr "Inaktiverad"
 msgid "Disallow the user to modify their own account."
 msgstr "Tillåt inte användaren att ändra sitt eget konto."
 
+msgid "Disk I/O"
+msgstr ""
+
 msgid "Disk Temperatures"
 msgstr "Disktemperaturer"
 
@@ -1020,6 +1029,21 @@ msgstr "Visar länkar till hjälp- och supportsidor."
 
 msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "Visar S.M.A.R.T.-status för alla övervakade diskenheter."
+
+msgid "Displays the current load average."
+msgstr ""
+
+msgid "Displays the live CPU and memory usage."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest disk."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest network interface."
+msgstr ""
+
+msgid "Displays the load average over time."
+msgstr ""
 
 msgid "Displays the system time."
 msgstr "Visar systemets tid."
@@ -1371,9 +1395,6 @@ msgstr "Ramverk för att upptäcka tjänster med multicast-DNS."
 
 msgid "France"
 msgstr "Frankrike"
-
-msgid "Free"
-msgstr "Ledigt"
 
 msgid "French Guiana"
 msgstr "Franska Guyana"
@@ -2176,6 +2197,9 @@ msgstr "Nätverk"
 msgid "Network Interfaces"
 msgstr "Nätverksgränssnitt"
 
+msgid "Network Traffic"
+msgstr ""
+
 msgid "Neutral Zone"
 msgstr "Neutral zon"
 
@@ -2675,6 +2699,9 @@ msgstr "Rsync-server"
 msgid "Raw value"
 msgstr "Råvärde"
 
+msgid "Read"
+msgstr ""
+
 msgid "Read only"
 msgstr "Endast läsning"
 
@@ -2692,6 +2719,9 @@ msgstr "Läsa/skriva/köra"
 
 msgid "Reboot"
 msgstr "Starta om"
+
+msgid "Received"
+msgstr ""
 
 msgid "Recipient"
 msgstr "Mottagare"
@@ -2984,6 +3014,9 @@ msgstr "Välj den enhet som ska användas för att skapa filsystemet."
 msgid "Select the devices that will be used to create the file system."
 msgstr "Välj de enheter som ska användas för att skapa filsystemet."
 
+msgid "Selection"
+msgstr ""
+
 msgid "Self-Test Logs"
 msgstr "Loggar för självtest"
 
@@ -2998,11 +3031,21 @@ msgstr "Skicka kommandoutmatning via e-post"
 msgid "Send notifications about pending package updates."
 msgstr "Skicka aviseringar om väntande paketuppdateringar."
 
+msgid "Send only on error"
+msgstr ""
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr ""
+
 msgid "Sender email"
 msgstr "Avsändarens e-postadress"
 
 msgid "Senegal"
 msgstr "Senegal"
+
+msgid "Sent"
+msgstr ""
 
 msgid "September"
 msgstr "September"
@@ -3027,9 +3070,6 @@ msgstr "Tjänst inaktiverad"
 
 msgid "Services"
 msgstr "Tjänster"
-
-msgid "Session expired."
-msgstr "Sessionen har löpt ut."
 
 msgid "Session not authenticated."
 msgstr "Sessionen är inte autentiserad."
@@ -4257,6 +4297,9 @@ msgstr "Arbetsgrupp"
 msgid "Worst"
 msgstr "Sämsta värde"
 
+msgid "Write"
+msgstr ""
+
 msgid "Write only"
 msgstr "Endast skrivning"
 
@@ -4318,6 +4361,9 @@ msgstr "om %s"
 
 msgid "macOS compatibility"
 msgstr "Kompatibilitet med macOS"
+
+msgid "now"
+msgstr ""
 
 msgid "selected"
 msgstr "markerade"

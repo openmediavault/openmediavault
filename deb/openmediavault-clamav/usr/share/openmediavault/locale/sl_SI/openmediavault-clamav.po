@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:34+0200\n"
+"POT-Creation-Date: 2026-12-27 20:45+0100\n"
 "PO-Revision-Date: 2012-05-18 22:06+0000\n"
 "Last-Translator: Miha Bezjak <miha@bezjak.info>, 2017\n"
 "Language-Team: Slovenian (Slovenia) (http://app.transifex.com/openmediavault/openmediavault/language/sl_SI/)\n"
@@ -250,6 +250,13 @@ msgstr "Načrtovanje opravil"
 msgid "Send email"
 msgstr "Pošlji elektronsko poročilo"
 
+msgid "Send only on error"
+msgstr "Pošlji le ob napaki"
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr "E-poštno sporočilo pošlji le, če je ukaz spodletel, tj. če njegov izhodni status ni 0."
+
 msgid "September"
 msgstr "September"
 
@@ -291,6 +298,9 @@ msgstr "Čas izvajanja"
 
 msgid "Tuesday"
 msgstr "Torek"
+
+msgid "Updated Antivirus settings."
+msgstr ""
 
 msgid "Updated on-access scan."
 msgstr ""

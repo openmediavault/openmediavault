@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:34+0200\n"
+"POT-Creation-Date: 2026-12-27 20:45+0100\n"
 "PO-Revision-Date: 2012-05-18 22:06+0000\n"
 "Last-Translator: Serhat SUT <serhat.sut@gmail.com>, 2012-2014,2017,2021-2022,2025\n"
 "Language-Team: Turkish (Turkey) (http://app.transifex.com/openmediavault/openmediavault/language/tr_TR/)\n"
@@ -250,6 +250,13 @@ msgstr "Zamanlama"
 msgid "Send email"
 msgstr "E-mail yolla"
 
+msgid "Send only on error"
+msgstr ""
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr ""
+
 msgid "September"
 msgstr "Eylül"
 
@@ -291,6 +298,9 @@ msgstr "Çalıştırma zamanı"
 
 msgid "Tuesday"
 msgstr "Salı"
+
+msgid "Updated Antivirus settings."
+msgstr ""
 
 msgid "Updated on-access scan."
 msgstr "Güncellenmiş erişim anı taraması."

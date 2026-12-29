@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:26+0100\n"
+"POT-Creation-Date: 2026-12-29 15:21+0100\n"
 "PO-Revision-Date: 2012-03-17 01:48+0000\n"
 "Last-Translator: Gyuris Gellért <jobel@ujevangelizacio.hu>, 2021-2026\n"
 "Language-Team: Hungarian (Hungary) (http://app.transifex.com/openmediavault/openmediavault/language/hu_HU/)\n"
@@ -486,6 +486,9 @@ msgstr "Hitelesítés"
 msgid "Authentication required"
 msgstr "Hitelesítés szükséges"
 
+msgid "Auto"
+msgstr "Auto"
+
 msgid "Automatic"
 msgstr "Automatikus"
 
@@ -602,6 +605,9 @@ msgstr "PARANCS"
 
 msgid "CPU"
 msgstr "PROC"
+
+msgid "CPU & Memory"
+msgstr ""
 
 msgid "CPU Usage"
 msgstr "Processzor használat"
@@ -984,6 +990,9 @@ msgstr "Letiltva"
 msgid "Disallow the user to modify their own account."
 msgstr "Saját felhasználói fiók módosításának tiltása."
 
+msgid "Disk I/O"
+msgstr ""
+
 msgid "Disk Temperatures"
 msgstr "Lemezhőmérséklet"
 
@@ -1019,6 +1028,21 @@ msgstr "Megjeleníti a súgó és a támogatás oldalakra mutató linkeket."
 
 msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "Megjeleníti az összes megfigyelt lemez S.M.A.R.T. állapotát."
+
+msgid "Displays the current load average."
+msgstr ""
+
+msgid "Displays the live CPU and memory usage."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest disk."
+msgstr ""
+
+msgid "Displays the live throughput of the busiest network interface."
+msgstr ""
+
+msgid "Displays the load average over time."
+msgstr ""
 
 msgid "Displays the system time."
 msgstr "Megjeleníti a rendszeridőt."
@@ -1370,9 +1394,6 @@ msgstr "Keretrendszer a multicast DNS-szolgáltatások felkutatásához."
 
 msgid "France"
 msgstr "Franciaország"
-
-msgid "Free"
-msgstr "Szabad"
 
 msgid "French Guiana"
 msgstr "Francia Guayana"
@@ -2175,6 +2196,9 @@ msgstr "Hálózat"
 msgid "Network Interfaces"
 msgstr "Hálózati interfészek"
 
+msgid "Network Traffic"
+msgstr ""
+
 msgid "Neutral Zone"
 msgstr "Semleges zóna"
 
@@ -2674,6 +2698,9 @@ msgstr "RSync szerver"
 msgid "Raw value"
 msgstr "Raw érték"
 
+msgid "Read"
+msgstr ""
+
 msgid "Read only"
 msgstr "Csak olvasható"
 
@@ -2691,6 +2718,9 @@ msgstr "Olvasás/Írás/Végrehajtás"
 
 msgid "Reboot"
 msgstr "Újraindítás"
+
+msgid "Received"
+msgstr ""
 
 msgid "Recipient"
 msgstr "Címzett"
@@ -2983,6 +3013,9 @@ msgstr "Jelölje ki a fájllendszer létrehozásához használt eszközt. "
 msgid "Select the devices that will be used to create the file system."
 msgstr "Jelölje ki a fájlrendszer létrehozásához használt eszközt. "
 
+msgid "Selection"
+msgstr ""
+
 msgid "Self-Test Logs"
 msgstr "Önteszt naplók"
 
@@ -2997,11 +3030,21 @@ msgstr "Parancs kimenet elküldése e-mailben"
 msgid "Send notifications about pending package updates."
 msgstr "Értesítések küldése a függőben lévő csomagfrissítésekről."
 
+msgid "Send only on error"
+msgstr ""
+
+msgid ""
+"Send the email only if the command failed, i.e. its exit status is not 0."
+msgstr ""
+
 msgid "Sender email"
 msgstr "Feladó e-mail"
 
 msgid "Senegal"
 msgstr "Szenegál"
+
+msgid "Sent"
+msgstr ""
 
 msgid "September"
 msgstr "Szeptember"
@@ -3026,9 +3069,6 @@ msgstr "Szolgáltatás letiltva"
 
 msgid "Services"
 msgstr "Szolgáltatások"
-
-msgid "Session expired."
-msgstr "A munkamenet lejárt."
 
 msgid "Session not authenticated."
 msgstr "A munkamenet nem hitelesített."
@@ -4256,6 +4296,9 @@ msgstr "Munkacsoport"
 msgid "Worst"
 msgstr "Legrosszabb"
 
+msgid "Write"
+msgstr ""
+
 msgid "Write only"
 msgstr "Csak írás"
 
@@ -4317,6 +4360,9 @@ msgstr "%s ben"
 
 msgid "macOS compatibility"
 msgstr "macOS-kompatibilitás"
+
+msgid "now"
+msgstr ""
 
 msgid "selected"
 msgstr "kiválasztva"
