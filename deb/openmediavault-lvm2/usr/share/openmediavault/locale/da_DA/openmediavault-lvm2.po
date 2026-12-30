@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2012-03-17 01:49+0000\n"
 "Last-Translator: Stefan Thrane Overby <stoverby@gmail.com>, 2012-2015,2017\n"
 "Language-Team: Danish (http://app.transifex.com/openmediavault/openmediavault/language/da/)\n"
@@ -48,6 +48,9 @@ msgstr "Enhed"
 msgid "Devices"
 msgstr "Enheder"
 
+msgid "Displays the usage of the LVM volume groups."
+msgstr ""
+
 msgid "Do you really want to create a physical volume on '{{ devicefile }}'?"
 msgstr ""
 
@@ -75,6 +78,9 @@ msgstr "Ugyldig navn"
 msgid "LVM"
 msgstr ""
 
+msgid "LVM - Volume Groups"
+msgstr ""
+
 msgid "Logical Volume Management"
 msgstr "Logisk Drev Styring"
 
@@ -88,6 +94,9 @@ msgid "Name"
 msgstr "Navn"
 
 msgid "New capacity"
+msgstr ""
+
+msgid "No volume groups."
 msgstr ""
 
 msgid "Percentage"

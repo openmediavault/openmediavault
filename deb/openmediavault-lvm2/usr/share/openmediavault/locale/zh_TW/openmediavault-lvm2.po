@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2012-03-17 01:49+0000\n"
 "Last-Translator: 黃柏諺 <s8321414@gmail.com>, 2021,2024,2026\n"
 "Language-Team: Chinese (Taiwan) (http://app.transifex.com/openmediavault/openmediavault/language/zh_TW/)\n"
@@ -50,6 +50,9 @@ msgstr "裝置"
 msgid "Devices"
 msgstr "裝置"
 
+msgid "Displays the usage of the LVM volume groups."
+msgstr ""
+
 msgid "Do you really want to create a physical volume on '{{ devicefile }}'?"
 msgstr "您真的要在 '{{ devicefile }}' 上建立實體碟卷？"
 
@@ -77,6 +80,9 @@ msgstr "不合法的名稱"
 msgid "LVM"
 msgstr "LVM"
 
+msgid "LVM - Volume Groups"
+msgstr ""
+
 msgid "Logical Volume Management"
 msgstr "邏輯磁碟管理"
 
@@ -91,6 +97,9 @@ msgstr "名稱"
 
 msgid "New capacity"
 msgstr "新容量"
+
+msgid "No volume groups."
+msgstr ""
 
 msgid "Percentage"
 msgstr "百分比"

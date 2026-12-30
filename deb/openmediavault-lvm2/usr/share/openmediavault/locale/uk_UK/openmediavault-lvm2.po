@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2012-03-17 01:49+0000\n"
 "Last-Translator: zubr139, 2013,2016-2017,2021,2025\n"
 "Language-Team: Ukrainian (http://app.transifex.com/openmediavault/openmediavault/language/uk/)\n"
@@ -48,6 +48,9 @@ msgstr "Пристрій"
 msgid "Devices"
 msgstr "Пристрої"
 
+msgid "Displays the usage of the LVM volume groups."
+msgstr ""
+
 msgid "Do you really want to create a physical volume on '{{ devicefile }}'?"
 msgstr "Бажаєте створити фізичний том на '{{ devicefile }}'?"
 
@@ -75,6 +78,9 @@ msgstr "Неправильна назва"
 msgid "LVM"
 msgstr "LVM"
 
+msgid "LVM - Volume Groups"
+msgstr ""
+
 msgid "Logical Volume Management"
 msgstr "Керування логічними розділами"
 
@@ -88,6 +94,9 @@ msgid "Name"
 msgstr "Ім'я"
 
 msgid "New capacity"
+msgstr ""
+
+msgid "No volume groups."
 msgstr ""
 
 msgid "Percentage"

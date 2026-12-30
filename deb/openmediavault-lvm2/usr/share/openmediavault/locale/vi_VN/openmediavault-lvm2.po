@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2012-03-17 01:49+0000\n"
 "Last-Translator: Dung Ba Minh, 2026\n"
 "Language-Team: Vietnamese (Viet Nam) (http://app.transifex.com/openmediavault/openmediavault/language/vi_VN/)\n"
@@ -48,6 +48,9 @@ msgstr "Thiết bị"
 msgid "Devices"
 msgstr "Các thiết bị"
 
+msgid "Displays the usage of the LVM volume groups."
+msgstr ""
+
 msgid "Do you really want to create a physical volume on '{{ devicefile }}'?"
 msgstr "Bạn có muốn tạo phân vùng vật lý trên '{{ devicefile }}'?"
 
@@ -75,6 +78,9 @@ msgstr "Tên không hợp lệ"
 msgid "LVM"
 msgstr "LVM"
 
+msgid "LVM - Volume Groups"
+msgstr ""
+
 msgid "Logical Volume Management"
 msgstr "Logical Volume Management"
 
@@ -88,6 +94,9 @@ msgid "Name"
 msgstr "Tên"
 
 msgid "New capacity"
+msgstr ""
+
+msgid "No volume groups."
 msgstr ""
 
 msgid "Percentage"

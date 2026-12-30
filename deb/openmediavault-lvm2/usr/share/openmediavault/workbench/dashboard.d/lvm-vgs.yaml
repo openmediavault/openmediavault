@@ -11,7 +11,7 @@ data:
       - admin
   i18n:
     - _("Capacity")
-    - _("Free")
+    - _("Available")
     - _("Logical Volumes")
   dataSource:
     kind: datastore
@@ -32,6 +32,6 @@ data:
       titleClass: 'omv-text-truncate'
       content: '{% if size > 0 %}{{ ((size - free) / size * 100) | tofixed(0) }}%{% else %}-{% endif %}'
       contentClass: 'omv-text-truncate'
-      tooltip: '{{ name }}<br>{{ "Capacity" | translate }}: {{ size | binaryunit }}<br>{{ "Free" | translate }}: {{ free | binaryunit }}<br>{{ "Logical Volumes" | translate }}: {{ lvname | default([], true) | join(", ") }}'
+      tooltip: '{{ name }}<br>{{ "Capacity" | translate }}: {{ size | binaryunit }}<br>{{ "Available" | translate }}: {{ free | binaryunit }}<br>{{ "Logical Volumes" | translate }}: {{ lvname | default([], true) | join(", ") }}'
       url: '/storage/lvm/vgs'
     emptyMessage: _("No volume groups.")

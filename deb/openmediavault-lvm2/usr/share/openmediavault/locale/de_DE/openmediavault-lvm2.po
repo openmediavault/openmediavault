@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-30 19:42+0100\n"
 "PO-Revision-Date: 2012-03-17 01:49+0000\n"
 "Last-Translator: Volker Theile <votdev@gmx.de>, 2022-2023,2026\n"
 "Language-Team: German (http://app.transifex.com/openmediavault/openmediavault/language/de/)\n"
@@ -44,13 +44,16 @@ msgid "Created snapshot of logical volume '{{ devicefile }}'."
 msgstr "Ein Snapshot des Logischen Volume '{{ devicefile }}' wurde erstellt."
 
 msgid "Created volume group '{{ name }}'."
-msgstr "Volumegruppe '{{ name }}' erstellt."
+msgstr "Volume-Gruppe '{{ name }}' erstellt."
 
 msgid "Device"
 msgstr "Laufwerk"
 
 msgid "Devices"
 msgstr "Laufwerke"
+
+msgid "Displays the usage of the LVM volume groups."
+msgstr "Zeigt die Auslastung der LVM-Volume-Gruppen an."
 
 msgid "Do you really want to create a physical volume on '{{ devicefile }}'?"
 msgstr "Wollen Sie das Physical Volume auf  '{{ devicefile }}' wirklich erstellen?"
@@ -68,7 +71,7 @@ msgid "Extended logical volume '{{ devicefile }}'."
 msgstr "Logical Volume '{{ devicefile }}' erweitert."
 
 msgid "Extended volume group '{{ devicefile }}'."
-msgstr "Volumegroup '{{ devicefile }}' erweitert."
+msgstr "Volume-Gruppe '{{ devicefile }}' erweitert."
 
 msgid "Free"
 msgstr "Frei"
@@ -78,6 +81,9 @@ msgstr "Name ungültig"
 
 msgid "LVM"
 msgstr "LVM"
+
+msgid "LVM - Volume Groups"
+msgstr "LVM - Volume-Gruppen"
 
 msgid "Logical Volume Management"
 msgstr "Logical Volume Management"
@@ -94,6 +100,9 @@ msgstr "Name"
 msgid "New capacity"
 msgstr "Neue Kapazität"
 
+msgid "No volume groups."
+msgstr "Keine Volume-Gruppen."
+
 msgid "Percentage"
 msgstr "Prozent"
 
@@ -107,7 +116,7 @@ msgid "Reduce"
 msgstr "Reduzieren"
 
 msgid "Reduced volume group '{{ devicefile }}'."
-msgstr "Volumegroup '{{ devicefile }}' verkleinert."
+msgstr "Volume-Gruppe '{{ devicefile }}' verkleinert."
 
 msgid "Referenced"
 msgstr "Referenziert"
@@ -119,16 +128,16 @@ msgid "Select a device ..."
 msgstr "Wählen Sie ein Gerät aus ..."
 
 msgid "Select a volume group ..."
-msgstr "Volumegruppe auswählen ..."
+msgstr "Volume-Gruppe auswählen ..."
 
 msgid "Select devices ..."
 msgstr "Geräte auswählen ..."
 
 msgid "Select the devices used to extend the volume group."
-msgstr "Wählen Sie die Geräte aus, die zur Erweiterung der Volume Gruppe verwendet werden sollen."
+msgstr "Wählen Sie die Geräte aus, die zur Erweiterung der Volume-Gruppe verwendet werden sollen."
 
 msgid "Select the devices used to reduce from the volume group."
-msgstr "Wählen Sie die Geräte aus, die aus der Volume Gruppe entfernt werden sollen."
+msgstr "Wählen Sie die Geräte aus, die aus der Volume-Gruppe entfernt werden sollen."
 
 msgid "Size"
 msgstr "Größe"
@@ -145,27 +154,27 @@ msgstr "Der Name der Volume-Gruppe."
 msgid ""
 "The percentage of the total space in the volume group to allocate for the "
 "new logical volume."
-msgstr "Der Prozentsatz des gesamten Speicherplatzes in der Volume Gruppe, der dem neuen Logischen Volume zugewiesen werden soll."
+msgstr "Der Prozentsatz des gesamten Speicherplatzes in der Volume-Gruppe, der dem neuen Logischen Volume zugewiesen werden soll."
 
 msgid ""
 "The percentage of the total space in the volume group to use by the logical "
 "volume."
-msgstr "Der prozentuale Anteil des gesamten Speicherplatzes in der Volume Gruppe, der vom Logischen Volume genutzt werden soll."
+msgstr "Der prozentuale Anteil des gesamten Speicherplatzes in der Volume-Gruppe, der vom Logischen Volume genutzt werden soll."
 
 msgid "Updated logical volume '{{ devicefile }}'."
 msgstr "Logical Volume '{{ devicefile }}' wurde aktualisiert."
 
 msgid "Updated volume group '{{ devicefile }}'."
-msgstr "Volumegruppe '{{ devicefile }}' wurde aktualisiert."
+msgstr "Volume-Gruppe '{{ devicefile }}' wurde aktualisiert."
 
 msgid "Used"
 msgstr "Benutzt"
 
 msgid "Volume Group"
-msgstr "Volumegruppe"
+msgstr "Volume-Gruppe"
 
 msgid "Volume Groups"
-msgstr "Volumegruppen"
+msgstr "Volume-Gruppen"
 
 msgid "Volume group"
-msgstr "Volumegruppe"
+msgstr "Volume-Gruppe"

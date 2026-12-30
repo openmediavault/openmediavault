@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2012-03-17 01:49+0000\n"
 "Last-Translator: Toshihiro Kan <kansuke4649@gmail.com>, 2014-2015,2017,2021-2022,2026\n"
 "Language-Team: Japanese (Japan) (http://app.transifex.com/openmediavault/openmediavault/language/ja_JP/)\n"
@@ -48,6 +48,9 @@ msgstr "デバイス"
 msgid "Devices"
 msgstr "デバイス"
 
+msgid "Displays the usage of the LVM volume groups."
+msgstr ""
+
 msgid "Do you really want to create a physical volume on '{{ devicefile }}'?"
 msgstr "'{{devicefile}}'に物理ボリュームを作成しますか？"
 
@@ -75,6 +78,9 @@ msgstr "不正な名前"
 msgid "LVM"
 msgstr "LVM"
 
+msgid "LVM - Volume Groups"
+msgstr ""
+
 msgid "Logical Volume Management"
 msgstr "論理ボリュームの管理(LVM)"
 
@@ -89,6 +95,9 @@ msgstr "名前"
 
 msgid "New capacity"
 msgstr "新しい容量"
+
+msgid "No volume groups."
+msgstr ""
 
 msgid "Percentage"
 msgstr "パーセンテージ"

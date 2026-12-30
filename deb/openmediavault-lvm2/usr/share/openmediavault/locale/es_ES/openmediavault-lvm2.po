@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2012-03-17 01:49+0000\n"
 "Last-Translator: Heather Freelig, 2026\n"
 "Language-Team: Spanish (Spain) (http://app.transifex.com/openmediavault/openmediavault/language/es_ES/)\n"
@@ -51,6 +51,9 @@ msgstr "Dispositivo"
 msgid "Devices"
 msgstr "Dispositivos"
 
+msgid "Displays the usage of the LVM volume groups."
+msgstr ""
+
 msgid "Do you really want to create a physical volume on '{{ devicefile }}'?"
 msgstr "¿Realmente desea crear un volumen físico en '{{ devicefile }}'?"
 
@@ -78,6 +81,9 @@ msgstr "Nombre no válido"
 msgid "LVM"
 msgstr "LVM"
 
+msgid "LVM - Volume Groups"
+msgstr ""
+
 msgid "Logical Volume Management"
 msgstr "Gestión de volúmenes lógicos"
 
@@ -92,6 +98,9 @@ msgstr "Nombre"
 
 msgid "New capacity"
 msgstr "Nueva capacidad"
+
+msgid "No volume groups."
+msgstr ""
 
 msgid "Percentage"
 msgstr "Porcentaje"

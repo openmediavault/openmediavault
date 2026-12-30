@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2012-03-17 01:49+0000\n"
 "Last-Translator: Serhat SUT <serhat.sut@gmail.com>, 2012-2015,2017,2021-2022\n"
 "Language-Team: Turkish (Turkey) (http://app.transifex.com/openmediavault/openmediavault/language/tr_TR/)\n"
@@ -48,6 +48,9 @@ msgstr "Aygıt"
 msgid "Devices"
 msgstr "Aygıtlar"
 
+msgid "Displays the usage of the LVM volume groups."
+msgstr ""
+
 msgid "Do you really want to create a physical volume on '{{ devicefile }}'?"
 msgstr "'{{ devicefile }}' üzerinde fiziksel bir bölüm oluşturmak istediğnize emin misiniz?"
 
@@ -75,6 +78,9 @@ msgstr "Geçersiz ad"
 msgid "LVM"
 msgstr ""
 
+msgid "LVM - Volume Groups"
+msgstr ""
+
 msgid "Logical Volume Management"
 msgstr "Mantıksal Bölüm Yönetimi"
 
@@ -88,6 +94,9 @@ msgid "Name"
 msgstr "İsim"
 
 msgid "New capacity"
+msgstr ""
+
+msgid "No volume groups."
 msgstr ""
 
 msgid "Percentage"
