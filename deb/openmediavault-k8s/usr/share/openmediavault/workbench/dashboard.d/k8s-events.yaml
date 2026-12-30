@@ -11,7 +11,6 @@ data:
     role:
       - admin
   i18n:
-    - _("Namespace")
     - _("Last seen")
   dataSource:
     kind: datastore
@@ -27,6 +26,10 @@ data:
         dir: desc
   datatable:
     columns:
+      - name: _("Namespace")
+        prop: metadata.namespace
+        flexGrow: 1
+        sortable: true
       - name: _("Reason")
         prop: type
         cellTemplateName: chip
@@ -43,8 +46,8 @@ data:
         sortable: true
       - name: _("Message")
         prop: message
-        flexGrow: 4
+        flexGrow: 3
         sortable: true
         cellTemplateName: text
         cellTemplateConfig:
-          tooltip: '{{ "Namespace" | translate }}: {{ metadata.namespace }}<br>{{ "Last seen" | translate }}: {{ lastUnixTimestamp | localedate("relative", true) }}'
+          tooltip: '{{ "Last seen" | translate }}: {{ lastUnixTimestamp | localedate("relative", true) }}'
