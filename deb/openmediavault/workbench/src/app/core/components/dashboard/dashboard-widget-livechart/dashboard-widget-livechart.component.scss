@@ -7,13 +7,16 @@
     border-left: 3px solid;
   }
 
-  .readout-label,
   .readout-text {
     font-size: var(--mat-sys-body-small-size);
   }
 
+  .readout-label,
   .readout-value {
     font-size: var(--mat-sys-body-medium-size);
+  }
+
+  .readout-value {
     line-height: 1.2;
   }
 }

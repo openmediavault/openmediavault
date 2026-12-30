@@ -30,7 +30,7 @@
            class="readout omv-flex-column omv-pl-h"
            [style.border-left-color]="readout.color"
            [style.border-left-style]="readout.lineStyle">
-        <div class="readout-label omv-color-secondary-text omv-text-truncate">{{ readout.label | transloco }}</div>
+        <div class="readout-label omv-text-truncate">{{ readout.label | transloco }}</div>
         <div class="readout-value omv-text-truncate">{{ readout.value }}</div>
         <div *ngIf="readout.text"
              class="readout-text omv-color-secondary-text omv-text-truncate"
