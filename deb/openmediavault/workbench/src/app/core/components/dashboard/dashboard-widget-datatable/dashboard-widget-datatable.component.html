@@ -1,20 +1,22 @@
 <omv-dashboard-widget [config]="config"
                       (dataChangedEvent)="dataChanged($event)">
-  <div class="widget-content omv-scrollable-xy">
-    <omv-datatable [selectionType]="'none'"
-                   [limit]="0"
-                   [loadingIndicator]="false"
-                   [hasActionBar]="false"
-                   [hasHeader]="config.datatable?.hasHeader"
-                   [hasFooter]="config.datatable?.hasFooter"
-                   [stateId]="config.id"
-                   [data]="rows"
-                   [columns]="config.datatable?.columns"
-                   [columnMode]="config.datatable?.columnMode"
-                   [autoLoad]="false"
-                   [autoReload]="false"
-                   [sortType]="config.datatable?.sortType"
-                   [sorters]="config.datatable?.sorters">
-    </omv-datatable>
+  <div class="widget-content omv-display-flex omv-flex-column">
+    <div class="omv-scrollable-xy">
+      <omv-datatable [selectionType]="'none'"
+                     [limit]="0"
+                     [loadingIndicator]="false"
+                     [hasActionBar]="false"
+                     [hasHeader]="config.datatable?.hasHeader"
+                     [hasFooter]="config.datatable?.hasFooter"
+                     [stateId]="config.id"
+                     [data]="rows"
+                     [columns]="config.datatable?.columns"
+                     [columnMode]="config.datatable?.columnMode"
+                     [autoLoad]="false"
+                     [autoReload]="false"
+                     [sortType]="config.datatable?.sortType"
+                     [sorters]="config.datatable?.sorters">
+      </omv-datatable>
+    </div>
   </div>
 </omv-dashboard-widget>

@@ -5,6 +5,7 @@ data:
   title: _("Services")
   description: _("Displays information about the services in a table.")
   type: datatable
+  cols: 2
   permissions:
     role:
     - admin

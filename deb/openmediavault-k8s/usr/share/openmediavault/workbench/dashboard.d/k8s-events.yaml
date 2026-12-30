@@ -3,6 +3,7 @@ type: dashboard-widget
 data:
   id: e3bb2e20-5e2b-490e-a315-8f9c9c631fba
   type: datatable
+  cols: 2
   title: _("Kubernetes - Events")
   description: _("Displays the most recent events in the cluster.")
   reloadPeriod: 30000

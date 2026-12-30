@@ -202,6 +202,7 @@ def dashboard(ctx):
                     'value', 'system-information', 'filesystems-status'
                 ], 'required': True},
                 'title': {'type': 'string', 'required': True},
+                'cols': {'type': 'integer', 'minimum': 1, 'required': False},
                 'description': {'type': 'string', 'required': False},
                 'i18n': {'type': 'array', 'items': {'type': 'string'}, 'required': False},
                 'permissions': {'type': 'object', 'properties': {

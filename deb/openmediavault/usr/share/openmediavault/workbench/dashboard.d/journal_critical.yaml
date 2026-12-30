@@ -1,0 +1,42 @@
+version: "1.0"
+type: dashboard-widget
+data:
+  id: b0200edb-4087-4308-b3aa-77cbe8adb8ec
+  type: datatable
+  cols: 2
+  reloadPeriod: 60000
+  permissions:
+    role:
+      - admin
+  title: _("Critical Log Messages")
+  description: _("Displays the most recent critical journal messages.")
+  dataSource:
+    kind: datastore
+    proxy:
+      service: LogFile
+      get:
+        method: getList
+        params:
+          start: 0
+          limit: 10
+          sortfield: ts
+          sortdir: desc
+          id: critical
+  datatable:
+    columns:
+      - name: _("Time")
+        prop: ts
+        flexGrow: 1
+        sortable: true
+        cellTemplateName: template
+        cellTemplateConfig: '{{ ts | localedate("relative") }}'
+      - name: _("Message")
+        prop: message
+        flexGrow: 5
+        sortable: true
+        cellTemplateName: text
+        cellTemplateConfig:
+          tooltip: true
+    sorters:
+      - prop: ts
+        dir: desc

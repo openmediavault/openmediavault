@@ -4,34 +4,38 @@
   margin: dv.$omv-margin;
 
   .widgets-container {
-    box-sizing: border-box;
-    column-count: 1;
+    --max-cols: 1;
+
+    display: grid;
+    grid-template-columns: repeat(var(--max-cols), minmax(0, 1fr));
+
+    // Must match `GRID_ROW_HEIGHT` in the component. Do not use 1px, the
+    // large number of rows makes resizing very slow in Firefox.
+    grid-auto-rows: 2px;
+    grid-auto-flow: dense;
+    align-items: start;
     column-gap: dv.$omv-margin * 0.5;
 
-    // Inline-blocks are never split across columns, unlike `break-inside: avoid`
-    // which WebKit ignores here.
     > div {
-      display: inline-block;
-      width: 100%;
-      vertical-align: top;
+      grid-column: span min(var(--cols, 1), var(--max-cols));
     }
   }
 
   @media only screen and (width >= 600px) {
     .widgets-container {
-      column-count: 2;
+      --max-cols: 2;
     }
   }
 
   @media only screen and (width >= 1280px) {
     .widgets-container {
-      column-count: 3;
+      --max-cols: 3;
     }
   }
 
   @media only screen and (width >= 1920px) {
     .widgets-container {
-      column-count: 4;
+      --max-cols: 4;
     }
   }
 }

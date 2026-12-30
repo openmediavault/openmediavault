@@ -5,7 +5,9 @@
     <span [innerHTML]="notConfiguredMessage | transloco | sanitizeHtml"></span>
   </omv-alert-panel>
   <div class="widgets-container">
-    <div *ngFor="let widget of widgets">
+    <div *ngFor="let widget of widgets"
+         #widgetEl
+         [style.--cols]="widget.cols">
       <ng-container [ngTemplateOutlet]="renderWidget"
                     [ngTemplateOutletContext]="{ $implicit: widget }">
       </ng-container>

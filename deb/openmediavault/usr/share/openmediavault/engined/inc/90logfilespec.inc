@@ -46,6 +46,29 @@ require_once("openmediavault/functions.inc");
       "message" => 3
   ]]);
 
+\OMV\System\LogFileSpec::registerSpecification("critical", [
+  "command" => "export SYSTEMD_COLORS=0; journalctl ".
+    "--priority=err..emerg --since=-24h --lines=200 ".
+    "--quiet --output=short-iso --no-pager",
+  "filename" => "critical",
+  "regex" => "/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:?\d{2})\s+(\S+)\s+(.+)$/",
+  "columns" => [
+      "ts" => [
+          "index" => 1,
+          "func" => function ($v) {
+              return strpdate($v, "Y-m-d*H:i:sT");
+          }
+      ],
+      "date" => [
+          "index" => 1,
+          "func" => function ($v) {
+              return strftime("%c", strpdate($v, "Y-m-d*H:i:sT"));
+          }
+      ],
+      "hostname" => 2,
+      "message" => 3
+  ]]);
+
 \OMV\System\LogFileSpec::registerSpecification("daemon", [
   "command" => "export SYSTEMD_COLORS=0; journalctl --facility=daemon ".
     "--quiet --output=short-iso --no-pager",
