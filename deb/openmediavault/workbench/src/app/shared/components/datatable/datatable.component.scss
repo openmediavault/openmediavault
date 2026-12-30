@@ -81,7 +81,7 @@ omv-datatable {
 
       .datatable-header-cell {
         text-align: left;
-        padding: 0.9rem 1.2rem;
+        padding: 0.75rem 1rem;
         vertical-align: bottom;
 
         .datatable-header-cell-wrapper {
@@ -113,7 +113,7 @@ omv-datatable {
         border-top: 0;
         border-bottom: 1px solid var(--mat-sys-outline-variant);
         text-align: left;
-        padding: 0.5rem 1.2rem;
+        padding: 0.5rem 1rem;
         vertical-align: top;
         color: var(--mat-sys-on-surface-variant);
       }
@@ -123,14 +123,14 @@ omv-datatable {
 
         .datatable-body-cell {
           text-align: left;
-          padding: 0.9rem 1.2rem;
+          padding: 0.75rem 1rem;
           vertical-align: top;
           border-top: 0;
         }
 
         .datatable-body-group-cell {
           text-align: left;
-          padding: 0.9rem 1.2rem;
+          padding: 0.75rem 1rem;
           vertical-align: top;
           border-top: 0;
         }
@@ -147,7 +147,7 @@ omv-datatable {
 
       .page-count {
         flex: 0 1 auto;
-        padding: 0 1.2rem;
+        padding: 0 1rem;
         font: var(--mat-sys-body-small);
         color: var(--mat-sys-on-surface);
       }
