@@ -8,13 +8,13 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-lvm2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-26 17:42+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 msgid "Active"
@@ -47,6 +47,9 @@ msgstr ""
 msgid "Devices"
 msgstr ""
 
+msgid "Displays the usage of the LVM volume groups."
+msgstr ""
+
 msgid "Do you really want to create a physical volume on '{{ devicefile }}'?"
 msgstr ""
 
@@ -74,6 +77,9 @@ msgstr ""
 msgid "LVM"
 msgstr ""
 
+msgid "LVM - Volume Groups"
+msgstr ""
+
 msgid "Logical Volume Management"
 msgstr ""
 
@@ -87,6 +93,9 @@ msgid "Name"
 msgstr ""
 
 msgid "New capacity"
+msgstr ""
+
+msgid "No volume groups."
 msgstr ""
 
 msgid "Percentage"
