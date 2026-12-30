@@ -5,7 +5,6 @@ data:
   title: _("File Systems")
   description: _("Displays information about the file systems in a table.")
   type: datatable
-  cols: 2
   permissions:
     role:
     - admin
