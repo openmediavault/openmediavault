@@ -156,7 +156,7 @@ export type DashboardWidgetConfig = {
   // The widget title.
   title: string;
   hideTitle?: boolean;
-  // The number of columns the widget spans. Defaults to 1.
+  // The number of columns the widget spans. Use with care. Defaults to 1.
   cols?: number;
   // The description of the widget.
   description?: string;
