@@ -1,0 +1,38 @@
+version: "1.0"
+type: dashboard-widget
+data:
+  id: 12e2ecf7-993a-420c-a4b0-3dffc2f09713
+  type: grid
+  title: _("Bcache - Cache Devices")
+  description: _("Displays the state and dirty data of the bcache cache devices.")
+  reloadPeriod: 30000
+  permissions:
+    role:
+      - admin
+  i18n:
+    - _("Online")
+    - _("Unregistered")
+    - _("Missing")
+    - _("Dirty")
+  dataSource:
+    kind: datastore
+    proxy:
+      service: Bcache
+      get:
+        method: getCacheList
+        params:
+          start: 0
+          limit: -1
+    sorters:
+      - prop: devicefile
+        dir: asc
+  grid:
+    item:
+      class: 'omv-cursor-pointer omv-text-center omv-text-nowrap {% if state == 1 %}omv-background-color-pair-success{% elif state == 2 %}omv-background-color-pair-gray{% else %}omv-background-color-pair-error{% endif %}'
+      title: '{{ devicefile }}'
+      titleClass: 'omv-text-truncate'
+      content: '{% if state == 1 %}{{ "Online" | translate }}{% elif state == 2 %}{{ "Unregistered" | translate }}{% else %}{{ "Missing" | translate }}{% endif %}'
+      contentClass: 'omv-text-truncate'
+      tooltip: '{{ devicefile }}<br>{{ "Dirty" | translate }}: {{ dirty | notavailable("-") }}'
+      url: '/storage/bcache/cache/details/{{ devicefile | encodeuricomponent }}'
+    emptyMessage: _("No cache devices.")

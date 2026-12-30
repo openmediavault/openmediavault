@@ -1,0 +1,49 @@
+version: "1.0"
+type: dashboard-widget
+data:
+  id: e3bb2e20-5e2b-490e-a315-8f9c9c631fba
+  type: datatable
+  title: _("Kubernetes - Events")
+  description: _("Displays the most recent events in the cluster.")
+  reloadPeriod: 30000
+  permissions:
+    role:
+      - admin
+  i18n:
+    - _("Namespace")
+    - _("Last seen")
+  dataSource:
+    kind: datastore
+    proxy:
+      service: Kubectl
+      get:
+        method: getEvents
+        params:
+          start: 0
+          limit: -1
+    sorters:
+      - prop: lastUnixTimestamp
+        dir: desc
+  datatable:
+    columns:
+      - name: _("Reason")
+        prop: type
+        cellTemplateName: chip
+        cellTemplateConfig:
+          template: '{{ reason }}'
+          map:
+            Normal:
+              class: omv-background-color-pair-success
+              tooltip: _("Normal")
+            Warning:
+              class: omv-background-color-pair-warning
+              tooltip: _("Warning")
+        flexGrow: 1
+        sortable: true
+      - name: _("Message")
+        prop: message
+        flexGrow: 4
+        sortable: true
+        cellTemplateName: text
+        cellTemplateConfig:
+          tooltip: '{{ "Namespace" | translate }}: {{ metadata.namespace }}<br>{{ "Last seen" | translate }}: {{ lastUnixTimestamp | localedate("relative", true) }}'

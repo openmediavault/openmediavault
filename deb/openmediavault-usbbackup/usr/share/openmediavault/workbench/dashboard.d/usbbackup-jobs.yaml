@@ -1,0 +1,39 @@
+version: "1.0"
+type: dashboard-widget
+data:
+  id: 11f06644-5576-4029-9e4d-119189766bd4
+  type: grid
+  title: _("USB Backup Jobs")
+  description: _("Displays the state of the USB backup jobs.")
+  reloadPeriod: 10000
+  permissions:
+    role:
+      - admin
+  i18n:
+    - _("Running")
+    - _("Not running")
+    - _("Disabled")
+    - _("Shared folder")
+    - _("Device")
+  dataSource:
+    kind: datastore
+    proxy:
+      service: UsbBackup
+      get:
+        method: getList
+        params:
+          start: 0
+          limit: -1
+    sorters:
+      - prop: sharedfoldername
+        dir: asc
+  grid:
+    item:
+      class: 'omv-cursor-pointer omv-text-center omv-text-nowrap {% if running %}omv-background-color-pair-success{% elif enable %}omv-background-color-muted{% else %}omv-background-color-pair-gray{% endif %}'
+      title: '{{ sharedfoldername }}'
+      titleClass: 'omv-text-truncate'
+      content: '{% if running %}{{ "Running" | translate }}{% elif enable %}{{ "Not running" | translate }}{% else %}{{ "Disabled" | translate }}{% endif %}'
+      contentClass: 'omv-text-truncate'
+      tooltip: '{{ "Shared folder" | translate }}: {{ sharedfoldername }}<br>{{ "Device" | translate }}: {{ devicefile }}'
+      url: '/services/usbbackup/edit/{{ uuid }}'
+    emptyMessage: _("No backup jobs.")

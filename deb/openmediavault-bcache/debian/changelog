@@ -1,3 +1,9 @@
+openmediavault-bcache (8.0.5-1) stable; urgency=medium
+
+  * Add the `Bcache - Cache Devices` dashboard widget.
+
+ -- Volker Theile <volker.theile@openmediavault.org>  Wed, 29 Dec 2026 21:00:00 +0100
+
 openmediavault-bcache (8.0.4-1) stable; urgency=medium
 
   * Adapt the description of cache and backing devices to the new

@@ -7,7 +7,9 @@ data:
   permissions:
     role:
       - admin
-  title: _("MD Devices")
+  i18n:
+    - _("State")
+  title: _("MD - Devices")
   description: _("Displays information about MD (Software RAID) devices.")
   dataSource:
     kind: datastore
@@ -30,5 +32,5 @@ data:
       titleClass: 'omv-text-truncate'
       content: '{{ state }}'
       contentClass: 'omv-text-truncate'
-      tooltip: '{{ name | default(devicefile, true) }} [{{ level }}]<br>{{ state }}'
+      tooltip: '{{ name | default(devicefile, true) }} [{{ level }}]<br>{{ "State" | translate }}: {{ state }}'
       url: '/storage/md/details/{{ devicefile | encodeuricomponent }}'

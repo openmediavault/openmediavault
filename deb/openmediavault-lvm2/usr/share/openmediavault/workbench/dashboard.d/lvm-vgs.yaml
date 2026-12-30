@@ -1,0 +1,37 @@
+version: "1.0"
+type: dashboard-widget
+data:
+  id: b0546a98-1856-4b73-b2bc-f3f8916c5f9c
+  type: grid
+  title: _("LVM - Volume Groups")
+  description: _("Displays the usage of the LVM volume groups.")
+  reloadPeriod: 60000
+  permissions:
+    role:
+      - admin
+  i18n:
+    - _("Capacity")
+    - _("Free")
+    - _("Logical Volumes")
+  dataSource:
+    kind: datastore
+    proxy:
+      service: LogicalVolumeMgmt
+      get:
+        method: getVolumeGroupsList
+        params:
+          start: 0
+          limit: -1
+    sorters:
+      - prop: name
+        dir: asc
+  grid:
+    item:
+      class: 'omv-cursor-pointer omv-text-center omv-text-nowrap {% if size > 0 and (free / size) < 0.1 %}omv-background-color-pair-warning{% else %}omv-background-color-muted{% endif %}'
+      title: '{{ name }}'
+      titleClass: 'omv-text-truncate'
+      content: '{% if size > 0 %}{{ ((size - free) / size * 100) | tofixed(0) }}%{% else %}-{% endif %}'
+      contentClass: 'omv-text-truncate'
+      tooltip: '{{ name }}<br>{{ "Capacity" | translate }}: {{ size | binaryunit }}<br>{{ "Free" | translate }}: {{ free | binaryunit }}<br>{{ "Logical Volumes" | translate }}: {{ lvname | default([], true) | join(", ") }}'
+      url: '/storage/lvm/vgs'
+    emptyMessage: _("No volume groups.")

@@ -1,0 +1,41 @@
+version: "1.0"
+type: dashboard-widget
+data:
+  id: 8aec4ccb-8a80-463f-ac88-23518fde4975
+  type: livechart
+  title: _("Podman - Container Resources")
+  description: _("Displays the live CPU and memory usage of a container.")
+  reloadPeriod: 10000
+  permissions:
+    role:
+      - admin
+  dataSource:
+    kind: datastore
+    proxy:
+      service: Podman
+      get:
+        method: containerStats
+    transform:
+      cpu_percent: '{{ cpu_percent | replace("%", "") }}'
+      mem_percent: '{{ mem_percent | replace("%", "") }}'
+  livechart:
+    keyProp: name
+    subTitle: '<strong>{{ name }}</strong>'
+    series:
+      - prop: cpu_percent
+        color: "#5dacdf"
+        label: _("CPU")
+      - prop: mem_percent
+        color: "#f78f00"
+        label: _("Memory")
+        text: '{{ mem_usage }}'
+    chart:
+      window: 300
+      min: 0
+      ticks:
+        value: '{{ value | tofixed(1) }}%'
+    selection:
+      mode: auto
+      window: 300
+      hysteresis: 1.5
+    selectable: true

@@ -1,3 +1,10 @@
+openmediavault-podman (8.0.2-1) stable; urgency=medium
+
+  * Add the `Podman - Containers` and `Podman - Container Resources`
+    dashboard widgets.
+
+ -- Volker Theile <volker.theile@openmediavault.org>  Wed, 29 Dec 2026 21:00:00 +0100
+
 openmediavault-podman (8.0.1-1) stable; urgency=medium
 
   * Update i18n files.

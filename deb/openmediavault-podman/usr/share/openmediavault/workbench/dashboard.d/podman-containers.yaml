@@ -1,0 +1,40 @@
+version: "1.0"
+type: dashboard-widget
+data:
+  id: 2dae4e1e-8d8d-4692-87aa-b50fcc6adb0a
+  type: grid
+  title: _("Podman - Containers")
+  description: _("Displays the state of the Podman containers.")
+  reloadPeriod: 15000
+  permissions:
+    role:
+      - admin
+  i18n:
+    - _("Name")
+    - _("Image")
+    - _("Status")
+  dataSource:
+    kind: datastore
+    proxy:
+      service: Podman
+      get:
+        method: containerListBg
+        params:
+          start: 0
+          limit: -1
+        task: true
+    sorters:
+      - prop: Image
+        dir: asc
+      - prop: Id
+        dir: asc
+  grid:
+    item:
+      class: 'omv-cursor-pointer omv-text-center omv-text-nowrap {% if State == "running" %}omv-background-color-pair-success{% elif State in ["exited", "stopped", "created", "initialized"] %}omv-background-color-pair-gray{% elif State in ["paused", "restarting", "stopping"] %}omv-background-color-pair-warning{% else %}omv-background-color-pair-error{% endif %}'
+      title: '{{ Names | join(", ") }}'
+      titleClass: 'omv-text-truncate'
+      content: '{{ State | title }}'
+      contentClass: 'omv-text-truncate'
+      tooltip: '{{ "Name" | translate }}: {{ Names | join(", ") }}<br>{{ "Image" | translate }}: {{ Image }}<br>{{ "Status" | translate }}: {{ Status }}'
+      url: '/services/podman/containers/inspect/{{ Id }}'
+    emptyMessage: _("No containers.")
