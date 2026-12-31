@@ -472,7 +472,10 @@ export class FormPageComponent
       const allFields: FormFieldConfig[] = flattenFormFieldConfig(this.config.fields);
       _.forEach(allFields, (fieldConfig: FormFieldConfig) => {
         if (_.has(this.pageContext._routeQueryParams, fieldConfig.name)) {
+          // Query parameters are untrusted (crafted links), so they must
+          // not be rendered as templates (see `FormFieldConfig.literal`).
           fieldConfig.value = _.get(this.pageContext._routeQueryParams, fieldConfig.name);
+          fieldConfig.literal = true;
         }
       });
     }

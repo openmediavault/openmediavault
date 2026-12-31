@@ -378,6 +378,16 @@ export type FormFieldConfig = {
   // Display a button that clears the field value when pressed.
   // Defaults to `false`.
   hasClearButton?: boolean;
+
+  // --- internal ---
+  // Do not render the `value` as a Nunjucks template. Defaults to `false`,
+  // so the value is rendered. An unset property is treated as `false`.
+  // This is used for values from untrusted sources, e.g. the URL query
+  // parameters. Nunjucks has no sandbox, so a value like
+  // `{{ range.constructor("...")() }}` would execute JavaScript (XSS).
+  // Only set by internal code, not by page definitions. Any new code
+  // that renders `field.value` as a template must respect this flag.
+  literal?: boolean;
 };
 
 export type FormFieldConstraintValidator = {

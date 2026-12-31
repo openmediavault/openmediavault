@@ -32,6 +32,34 @@ describe('FormPageComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should not evaluate route query parameters as templates', () => {
+    const payload = '{{range.constructor("return 1")()}}';
+    const queryFixture = TestBed.createComponent(FormPageComponent);
+    const queryComponent = queryFixture.componentInstance;
+    queryComponent.pageContextService.set({ _routeQueryParams: { username: payload } });
+    queryComponent.config = {
+      fields: [{ type: 'textInput', name: 'username' }]
+    };
+    queryFixture.detectChanges();
+    expect(queryComponent.config.fields[0].value).toBe(payload);
+    expect(queryComponent.form.formGroup.get('username')?.value).toBe(payload);
+  });
+
+  it('should still evaluate templates of fields not set via query parameters', () => {
+    const queryFixture = TestBed.createComponent(FormPageComponent);
+    const queryComponent = queryFixture.componentInstance;
+    queryComponent.pageContextService.set({ _routeQueryParams: { foo: '{{ 1 + 1 }}' } });
+    queryComponent.config = {
+      fields: [
+        { type: 'textInput', name: 'foo' },
+        { type: 'textInput', name: 'bar', value: '{{ 1 + 1 }}' }
+      ]
+    };
+    queryFixture.detectChanges();
+    expect(queryComponent.form.formGroup.get('foo')?.value).toBe('{{ 1 + 1 }}');
+    expect(queryComponent.form.formGroup.get('bar')?.value).toBe('2');
+  });
+
   it('should format the POST request properties on submit using the form values', () => {
     const request = vi.spyOn(TestBed.inject(RpcService), 'request').mockReturnValue(of({}));
     component.config.request = {

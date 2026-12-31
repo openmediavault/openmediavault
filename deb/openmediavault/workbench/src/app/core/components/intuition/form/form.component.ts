@@ -296,8 +296,11 @@ export class FormComponent implements AfterViewInit, OnInit {
       }
       let value = _.defaultTo(field.value, null);
       if (isFormatable(value)) {
-        // Evaluate filters and apply page context.
-        value = formatDeep(value, this.pageContext);
+        // Evaluate filters and apply page context. Skip untrusted literal
+        // values, e.g. from the URL (see `FormFieldConfig.literal`).
+        if (!field.literal) {
+          value = formatDeep(value, this.pageContext);
+        }
         // Convert the value to the correct type.
         switch (field.type) {
           case 'checkbox':

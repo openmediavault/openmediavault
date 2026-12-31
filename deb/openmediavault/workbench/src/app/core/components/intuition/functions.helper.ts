@@ -57,7 +57,7 @@ export const formatFormFieldConfig = (
   _.forEach(fields, (field: FormFieldConfig) => {
     _.forEach(props, (prop) => {
       const value = _.get(field, prop);
-      if (isFormatable(value)) {
+      if (isFormatable(value) && !('value' === prop && field.literal)) {
         let newValue = formatDeep(value, pageContext);
         if (_.isFunction(convertFn)) {
           newValue = convertFn(newValue);
