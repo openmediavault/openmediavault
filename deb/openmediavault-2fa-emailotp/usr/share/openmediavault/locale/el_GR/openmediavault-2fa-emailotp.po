@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-2fa-emailotp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-10-26 17:41+0100\n"
 "PO-Revision-Date: 2026-07-17 18:21+0000\n"
 "Last-Translator: Kostas Moho, 2026\n"
 "Language-Team: Greek (Greece) (https://app.transifex.com/openmediavault/teams/14254/el_GR/)\n"
@@ -23,6 +23,11 @@ msgstr ""
 
 msgid "2FA Email OTP"
 msgstr "2FA Email OTP"
+
+msgid ""
+"A verification code has been sent to your email address. Please enter the "
+"code below."
+msgstr ""
 
 msgid ""
 "A verification code has been sent to your email address. Please enter the "
@@ -55,6 +60,12 @@ msgstr "Ενεργοποίηση 2FA Email OTP"
 
 msgid "Enabled"
 msgstr "Ενεργό"
+
+msgid "Log in"
+msgstr "Σύνδεση"
+
+msgid "Must be a 6-digit number."
+msgstr "Απαιτείται 6-ψήφιος αριθμός."
 
 msgid "Name"
 msgstr "Όνομα"
@@ -90,3 +101,6 @@ msgstr "Όνομα χρήστη"
 
 msgid "Verification code"
 msgstr "Κωδικός Επαλήθευσης"
+
+msgid "Verifying authentication code. Please wait..."
+msgstr "Αναμονή για επαλήθευση του κωδικού πιστοποίησης..."

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-podman\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-30 16:00+0100\n"
 "PO-Revision-Date: 2023-10-11 19:57+0000\n"
 "Last-Translator: Дмитрий <bardimnik@rambler.ru>, 2026\n"
 "Language-Team: Russian (Russia) (https://app.transifex.com/openmediavault/teams/14254/ru_RU/)\n"
@@ -27,6 +27,9 @@ msgstr "Блочный ввод-вывод"
 msgid "CID"
 msgstr "CID"
 
+msgid "CPU"
+msgstr ""
+
 msgid "CPU %"
 msgstr "Загрузка ЦП, %"
 
@@ -41,6 +44,12 @@ msgstr "Создано"
 
 msgid "Digest"
 msgstr "Дайджест"
+
+msgid "Displays the live CPU and memory usage of a container."
+msgstr ""
+
+msgid "Displays the state of the Podman containers."
+msgstr ""
 
 msgid "Do you really want to restart this container?"
 msgstr "Вы действительно хотите перезапустить этот контейнер?"
@@ -75,6 +84,9 @@ msgstr "Загрузка памяти, %"
 msgid "Mem Usage / Limit"
 msgstr "Использование памяти / лимит"
 
+msgid "Memory"
+msgstr ""
+
 msgid "Mount Point"
 msgstr "Точка монтирования"
 
@@ -93,6 +105,9 @@ msgstr "Сетевой ввод-вывод"
 msgid "Networks"
 msgstr "Сети"
 
+msgid "No containers."
+msgstr ""
+
 msgid "PIDs"
 msgstr "PID"
 
@@ -101,6 +116,12 @@ msgstr "Под"
 
 msgid "Podman"
 msgstr "Podman"
+
+msgid "Podman - Container Resources"
+msgstr ""
+
+msgid "Podman - Containers"
+msgstr ""
 
 msgid "Pods"
 msgstr "Поды"

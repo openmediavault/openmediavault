@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-ftp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:34+0200\n"
+"POT-Creation-Date: 2026-10-26 17:42+0100\n"
 "PO-Revision-Date: 2023-01-30 10:17+0000\n"
 "Last-Translator: Francis Dhumes, 2026\n"
 "Language-Team: French (France) (https://app.transifex.com/openmediavault/teams/14254/fr_FR/)\n"
@@ -405,8 +405,14 @@ msgstr "Heure de transfert"
 msgid "Transfer type"
 msgstr "Type de transfert"
 
+msgid "Updated FTP SSL/TLS settings."
+msgstr ""
+
 msgid "Updated FTP ban rule."
 msgstr "Règle d'exclusion FTP mis à jour."
+
+msgid "Updated FTP settings."
+msgstr ""
 
 msgid "Updated FTP share."
 msgstr "Partage FTP mis à jour."

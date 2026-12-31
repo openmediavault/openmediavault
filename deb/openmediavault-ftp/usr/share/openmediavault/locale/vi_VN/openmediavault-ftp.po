@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-ftp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:34+0200\n"
+"POT-Creation-Date: 2026-10-26 17:42+0100\n"
 "PO-Revision-Date: 2023-01-30 10:17+0000\n"
 "Last-Translator: Dung Ba Minh, 2026\n"
 "Language-Team: Vietnamese (Viet Nam) (https://app.transifex.com/openmediavault/teams/14254/vi_VN/)\n"
@@ -397,8 +397,14 @@ msgstr "Thời gian truyền"
 msgid "Transfer type"
 msgstr "Loại hình truyền"
 
+msgid "Updated FTP SSL/TLS settings."
+msgstr ""
+
 msgid "Updated FTP ban rule."
 msgstr "Đã cập nhật quy tắc chặn cho dịch vụ FTP."
+
+msgid "Updated FTP settings."
+msgstr ""
 
 msgid "Updated FTP share."
 msgstr "Đã cập nhật chia sẻ FTP"

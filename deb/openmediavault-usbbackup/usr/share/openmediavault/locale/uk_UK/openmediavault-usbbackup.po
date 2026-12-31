@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: zubr139, 2013,2015-2017,2021,2025\n"
 "Language-Team: Ukrainian (http://app.transifex.com/openmediavault/openmediavault/language/uk/)\n"
@@ -47,7 +47,13 @@ msgstr "Видалити файли на стороні отримувача, я
 msgid "Device"
 msgstr "Пристрій"
 
+msgid "Disabled"
+msgstr "Вимкнено"
+
 msgid "Disconnected"
+msgstr ""
+
+msgid "Displays the state of the USB backup jobs."
 msgstr ""
 
 msgid "Edit"
@@ -81,6 +87,12 @@ msgstr "Зберігати частково передані файли"
 
 msgid "Mode"
 msgstr "Режим"
+
+msgid "No backup jobs."
+msgstr ""
+
+msgid "Not running"
+msgstr "Не виконується"
 
 msgid ""
 "Please check the <a href='http://www.samba.org/ftp/rsync/rsync.html' "
@@ -122,6 +134,9 @@ msgstr "Запустити"
 
 msgid "Run backup job"
 msgstr "Запустити завдання резервного копіювання"
+
+msgid "Running"
+msgstr "Запущені"
 
 msgid "Select a device ..."
 msgstr "Оберіть пристрій ..."
@@ -184,6 +199,9 @@ msgstr "Передайте час модифікації разом із фай�
 
 msgid "USB Backup"
 msgstr "Резервне копіювання USB"
+
+msgid "USB Backup Jobs"
+msgstr ""
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "Оновлювати ACL призначення, щоб були такимиж як джерело ACL."

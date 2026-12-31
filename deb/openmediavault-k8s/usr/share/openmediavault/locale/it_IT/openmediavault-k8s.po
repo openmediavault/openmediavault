@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-k8s\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-30 16:00+0100\n"
 "PO-Revision-Date: 2024-03-09 09:44+0000\n"
 "Last-Translator: Giovanni Scafora <scafora.giovanni@gmail.com>, 2026\n"
 "Language-Team: Italian (https://app.transifex.com/openmediavault/teams/14254/it/)\n"
@@ -30,6 +30,9 @@ msgstr "Modalità di accesso"
 
 msgid "App Version"
 msgstr "Versione dell'app"
+
+msgid "Applied Kubernetes manifest."
+msgstr "Manifest Kubernetes applicato."
 
 msgid "Apply"
 msgstr "Applica"
@@ -96,6 +99,9 @@ msgstr "Descrizione"
 
 msgid "Digest"
 msgstr "Riepilogo"
+
+msgid "Displays the most recent events in the cluster."
+msgstr "Visualizza gli eventi più recenti nel cluster."
 
 msgid "Do you really want to restore this snapshot?"
 msgstr "Vuoi davvero ripristinare questo snapshot?"
@@ -179,6 +185,9 @@ msgstr "Kubeconfig"
 
 msgid "Kubernetes"
 msgstr "Kubernetes"
+
+msgid "Kubernetes - Events"
+msgstr "Kubernetes - Eventi"
 
 msgid "Kubernetes - Pods"
 msgstr "Kubernetes - Pod"

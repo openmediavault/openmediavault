@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 07:42+0100\n"
+"POT-Creation-Date: 2026-12-30 16:00+0100\n"
 "PO-Revision-Date: 2012-03-17 01:51+0000\n"
 "Last-Translator: 黃柏諺 <s8321414@gmail.com>, 2026\n"
 "Language-Team: Chinese (Taiwan) (http://app.transifex.com/openmediavault/openmediavault/language/zh_TW/)\n"
@@ -56,6 +56,9 @@ msgstr "日期與時間"
 
 msgid "Defines when the shutdown is initiated."
 msgstr "定義何時開始關機的動作。"
+
+msgid "Displays the live load of the UPS."
+msgstr "顯示 UPS 的即時負載。"
 
 msgid "Driver configuration directives"
 msgstr "驅動程式配置指令"
@@ -166,6 +169,9 @@ msgstr "UPS 電池"
 
 msgid "UPS Information"
 msgstr "UPS 資訊"
+
+msgid "UPS Load"
+msgstr "UPS 負載"
 
 msgid "UPS device and battery information."
 msgstr "UPS 裝置與電池資訊。"

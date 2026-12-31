@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-podman\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-30 16:00+0100\n"
 "PO-Revision-Date: 2023-10-11 19:57+0000\n"
 "Last-Translator: Francis Dhumes, 2026\n"
 "Language-Team: French (France) (https://app.transifex.com/openmediavault/teams/14254/fr_FR/)\n"
@@ -26,6 +26,9 @@ msgid "Block I/O"
 msgstr ""
 
 msgid "CID"
+msgstr ""
+
+msgid "CPU"
 msgstr ""
 
 msgid "CPU %"
@@ -42,6 +45,12 @@ msgstr "Créé"
 
 msgid "Digest"
 msgstr "Résumé"
+
+msgid "Displays the live CPU and memory usage of a container."
+msgstr ""
+
+msgid "Displays the state of the Podman containers."
+msgstr ""
 
 msgid "Do you really want to restart this container?"
 msgstr "Voulez-vous vraiment redémarrer ce conteneur ?"
@@ -76,6 +85,9 @@ msgstr ""
 msgid "Mem Usage / Limit"
 msgstr ""
 
+msgid "Memory"
+msgstr ""
+
 msgid "Mount Point"
 msgstr "Point de montage"
 
@@ -94,6 +106,9 @@ msgstr ""
 msgid "Networks"
 msgstr "Réseaux"
 
+msgid "No containers."
+msgstr ""
+
 msgid "PIDs"
 msgstr ""
 
@@ -101,6 +116,12 @@ msgid "Pod"
 msgstr ""
 
 msgid "Podman"
+msgstr ""
+
+msgid "Podman - Container Resources"
+msgstr ""
+
+msgid "Podman - Containers"
 msgstr ""
 
 msgid "Pods"

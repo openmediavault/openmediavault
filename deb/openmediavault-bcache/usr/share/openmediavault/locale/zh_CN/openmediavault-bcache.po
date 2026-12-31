@@ -4,20 +4,19 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
-# 黃柏諺 <s8321414@gmail.com>, 2024
 # songming <by@songming.me>, 2024
 # irrelevant91, 2025
 # 王大山, 2026
-# 杨宇哲, 2026
+# 黃柏諺 <s8321414@gmail.com>, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-bcache\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:34+0200\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2024-11-20 12:26+0000\n"
-"Last-Translator: 杨宇哲, 2026\n"
+"Last-Translator: 黃柏諺 <s8321414@gmail.com>, 2026\n"
 "Language-Team: Chinese (China) (https://app.transifex.com/openmediavault/teams/14254/zh_CN/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -44,14 +43,11 @@ msgstr "后备设备"
 msgid "Bcache"
 msgstr "Bcache"
 
+msgid "Bcache - Cache Devices"
+msgstr "Bcache - 快取裝置"
+
 msgid "Bcache Device"
 msgstr "Bcache 设备"
-
-msgid "Bcache backing device [%s, %s]"
-msgstr "Bcache 后端设备 [%s, %s]"
-
-msgid "Bcache cache device [%s, %s]"
-msgstr "Bcache 缓存设备 [%s, %s]"
 
 msgid "Cache Device"
 msgstr "缓存设备"
@@ -95,6 +91,9 @@ msgstr "脏"
 msgid "Dirty Data"
 msgstr "脏数据"
 
+msgid "Displays the state and dirty data of the bcache cache devices."
+msgstr "顯示 bcache 快取裝置的狀態與 dirty data。"
+
 msgid "Docs"
 msgstr "文件"
 
@@ -127,6 +126,9 @@ msgstr "名称"
 
 msgid "No Cache"
 msgstr "无缓存"
+
+msgid "No cache devices."
+msgstr "無快取裝置。"
 
 msgid "Online"
 msgstr "在线"

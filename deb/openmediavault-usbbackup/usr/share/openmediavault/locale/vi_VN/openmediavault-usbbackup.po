@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: Dung Ba Minh, 2026\n"
 "Language-Team: Vietnamese (Viet Nam) (http://app.transifex.com/openmediavault/openmediavault/language/vi_VN/)\n"
@@ -47,7 +47,13 @@ msgstr "Xóa các tệp trên bên nhận nếu chúng không tồn tại trên 
 msgid "Device"
 msgstr "Thiết bị"
 
+msgid "Disabled"
+msgstr "Đã bị vô hiệu hóa"
+
 msgid "Disconnected"
+msgstr ""
+
+msgid "Displays the state of the USB backup jobs."
 msgstr ""
 
 msgid "Edit"
@@ -81,6 +87,12 @@ msgstr "Giữ lại các tập tin truyền dở dang."
 
 msgid "Mode"
 msgstr "Chế độ"
+
+msgid "No backup jobs."
+msgstr ""
+
+msgid "Not running"
+msgstr "Không hoạt động"
 
 msgid ""
 "Please check the <a href='http://www.samba.org/ftp/rsync/rsync.html' "
@@ -122,6 +134,9 @@ msgstr "Thực thi"
 
 msgid "Run backup job"
 msgstr "Thực thi công tác sao lưu"
+
+msgid "Running"
+msgstr "Đang chạy"
 
 msgid "Select a device ..."
 msgstr "Chọn một thiết bị ..."
@@ -184,6 +199,9 @@ msgstr "Truyền thời gian sửa đổi cùng với các tập tin và cập n
 
 msgid "USB Backup"
 msgstr "Sao lưu USB"
+
+msgid "USB Backup Jobs"
+msgstr ""
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "Cập nhật các quyền danh sách kiểm soát truy cập của đích đến để giống với các quyền danh sách kiểm soát truy cập của nguồn."

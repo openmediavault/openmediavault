@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 07:42+0100\n"
+"POT-Creation-Date: 2026-12-30 16:00+0100\n"
 "PO-Revision-Date: 2012-03-17 01:51+0000\n"
 "Last-Translator: Heather Freelig, 2026\n"
 "Language-Team: Spanish (Spain) (http://app.transifex.com/openmediavault/openmediavault/language/es_ES/)\n"
@@ -57,6 +57,9 @@ msgstr "Fecha / Hora"
 
 msgid "Defines when the shutdown is initiated."
 msgstr "Define cuándo se inicia el apagado."
+
+msgid "Displays the live load of the UPS."
+msgstr "Muestra el consumo del SAI en tiempo real."
 
 msgid "Driver configuration directives"
 msgstr "Directivas de configuración del controlador"
@@ -167,6 +170,9 @@ msgstr "Batería del SAI"
 
 msgid "UPS Information"
 msgstr "Información del SAI"
+
+msgid "UPS Load"
+msgstr "Consumo del SAI"
 
 msgid "UPS device and battery information."
 msgstr "Información de la batería y del dispositivo SAI."

@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: Giovanni Scafora <scafora.giovanni@gmail.com>, 2025-2026\n"
 "Language-Team: Italian (http://app.transifex.com/openmediavault/openmediavault/language/it/)\n"
@@ -49,8 +49,14 @@ msgstr "Elimina i file dalla cartella di destinazione se non presenti nella cart
 msgid "Device"
 msgstr "Dispositivo"
 
+msgid "Disabled"
+msgstr "Disabilitato"
+
 msgid "Disconnected"
 msgstr "Disconnesso"
+
+msgid "Displays the state of the USB backup jobs."
+msgstr "Visualizza lo stato dei processi di backup USB."
 
 msgid "Edit"
 msgstr "Modifica"
@@ -83,6 +89,12 @@ msgstr "Mantieni i i file parzialmente trasferiti"
 
 msgid "Mode"
 msgstr "Modalità"
+
+msgid "No backup jobs."
+msgstr "Nessun processo di backup."
+
+msgid "Not running"
+msgstr "Non è in esecuzione"
 
 msgid ""
 "Please check the <a href='http://www.samba.org/ftp/rsync/rsync.html' "
@@ -125,6 +137,9 @@ msgstr "Esegui adesso"
 msgid "Run backup job"
 msgstr "Esegui attività di backup"
 
+msgid "Running"
+msgstr "In esecuzione"
+
 msgid "Select a device ..."
 msgstr "Seleziona un dispositivo..."
 
@@ -136,7 +151,7 @@ msgstr "Invia solo in caso di errore"
 
 msgid ""
 "Send the email only if the command failed, i.e. its exit status is not 0."
-msgstr "Invia l'e-mail solo se il comando non è riuscito, ovvero se lo stato di uscita è diverso da 0."
+msgstr "Invia l'email solo se il comando non è riuscito, ovvero se lo stato di uscita è diverso da 0."
 
 msgid ""
 "Set the destination permissions to be the same as the source permissions."
@@ -186,6 +201,9 @@ msgstr "Trasferisci le date di modifica con i file e aggiornale sul sistema remo
 
 msgid "USB Backup"
 msgstr "Backup USB"
+
+msgid "USB Backup Jobs"
+msgstr "Processi di backup USB"
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "Aggiorna le ACL di destinazione per renderle uguali a quelle di origine."

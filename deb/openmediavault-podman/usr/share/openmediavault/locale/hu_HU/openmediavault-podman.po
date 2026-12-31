@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-podman\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-30 16:00+0100\n"
 "PO-Revision-Date: 2023-10-11 19:57+0000\n"
 "Last-Translator: Gyuris Gellért <jobel@ujevangelizacio.hu>, 2025\n"
 "Language-Team: Hungarian (Hungary) (https://app.transifex.com/openmediavault/teams/14254/hu_HU/)\n"
@@ -27,6 +27,9 @@ msgstr "Blokk I/O"
 msgid "CID"
 msgstr "CID"
 
+msgid "CPU"
+msgstr ""
+
 msgid "CPU %"
 msgstr "PROC %"
 
@@ -41,6 +44,12 @@ msgstr "Létrehozva"
 
 msgid "Digest"
 msgstr "Kivonat"
+
+msgid "Displays the live CPU and memory usage of a container."
+msgstr ""
+
+msgid "Displays the state of the Podman containers."
+msgstr ""
 
 msgid "Do you really want to restart this container?"
 msgstr "Valóban újra szeretné indítani a konténert?"
@@ -75,6 +84,9 @@ msgstr "Memória %"
 msgid "Mem Usage / Limit"
 msgstr "Memóriahasználat / Korlát"
 
+msgid "Memory"
+msgstr ""
+
 msgid "Mount Point"
 msgstr "Csatolási pont"
 
@@ -93,6 +105,9 @@ msgstr "Hálózat I/O"
 msgid "Networks"
 msgstr "Hálózatok"
 
+msgid "No containers."
+msgstr ""
+
 msgid "PIDs"
 msgstr "PID-ek"
 
@@ -101,6 +116,12 @@ msgstr "Hüvely"
 
 msgid "Podman"
 msgstr "Podman"
+
+msgid "Podman - Container Resources"
+msgstr ""
+
+msgid "Podman - Containers"
+msgstr ""
 
 msgid "Pods"
 msgstr "Hüvelyek"

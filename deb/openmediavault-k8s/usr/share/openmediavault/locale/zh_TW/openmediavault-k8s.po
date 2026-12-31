@@ -5,18 +5,18 @@
 # 
 # Translators:
 # 王大山, 2024
-# 黃柏諺 <s8321414@gmail.com>, 2026
 # songming <by@songming.me>, 2026
 # kochin <kochinc@outlook.com>, 2026
+# 黃柏諺 <s8321414@gmail.com>, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-k8s\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-30 16:00+0100\n"
 "PO-Revision-Date: 2024-03-09 09:44+0000\n"
-"Last-Translator: kochin <kochinc@outlook.com>, 2026\n"
+"Last-Translator: 黃柏諺 <s8321414@gmail.com>, 2026\n"
 "Language-Team: Chinese (Taiwan) (https://app.transifex.com/openmediavault/teams/14254/zh_TW/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -32,6 +32,9 @@ msgstr "存取模式"
 
 msgid "App Version"
 msgstr "App 版本"
+
+msgid "Applied Kubernetes manifest."
+msgstr "已套用 Kubernetes manifest。"
 
 msgid "Apply"
 msgstr "套用"
@@ -98,6 +101,9 @@ msgstr "敘述"
 
 msgid "Digest"
 msgstr "概要"
+
+msgid "Displays the most recent events in the cluster."
+msgstr "顯示叢集中最近的事件。"
 
 msgid "Do you really want to restore this snapshot?"
 msgstr "您確定要還原此快照嗎？"
@@ -178,6 +184,9 @@ msgstr "Kubeconfig"
 
 msgid "Kubernetes"
 msgstr "Kubernetes"
+
+msgid "Kubernetes - Events"
+msgstr "Kubernetes - 事件"
 
 msgid "Kubernetes - Pods"
 msgstr "Kubernetes - 艙莢"

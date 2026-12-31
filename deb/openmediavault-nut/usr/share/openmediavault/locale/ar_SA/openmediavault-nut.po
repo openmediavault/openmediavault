@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 07:42+0100\n"
+"POT-Creation-Date: 2026-12-30 16:00+0100\n"
 "PO-Revision-Date: 2012-03-17 01:51+0000\n"
 "Last-Translator: omv nas <myomv100@gmail.com>, 2020,2023\n"
 "Language-Team: Arabic (Saudi Arabia) (http://app.transifex.com/openmediavault/openmediavault/language/ar_SA/)\n"
@@ -55,6 +55,9 @@ msgstr "التاريخ والوقت"
 
 msgid "Defines when the shutdown is initiated."
 msgstr "تحديد وقت ايقاف التشغيل"
+
+msgid "Displays the live load of the UPS."
+msgstr ""
 
 msgid "Driver configuration directives"
 msgstr "توجيهات تكوين برنامج التشغيل"
@@ -164,6 +167,9 @@ msgid "UPS Battery"
 msgstr ""
 
 msgid "UPS Information"
+msgstr ""
+
+msgid "UPS Load"
 msgstr ""
 
 msgid "UPS device and battery information."

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: Nelson Rosado <nelsontrosado@gmail.com>, 2014\n"
 "Language-Team: Portuguese (Portugal) (http://app.transifex.com/openmediavault/openmediavault/language/pt_PT/)\n"
@@ -47,7 +47,13 @@ msgstr "Excluir arquivos no lado do receptor que não existem no remetente"
 msgid "Device"
 msgstr "Dispositivo"
 
+msgid "Disabled"
+msgstr "Desativar"
+
 msgid "Disconnected"
+msgstr ""
+
+msgid "Displays the state of the USB backup jobs."
 msgstr ""
 
 msgid "Edit"
@@ -81,6 +87,12 @@ msgstr "Manter arquivos parcialmente transferidos"
 
 msgid "Mode"
 msgstr "Modo"
+
+msgid "No backup jobs."
+msgstr ""
+
+msgid "Not running"
+msgstr ""
 
 msgid ""
 "Please check the <a href='http://www.samba.org/ftp/rsync/rsync.html' "
@@ -122,6 +134,9 @@ msgstr "Executar"
 
 msgid "Run backup job"
 msgstr ""
+
+msgid "Running"
+msgstr "A executar"
 
 msgid "Select a device ..."
 msgstr "Selecionar dispositivo..."
@@ -184,6 +199,9 @@ msgstr ""
 
 msgid "USB Backup"
 msgstr "USB Backup"
+
+msgid "USB Backup Jobs"
+msgstr ""
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "Atualizar os destinos ACLs para serem os mesmo que as origens ACLs"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: Plamen Vasilev <p.vasileff@gmail.com>, 2017\n"
 "Language-Team: Bulgarian (Bulgaria) (http://app.transifex.com/openmediavault/openmediavault/language/bg_BG/)\n"
@@ -47,7 +47,13 @@ msgstr "Изтриване на файловете на приемащата с�
 msgid "Device"
 msgstr "Устройство"
 
+msgid "Disabled"
+msgstr ""
+
 msgid "Disconnected"
+msgstr ""
+
+msgid "Displays the state of the USB backup jobs."
 msgstr ""
 
 msgid "Edit"
@@ -81,6 +87,12 @@ msgstr "Съхранявайте частично прехвърлените ф�
 
 msgid "Mode"
 msgstr "Режим"
+
+msgid "No backup jobs."
+msgstr ""
+
+msgid "Not running"
+msgstr ""
 
 msgid ""
 "Please check the <a href='http://www.samba.org/ftp/rsync/rsync.html' "
@@ -121,6 +133,9 @@ msgid "Run"
 msgstr "Изпълни"
 
 msgid "Run backup job"
+msgstr ""
+
+msgid "Running"
 msgstr ""
 
 msgid "Select a device ..."
@@ -184,6 +199,9 @@ msgstr ""
 
 msgid "USB Backup"
 msgstr "USB Бекъп"
+
+msgid "USB Backup Jobs"
+msgstr ""
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "Обновете ACL-те от дестинацията да са същите като ACL-те на източника."

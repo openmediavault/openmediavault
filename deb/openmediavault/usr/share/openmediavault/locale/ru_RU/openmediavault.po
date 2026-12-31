@@ -615,7 +615,7 @@ msgid "CPU"
 msgstr "Процессор"
 
 msgid "CPU & Memory"
-msgstr ""
+msgstr "Процессор и память"
 
 msgid "CPU Usage"
 msgstr "Использование процессора"
@@ -999,7 +999,7 @@ msgid "Disallow the user to modify their own account."
 msgstr "Запретить пользователю изменять свою учётную запись."
 
 msgid "Disk I/O"
-msgstr ""
+msgstr "Дисковый ввод-вывод"
 
 msgid "Disk Temperatures"
 msgstr "Температура дисков"
@@ -1038,19 +1038,19 @@ msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "Отображает статус S.M.A.R.T. всех контролируемых дисковых устройств."
 
 msgid "Displays the current load average."
-msgstr ""
+msgstr "Отображает текущую среднюю загрузку."
 
 msgid "Displays the live CPU and memory usage."
-msgstr ""
+msgstr "Отображает использование процессора и памяти в реальном времени."
 
 msgid "Displays the live throughput of the busiest disk."
-msgstr ""
+msgstr "Отображает текущую пропускную способность наиболее нагруженного диска."
 
 msgid "Displays the live throughput of the busiest network interface."
-msgstr ""
+msgstr "Отображает текущую пропускную способность наиболее нагруженного сетевого интерфейса."
 
 msgid "Displays the load average over time."
-msgstr ""
+msgstr "Отображает среднюю загрузку во времени."
 
 msgid "Displays the system time."
 msgstr "Отображать системное время"
@@ -2205,7 +2205,7 @@ msgid "Network Interfaces"
 msgstr "Сетевые интерфейсы"
 
 msgid "Network Traffic"
-msgstr ""
+msgstr "Сетевой трафик"
 
 msgid "Neutral Zone"
 msgstr "Нейтральная зона"
@@ -2707,7 +2707,7 @@ msgid "Raw value"
 msgstr "Необработанное значение"
 
 msgid "Read"
-msgstr ""
+msgstr "Чтение"
 
 msgid "Read only"
 msgstr "Только для чтения"
@@ -2728,7 +2728,7 @@ msgid "Reboot"
 msgstr "Перезагрузка"
 
 msgid "Received"
-msgstr ""
+msgstr "Получено"
 
 msgid "Recipient"
 msgstr "Получатель"
@@ -3022,7 +3022,7 @@ msgid "Select the devices that will be used to create the file system."
 msgstr "Выберите устройства, которые будут использоваться для создания файловой системы."
 
 msgid "Selection"
-msgstr ""
+msgstr "Выбор"
 
 msgid "Self-Test Logs"
 msgstr "Журналы самопроверки"
@@ -3052,7 +3052,7 @@ msgid "Senegal"
 msgstr "Сенегал"
 
 msgid "Sent"
-msgstr ""
+msgstr "Отправлено"
 
 msgid "September"
 msgstr "Сентябрь"
@@ -4305,7 +4305,7 @@ msgid "Worst"
 msgstr "Худший"
 
 msgid "Write"
-msgstr ""
+msgstr "Запись"
 
 msgid "Write only"
 msgstr "Только запись"
@@ -4370,7 +4370,7 @@ msgid "macOS compatibility"
 msgstr "Совместимость с macOS"
 
 msgid "now"
-msgstr ""
+msgstr "сейчас"
 
 msgid "selected"
 msgstr "выбрано"

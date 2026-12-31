@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: Volker Theile <votdev@gmx.de>, 2021,2023-2024,2026\n"
 "Language-Team: German (http://app.transifex.com/openmediavault/openmediavault/language/de/)\n"
@@ -51,8 +51,14 @@ msgstr "Lösche Dateien beim Empfänger die beim Sender nicht existieren."
 msgid "Device"
 msgstr "Gerät"
 
+msgid "Disabled"
+msgstr "Deaktiviert"
+
 msgid "Disconnected"
 msgstr "Nicht verbunden"
+
+msgid "Displays the state of the USB backup jobs."
+msgstr "Zeigt den Status der USB-Sicherungsaufträge an."
 
 msgid "Edit"
 msgstr "Bearbeiten"
@@ -85,6 +91,12 @@ msgstr "Teilweise übertragene Dateien behalten"
 
 msgid "Mode"
 msgstr "Modus"
+
+msgid "No backup jobs."
+msgstr "Keine Sicherungsaufträge."
+
+msgid "Not running"
+msgstr "Läuft nicht"
 
 msgid ""
 "Please check the <a href='http://www.samba.org/ftp/rsync/rsync.html' "
@@ -126,6 +138,9 @@ msgstr "Ausführen"
 
 msgid "Run backup job"
 msgstr "Backup Auftrag ausführen"
+
+msgid "Running"
+msgstr "Läuft"
 
 msgid "Select a device ..."
 msgstr "Wähle ein Gerät ..."
@@ -188,6 +203,9 @@ msgstr "Übertrage die Änderungszeiten zusammen mit den Dateien und aktualisier
 
 msgid "USB Backup"
 msgstr "USB Datensicherung"
+
+msgid "USB Backup Jobs"
+msgstr "USB-Sicherungsaufträge"
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "Aktualisiere Ziel-ACLs mit Quell-ACLs."

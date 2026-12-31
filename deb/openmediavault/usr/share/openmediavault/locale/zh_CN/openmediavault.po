@@ -610,7 +610,7 @@ msgid "CPU"
 msgstr "中央处理器"
 
 msgid "CPU & Memory"
-msgstr ""
+msgstr "CPU 與記憶體"
 
 msgid "CPU Usage"
 msgstr "CPU 使用率"
@@ -994,7 +994,7 @@ msgid "Disallow the user to modify their own account."
 msgstr "不允许用户修改自己的账户。"
 
 msgid "Disk I/O"
-msgstr ""
+msgstr "磁碟 I/O"
 
 msgid "Disk Temperatures"
 msgstr "硬盘温度"
@@ -1033,19 +1033,19 @@ msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "显示所有被监测磁盘的 S.M.A.R.T. 状态。"
 
 msgid "Displays the current load average."
-msgstr ""
+msgstr "顯示目前平均負載。"
 
 msgid "Displays the live CPU and memory usage."
-msgstr ""
+msgstr "顯示即時 CPU 與記憶體使用率。"
 
 msgid "Displays the live throughput of the busiest disk."
-msgstr ""
+msgstr "顯示最繁忙磁碟的即時吞吐量。"
 
 msgid "Displays the live throughput of the busiest network interface."
-msgstr ""
+msgstr "顯示最繁忙網路介面的即時吞吐量。"
 
 msgid "Displays the load average over time."
-msgstr ""
+msgstr "顯示隨時間變化的負載平均值。"
 
 msgid "Displays the system time."
 msgstr "显示系统时间。"
@@ -2200,7 +2200,7 @@ msgid "Network Interfaces"
 msgstr "网络接口"
 
 msgid "Network Traffic"
-msgstr ""
+msgstr "網路流量"
 
 msgid "Neutral Zone"
 msgstr "中立区"
@@ -2702,7 +2702,7 @@ msgid "Raw value"
 msgstr "实测值"
 
 msgid "Read"
-msgstr ""
+msgstr "讀取"
 
 msgid "Read only"
 msgstr "只读"
@@ -2723,7 +2723,7 @@ msgid "Reboot"
 msgstr "重启"
 
 msgid "Received"
-msgstr ""
+msgstr "接收"
 
 msgid "Recipient"
 msgstr "收件人"
@@ -3017,7 +3017,7 @@ msgid "Select the devices that will be used to create the file system."
 msgstr "选择要创建文件系统的磁盘。"
 
 msgid "Selection"
-msgstr ""
+msgstr "選取"
 
 msgid "Self-Test Logs"
 msgstr "自检日志"
@@ -3047,7 +3047,7 @@ msgid "Senegal"
 msgstr "塞内加尔"
 
 msgid "Sent"
-msgstr ""
+msgstr "傳送"
 
 msgid "September"
 msgstr "九月"
@@ -4300,7 +4300,7 @@ msgid "Worst"
 msgstr "最差"
 
 msgid "Write"
-msgstr ""
+msgstr "寫入"
 
 msgid "Write only"
 msgstr "只写"
@@ -4365,7 +4365,7 @@ msgid "macOS compatibility"
 msgstr "macOS 兼容性"
 
 msgid "now"
-msgstr ""
+msgstr "現在"
 
 msgid "selected"
 msgstr "已选中"

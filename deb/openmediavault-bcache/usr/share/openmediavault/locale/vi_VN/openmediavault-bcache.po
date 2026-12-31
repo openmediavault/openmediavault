@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-bcache\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:34+0200\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2024-11-20 12:26+0000\n"
 "Last-Translator: Dung Ba Minh, 2026\n"
 "Language-Team: Vietnamese (Viet Nam) (https://app.transifex.com/openmediavault/teams/14254/vi_VN/)\n"
@@ -44,14 +44,11 @@ msgstr "Thiết bị lưu trữ chính"
 msgid "Bcache"
 msgstr "Bcache"
 
+msgid "Bcache - Cache Devices"
+msgstr ""
+
 msgid "Bcache Device"
 msgstr "Thiết bị Bcache"
-
-msgid "Bcache backing device [%s, %s]"
-msgstr ""
-
-msgid "Bcache cache device [%s, %s]"
-msgstr ""
 
 msgid "Cache Device"
 msgstr "Thiết bị đệm"
@@ -95,6 +92,9 @@ msgstr ""
 msgid "Dirty Data"
 msgstr ""
 
+msgid "Displays the state and dirty data of the bcache cache devices."
+msgstr ""
+
 msgid "Docs"
 msgstr "Văn bản"
 
@@ -131,6 +131,9 @@ msgstr "Tên "
 
 msgid "No Cache"
 msgstr "Không bộ nhớ đệm"
+
+msgid "No cache devices."
+msgstr ""
 
 msgid "Online"
 msgstr "Trục tuyến "

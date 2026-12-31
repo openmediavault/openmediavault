@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-ftp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:34+0200\n"
+"POT-Creation-Date: 2026-10-26 17:42+0100\n"
 "PO-Revision-Date: 2023-01-30 10:17+0000\n"
 "Last-Translator: Stephan Paternotte <stephan@paternottes.net>, 2026\n"
 "Language-Team: Dutch (Netherlands) (https://app.transifex.com/openmediavault/teams/14254/nl_NL/)\n"
@@ -408,8 +408,14 @@ msgstr "Overdrachtstijd"
 msgid "Transfer type"
 msgstr "Overdrachtstype"
 
+msgid "Updated FTP SSL/TLS settings."
+msgstr "FTP SSL/TLS-instellingen bijgewerkt."
+
 msgid "Updated FTP ban rule."
 msgstr "FTP-verbanningsregel bijgewerkt."
+
+msgid "Updated FTP settings."
+msgstr "FTP-instellingen bijgewerkt."
 
 msgid "Updated FTP share."
 msgstr "FTP-share bijgewerkt."

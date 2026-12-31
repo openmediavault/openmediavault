@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 07:42+0100\n"
+"POT-Creation-Date: 2026-12-30 16:00+0100\n"
 "PO-Revision-Date: 2012-03-17 01:51+0000\n"
 "Last-Translator: Toshihiro Kan <kansuke4649@gmail.com>, 2014,2020-2021\n"
 "Language-Team: Japanese (Japan) (http://app.transifex.com/openmediavault/openmediavault/language/ja_JP/)\n"
@@ -54,6 +54,9 @@ msgstr "日付 & 時刻"
 
 msgid "Defines when the shutdown is initiated."
 msgstr "シャットダウンが開始されるときの定義。"
+
+msgid "Displays the live load of the UPS."
+msgstr ""
 
 msgid "Driver configuration directives"
 msgstr "ドライバの設定ディレクティブ"
@@ -163,6 +166,9 @@ msgid "UPS Battery"
 msgstr ""
 
 msgid "UPS Information"
+msgstr ""
+
+msgid "UPS Load"
 msgstr ""
 
 msgid "UPS device and battery information."

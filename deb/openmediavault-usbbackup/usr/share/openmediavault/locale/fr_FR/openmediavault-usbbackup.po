@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: Francis Dhumes, 2026\n"
 "Language-Team: French (France) (http://app.transifex.com/openmediavault/openmediavault/language/fr_FR/)\n"
@@ -54,7 +54,13 @@ msgstr "Supprimer sur la destination les fichiers qui n'existe pas dans la sourc
 msgid "Device"
 msgstr "Périphérique"
 
+msgid "Disabled"
+msgstr "Désactivé"
+
 msgid "Disconnected"
+msgstr ""
+
+msgid "Displays the state of the USB backup jobs."
 msgstr ""
 
 msgid "Edit"
@@ -88,6 +94,12 @@ msgstr "Conserve les fichiers partiellement transférés"
 
 msgid "Mode"
 msgstr "Mode"
+
+msgid "No backup jobs."
+msgstr ""
+
+msgid "Not running"
+msgstr "Non lancé"
 
 msgid ""
 "Please check the <a href='http://www.samba.org/ftp/rsync/rsync.html' "
@@ -129,6 +141,9 @@ msgstr "Lancer"
 
 msgid "Run backup job"
 msgstr "Lancer la tâche de sauvegarde"
+
+msgid "Running"
+msgstr "En cours d'exécution"
 
 msgid "Select a device ..."
 msgstr "Sélectionner un périphérique ..."
@@ -191,6 +206,9 @@ msgstr "Transférer les heures de modification avec les fichiers et les mettre �
 
 msgid "USB Backup"
 msgstr "Sauvegarde USB"
+
+msgid "USB Backup Jobs"
+msgstr ""
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "Mettre à jour les ACL de destination pour correspondre au ACL de la source."

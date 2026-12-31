@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-bcache\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:34+0200\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2024-11-20 12:26+0000\n"
 "Last-Translator: Toshihiro Kan <kansuke4649@gmail.com>, 2026\n"
 "Language-Team: Japanese (Japan) (https://app.transifex.com/openmediavault/teams/14254/ja_JP/)\n"
@@ -40,14 +40,11 @@ msgstr "バッキングデバイス"
 msgid "Bcache"
 msgstr "Bcache"
 
+msgid "Bcache - Cache Devices"
+msgstr ""
+
 msgid "Bcache Device"
 msgstr "Bcacheデバイス"
-
-msgid "Bcache backing device [%s, %s]"
-msgstr "Bcache backing デバイス [%s, %s]"
-
-msgid "Bcache cache device [%s, %s]"
-msgstr "Bcache キャッシュデバイス[%s, %s]"
 
 msgid "Cache Device"
 msgstr "キャッシュデバイス"
@@ -91,6 +88,9 @@ msgstr "ダーティ"
 msgid "Dirty Data"
 msgstr "ダーティデータ"
 
+msgid "Displays the state and dirty data of the bcache cache devices."
+msgstr ""
+
 msgid "Docs"
 msgstr "ドキュメント"
 
@@ -125,6 +125,9 @@ msgstr "名前"
 
 msgid "No Cache"
 msgstr "ノーキャッシュ"
+
+msgid "No cache devices."
+msgstr ""
 
 msgid "Online"
 msgstr "オンライン"

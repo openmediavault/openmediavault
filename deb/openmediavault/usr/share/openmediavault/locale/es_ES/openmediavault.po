@@ -487,7 +487,7 @@ msgid "Authentication required"
 msgstr "Se requiere autenticación"
 
 msgid "Auto"
-msgstr "Auto"
+msgstr "Automático"
 
 msgid "Automatic"
 msgstr "Automático"
@@ -607,7 +607,7 @@ msgid "CPU"
 msgstr "CPU"
 
 msgid "CPU & Memory"
-msgstr ""
+msgstr "CPU y memoria"
 
 msgid "CPU Usage"
 msgstr "Uso de CPU"
@@ -991,7 +991,7 @@ msgid "Disallow the user to modify their own account."
 msgstr "No permitir que el usuario modifique su propia cuenta."
 
 msgid "Disk I/O"
-msgstr ""
+msgstr "E/S de disco"
 
 msgid "Disk Temperatures"
 msgstr "Temperaturas de los discos"
@@ -1030,19 +1030,19 @@ msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "Muestra el estado S.M.A.R.T. de todos los dispositivos de disco monitorizados."
 
 msgid "Displays the current load average."
-msgstr ""
+msgstr "Muestra el promedio de carga actual."
 
 msgid "Displays the live CPU and memory usage."
-msgstr ""
+msgstr "Muestra el uso de CPU y memoria en tiempo real."
 
 msgid "Displays the live throughput of the busiest disk."
-msgstr ""
+msgstr "Muestra el rendimiento en tiempo real del disco con mayor actividad."
 
 msgid "Displays the live throughput of the busiest network interface."
-msgstr ""
+msgstr "Muestra el rendimiento en tiempo real de la interfaz de red con mayor actividad."
 
 msgid "Displays the load average over time."
-msgstr ""
+msgstr "Muestra el promedio de carga a lo largo del tiempo."
 
 msgid "Displays the system time."
 msgstr "Muestra la hora del sistema."
@@ -2197,7 +2197,7 @@ msgid "Network Interfaces"
 msgstr "Interfaces de red"
 
 msgid "Network Traffic"
-msgstr ""
+msgstr "Tráfico de red"
 
 msgid "Neutral Zone"
 msgstr "Zona neutra"
@@ -2699,7 +2699,7 @@ msgid "Raw value"
 msgstr "Valor en bruto"
 
 msgid "Read"
-msgstr ""
+msgstr "Lectura"
 
 msgid "Read only"
 msgstr "Solo lectura"
@@ -2720,7 +2720,7 @@ msgid "Reboot"
 msgstr "Reiniciar"
 
 msgid "Received"
-msgstr ""
+msgstr "Recibido"
 
 msgid "Recipient"
 msgstr "Destinatario"
@@ -3014,7 +3014,7 @@ msgid "Select the devices that will be used to create the file system."
 msgstr "Seleccionar los dispositivos que se utilizarán para crear el sistema de archivos."
 
 msgid "Selection"
-msgstr ""
+msgstr "Selección"
 
 msgid "Self-Test Logs"
 msgstr "Registros de autoevaluación"
@@ -3044,7 +3044,7 @@ msgid "Senegal"
 msgstr "Senegal"
 
 msgid "Sent"
-msgstr ""
+msgstr "Enviado"
 
 msgid "September"
 msgstr "Septiembre"
@@ -4297,7 +4297,7 @@ msgid "Worst"
 msgstr "Peor"
 
 msgid "Write"
-msgstr ""
+msgstr "Escritura"
 
 msgid "Write only"
 msgstr "Solo escritura"
@@ -4362,7 +4362,7 @@ msgid "macOS compatibility"
 msgstr "Compatibilidad con macOS"
 
 msgid "now"
-msgstr ""
+msgstr "ahora"
 
 msgid "selected"
 msgstr "seleccionado"

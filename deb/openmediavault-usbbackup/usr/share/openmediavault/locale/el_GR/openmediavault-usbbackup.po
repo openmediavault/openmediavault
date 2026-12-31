@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: Kostas Moho, 2013-2014,2017,2019,2021,2023-2024,2026\n"
 "Language-Team: Greek (Greece) (http://app.transifex.com/openmediavault/openmediavault/language/el_GR/)\n"
@@ -47,8 +47,14 @@ msgstr "Διαγραφή αρχείων του παραλήπτη που δεν 
 msgid "Device"
 msgstr "Συσκευή"
 
+msgid "Disabled"
+msgstr "Ανενεργό"
+
 msgid "Disconnected"
 msgstr "Αποσυνδεδεμένο"
+
+msgid "Displays the state of the USB backup jobs."
+msgstr ""
 
 msgid "Edit"
 msgstr "Επεξεργασία"
@@ -81,6 +87,12 @@ msgstr "Διατήρηση ημιτελών αρχείων"
 
 msgid "Mode"
 msgstr "Κατάσταση"
+
+msgid "No backup jobs."
+msgstr ""
+
+msgid "Not running"
+msgstr "Δεν εκτελείται"
 
 msgid ""
 "Please check the <a href='http://www.samba.org/ftp/rsync/rsync.html' "
@@ -122,6 +134,9 @@ msgstr "Εκκίνηση"
 
 msgid "Run backup job"
 msgstr "Εκτέλεση εργασίας αντιγράφων ασφαλείας"
+
+msgid "Running"
+msgstr "Εκτελείται"
 
 msgid "Select a device ..."
 msgstr "Επιλογή συσκευής..."
@@ -184,6 +199,9 @@ msgstr "Να μεταφερθούν οι χρόνοι μεταβολής μαζ�
 
 msgid "USB Backup"
 msgstr "Αντίγραφα ασφαλείας σε USB"
+
+msgid "USB Backup Jobs"
+msgstr ""
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "Ενημέρωση των ACL του προορισμού όπως είναι τα ACL της πηγής."

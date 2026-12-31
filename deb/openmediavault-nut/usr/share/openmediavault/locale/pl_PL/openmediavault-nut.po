@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 07:42+0100\n"
+"POT-Creation-Date: 2026-12-30 16:00+0100\n"
 "PO-Revision-Date: 2012-03-17 01:51+0000\n"
 "Last-Translator: Cyryl Sochacki <cyrylsochacki@gmail.com>, 2013-2014\n"
 "Language-Team: Polish (Poland) (http://app.transifex.com/openmediavault/openmediavault/language/pl_PL/)\n"
@@ -55,6 +55,9 @@ msgstr "Data i czas"
 
 msgid "Defines when the shutdown is initiated."
 msgstr "Określa, kiedy wyłączenie jest inicjowane."
+
+msgid "Displays the live load of the UPS."
+msgstr ""
 
 msgid "Driver configuration directives"
 msgstr "Dyrektyw konfiguracji sterownika"
@@ -164,6 +167,9 @@ msgid "UPS Battery"
 msgstr ""
 
 msgid "UPS Information"
+msgstr ""
+
+msgid "UPS Load"
 msgstr ""
 
 msgid "UPS device and battery information."

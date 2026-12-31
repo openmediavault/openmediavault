@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-k8s\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-30 16:00+0100\n"
 "PO-Revision-Date: 2024-03-09 09:44+0000\n"
 "Last-Translator: Volker Theile <votdev@gmx.de>, 2026\n"
 "Language-Team: German (https://app.transifex.com/openmediavault/teams/14254/de/)\n"
@@ -29,6 +29,9 @@ msgstr "Zugriffsmodi"
 
 msgid "App Version"
 msgstr "App Version"
+
+msgid "Applied Kubernetes manifest."
+msgstr "Kubernetes-Manifest angewendet."
 
 msgid "Apply"
 msgstr "Anwenden"
@@ -95,6 +98,9 @@ msgstr "Beschreibung"
 
 msgid "Digest"
 msgstr "Digest"
+
+msgid "Displays the most recent events in the cluster."
+msgstr "Zeigt die jüngsten Ereignisse im Cluster an."
 
 msgid "Do you really want to restore this snapshot?"
 msgstr "Wollen Sie diesen Schnappschuss wirklich wiederherstellen?"
@@ -178,6 +184,9 @@ msgstr "Kubeconfig"
 
 msgid "Kubernetes"
 msgstr "Kubernetes"
+
+msgid "Kubernetes - Events"
+msgstr "Kubernetes - Ereignisse"
 
 msgid "Kubernetes - Pods"
 msgstr "Kubernetes - Pods"
@@ -391,13 +400,14 @@ msgid "The manifest to apply."
 msgstr "Das anzuwendende Manifest."
 
 msgid "The names 'web' and 'websecure' are reserved."
-msgstr ""
+msgstr "Die Bezeichnungen 'web' und 'websecure' sind reserviert."
 
 msgid "The snapshot was created successfully."
 msgstr "Der Schnappschuss wurde erfolgreich erstellt."
 
 msgid "The snapshot {{ spec.snapshotName }} has been successfully restored."
 msgstr ""
+"Der Snapshot {{ spec.snapshotName }} wurde erfolgreich wiederhergestellt."
 
 msgid "Type"
 msgstr "Typ"
@@ -409,10 +419,10 @@ msgid "UUID"
 msgstr "UUID"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Unbekannt"
 
 msgid "Up-to-date"
-msgstr ""
+msgstr "Aktuell"
 
 msgid "Updated Kubernetes settings."
 msgstr "Kubernetes-Einstellungen wurden aktualisiert."

@@ -489,7 +489,7 @@ msgid "Authentication required"
 msgstr "Authenticatie vereist"
 
 msgid "Auto"
-msgstr "Auto"
+msgstr "Autom."
 
 msgid "Automatic"
 msgstr "Automatisch"
@@ -609,7 +609,7 @@ msgid "CPU"
 msgstr "CPU"
 
 msgid "CPU & Memory"
-msgstr ""
+msgstr "CPU & Geheugen"
 
 msgid "CPU Usage"
 msgstr "CPU-gebruik"
@@ -993,7 +993,7 @@ msgid "Disallow the user to modify their own account."
 msgstr "De gebruiker niet toestaan zijn eigen account aan te passen."
 
 msgid "Disk I/O"
-msgstr ""
+msgstr "Schijf-I/O"
 
 msgid "Disk Temperatures"
 msgstr "Schijftemperaturen"
@@ -1032,19 +1032,19 @@ msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "Toont de S.M.A.R.T.-status van alle schijfapparaten onder observatie."
 
 msgid "Displays the current load average."
-msgstr ""
+msgstr "Toont het huidige gemiddelde belasting."
 
 msgid "Displays the live CPU and memory usage."
-msgstr ""
+msgstr "Toont het actuele CPU - en geheugengebruik."
 
 msgid "Displays the live throughput of the busiest disk."
-msgstr ""
+msgstr "Toont de actuele doorvoer van de drukste schijf."
 
 msgid "Displays the live throughput of the busiest network interface."
-msgstr ""
+msgstr "Toont de actuele doorvoer van de drukste netwerkinterface."
 
 msgid "Displays the load average over time."
-msgstr ""
+msgstr "Toont de gemiddelde belasting in de tijd."
 
 msgid "Displays the system time."
 msgstr "Toont de systeemtijd."
@@ -2199,7 +2199,7 @@ msgid "Network Interfaces"
 msgstr "Netwerkinterfaces"
 
 msgid "Network Traffic"
-msgstr ""
+msgstr "Netwerkverkeer"
 
 msgid "Neutral Zone"
 msgstr "Neutrale zone"
@@ -2701,7 +2701,7 @@ msgid "Raw value"
 msgstr "Ruwe waarde"
 
 msgid "Read"
-msgstr ""
+msgstr "Lezen"
 
 msgid "Read only"
 msgstr "Alleen lezen"
@@ -2722,7 +2722,7 @@ msgid "Reboot"
 msgstr "Opnieuw starten"
 
 msgid "Received"
-msgstr ""
+msgstr "Ontvangen"
 
 msgid "Recipient"
 msgstr "Ontvanger"
@@ -3016,7 +3016,7 @@ msgid "Select the devices that will be used to create the file system."
 msgstr "Selecteer de apparaten die gebruikt zullen worden om het bestandssysteem aan te maken."
 
 msgid "Selection"
-msgstr ""
+msgstr "Selectie"
 
 msgid "Self-Test Logs"
 msgstr "Zelftest-logboeken"
@@ -3046,7 +3046,7 @@ msgid "Senegal"
 msgstr "Senegal"
 
 msgid "Sent"
-msgstr ""
+msgstr "Verstuurd"
 
 msgid "September"
 msgstr "september"
@@ -4299,7 +4299,7 @@ msgid "Worst"
 msgstr "Slechtst"
 
 msgid "Write"
-msgstr ""
+msgstr "Schrijven"
 
 msgid "Write only"
 msgstr "Alleen schrijven"
@@ -4364,7 +4364,7 @@ msgid "macOS compatibility"
 msgstr "macOS-compatibiliteit"
 
 msgid "now"
-msgstr ""
+msgstr "nu"
 
 msgid "selected"
 msgstr "geselecteerd"

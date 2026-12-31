@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-2fa-emailotp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-10-26 17:41+0100\n"
 "PO-Revision-Date: 2026-07-17 18:21+0000\n"
 "Last-Translator: Jonatan Nyberg, 2026\n"
 "Language-Team: Swedish (https://app.transifex.com/openmediavault/teams/14254/sv/)\n"
@@ -23,6 +23,11 @@ msgstr ""
 
 msgid "2FA Email OTP"
 msgstr "Tvåfaktorsautentisering med engångskod via e-post"
+
+msgid ""
+"A verification code has been sent to your email address. Please enter the "
+"code below."
+msgstr ""
 
 msgid ""
 "A verification code has been sent to your email address. Please enter the "
@@ -55,6 +60,12 @@ msgstr "Aktivera tvåfaktorsautentisering med engångskod via e-post"
 
 msgid "Enabled"
 msgstr "Aktiverad"
+
+msgid "Log in"
+msgstr ""
+
+msgid "Must be a 6-digit number."
+msgstr ""
 
 msgid "Name"
 msgstr "Namn"
@@ -91,3 +102,6 @@ msgstr "Användarnamn"
 
 msgid "Verification code"
 msgstr "Verifieringskod"
+
+msgid "Verifying authentication code. Please wait..."
+msgstr ""

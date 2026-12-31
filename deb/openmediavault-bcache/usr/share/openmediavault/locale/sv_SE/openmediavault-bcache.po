@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-bcache\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:34+0200\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2024-11-20 12:26+0000\n"
 "Last-Translator: Jonatan Nyberg, 2026\n"
 "Language-Team: Swedish (https://app.transifex.com/openmediavault/teams/14254/sv/)\n"
@@ -45,14 +45,11 @@ msgstr "Bakomliggande enheter"
 msgid "Bcache"
 msgstr "Bcache"
 
+msgid "Bcache - Cache Devices"
+msgstr ""
+
 msgid "Bcache Device"
 msgstr "Bcache-enhet"
-
-msgid "Bcache backing device [%s, %s]"
-msgstr "Bakomliggande enhet för bcache [%s, %s]"
-
-msgid "Bcache cache device [%s, %s]"
-msgstr "Cacheenhet för bcache [%s, %s]"
 
 msgid "Cache Device"
 msgstr "Cacheenhet"
@@ -96,6 +93,9 @@ msgstr "Data väntar på återskrivning"
 msgid "Dirty Data"
 msgstr "Data som väntar på återskrivning"
 
+msgid "Displays the state and dirty data of the bcache cache devices."
+msgstr ""
+
 msgid "Docs"
 msgstr "Dokumentation"
 
@@ -132,6 +132,9 @@ msgstr "Namn"
 
 msgid "No Cache"
 msgstr "Utan cache"
+
+msgid "No cache devices."
+msgstr ""
 
 msgid "Online"
 msgstr "Online"

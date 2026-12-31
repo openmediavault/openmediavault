@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 07:42+0100\n"
+"POT-Creation-Date: 2026-12-30 16:00+0100\n"
 "PO-Revision-Date: 2012-03-17 01:51+0000\n"
 "Last-Translator: Dung Ba Minh, 2026\n"
 "Language-Team: Vietnamese (Viet Nam) (http://app.transifex.com/openmediavault/openmediavault/language/vi_VN/)\n"
@@ -54,6 +54,9 @@ msgstr "Ngày và giờ"
 
 msgid "Defines when the shutdown is initiated."
 msgstr "Xác định khi nào quá trình tắt máy được bắt đầu."
+
+msgid "Displays the live load of the UPS."
+msgstr ""
 
 msgid "Driver configuration directives"
 msgstr "Chỉ thị cấu hình trình điều khiển"
@@ -163,6 +166,9 @@ msgid "UPS Battery"
 msgstr ""
 
 msgid "UPS Information"
+msgstr ""
+
+msgid "UPS Load"
 msgstr ""
 
 msgid "UPS device and battery information."

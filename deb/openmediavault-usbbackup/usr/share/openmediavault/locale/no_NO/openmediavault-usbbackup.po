@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: runesudden <runesudden@gmail.com>, 2013\n"
 "Language-Team: Norwegian (http://app.transifex.com/openmediavault/openmediavault/language/no/)\n"
@@ -47,7 +47,13 @@ msgstr "Slett filer som ikke lenger eksisterer hos avsender."
 msgid "Device"
 msgstr "Enhet"
 
+msgid "Disabled"
+msgstr "Deaktivert"
+
 msgid "Disconnected"
+msgstr ""
+
+msgid "Displays the state of the USB backup jobs."
 msgstr ""
 
 msgid "Edit"
@@ -81,6 +87,12 @@ msgstr "Behold delvis overførte filer"
 
 msgid "Mode"
 msgstr "Modus"
+
+msgid "No backup jobs."
+msgstr ""
+
+msgid "Not running"
+msgstr ""
 
 msgid ""
 "Please check the <a href='http://www.samba.org/ftp/rsync/rsync.html' "
@@ -122,6 +134,9 @@ msgstr "Kjør"
 
 msgid "Run backup job"
 msgstr ""
+
+msgid "Running"
+msgstr "Kjører"
 
 msgid "Select a device ..."
 msgstr "Velg en enhet ..."
@@ -184,6 +199,9 @@ msgstr ""
 
 msgid "USB Backup"
 msgstr "USB Sikkerhetskopiering"
+
+msgid "USB Backup Jobs"
+msgstr ""
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "Oppdater målets ACL til de samme som kildens ACL."

@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: Gyuris Gellért <jobel@ujevangelizacio.hu>, 2021,2024,2026\n"
 "Language-Team: Hungarian (Hungary) (http://app.transifex.com/openmediavault/openmediavault/language/hu_HU/)\n"
@@ -52,8 +52,14 @@ msgstr "Fájlok törlése a fogadó oldalon, ha a feladó nem létezik."
 msgid "Device"
 msgstr "Meghajtó"
 
+msgid "Disabled"
+msgstr "Letiltva"
+
 msgid "Disconnected"
 msgstr "Nincs kapcsolat"
+
+msgid "Displays the state of the USB backup jobs."
+msgstr ""
 
 msgid "Edit"
 msgstr "Szerkesztés"
@@ -86,6 +92,12 @@ msgstr "Részben átküldött fájlok megtartása."
 
 msgid "Mode"
 msgstr "Mód"
+
+msgid "No backup jobs."
+msgstr ""
+
+msgid "Not running"
+msgstr "Nem fut"
 
 msgid ""
 "Please check the <a href='http://www.samba.org/ftp/rsync/rsync.html' "
@@ -127,6 +139,9 @@ msgstr "Futtatás"
 
 msgid "Run backup job"
 msgstr "Mentési feladat futtatása"
+
+msgid "Running"
+msgstr "Jelenleg fut"
 
 msgid "Select a device ..."
 msgstr "Válasszon ki egy meghajtót..."
@@ -189,6 +204,9 @@ msgstr "Módosítási idők áttöltése a fájlokkal és a távoli rendszeren v
 
 msgid "USB Backup"
 msgstr "USB biztonsági mentés"
+
+msgid "USB Backup Jobs"
+msgstr ""
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "A célállomás ACL-ek frissítése, hogy megegyezzen a forrás ACL-ekkel."

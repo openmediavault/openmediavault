@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: Valentin Korenjak <valentin@korenjak.si>, 2025-2026\n"
 "Language-Team: Slovenian (Slovenia) (http://app.transifex.com/openmediavault/openmediavault/language/sl_SI/)\n"
@@ -48,8 +48,14 @@ msgstr "Izbriši datoteke, ki obstajajo na strani naslovnika in ne obstajajo na 
 msgid "Device"
 msgstr "Naprava"
 
+msgid "Disabled"
+msgstr "Onemogočeno"
+
 msgid "Disconnected"
 msgstr "Odklopljeno"
+
+msgid "Displays the state of the USB backup jobs."
+msgstr ""
 
 msgid "Edit"
 msgstr "Uredi"
@@ -82,6 +88,12 @@ msgstr "Obdrži delno prenesene datoteke"
 
 msgid "Mode"
 msgstr "Način"
+
+msgid "No backup jobs."
+msgstr ""
+
+msgid "Not running"
+msgstr "Ne teče"
 
 msgid ""
 "Please check the <a href='http://www.samba.org/ftp/rsync/rsync.html' "
@@ -123,6 +135,9 @@ msgstr "Zaženi"
 
 msgid "Run backup job"
 msgstr "Zaženi opravilo varnostnega kopiranja"
+
+msgid "Running"
+msgstr "Teče"
 
 msgid "Select a device ..."
 msgstr "Izberi napravo ..."
@@ -185,6 +200,9 @@ msgstr "Skupaj z datotekami prenesite čase spreminjanja in jih posodobite v odd
 
 msgid "USB Backup"
 msgstr "USB Varnostna kopija"
+
+msgid "USB Backup Jobs"
+msgstr ""
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "Posodobi ACL-je na cilju na enake kot so ACL-ji na izvorni strani."

@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: 杨宇哲, 2026\n"
 "Language-Team: Chinese (China) (http://app.transifex.com/openmediavault/openmediavault/language/zh_CN/)\n"
@@ -52,8 +52,14 @@ msgstr "删除接收端存在而发送端不存在的文件。"
 msgid "Device"
 msgstr "设备"
 
+msgid "Disabled"
+msgstr "禁用"
+
 msgid "Disconnected"
 msgstr "已断开连接"
+
+msgid "Displays the state of the USB backup jobs."
+msgstr "顯示 USB 備份工作的狀態。"
 
 msgid "Edit"
 msgstr "编辑"
@@ -86,6 +92,12 @@ msgstr "保留为传输完整的文件"
 
 msgid "Mode"
 msgstr "模式"
+
+msgid "No backup jobs."
+msgstr "沒有備份工作。"
+
+msgid "Not running"
+msgstr "不在运行"
 
 msgid ""
 "Please check the <a href='http://www.samba.org/ftp/rsync/rsync.html' "
@@ -127,6 +139,9 @@ msgstr "运行"
 
 msgid "Run backup job"
 msgstr "运行备份任务"
+
+msgid "Running"
+msgstr "运行中"
 
 msgid "Select a device ..."
 msgstr "选择设备 ..."
@@ -189,6 +204,9 @@ msgstr "传输并在远程文件系统更新文件修改时间。"
 
 msgid "USB Backup"
 msgstr "USB 备份"
+
+msgid "USB Backup Jobs"
+msgstr "USB 備份工作"
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "更新目标 ACLs 和源 ACLs 一致。"

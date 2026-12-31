@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 07:42+0100\n"
+"POT-Creation-Date: 2026-12-30 16:00+0100\n"
 "PO-Revision-Date: 2012-03-17 01:51+0000\n"
 "Last-Translator: Stephan Paternotte <stephan@paternottes.net>, 2025-2026\n"
 "Language-Team: Dutch (Netherlands) (http://app.transifex.com/openmediavault/openmediavault/language/nl_NL/)\n"
@@ -57,6 +57,9 @@ msgstr "Datum & tijd"
 
 msgid "Defines when the shutdown is initiated."
 msgstr "Bepaalt wanneer het afsluiten van het systeem wordt gestart."
+
+msgid "Displays the live load of the UPS."
+msgstr "Toont de actuele belasting van de UPS."
 
 msgid "Driver configuration directives"
 msgstr "Stuurprogramma configuratieregels"
@@ -167,6 +170,9 @@ msgstr "UPS-batterij"
 
 msgid "UPS Information"
 msgstr "UPS informatie"
+
+msgid "UPS Load"
+msgstr "UPS-belasting"
 
 msgid "UPS device and battery information."
 msgstr "UPS-apparaat en batterij-informatie"

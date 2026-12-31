@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Basque (Spain) (http://app.transifex.com/openmediavault/openmediavault/language/eu_ES/)\n"
@@ -46,7 +46,13 @@ msgstr ""
 msgid "Device"
 msgstr ""
 
+msgid "Disabled"
+msgstr ""
+
 msgid "Disconnected"
+msgstr ""
+
+msgid "Displays the state of the USB backup jobs."
 msgstr ""
 
 msgid "Edit"
@@ -79,6 +85,12 @@ msgid "Keep partially transferred files"
 msgstr ""
 
 msgid "Mode"
+msgstr ""
+
+msgid "No backup jobs."
+msgstr ""
+
+msgid "Not running"
 msgstr ""
 
 msgid ""
@@ -120,6 +132,9 @@ msgid "Run"
 msgstr ""
 
 msgid "Run backup job"
+msgstr ""
+
+msgid "Running"
 msgstr ""
 
 msgid "Select a device ..."
@@ -182,6 +197,9 @@ msgid ""
 msgstr ""
 
 msgid "USB Backup"
+msgstr ""
+
+msgid "USB Backup Jobs"
 msgstr ""
 
 msgid "Update the destination ACLs to be the same as the source ACLs."

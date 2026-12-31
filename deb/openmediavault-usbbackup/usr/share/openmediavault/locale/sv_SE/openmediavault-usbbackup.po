@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: Jonatan Nyberg, 2026\n"
 "Language-Team: Swedish (http://app.transifex.com/openmediavault/openmediavault/language/sv/)\n"
@@ -51,8 +51,14 @@ msgstr "Ta bort filer på mottagarsidan som saknas på avsändarsidan."
 msgid "Device"
 msgstr "Enhet"
 
+msgid "Disabled"
+msgstr "Inaktiverad"
+
 msgid "Disconnected"
 msgstr "Frånkopplad"
+
+msgid "Displays the state of the USB backup jobs."
+msgstr ""
 
 msgid "Edit"
 msgstr "Redigera"
@@ -85,6 +91,12 @@ msgstr "Behåll delvis överförda filer"
 
 msgid "Mode"
 msgstr "Läge"
+
+msgid "No backup jobs."
+msgstr ""
+
+msgid "Not running"
+msgstr "Körs inte"
 
 msgid ""
 "Please check the <a href='http://www.samba.org/ftp/rsync/rsync.html' "
@@ -126,6 +138,9 @@ msgstr "Kör"
 
 msgid "Run backup job"
 msgstr "Kör säkerhetskopieringsjobbet"
+
+msgid "Running"
+msgstr "Körs"
 
 msgid "Select a device ..."
 msgstr "Välj en enhet…"
@@ -188,6 +203,9 @@ msgstr "Överför filernas ändringstider och uppdatera dem på fjärrsystemet."
 
 msgid "USB Backup"
 msgstr "USB-säkerhetskopiering"
+
+msgid "USB Backup Jobs"
+msgstr ""
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "Ge målet samma åtkomstkontrollistor som källan."

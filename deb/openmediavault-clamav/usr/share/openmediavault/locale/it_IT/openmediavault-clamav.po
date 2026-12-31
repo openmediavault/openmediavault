@@ -258,7 +258,7 @@ msgstr "Invia solo in caso di errore"
 
 msgid ""
 "Send the email only if the command failed, i.e. its exit status is not 0."
-msgstr "Invia l'e-mail solo se il comando non è riuscito, ovvero se lo stato di uscita è diverso da 0."
+msgstr "Invia l'email solo se il comando non è riuscito, ovvero se lo stato di uscita è diverso da 0."
 
 msgid "September"
 msgstr "Settembre"

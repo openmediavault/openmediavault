@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-bcache\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:34+0200\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2024-11-20 12:26+0000\n"
 "Last-Translator: Quim Farriol <qfarriol@valette.cat>, 2025\n"
 "Language-Team: Catalan (Spain) (https://app.transifex.com/openmediavault/teams/14254/ca_ES/)\n"
@@ -44,14 +44,11 @@ msgstr "Dispositius de suport"
 msgid "Bcache"
 msgstr "Bcache"
 
+msgid "Bcache - Cache Devices"
+msgstr ""
+
 msgid "Bcache Device"
 msgstr "Dispositiu Bcache"
-
-msgid "Bcache backing device [%s, %s]"
-msgstr ""
-
-msgid "Bcache cache device [%s, %s]"
-msgstr ""
 
 msgid "Cache Device"
 msgstr "Dispositiu de memòria cau"
@@ -95,6 +92,9 @@ msgstr "Brut"
 msgid "Dirty Data"
 msgstr "Dades brutes"
 
+msgid "Displays the state and dirty data of the bcache cache devices."
+msgstr ""
+
 msgid "Docs"
 msgstr "Docs"
 
@@ -130,6 +130,9 @@ msgstr "Nom"
 
 msgid "No Cache"
 msgstr "Sense memòria cau"
+
+msgid "No cache devices."
+msgstr ""
 
 msgid "Online"
 msgstr "Online"

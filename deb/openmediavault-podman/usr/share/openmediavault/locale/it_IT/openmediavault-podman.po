@@ -5,16 +5,16 @@
 # 
 # Translators:
 # Roberto Bellingeri <bellingeri@netguru.it>, 2025
-# Giovanni Scafora <scafora.giovanni@gmail.com>, 2025
+# Giovanni Scafora <scafora.giovanni@gmail.com>, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-podman\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-30 16:00+0100\n"
 "PO-Revision-Date: 2023-10-11 19:57+0000\n"
-"Last-Translator: Giovanni Scafora <scafora.giovanni@gmail.com>, 2025\n"
+"Last-Translator: Giovanni Scafora <scafora.giovanni@gmail.com>, 2026\n"
 "Language-Team: Italian (https://app.transifex.com/openmediavault/teams/14254/it/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -27,6 +27,9 @@ msgstr "I/O a blocchi"
 
 msgid "CID"
 msgstr "CID"
+
+msgid "CPU"
+msgstr "CPU"
 
 msgid "CPU %"
 msgstr "CPU %"
@@ -42,6 +45,13 @@ msgstr "Creato"
 
 msgid "Digest"
 msgstr "Digest"
+
+msgid "Displays the live CPU and memory usage of a container."
+msgstr ""
+"Visualizza l'utilizzo in tempo reale di CPU e memoria di un container."
+
+msgid "Displays the state of the Podman containers."
+msgstr "Visualizza lo stato dei container Podman."
 
 msgid "Do you really want to restart this container?"
 msgstr "Vuoi davvero riavviare questo container?"
@@ -76,6 +86,9 @@ msgstr "Mem %"
 msgid "Mem Usage / Limit"
 msgstr "Uso Mem / Limite"
 
+msgid "Memory"
+msgstr "Memoria"
+
 msgid "Mount Point"
 msgstr "Punto di montaggio"
 
@@ -94,6 +107,9 @@ msgstr "I/O di rete"
 msgid "Networks"
 msgstr "Reti"
 
+msgid "No containers."
+msgstr "Nessun container."
+
 msgid "PIDs"
 msgstr "PID"
 
@@ -102,6 +118,12 @@ msgstr "Pod"
 
 msgid "Podman"
 msgstr "Podman"
+
+msgid "Podman - Container Resources"
+msgstr "Podman - Risorse container"
+
+msgid "Podman - Containers"
+msgstr "Podman - Container"
 
 msgid "Pods"
 msgstr "Pod"

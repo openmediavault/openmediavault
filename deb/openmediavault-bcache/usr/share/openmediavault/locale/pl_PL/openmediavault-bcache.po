@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-bcache\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:34+0200\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2024-11-20 12:26+0000\n"
 "Last-Translator: Cyryl Sochacki <cyrylsochacki@gmail.com>, 2024\n"
 "Language-Team: Polish (Poland) (https://app.transifex.com/openmediavault/teams/14254/pl_PL/)\n"
@@ -40,13 +40,10 @@ msgstr ""
 msgid "Bcache"
 msgstr ""
 
+msgid "Bcache - Cache Devices"
+msgstr ""
+
 msgid "Bcache Device"
-msgstr ""
-
-msgid "Bcache backing device [%s, %s]"
-msgstr ""
-
-msgid "Bcache cache device [%s, %s]"
 msgstr ""
 
 msgid "Cache Device"
@@ -91,6 +88,9 @@ msgstr ""
 msgid "Dirty Data"
 msgstr ""
 
+msgid "Displays the state and dirty data of the bcache cache devices."
+msgstr ""
+
 msgid "Docs"
 msgstr ""
 
@@ -122,6 +122,9 @@ msgid "Name"
 msgstr "Nazwa"
 
 msgid "No Cache"
+msgstr ""
+
+msgid "No cache devices."
 msgstr ""
 
 msgid "Online"

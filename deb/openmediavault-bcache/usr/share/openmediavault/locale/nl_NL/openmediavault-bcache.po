@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-bcache\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:34+0200\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2024-11-20 12:26+0000\n"
 "Last-Translator: Stephan Paternotte <stephan@paternottes.net>, 2026\n"
 "Language-Team: Dutch (Netherlands) (https://app.transifex.com/openmediavault/teams/14254/nl_NL/)\n"
@@ -43,14 +43,11 @@ msgstr "Ondersteunende apparaten"
 msgid "Bcache"
 msgstr "Bcache"
 
+msgid "Bcache - Cache Devices"
+msgstr "Bcache - Cache-apparaten"
+
 msgid "Bcache Device"
 msgstr "Bcache-apparaat"
-
-msgid "Bcache backing device [%s, %s]"
-msgstr "Bcache backing apparaat [%s, %s]"
-
-msgid "Bcache cache device [%s, %s]"
-msgstr "Bcache cache apparaat [%s, %s]"
 
 msgid "Cache Device"
 msgstr "Cache-apparaat"
@@ -94,6 +91,10 @@ msgstr "Vuil"
 msgid "Dirty Data"
 msgstr "Vuile gegevens"
 
+msgid "Displays the state and dirty data of the bcache cache devices."
+msgstr ""
+"Toont de status en de vuile gegevens van de bcache cache-schijfstations."
+
 msgid "Docs"
 msgstr "Docs"
 
@@ -129,6 +130,9 @@ msgstr "Naam"
 
 msgid "No Cache"
 msgstr "Geen cache"
+
+msgid "No cache devices."
+msgstr "Geen cache-apparaten."
 
 msgid "Online"
 msgstr "Online"

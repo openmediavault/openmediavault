@@ -602,7 +602,7 @@ msgid "CPU"
 msgstr "Επεξεργαστής"
 
 msgid "CPU & Memory"
-msgstr ""
+msgstr "CPU & Μνήμη"
 
 msgid "CPU Usage"
 msgstr "Χρήση επεξεργαστή"
@@ -986,7 +986,7 @@ msgid "Disallow the user to modify their own account."
 msgstr "Να μην επιτρέπεται στον χρήστη να τροποποιήσει τον λογαριασμό του."
 
 msgid "Disk I/O"
-msgstr ""
+msgstr "Κίνηση Δίσκου"
 
 msgid "Disk Temperatures"
 msgstr "Θερμοκρασίες Δίσκων"
@@ -1025,19 +1025,19 @@ msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "Εμφάνιση πληροφοριών S.M.A.R.T. όλων των παρακολουθούμενων συσκευών (δίσκων)."
 
 msgid "Displays the current load average."
-msgstr ""
+msgstr "Εμφανίζει τον τρέχοντα μέσο φόρτο."
 
 msgid "Displays the live CPU and memory usage."
-msgstr ""
+msgstr "Εμφανίζει την τρέχουσα χρήση CPU και μνήμης."
 
 msgid "Displays the live throughput of the busiest disk."
-msgstr ""
+msgstr "Εμφανίζει την τρέχουσα διαμεταγωγή του πιο πολυάσχολου δίσκου."
 
 msgid "Displays the live throughput of the busiest network interface."
-msgstr ""
+msgstr "Εμφανίζει την τρέχουσα διαμεταγωγή της πιο πολυάσχολης διεπαφής δικτύου."
 
 msgid "Displays the load average over time."
-msgstr ""
+msgstr "Εμφανίζει τον μέσο φόρτο ιστορικά."
 
 msgid "Displays the system time."
 msgstr "Εμφανίζει την ώρα του συστήματος."
@@ -2192,7 +2192,7 @@ msgid "Network Interfaces"
 msgstr "Διασυνδέσεις δικτύου"
 
 msgid "Network Traffic"
-msgstr ""
+msgstr "Κίνηση Δικτύου"
 
 msgid "Neutral Zone"
 msgstr "Ουδέτερη ζώνη"
@@ -2694,7 +2694,7 @@ msgid "Raw value"
 msgstr "Απλή τιμή"
 
 msgid "Read"
-msgstr ""
+msgstr "Ανάγνωση"
 
 msgid "Read only"
 msgstr "Μόνο ανάγνωση"
@@ -2715,7 +2715,7 @@ msgid "Reboot"
 msgstr "Επανεκκίνηση"
 
 msgid "Received"
-msgstr ""
+msgstr "Ελήφθησαν"
 
 msgid "Recipient"
 msgstr "Παραλήπτης"
@@ -3009,7 +3009,7 @@ msgid "Select the devices that will be used to create the file system."
 msgstr "Επιλογή συσκευών για την δημιουργία συστήματος αρχείων."
 
 msgid "Selection"
-msgstr ""
+msgstr "Επιλογή"
 
 msgid "Self-Test Logs"
 msgstr "Καταγραφές Αυτοελέγχων"
@@ -3039,7 +3039,7 @@ msgid "Senegal"
 msgstr "Senegal"
 
 msgid "Sent"
-msgstr ""
+msgstr "Απεστάλησαν"
 
 msgid "September"
 msgstr "Σεπτέμβριος"
@@ -4292,7 +4292,7 @@ msgid "Worst"
 msgstr "Χειρότερο"
 
 msgid "Write"
-msgstr ""
+msgstr "Εγγραφή"
 
 msgid "Write only"
 msgstr "Μόνο εγγραφή"
@@ -4357,7 +4357,7 @@ msgid "macOS compatibility"
 msgstr "Συμβατότητα macOS"
 
 msgid "now"
-msgstr ""
+msgstr "τώρα"
 
 msgid "selected"
 msgstr "επιλεγμένα"

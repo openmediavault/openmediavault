@@ -6,15 +6,16 @@
 # Translators:
 # 杨宇哲, 2026
 # kochin <kochinc@outlook.com>, 2026
+# 黃柏諺 <s8321414@gmail.com>, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-2fa-emailotp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-10-26 17:41+0100\n"
 "PO-Revision-Date: 2026-07-17 18:21+0000\n"
-"Last-Translator: kochin <kochinc@outlook.com>, 2026\n"
+"Last-Translator: 黃柏諺 <s8321414@gmail.com>, 2026\n"
 "Language-Team: Chinese (Taiwan) (https://app.transifex.com/openmediavault/teams/14254/zh_TW/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -24,6 +25,11 @@ msgstr ""
 
 msgid "2FA Email OTP"
 msgstr "2FA 電子郵件 OTP"
+
+msgid ""
+"A verification code has been sent to your email address. Please enter the "
+"code below."
+msgstr "已寄送驗證碼到您的電子郵件地址。請在下方輸入該驗證碼。"
 
 msgid ""
 "A verification code has been sent to your email address. Please enter the "
@@ -52,6 +58,12 @@ msgstr "啟用 2FA 電子郵件 OTP"
 
 msgid "Enabled"
 msgstr "已啟用"
+
+msgid "Log in"
+msgstr "登入"
+
+msgid "Must be a 6-digit number."
+msgstr "必須為 6 位數數字"
 
 msgid "Name"
 msgstr "名稱"
@@ -83,3 +95,6 @@ msgstr "用戶名稱"
 
 msgid "Verification code"
 msgstr "驗證碼"
+
+msgid "Verifying authentication code. Please wait..."
+msgstr "正在驗證驗證碼。請稍候⋯⋯"

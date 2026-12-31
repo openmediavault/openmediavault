@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: Quim Farriol <qfarriol@valette.cat>, 2021-2022,2024\n"
 "Language-Team: Catalan (Spain) (http://app.transifex.com/openmediavault/openmediavault/language/ca_ES/)\n"
@@ -49,7 +49,13 @@ msgstr "Esborrar els fitxers de la banda receptora que no existeixin en la banda
 msgid "Device"
 msgstr "Dispositiu"
 
+msgid "Disabled"
+msgstr "Deshabilitat"
+
 msgid "Disconnected"
+msgstr ""
+
+msgid "Displays the state of the USB backup jobs."
 msgstr ""
 
 msgid "Edit"
@@ -83,6 +89,12 @@ msgstr "Mantenir els fitxers parcialment transferits"
 
 msgid "Mode"
 msgstr "Mode"
+
+msgid "No backup jobs."
+msgstr ""
+
+msgid "Not running"
+msgstr "No s’executa "
 
 msgid ""
 "Please check the <a href='http://www.samba.org/ftp/rsync/rsync.html' "
@@ -124,6 +136,9 @@ msgstr "Executar"
 
 msgid "Run backup job"
 msgstr "Executar tasca de còpia de seguretat"
+
+msgid "Running"
+msgstr "Executant-se"
 
 msgid "Select a device ..."
 msgstr "Selecciona un dispositiu ..."
@@ -186,6 +201,9 @@ msgstr "Transferiu els temps de modificació juntament amb els fitxers i actuali
 
 msgid "USB Backup"
 msgstr "USB  còpia de seguretat"
+
+msgid "USB Backup Jobs"
+msgstr ""
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "Actualitzar les ACLs de destí amb les ACLs de l'origen"

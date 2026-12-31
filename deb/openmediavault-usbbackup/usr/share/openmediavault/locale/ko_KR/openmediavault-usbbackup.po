@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: Ji-Hyeon Gim <potatogim@potatogim.net>, 2014-2015,2020\n"
 "Language-Team: Korean (Korea) (http://app.transifex.com/openmediavault/openmediavault/language/ko_KR/)\n"
@@ -48,7 +48,13 @@ msgstr "수신 측에서 송신 측에 존재하지 않는 파일을 삭제합�
 msgid "Device"
 msgstr "장치"
 
+msgid "Disabled"
+msgstr "비활성화"
+
 msgid "Disconnected"
+msgstr ""
+
+msgid "Displays the state of the USB backup jobs."
 msgstr ""
 
 msgid "Edit"
@@ -82,6 +88,12 @@ msgstr "부분적으로 전송된 파일 유지"
 
 msgid "Mode"
 msgstr "모드"
+
+msgid "No backup jobs."
+msgstr ""
+
+msgid "Not running"
+msgstr ""
 
 msgid ""
 "Please check the <a href='http://www.samba.org/ftp/rsync/rsync.html' "
@@ -123,6 +135,9 @@ msgstr "실행"
 
 msgid "Run backup job"
 msgstr ""
+
+msgid "Running"
+msgstr "동작 중"
 
 msgid "Select a device ..."
 msgstr "장치를 선택하세요 ..."
@@ -185,6 +200,9 @@ msgstr "파일의 수정 시간을 같이 동기화합니다."
 
 msgid "USB Backup"
 msgstr "USB 백업"
+
+msgid "USB Backup Jobs"
+msgstr ""
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "대상 ACL을 원본 ACL과 같게 업데이트"

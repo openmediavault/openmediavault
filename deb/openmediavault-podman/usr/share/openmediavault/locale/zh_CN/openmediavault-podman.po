@@ -6,17 +6,17 @@
 # Translators:
 # songming <by@songming.me>, 2023
 # 王大山, 2023
-# 黃柏諺 <s8321414@gmail.com>, 2025
 # irrelevant91, 2025
+# 黃柏諺 <s8321414@gmail.com>, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-podman\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-30 16:00+0100\n"
 "PO-Revision-Date: 2023-10-11 19:57+0000\n"
-"Last-Translator: irrelevant91, 2025\n"
+"Last-Translator: 黃柏諺 <s8321414@gmail.com>, 2026\n"
 "Language-Team: Chinese (China) (https://app.transifex.com/openmediavault/teams/14254/zh_CN/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -29,6 +29,9 @@ msgstr "块 I/O"
 
 msgid "CID"
 msgstr "CID"
+
+msgid "CPU"
+msgstr "CPU"
 
 msgid "CPU %"
 msgstr "CPU %"
@@ -44,6 +47,12 @@ msgstr "创建"
 
 msgid "Digest"
 msgstr "概要"
+
+msgid "Displays the live CPU and memory usage of a container."
+msgstr "顯示容器的即時 CPU 與記憶體使用率。"
+
+msgid "Displays the state of the Podman containers."
+msgstr "顯示 Podman 容器的狀態。"
 
 msgid "Do you really want to restart this container?"
 msgstr "您确定要重启该容器？"
@@ -78,6 +87,9 @@ msgstr "内存 %"
 msgid "Mem Usage / Limit"
 msgstr "内存用量 / 限制"
 
+msgid "Memory"
+msgstr "記憶體"
+
 msgid "Mount Point"
 msgstr "挂载点"
 
@@ -96,6 +108,9 @@ msgstr "网络 I/O"
 msgid "Networks"
 msgstr "网络"
 
+msgid "No containers."
+msgstr "沒有容器。"
+
 msgid "PIDs"
 msgstr "PID"
 
@@ -104,6 +119,12 @@ msgstr "Pod"
 
 msgid "Podman"
 msgstr "Podman"
+
+msgid "Podman - Container Resources"
+msgstr "Podman - 容器資源"
+
+msgid "Podman - Containers"
+msgstr "Podman - 容器"
 
 msgid "Pods"
 msgstr "Pods"

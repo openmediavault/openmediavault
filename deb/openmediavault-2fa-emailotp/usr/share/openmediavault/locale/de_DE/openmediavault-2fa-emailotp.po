@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-2fa-emailotp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-10-26 17:41+0100\n"
 "PO-Revision-Date: 2026-07-17 18:21+0000\n"
 "Last-Translator: Volker Theile <votdev@gmx.de>, 2026\n"
 "Language-Team: German (https://app.transifex.com/openmediavault/teams/14254/de/)\n"
@@ -23,6 +23,11 @@ msgstr ""
 
 msgid "2FA Email OTP"
 msgstr "2FA Email OTP"
+
+msgid ""
+"A verification code has been sent to your email address. Please enter the "
+"code below."
+msgstr ""
 
 msgid ""
 "A verification code has been sent to your email address. Please enter the "
@@ -58,6 +63,12 @@ msgstr "2FA E-Mail OTP aktivieren"
 msgid "Enabled"
 msgstr "Aktiviert"
 
+msgid "Log in"
+msgstr "Anmelden"
+
+msgid "Must be a 6-digit number."
+msgstr "Es muss eine 6-stellige Zahl sein."
+
 msgid "Name"
 msgstr "Name"
 
@@ -92,3 +103,6 @@ msgstr "Benutzername"
 
 msgid "Verification code"
 msgstr "Bestätigungscode"
+
+msgid "Verifying authentication code. Please wait..."
+msgstr "Der Authentifizierungscode wird überprüft. Bitte warten Sie..."

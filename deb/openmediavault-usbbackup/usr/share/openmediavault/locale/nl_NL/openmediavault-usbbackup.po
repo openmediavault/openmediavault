@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: Stephan Paternotte <stephan@paternottes.net>, 2025-2026\n"
 "Language-Team: Dutch (Netherlands) (http://app.transifex.com/openmediavault/openmediavault/language/nl_NL/)\n"
@@ -50,8 +50,14 @@ msgstr "Bestanden die niet bestaan bij de verzender verwijderen bij de ontvanger
 msgid "Device"
 msgstr "Apparaat"
 
+msgid "Disabled"
+msgstr "Uitgeschakeld"
+
 msgid "Disconnected"
 msgstr "Niet verbonden"
+
+msgid "Displays the state of the USB backup jobs."
+msgstr "Toont de status van de USB-back-uptaken."
 
 msgid "Edit"
 msgstr "Bewerken"
@@ -84,6 +90,12 @@ msgstr "Gedeeltelijk overgedragen bestanden behouden"
 
 msgid "Mode"
 msgstr "Modus"
+
+msgid "No backup jobs."
+msgstr "Geen back-uptaken."
+
+msgid "Not running"
+msgstr "Niet actief"
 
 msgid ""
 "Please check the <a href='http://www.samba.org/ftp/rsync/rsync.html' "
@@ -125,6 +137,9 @@ msgstr "Uitvoeren"
 
 msgid "Run backup job"
 msgstr "Taak voor back-up uitvoeren"
+
+msgid "Running"
+msgstr "Actief"
 
 msgid "Select a device ..."
 msgstr "Selecteer een apparaat…"
@@ -187,6 +202,9 @@ msgstr "Breng wijzigingstijden samen met de bestanden over en werk ze bij op het
 
 msgid "USB Backup"
 msgstr "USB Backup"
+
+msgid "USB Backup Jobs"
+msgstr "USB back-uptaken"
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "De ACL's van de bestemming bijwerken zodat deze overeenkomen met die van de bron."

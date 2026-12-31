@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-2fa-emailotp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-10-26 17:41+0100\n"
 "PO-Revision-Date: 2026-07-17 18:21+0000\n"
 "Last-Translator: Gyuris Gellért <jobel@ujevangelizacio.hu>, 2026\n"
 "Language-Team: Hungarian (Hungary) (https://app.transifex.com/openmediavault/teams/14254/hu_HU/)\n"
@@ -24,6 +24,11 @@ msgstr ""
 
 msgid "2FA Email OTP"
 msgstr "2FA E-mail OTP"
+
+msgid ""
+"A verification code has been sent to your email address. Please enter the "
+"code below."
+msgstr ""
 
 msgid ""
 "A verification code has been sent to your email address. Please enter the "
@@ -56,6 +61,12 @@ msgstr "2FA E-mail OTP engedélyezése"
 
 msgid "Enabled"
 msgstr "Engedélyezve"
+
+msgid "Log in"
+msgstr "Belépés"
+
+msgid "Must be a 6-digit number."
+msgstr "6 számjegyből kell állnia."
 
 msgid "Name"
 msgstr "Név"
@@ -91,3 +102,6 @@ msgstr "Felhasználó neve"
 
 msgid "Verification code"
 msgstr "Ellenőrző kód"
+
+msgid "Verifying authentication code. Please wait..."
+msgstr "A hitelesítési kód ellenőrzése folyamatban van. Kérjük, várjon..."

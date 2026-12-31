@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-bcache\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:34+0200\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2024-11-20 12:26+0000\n"
 "Last-Translator: Heather Freelig, 2026\n"
 "Language-Team: Spanish (Spain) (https://app.transifex.com/openmediavault/teams/14254/es_ES/)\n"
@@ -45,14 +45,11 @@ msgstr "Dispositivos subyacentes"
 msgid "Bcache"
 msgstr "Bcache"
 
+msgid "Bcache - Cache Devices"
+msgstr "Bcache - Dispositivos de caché"
+
 msgid "Bcache Device"
 msgstr "Dispositivo Bcache"
-
-msgid "Bcache backing device [%s, %s]"
-msgstr "Dispositivo de respaldo Bcache [%s, %s]"
-
-msgid "Bcache cache device [%s, %s]"
-msgstr "Dispositivo de caché Bcache [%s, %s]"
 
 msgid "Cache Device"
 msgstr "Dispositivo de caché"
@@ -96,6 +93,11 @@ msgstr "Sucio"
 msgid "Dirty Data"
 msgstr "Datos sucios"
 
+msgid "Displays the state and dirty data of the bcache cache devices."
+msgstr ""
+"Muestra el estado y los datos pendientes de escritura de los dispositivos de"
+" caché bcache."
+
 msgid "Docs"
 msgstr "Documentación"
 
@@ -131,6 +133,9 @@ msgstr "Nombre"
 
 msgid "No Cache"
 msgstr "Sin caché"
+
+msgid "No cache devices."
+msgstr "No hay dispositivos de caché."
 
 msgid "Online"
 msgstr "En línea"

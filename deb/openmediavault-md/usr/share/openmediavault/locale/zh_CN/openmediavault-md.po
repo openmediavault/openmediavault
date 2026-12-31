@@ -8,17 +8,17 @@
 # songming <by@songming.me>, 2024
 # kochin <kochinc@outlook.com>, 2025
 # irrelevant91, 2025
-# 黃柏諺 <s8321414@gmail.com>, 2026
 # 杨宇哲, 2026
+# 黃柏諺 <s8321414@gmail.com>, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-md\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 08:33+0200\n"
+"POT-Creation-Date: 2026-12-30 16:00+0100\n"
 "PO-Revision-Date: 2023-11-06 09:08+0000\n"
-"Last-Translator: 杨宇哲, 2026\n"
+"Last-Translator: 黃柏諺 <s8321414@gmail.com>, 2026\n"
 "Language-Team: Chinese (China) (https://app.transifex.com/openmediavault/teams/14254/zh_CN/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -96,8 +96,8 @@ msgstr "扩充"
 msgid "Level"
 msgstr "级别"
 
-msgid "MD Devices"
-msgstr "MD 设备"
+msgid "MD - Devices"
+msgstr "MD - 裝置"
 
 msgid "Maintenance"
 msgstr "维护"

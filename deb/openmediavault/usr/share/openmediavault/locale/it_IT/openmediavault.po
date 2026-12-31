@@ -610,7 +610,7 @@ msgid "CPU"
 msgstr "CPU"
 
 msgid "CPU & Memory"
-msgstr ""
+msgstr "CPU e memoria"
 
 msgid "CPU Usage"
 msgstr "Utilizzo della CPU"
@@ -994,7 +994,7 @@ msgid "Disallow the user to modify their own account."
 msgstr "Non consentire all'utente di modificare il proprio account."
 
 msgid "Disk I/O"
-msgstr ""
+msgstr "I/O disco"
 
 msgid "Disk Temperatures"
 msgstr "Temperature dei dispositivi"
@@ -1033,19 +1033,19 @@ msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "Visualizza lo stato S.M.A.R.T. di tutti i dispositivi di archiviazione monitorati."
 
 msgid "Displays the current load average."
-msgstr ""
+msgstr "Visualizza il carico medio attuale."
 
 msgid "Displays the live CPU and memory usage."
-msgstr ""
+msgstr "Visualizza l'utilizzo in tempo reale di CPU e memoria."
 
 msgid "Displays the live throughput of the busiest disk."
-msgstr ""
+msgstr "Visualizza il throughput in tempo reale del disco più impegnato."
 
 msgid "Displays the live throughput of the busiest network interface."
-msgstr ""
+msgstr "Visualizza il throughput in tempo reale dell'interfaccia di rete più impegnata."
 
 msgid "Displays the load average over time."
-msgstr ""
+msgstr "Visualizza il carico medio nel tempo."
 
 msgid "Displays the system time."
 msgstr "Visualizza l'ora di sistema."
@@ -2200,7 +2200,7 @@ msgid "Network Interfaces"
 msgstr "Interfacce di rete"
 
 msgid "Network Traffic"
-msgstr ""
+msgstr "Traffico di rete"
 
 msgid "Neutral Zone"
 msgstr "Zona neutrale"
@@ -2533,7 +2533,7 @@ msgid "Please wait, reverting configuration changes ..."
 msgstr "Attendi, ripristino delle modifiche alla configurazione in corso..."
 
 msgid "Please wait, sending a test email ..."
-msgstr "Attendi, invio di una mail di prova in corso..."
+msgstr "Attendi, invio di una email di prova in corso..."
 
 msgid "Please wait, the configuration changes are being applied ..."
 msgstr "Attendi, le modifiche alla configurazione verranno applicate..."
@@ -2702,7 +2702,7 @@ msgid "Raw value"
 msgstr "Valore grezzo"
 
 msgid "Read"
-msgstr ""
+msgstr "Lettura"
 
 msgid "Read only"
 msgstr "Sola lettura"
@@ -2723,7 +2723,7 @@ msgid "Reboot"
 msgstr "Riavvia"
 
 msgid "Received"
-msgstr ""
+msgstr "Ricevuto"
 
 msgid "Recipient"
 msgstr "Destinatario"
@@ -3017,7 +3017,7 @@ msgid "Select the devices that will be used to create the file system."
 msgstr "Seleziona i dispositivi che verranno utilizzati per creare il file system."
 
 msgid "Selection"
-msgstr ""
+msgstr "Selezione"
 
 msgid "Self-Test Logs"
 msgstr "Log degli autotest"
@@ -3038,7 +3038,7 @@ msgstr "Invia solo in caso di errore"
 
 msgid ""
 "Send the email only if the command failed, i.e. its exit status is not 0."
-msgstr "Invia l'e-mail solo se il comando non è riuscito, ovvero se lo stato di uscita è diverso da 0."
+msgstr "Invia l'email solo se il comando non è riuscito, ovvero se lo stato di uscita è diverso da 0."
 
 msgid "Sender email"
 msgstr "Email del mittente"
@@ -3047,7 +3047,7 @@ msgid "Senegal"
 msgstr "Senegal"
 
 msgid "Sent"
-msgstr ""
+msgstr "Inviato"
 
 msgid "September"
 msgstr "Settembre"
@@ -4300,7 +4300,7 @@ msgid "Worst"
 msgstr "Peggiore"
 
 msgid "Write"
-msgstr ""
+msgstr "Scrittura"
 
 msgid "Write only"
 msgstr "Sola scrittura"
@@ -4365,7 +4365,7 @@ msgid "macOS compatibility"
 msgstr "Compatibilità con macOS"
 
 msgid "now"
-msgstr ""
+msgstr "adesso"
 
 msgid "selected"
 msgstr "selezionato"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: Toshihiro Kan <kansuke4649@gmail.com>, 2014,2017,2019,2021-2022,2026\n"
 "Language-Team: Japanese (Japan) (http://app.transifex.com/openmediavault/openmediavault/language/ja_JP/)\n"
@@ -47,8 +47,14 @@ msgstr "送信側に存在しないファイルは受信側で削除されます
 msgid "Device"
 msgstr "デバイス"
 
+msgid "Disabled"
+msgstr "無効"
+
 msgid "Disconnected"
 msgstr "切断されました"
+
+msgid "Displays the state of the USB backup jobs."
+msgstr ""
 
 msgid "Edit"
 msgstr "編集"
@@ -81,6 +87,12 @@ msgstr "部分的に転送されたファイルを保持する"
 
 msgid "Mode"
 msgstr "モード"
+
+msgid "No backup jobs."
+msgstr ""
+
+msgid "Not running"
+msgstr "実行されていません"
 
 msgid ""
 "Please check the <a href='http://www.samba.org/ftp/rsync/rsync.html' "
@@ -122,6 +134,9 @@ msgstr "実行"
 
 msgid "Run backup job"
 msgstr "バックアップジョブの実行"
+
+msgid "Running"
+msgstr "実行中"
 
 msgid "Select a device ..."
 msgstr "デバイスを選択 ..."
@@ -184,6 +199,9 @@ msgstr "変更時間をファイルとともに転送し、リモートシステ
 
 msgid "USB Backup"
 msgstr "USBバックアップ"
+
+msgid "USB Backup Jobs"
+msgstr ""
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "元のACLと同じになるように先のACLを更新します。"

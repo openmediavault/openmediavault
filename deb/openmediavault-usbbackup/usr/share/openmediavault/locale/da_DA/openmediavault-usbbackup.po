@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:45+0100\n"
+"POT-Creation-Date: 2026-12-30 16:01+0100\n"
 "PO-Revision-Date: 2013-02-15 12:55+0000\n"
 "Last-Translator: Stefan Thrane Overby <stoverby@gmail.com>, 2013-2014,2020,2026\n"
 "Language-Team: Danish (http://app.transifex.com/openmediavault/openmediavault/language/da/)\n"
@@ -47,8 +47,14 @@ msgstr "Slet filer på modtagerside der ikke findes på senderside."
 msgid "Device"
 msgstr "Enhed"
 
+msgid "Disabled"
+msgstr "Deaktiver"
+
 msgid "Disconnected"
 msgstr "Ikke tilsluttet"
+
+msgid "Displays the state of the USB backup jobs."
+msgstr ""
 
 msgid "Edit"
 msgstr "Rediger"
@@ -81,6 +87,12 @@ msgstr "Behold delvis overførte filer"
 
 msgid "Mode"
 msgstr "Tilstand"
+
+msgid "No backup jobs."
+msgstr ""
+
+msgid "Not running"
+msgstr "Ikke kørende"
 
 msgid ""
 "Please check the <a href='http://www.samba.org/ftp/rsync/rsync.html' "
@@ -122,6 +134,9 @@ msgstr "Kør"
 
 msgid "Run backup job"
 msgstr "Udfør backup opgave"
+
+msgid "Running"
+msgstr "Kører"
 
 msgid "Select a device ..."
 msgstr "Vælg en enhed ..."
@@ -184,6 +199,9 @@ msgstr "Overfør ændrings antal sammen med filerne, og opdater dem på fjernsys
 
 msgid "USB Backup"
 msgstr "USB Backup"
+
+msgid "USB Backup Jobs"
+msgstr ""
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "Opdater destinationens ACL'er til at være de samme som kilde ACL'er."
