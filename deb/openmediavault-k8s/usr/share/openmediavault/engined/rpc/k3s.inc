@@ -201,12 +201,8 @@ class OMVRpcServiceK3s extends \OMV\Rpc\ServiceAbstract
             // Command line tools create new files with the mode derived from
             // the umask and usually offer no option to change it. Restrict
             // the umask to make sure the file is never readable by others.
-            $oldUmask = umask(0077);
-            try {
-                $cmd->execute();
-            } finally {
-                umask($oldUmask);
-            }
+            $cmd->setUmask(0077);
+            $cmd->execute();
         }
     }
 

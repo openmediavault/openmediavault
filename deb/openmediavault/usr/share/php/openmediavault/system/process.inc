@@ -38,6 +38,7 @@ class Process
     private $quiet = false;
     private $requireOutput = false;
     private $background = false;
+    private ?int $umask = null;
     private $env = [
         "PATH" => [
             "value" => "/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin",
@@ -168,6 +169,16 @@ class Process
     }
 
     /**
+     * Set the umask for the executed command.
+     * @param int|null $umask The umask or NULL to use the default.
+     * @return void
+     */
+    public function setUmask(?int $umask): void
+    {
+        $this->umask = $umask;
+    }
+
+    /**
      * Set an environment variable. To remove an environment variable
      * simply set an empty string value.
      * @param string $name The name of the environment variable.
@@ -233,6 +244,9 @@ class Process
                 $envv['value']
             ));
         }
+        if (null !== $this->umask) {
+            $cmdArgs[] = sprintf("umask %04o;", $this->umask);
+        }
         $cmdArgs = array_merge($cmdArgs, $this->cmdArgs);
         if (false === empty($this->redirect1toFile)) {
             $cmdArgs[] = sprintf("1>%s", $this->redirect1toFile);
@@ -245,9 +259,12 @@ class Process
         }
         // https://web.archive.org/web/20260920235424/https://wiki.ubuntu.com/DashAsBinSh#A.3C.3C.3C
         if (false === empty($this->inputFromHereString)) {
-            $cmdArgs[] = sprintf("<<'EOF'\n%s\nEOF", $this->inputFromHereString);
-        }
-        if (true === $this->background) {
+            $cmdArgs[] = sprintf(
+                "<<'EOF'%s\n%s\nEOF",
+                true === $this->background ? " &" : "",
+                $this->inputFromHereString
+            );
+        } elseif (true === $this->background) {
             $cmdArgs[] = "&";
         }
         return implode(" ", $cmdArgs);
