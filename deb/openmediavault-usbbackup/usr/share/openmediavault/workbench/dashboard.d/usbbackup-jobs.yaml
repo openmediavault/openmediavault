@@ -3,7 +3,7 @@ type: dashboard-widget
 data:
   id: 11f06644-5576-4029-9e4d-119189766bd4
   type: grid
-  title: _("USB Backup Jobs")
+  title: _("USB Backup - Jobs")
   description: _("Displays the state of the USB backup jobs.")
   reloadPeriod: 10000
   permissions:

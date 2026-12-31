@@ -3,7 +3,7 @@ type: dashboard-widget
 data:
   id: 17a7990c-6776-476f-8e0f-450dbd0dbb05
   type: livechart
-  title: _("UPS Load")
+  title: _("UPS - Load")
   description: _("Displays the live load of the UPS.")
   reloadPeriod: 30000
   permissions:

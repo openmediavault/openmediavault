@@ -5,7 +5,7 @@ data:
   permissions:
     role:
       - admin
-  title: _("UPS Information")
+  title: _("UPS - Information")
   description: _("UPS device and battery information.")
   type: grid
   reloadPeriod: 30000

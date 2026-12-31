@@ -5,7 +5,7 @@ data:
   permissions:
     role:
       - admin
-  title: _("UPS Battery")
+  title: _("UPS - Battery")
   description: _("Battery charge with the low-battery shutdown threshold marked.")
   type: chart
   reloadPeriod: 30000
