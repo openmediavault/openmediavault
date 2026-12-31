@@ -107,6 +107,16 @@ case "$1" in
 			chmod 0600 /etc/rancher/k3s/k3s.yaml || :
 			omv_module_set_dirty k3s
 		fi
+		if dpkg --compare-versions "$2" lt-nl "8.2.12"; then
+			_sfref=$(omv-confdbadm read "conf.service.k8s" | \
+			  jq -r '.snapshots_sharedfolderref') || :
+			_path=$(omv_get_sharedfolder_path "${_sfref}") || :
+			if [ -n "${_path}" ] && [ -d "${_path}" ]; then
+				find "${_path}" -maxdepth 1 -type f \
+				  -name "on-demand-*.tar.xz" \
+				  -exec chmod 0600 {} + || :
+			fi
+		fi
 	;;
 
 	abort-upgrade|abort-remove|abort-deconfigure)

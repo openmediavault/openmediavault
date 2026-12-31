@@ -198,7 +198,15 @@ class OMVRpcServiceK3s extends \OMV\Rpc\ServiceAbstract
             $cmdArgs[] = "db/";
             $cmd = new \OMV\System\Process("tar", $cmdArgs);
             $cmd->setRedirect2to1();
-            $cmd->execute();
+            // Command line tools create new files with the mode derived from
+            // the umask and usually offer no option to change it. Restrict
+            // the umask to make sure the file is never readable by others.
+            $oldUmask = umask(0077);
+            try {
+                $cmd->execute();
+            } finally {
+                umask($oldUmask);
+            }
         }
     }
 
