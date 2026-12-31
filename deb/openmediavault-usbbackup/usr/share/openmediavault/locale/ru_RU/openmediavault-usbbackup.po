@@ -56,7 +56,7 @@ msgid "Disconnected"
 msgstr "Отключено"
 
 msgid "Displays the state of the USB backup jobs."
-msgstr ""
+msgstr "Отображает состояние заданий резервного копирования на USB."
 
 msgid "Edit"
 msgstr "Редактировать"
@@ -91,7 +91,7 @@ msgid "Mode"
 msgstr "Режим"
 
 msgid "No backup jobs."
-msgstr ""
+msgstr "Нет заданий резервного копирования."
 
 msgid "Not running"
 msgstr "Не выполняется"
@@ -203,7 +203,7 @@ msgid "USB Backup"
 msgstr "USB Резервное копирование"
 
 msgid "USB Backup Jobs"
-msgstr ""
+msgstr "Задания резервного копирования на USB"
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "Обновлять ACL назначения, чтобы были такими же, как источник ACL."

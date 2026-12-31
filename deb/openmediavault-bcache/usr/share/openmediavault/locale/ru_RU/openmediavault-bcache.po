@@ -45,7 +45,7 @@ msgid "Bcache"
 msgstr "Bcache"
 
 msgid "Bcache - Cache Devices"
-msgstr ""
+msgstr "Bcache — кэш-устройства"
 
 msgid "Bcache Device"
 msgstr "Устройство Bcache"
@@ -93,7 +93,7 @@ msgid "Dirty Data"
 msgstr "Грязные данные"
 
 msgid "Displays the state and dirty data of the bcache cache devices."
-msgstr ""
+msgstr "Отображает состояние и грязные данные кэш-устройств bcache."
 
 msgid "Docs"
 msgstr "Документация"
@@ -133,7 +133,7 @@ msgid "No Cache"
 msgstr "Без кэша"
 
 msgid "No cache devices."
-msgstr ""
+msgstr "Нет кэш-устройств."
 
 msgid "Online"
 msgstr "Онлайн"

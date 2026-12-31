@@ -54,7 +54,7 @@ msgid "Disconnected"
 msgstr "Αποσυνδεδεμένο"
 
 msgid "Displays the state of the USB backup jobs."
-msgstr ""
+msgstr "Εμφανίζει την κατάσταση των εργασιών αντιγράφων ασφαλείας σε USB."
 
 msgid "Edit"
 msgstr "Επεξεργασία"
@@ -89,7 +89,7 @@ msgid "Mode"
 msgstr "Κατάσταση"
 
 msgid "No backup jobs."
-msgstr ""
+msgstr "Καμία εργασία αντιγράφων ασφαλείας."
 
 msgid "Not running"
 msgstr "Δεν εκτελείται"
@@ -139,7 +139,7 @@ msgid "Running"
 msgstr "Εκτελείται"
 
 msgid "Select a device ..."
-msgstr "Επιλογή συσκευής..."
+msgstr "Επιλογή συσκευής ..."
 
 msgid "Send email"
 msgstr "Αποστολή μηνύματος"
@@ -201,7 +201,7 @@ msgid "USB Backup"
 msgstr "Αντίγραφα ασφαλείας σε USB"
 
 msgid "USB Backup Jobs"
-msgstr ""
+msgstr "Εργασίες αντιγράφων ασφαλείας σε USB"
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "Ενημέρωση των ACL του προορισμού όπως είναι τα ACL της πηγής."

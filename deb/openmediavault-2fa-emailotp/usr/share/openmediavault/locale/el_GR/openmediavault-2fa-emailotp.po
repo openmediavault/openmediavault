@@ -28,6 +28,7 @@ msgid ""
 "A verification code has been sent to your email address. Please enter the "
 "code below."
 msgstr ""
+"Ένας κωδικός επαλήθευσης έχει αποσταλεί στο email. Καταχωρήστε τον εδώ."
 
 msgid ""
 "A verification code has been sent to your email address. Please enter the "

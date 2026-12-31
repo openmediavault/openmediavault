@@ -253,7 +253,7 @@ msgid ""
 msgstr "Systemet måste startas om för att alla ändringar från paketinstallationen eller uppgraderingen ska börja gälla."
 
 msgid "A running background task was detected."
-msgstr "En pågående bakgrundsuppgift upptäcktes."
+msgstr "En uppgift körs i bakgrunden."
 
 msgid "A scheduled task to create a snapshot has been created."
 msgstr "En uppgift har schemalagts för att skapa en ögonblicksbild."
@@ -262,7 +262,7 @@ msgid "A secure shell (SSH) server."
 msgstr "En SSH-server (Secure Shell)."
 
 msgid "ACL"
-msgstr "Åtkomstkontrollista"
+msgstr "ACL"
 
 msgid "About"
 msgstr "Om"
@@ -293,7 +293,7 @@ msgid ""
 "Activate S.M.A.R.T. monitoring for this device. Note that only monitored "
 "devices are listed in the scheduled tasks. Monitoring cannot be switched off"
 " as long as there are scheduled tasks for this device."
-msgstr "Aktivera S.M.A.R.T.-övervakning för den här enheten. Observera att endast övervakade enheter visas bland de schemalagda uppgifterna. Övervakningen kan inte inaktiveras så länge enheten används av en schemalagd uppgift."
+msgstr "Aktivera S.M.A.R.T.-övervakning för den här enheten. Endast övervakade enheter visas när du schemalägger uppgifter. Du kan inte stänga av övervakningen så länge det finns schemalagda uppgifter för enheten."
 
 msgid "Active"
 msgstr "Aktiv"
@@ -355,19 +355,19 @@ msgstr "Alla paket kommer att uppgraderas. Vill du fortsätta?"
 msgid ""
 "Allow clients to attempt to access extended attributes on a share. The "
 "underlying filesystem exposed by the share must support extended attributes."
-msgstr "Tillåt klienter att försöka komma åt utökade attribut på en delad resurs. Filsystemet som resursen ligger på måste ha stöd för utökade attribut."
+msgstr "Tillåt klienter att försöka komma åt utökade attribut i en delning. Det underliggande filsystemet måste ha stöd för utökade attribut."
 
 msgid "Allow following symbolic links in the home directories."
 msgstr "Tillåt att symboliska länkar följs i hemmapparna."
 
 msgid "Allow following symbolic links in the share."
-msgstr "Tillåt att symboliska länkar följs i den delade mappen."
+msgstr "Tillåt att symboliska länkar följs i delningen."
 
 msgid "Allow symbolic links to areas that are outside the home directories."
-msgstr "Tillåt symboliska länkar till områden utanför hemmapparna."
+msgstr "Tillåt symboliska länkar som pekar utanför hemmapparna."
 
 msgid "Allow symbolic links to areas that are outside the share."
-msgstr "Tillåt symboliska länkar till områden utanför den delade mappen."
+msgstr "Tillåt symboliska länkar som pekar utanför delningen."
 
 msgid ""
 "Allow this server to advertise itself as a time server to Windows clients."
@@ -383,12 +383,12 @@ msgid ""
 "An attempt to send the test email has been made. Please check your mailbox. "
 "If the email does not arrive, check any spam folders and also check there "
 "are no Postfix related errors in the system log."
-msgstr "Ett försök har gjorts att skicka testmeddelandet. Kontrollera inkorgen. Om meddelandet inte kommer fram, kontrollera även skräpposten och leta efter fel från Postfix i systemloggen."
+msgstr "Systemet har försökt skicka ett testmeddelande. Kontrollera inkorgen. Om meddelandet inte kommer fram bör du även kontrollera skräpposten och leta efter felmeddelanden från Postfix i systemloggen."
 
 msgid ""
 "An authentication challenge was required but no challenge information was "
 "provided. Please contact your administrator."
-msgstr "En autentiseringsutmaning krävdes, men ingen information om utmaningen tillhandahölls. Kontakta administratören."
+msgstr "Ytterligare verifiering krävs, men det saknas uppgifter om hur den ska göras. Kontakta administratören."
 
 msgid ""
 "An email message with the command output (if any produced) is sent to the "
@@ -398,7 +398,7 @@ msgstr "Administratören får ett e-postmeddelande med kommandots eventuella utd
 msgid ""
 "An email message with the command output (if any produced) is sent to the "
 "user who performs the job."
-msgstr "Den användare som kör uppgiften får ett e-postmeddelande med kommandots eventuella utdata."
+msgstr "Den som kör uppgiften får ett e-postmeddelande med kommandots eventuella utdata."
 
 msgid "Andorra"
 msgstr "Andorra"
@@ -584,10 +584,10 @@ msgid "British Virgin Islands"
 msgstr "Brittiska Jungfruöarna"
 
 msgid "Browse directory"
-msgstr "Bläddra i mapp"
+msgstr "Bläddra bland mappar"
 
 msgid "Browseable"
-msgstr "Bläddringsbar"
+msgstr "Synlig i listan"
 
 msgid "Brunei"
 msgstr "Brunei"
@@ -608,7 +608,7 @@ msgid "CPU"
 msgstr "CPU"
 
 msgid "CPU & Memory"
-msgstr ""
+msgstr "CPU och minne"
 
 msgid "CPU Usage"
 msgstr "CPU-användning"
@@ -617,7 +617,7 @@ msgid "CPU Utilization"
 msgstr "CPU-utnyttjande"
 
 msgid "CPU frequency scaling"
-msgstr "CPU-frekvensskalning"
+msgstr "Frekvensskalning för processorn"
 
 msgid "Cambodia"
 msgstr "Kambodja"
@@ -647,7 +647,7 @@ msgid "Central African Republic"
 msgstr "Centralafrikanska republiken"
 
 msgid "Certain date"
-msgstr "Visst datum"
+msgstr "Specifikt datum"
 
 msgid "Certificate"
 msgstr "Certifikat"
@@ -674,7 +674,7 @@ msgid "Check interval"
 msgstr "Kontrollintervall"
 
 msgid "Checking for new plugins ..."
-msgstr "Söker efter nya insticksmoduler …"
+msgstr "Söker efter nya insticksmoduler…"
 
 msgid "Chile"
 msgstr "Chile"
@@ -692,7 +692,7 @@ msgid "City"
 msgstr "Stad"
 
 msgid "Cleaning up recycle bin on the share."
-msgstr "Tömmer papperskorgen på den delade resursen."
+msgstr "Rensar papperskorgen för delningen."
 
 msgid "Clear"
 msgstr "Rensa"
@@ -701,16 +701,16 @@ msgid "Client"
 msgstr "Klient"
 
 msgid "Client NetBIOS name"
-msgstr "NetBIOS-namn för klient"
+msgstr "Klientens NetBIOS-namn"
 
 msgid "Client address"
-msgstr "Adress för klient"
+msgstr "Klientens adress"
 
 msgid "Close"
 msgstr "Stäng"
 
 msgid "Close the session on inactivity after the specified time."
-msgstr "Avsluta sessionen efter den angivna tiden utan aktivitet."
+msgstr "Avsluta sessionen om användaren har varit inaktiv under den angivna tiden."
 
 msgid "Cocos (Keeling) Islands"
 msgstr "Kokosöarna (Keelingöarna)"
@@ -728,7 +728,7 @@ msgid "Common Name"
 msgstr "Allmänt namn (CN)"
 
 msgid "Community-maintained updates"
-msgstr "Gemenskapsunderhållna uppdateringar"
+msgstr "Uppdateringar från gemenskapen"
 
 msgid "Comoros"
 msgstr "Komorerna"
@@ -830,7 +830,7 @@ msgid "Created SSL certificate."
 msgstr "SSL-certifikatet skapades."
 
 msgid "Created VLAN network connection."
-msgstr "VLAN-nätverksanslutningen skapades."
+msgstr "VLAN-anslutningen skapades."
 
 msgid "Created bond network connection."
 msgstr "Anslutningen för länkaggregering skapades."
@@ -860,7 +860,7 @@ msgid "Creating"
 msgstr "Skapar"
 
 msgid "Creation Time"
-msgstr "Skapandetid"
+msgstr "Skapades"
 
 msgid "Croatia"
 msgstr "Kroatien"
@@ -869,7 +869,7 @@ msgid "Cuba"
 msgstr "Kuba"
 
 msgid "Currently logged in users"
-msgstr "För närvarande inloggade användare"
+msgstr "Inloggade användare"
 
 msgid "Cyprus"
 msgstr "Cypern"
@@ -932,7 +932,7 @@ msgid ""
 "Destination address can be either a network IP address (with /mask), an IP "
 "range or a plain IP address. A \"!\" argument before the address "
 "specification inverts the sense of the address."
-msgstr ""
+msgstr "Som destinationsadress kan du ange en nätverksadress med nätmask (/mask), ett IP-intervall eller en enskild IP-adress. Sätt ett utropstecken (!) före adressen om regeln i stället ska gälla alla andra adresser."
 
 msgid "Destination port"
 msgstr "Destinationsport"
@@ -953,22 +953,22 @@ msgid "Device Information"
 msgstr "Enhetsinformation"
 
 msgid "Device Symlinks"
-msgstr "Symboliska länkar till enheten"
+msgstr "Symboliska länkar"
 
 msgid "Device has a few bad sectors."
-msgstr "Enheten har några dåliga sektorer."
+msgstr "Enheten har några skadade sektorer."
 
 msgid "Device has many bad sectors."
-msgstr "Enheten har många dåliga sektorer."
+msgstr "Enheten har många skadade sektorer."
 
 msgid "Device is being used outside design parameters."
-msgstr "Enheten används utanför sina konstruktionsspecifikationer."
+msgstr "Enheten används utanför de angivna driftgränserna."
 
 msgid "Device was used outside of design parameters in the past."
-msgstr "Enheten har tidigare använts utanför sina konstruktionsspecifikationer."
+msgstr "Enheten har tidigare använts utanför de angivna driftgränserna."
 
 msgid "Device(s)"
-msgstr "Enhet(er)"
+msgstr "Enheter"
 
 msgid "Devices"
 msgstr "Enheter"
@@ -989,10 +989,10 @@ msgid "Disabled"
 msgstr "Inaktiverad"
 
 msgid "Disallow the user to modify their own account."
-msgstr "Tillåt inte användaren att ändra sitt eget konto."
+msgstr "Hindra användaren från att ändra sitt eget konto."
 
 msgid "Disk I/O"
-msgstr ""
+msgstr "Diskaktivitet"
 
 msgid "Disk Temperatures"
 msgstr "Disktemperaturer"
@@ -1031,28 +1031,28 @@ msgid "Displays the S.M.A.R.T. status of all monitored disk devices."
 msgstr "Visar S.M.A.R.T.-status för alla övervakade diskenheter."
 
 msgid "Displays the current load average."
-msgstr ""
+msgstr "Visar systemets aktuella genomsnittliga belastning."
 
 msgid "Displays the live CPU and memory usage."
-msgstr ""
+msgstr "Visar CPU- och minnesanvändningen i realtid."
 
 msgid "Displays the live throughput of the busiest disk."
-msgstr ""
+msgstr "Visar överföringshastigheten för den mest belastade disken i realtid."
 
 msgid "Displays the live throughput of the busiest network interface."
-msgstr ""
+msgstr "Visar överföringshastigheten för det mest belastade nätverksgränssnittet i realtid."
 
 msgid "Displays the load average over time."
-msgstr ""
+msgstr "Visar hur den genomsnittliga belastningen förändras över tid."
 
 msgid "Displays the system time."
-msgstr "Visar systemets tid."
+msgstr "Visar systemtiden."
 
 msgid "Displays the system uptime."
 msgstr "Visar systemets driftstid."
 
 msgid "Displays the temperature of all disk devices."
-msgstr "Visar temperaturen för alla diskenheter."
+msgstr "Visar temperaturen för varje disk."
 
 msgid "Displays various system information."
 msgstr "Visar olika uppgifter om systemet."
@@ -1069,10 +1069,10 @@ msgstr "Vill du verkligen kopiera behörigheterna från den delade mappen?"
 msgid ""
 "Do you really want to delete the selected item(s) <strong>{{ items | "
 "join(\", \") }}</strong>?"
-msgstr "Vill du verkligen ta bort de valda objekten <strong>{{ items | join(\", \") }}</strong>?"
+msgstr "Vill du verkligen ta bort <strong>{{ items | join(\", \") }}</strong>?"
 
 msgid "Do you really want to delete the selected item(s)?"
-msgstr "Vill du verkligen ta bort valda objekt?"
+msgstr "Vill du verkligen ta bort markerade objekt?"
 
 msgid "Do you really want to install the plugin?"
 msgstr "Vill du verkligen installera insticksmodulen?"
@@ -1087,12 +1087,12 @@ msgid "Do you really want to reboot the system?"
 msgstr "Vill du verkligen starta om systemet?"
 
 msgid "Do you really want to reset the UI settings to their default values?"
-msgstr "Vill du verkligen återställa användargränssnittets inställningar till standardvärdena?"
+msgstr "Vill du verkligen återställa gränssnittets standardinställningar?"
 
 msgid ""
 "Do you really want to resize the file system? You have to do that after a "
 "RAID has been grown for example."
-msgstr "Vill du verkligen ändra storlek på filsystemet? Det behöver till exempel göras efter att en RAID-enhet har utökats."
+msgstr "Vill du verkligen ändra storlek på filsystemet? Det behövs till exempel när en RAID-enhet har utökats."
 
 msgid "Do you really want to shutdown the system?"
 msgstr "Vill du verkligen stänga av systemet?"
@@ -1112,7 +1112,7 @@ msgstr "Vill du verkligen avmontera det här filsystemet? Kontrollera först att
 msgid ""
 "Do you really want to wipe the device {{ canonicaldevicefile }}? All data "
 "will be lost."
-msgstr "Vill du verkligen rensa enheten {{ canonicaldevicefile }}? Alla data kommer att gå förlorade."
+msgstr "Vill du verkligen rensa enheten {{ canonicaldevicefile }}? Alla data på enheten går förlorade."
 
 msgid "Documentation"
 msgstr "Dokumentation"
@@ -1142,12 +1142,12 @@ msgid "Dronning Maud Land"
 msgstr "Drottning Mauds land"
 
 msgid "Each line represents a group."
-msgstr "Varje rad representerar en grupp."
+msgstr "Ange en grupp per rad."
 
 msgid ""
 "Each line represents a user. Note, the password must be entered in plain "
 "text."
-msgstr "Varje rad representerar en användare. Observera att lösenordet måste anges i klartext."
+msgstr "Ange en användare per rad. Lösenordet måste anges i klartext."
 
 msgid "East Timor"
 msgstr "Östtimor"
@@ -1188,7 +1188,7 @@ msgid "Enable NetBIOS"
 msgstr "Aktivera NetBIOS"
 
 msgid "Enable Time Machine support for this share."
-msgstr "Aktivera stöd för Time Machine för den här delningen."
+msgstr "Aktivera stöd för Time Machine i den här delningen."
 
 msgid "Enable WINS server"
 msgstr "Aktivera WINS-server"
@@ -1197,7 +1197,7 @@ msgid "Enable automatic snapshot clean up."
 msgstr "Aktivera automatisk rensning av ögonblicksbilder."
 
 msgid "Enable keyboard-interactive authentication."
-msgstr "Aktivera tangentbordsinteraktiv autentisering."
+msgstr "Aktivera interaktiv autentisering via tangentbordet."
 
 msgid "Enable public key authentication."
 msgstr "Aktivera autentisering med publik nyckel."
@@ -1206,7 +1206,7 @@ msgid "Enable recycle bin"
 msgstr "Aktivera papperskorg"
 
 msgid "Enable remote logging of syslog to the specified host."
-msgstr "Aktivera fjärrloggning av syslog till den angivna värden."
+msgstr "Skicka syslog-meddelanden till den angivna värden."
 
 msgid ""
 "Enable this option to keep partially transferred files, otherwise they will "
@@ -1223,7 +1223,7 @@ msgid "Enabled"
 msgstr "Aktiverad"
 
 msgid "Enabled widgets"
-msgstr "Aktiverade gränssnittskomponenter"
+msgstr "Aktiverade widgetar"
 
 msgid "Encryption mode"
 msgstr "Krypteringsläge"
@@ -1231,7 +1231,7 @@ msgstr "Krypteringsläge"
 msgid ""
 "Enforce transport encryption for this share. Clients that do not support "
 "encryption will be denied access to the share."
-msgstr "Framtvinga transportkryptering för den här delade resursen. Klienter som inte stöder kryptering kommer att nekas åtkomst till den delade resursen."
+msgstr "Kräv transportkryptering för den här delningen. Klienter som saknar stöd för kryptering nekas åtkomst."
 
 msgid "Equatorial Guinea"
 msgstr "Ekvatorialguinea"
@@ -1279,7 +1279,7 @@ msgid "Extended attributes"
 msgstr "Utökade attribut"
 
 msgid "Extra options"
-msgstr "Extra alternativ"
+msgstr "Extra val"
 
 msgid "FTP-Proxy"
 msgstr "FTP-proxy"
@@ -1315,7 +1315,7 @@ msgid "Fiji"
 msgstr "Fiji"
 
 msgid "File System Usage"
-msgstr "Utrymmesanvändning i filsystem"
+msgstr "Använt utrymme i filsystemen"
 
 msgid "File Systems"
 msgstr "Filsystem"
@@ -1338,12 +1338,12 @@ msgstr "Filnamn"
 msgid ""
 "Files in the recycle bin will be deleted automatically after the specified "
 "number of days. Set to 0 for manual deletion."
-msgstr "Filer i papperskorgen kommer att tas bort automatiskt efter det angivna antalet dagar. Sätt till 0 för manuell borttagning."
+msgstr "Filer i papperskorgen tas bort efter angivet antal dagar. Ange 0 för manuell borttagning."
 
 msgid ""
 "Files that are larger than the specified number will not be put into the "
 "recycle bin."
-msgstr "Filer som är större än den angivna storleksgränsen läggs inte i papperskorgen."
+msgstr "Filer över gränsen läggs inte i papperskorgen."
 
 msgid "Filesystem is being created."
 msgstr "Filsystemet skapas."
@@ -1370,7 +1370,7 @@ msgid "Firmware version"
 msgstr "Firmwareversion"
 
 msgid "First page"
-msgstr ""
+msgstr "Första sidan"
 
 msgid "Flags"
 msgstr "Flaggor"
@@ -1379,10 +1379,10 @@ msgid "Follow symlinks"
 msgstr "Följ symboliska länkar"
 
 msgid "Force SSL/TLS"
-msgstr "Tvinga SSL/TLS"
+msgstr "Kräv SSL/TLS"
 
 msgid "Force a specific MAC address on this interface."
-msgstr "Tvinga fram en specifik MAC-adress på detta gränssnitt."
+msgstr "Använd en bestämd MAC-adress för det här gränssnittet."
 
 msgid "Force secure connection only."
 msgstr "Tillåt endast säkra anslutningar."
@@ -1496,7 +1496,7 @@ msgid "Haiti"
 msgstr "Haiti"
 
 msgid "Hardware Address"
-msgstr "Hårdvaruadress"
+msgstr "Maskinvaruadress"
 
 msgid "Heard Island and McDonald Islands"
 msgstr "Heardön och McDonaldöarna"
@@ -1514,7 +1514,7 @@ msgid "Hide dot files"
 msgstr "Dölj punktfiler"
 
 msgid "High-performance mail transport agent."
-msgstr "Högpresterande e-posttransportagent."
+msgstr "Effektiv tjänst för e-postöverföring."
 
 msgid "Home"
 msgstr "Hem"
@@ -1553,7 +1553,7 @@ msgid "Hour"
 msgstr "Timme"
 
 msgid "Hourly"
-msgstr "Timvis"
+msgstr "Varje timme"
 
 msgid "Hungary"
 msgstr "Ungern"
@@ -1585,7 +1585,7 @@ msgid "Identify"
 msgstr "Identifiera"
 
 msgid "Identify As"
-msgstr "Identifiera som"
+msgstr "Identifierare"
 
 msgid "Identify network interface"
 msgstr "Identifiera nätverksgränssnitt"
@@ -1597,7 +1597,7 @@ msgid ""
 "If 'Guests allowed' is selected and no login credential is provided, then "
 "access as guest. Always access as guest when 'Guests only' is selecting; in "
 "this case no password is required to connect to the share."
-msgstr "Med ”Gäster tillåtna” får klienter som inte anger några inloggningsuppgifter åtkomst som gäster. Med ”Endast gäster” ansluter alla som gäster och det krävs inget lösenord för att komma åt den delade resursen."
+msgstr "Med ”Gäster tillåtna” får klienter som inte anger några inloggningsuppgifter åtkomst som gäster. Med ”Endast gäster” ansluter alla som gäster utan lösenord."
 
 msgid ""
 "If a device is not listed here, it is usually because the device is not "
@@ -1637,7 +1637,7 @@ msgstr "När parametern är aktiverad försöker Samba först läsa DOS-attribut
 msgid ""
 "If this parameter is set, then users may not create or modify files in the "
 "share."
-msgstr "När parametern är aktiverad får användarna inte skapa eller ändra filer i delningen."
+msgstr "När alternativet är aktiverat får användarna inte skapa eller ändra filer i delningen."
 
 msgid "Import"
 msgstr "Importera"
@@ -1685,16 +1685,16 @@ msgid "Install plugin"
 msgstr "Installera insticksmodul"
 
 msgid "Install public key to remote machine"
-msgstr "Installera en publik nyckel på fjärrdatorn"
+msgstr "Installera den publika nyckeln på fjärrdatorn"
 
 msgid "Install security updates unattended."
-msgstr "Installera säkerhetsuppdateringar automatiskt utan användarens medverkan."
+msgstr "Installera säkerhetsuppdateringar automatiskt."
 
 msgid "Install updates"
 msgstr "Installera uppdateringar"
 
 msgid "Install updates from"
-msgstr "Installera uppdateringar från"
+msgstr "Uppdateringskällor"
 
 msgid "Installed"
 msgstr "Installerad"
@@ -1758,13 +1758,13 @@ msgstr "Israel"
 msgid ""
 "It may take a while to detect the new devices, thus it might be necessary to"
 " reload the table several times. Do you want to proceed?"
-msgstr "Det kan ta en stund att upptäcka de nya enheterna, så det kan vara nödvändigt att uppdatera tabellen flera gånger. Vill du fortsätta?"
+msgstr "Det kan ta en stund innan de nya enheterna upptäcks. Du kan därför behöva uppdatera tabellen flera gånger. Vill du fortsätta?"
 
 msgid "Italy"
 msgstr "Italien"
 
 msgid "Items per page"
-msgstr ""
+msgstr "Poster per sida"
 
 msgid "Ivory Coast"
 msgstr "Elfenbenskusten"
@@ -1827,7 +1827,7 @@ msgid "Laos"
 msgstr "Laos"
 
 msgid "Last page"
-msgstr ""
+msgstr "Sista sidan"
 
 msgid "Latvia"
 msgstr "Lettland"
@@ -1838,7 +1838,7 @@ msgstr "Libanon"
 msgid ""
 "Length of time in seconds to blink one or more LEDs on the specific ethernet"
 " port."
-msgstr "Tiden i sekunder som en eller flera lysdioder ska blinka på den angivna Ethernet-porten."
+msgstr "Antal sekunder som en eller flera lysdioder på den angivna Ethernet-porten ska blinka."
 
 msgid "Lesotho"
 msgstr "Lesotho"
@@ -1856,16 +1856,16 @@ msgid "Lifetime"
 msgstr "Livstid"
 
 msgid "Limit custom"
-msgstr "Antal anpassade ögonblicksbilder att behålla"
+msgstr "Anpassade ögonblicksbilder"
 
 msgid "Limit daily"
-msgstr "Antal dagliga ögonblicksbilder att behålla"
+msgstr "Dagliga ögonblicksbilder"
 
 msgid "Limit hourly"
-msgstr "Antal timvisa ögonblicksbilder att behålla"
+msgstr "Timvisa ögonblicksbilder"
 
 msgid "Limit monthly"
-msgstr "Antal månatliga ögonblicksbilder att behålla"
+msgstr "Månatliga ögonblicksbilder"
 
 msgid ""
 "Limit the reported disk size, thus preventing Time Machine from using the "
@@ -1873,25 +1873,25 @@ msgid ""
 msgstr "Begränsa den diskstorlek som Time Machine ser så att säkerhetskopiorna inte kan ta upp hela det tillgängliga diskutrymmet."
 
 msgid "Limit weekly"
-msgstr "Antal veckovisa ögonblicksbilder att behålla"
+msgstr "Veckovisa ögonblicksbilder"
 
 msgid "Limit yearly"
-msgstr "Antal årliga ögonblicksbilder att behålla"
+msgstr "Årliga ögonblicksbilder"
 
 msgid "Link"
 msgstr "Länk"
 
 msgid "List module"
-msgstr "Lista modulen"
+msgstr "Visa modulen i listan"
 
 msgid "Lithuania"
 msgstr "Litauen"
 
 msgid "Load Average"
-msgstr "Genomsnittsbelastning"
+msgstr "Genomsnittlig belastning"
 
 msgid "Loading ..."
-msgstr "Laddar …"
+msgstr "Läser in…"
 
 msgid "Local"
 msgstr "Lokal"
@@ -1966,7 +1966,7 @@ msgid "Malta"
 msgstr "Malta"
 
 msgid "Management of CPU frequency scaling."
-msgstr "Hantering av CPU-frekvensskalning."
+msgstr "Hantering av processorns frekvensskalning."
 
 msgid "Management of scheduled tasks."
 msgstr "Hantering av schemalagda uppgifter."
@@ -2003,7 +2003,7 @@ msgid "Max. connections"
 msgstr "Högsta antal anslutningar"
 
 msgid "Maximum"
-msgstr "Maximal"
+msgstr "Maximum"
 
 msgid "Maximum disk size"
 msgstr "Maximal diskstorlek"
@@ -2036,7 +2036,7 @@ msgid "Messages"
 msgstr "Meddelanden"
 
 msgid "Messages from the system for this user are sent to this address."
-msgstr ""
+msgstr "Systemmeddelanden till den här användaren skickas till den här adressen."
 
 msgid "Method"
 msgstr "Metod"
@@ -2051,10 +2051,10 @@ msgid "Mexico"
 msgstr "Mexiko"
 
 msgid "MiB Mem"
-msgstr "MiB minne"
+msgstr "Minne (MiB)"
 
 msgid "MiB Swap"
-msgstr "MiB växlingsutrymme"
+msgstr "Växlingsutrymme (MiB)"
 
 msgid "Micronesia"
 msgstr "Mikronesien"
@@ -2198,7 +2198,7 @@ msgid "Network Interfaces"
 msgstr "Nätverksgränssnitt"
 
 msgid "Network Traffic"
-msgstr ""
+msgstr "Nätverkstrafik"
 
 msgid "Neutral Zone"
 msgstr "Neutral zon"
@@ -2213,13 +2213,13 @@ msgid "New Zealand"
 msgstr "Nya Zeeland"
 
 msgid "New package updates are available for installation."
-msgstr "Nya paketuppdateringar är tillgängliga för installation."
+msgstr "Nya paketuppdateringar finns att installera."
 
 msgid "New password"
 msgstr "Nytt lösenord"
 
 msgid "Next page"
-msgstr ""
+msgstr "Nästa sida"
 
 msgid "Nicaragua"
 msgstr "Nicaragua"
@@ -2295,10 +2295,10 @@ msgstr "Körs inte"
 
 msgid ""
 "Note that SMB1 is deprecated and should only be used in mandatory cases."
-msgstr "Observera att SMB1 är föråldrat och endast bör användas när det är absolut nödvändigt."
+msgstr "SMB1 är föråldrat och bör endast användas om det är absolut nödvändigt."
 
 msgid "Note, only one client can be configured per share."
-msgstr "Observera att endast en klient kan konfigureras per delning."
+msgstr "Du kan bara ange en klient per delning."
 
 msgid "Nothing"
 msgstr "Ingenting"
@@ -2324,7 +2324,7 @@ msgstr "OK"
 msgid ""
 "Obsolete cached data found. Page will be reloaded. If the problem persists, "
 "press Ctrl-Shift-R or Ctrl-F5 to force a hard reload of the page."
-msgstr "Föråldrade cachade data hittades. Sidan kommer att läsas om. Om problemet kvarstår trycker du på Ctrl-Skift-R eller Ctrl-F5 för att tvinga fram en fullständig omläsning av sidan."
+msgstr "Sidan läses in på nytt eftersom informationen i cacheminnet är inaktuell. Om problemet kvarstår trycker du på Ctrl+Skift+R eller Ctrl+F5 för att läsa in sidan utan att använda cacheminnet."
 
 msgid "October"
 msgstr "Oktober"
@@ -2333,7 +2333,7 @@ msgid "Offline immediate test"
 msgstr "Omedelbart offlinetest"
 
 msgid "Old Version"
-msgstr "Gammal version"
+msgstr "Tidigare version"
 
 msgid "Old-age"
 msgstr "Åldersrelaterat (Old-age)"
@@ -2354,7 +2354,7 @@ msgid "Organization Unit"
 msgstr "Organisationsenhet"
 
 msgid "Others"
-msgstr "Andra"
+msgstr "Övriga"
 
 msgid "Outgoing SMTP mail server address, e.g. smtp.mycorp.com."
 msgstr "Adressen till den utgående SMTP-servern, till exempel smtp.mycorp.com."
@@ -2417,10 +2417,10 @@ msgid "Password authentication"
 msgstr "Lösenordsautentisering"
 
 msgid "Password does not match."
-msgstr "Lösenordet matchar inte."
+msgstr "Lösenorden stämmer inte överens."
 
 msgid "Password doesn't match."
-msgstr "Lösenordet matchar inte."
+msgstr "Lösenorden stämmer inte överens."
 
 msgid "Paste a RSA or ECC certificate in X.509 PEM format here."
 msgstr "Klistra in ett RSA- eller ECC-certifikat i X.509-format (PEM) här."
@@ -2435,7 +2435,7 @@ msgid "People's Democratic Republic of Yemen"
 msgstr "Demokratiska folkrepubliken Jemen"
 
 msgid "Perform a trial run with no changes made"
-msgstr "Utför en testkörning utan att göra några ändringar"
+msgstr "Testkör utan att göra några ändringar"
 
 msgid "Performance Statistics"
 msgstr "Prestandastatistik"
@@ -2450,16 +2450,16 @@ msgid "Permissions"
 msgstr "Behörigheter"
 
 msgid "Permissions of group."
-msgstr "Gruppbehörigheter."
+msgstr "Gruppens behörigheter."
 
 msgid "Permissions of others (e.g. anonymous FTP users)."
-msgstr "Behörigheter för andra (t.ex. anonyma FTP-användare)."
+msgstr "Behörigheter för övriga (t.ex. anonyma FTP-användare)."
 
 msgid "Permissions of owner."
-msgstr "Behörigheter för ägaren."
+msgstr "Ägarens behörigheter."
 
 msgid "Permit root login"
-msgstr "Tillåt rootinloggning"
+msgstr "Tillåt inloggning som root"
 
 msgid "Permit to do SSH tunneling."
 msgstr "Tillåt SSH-tunnling."
@@ -2504,7 +2504,7 @@ msgid "Please choose the method to wipe the device."
 msgstr "Välj hur enheten ska rensas."
 
 msgid "Please note that values >= 128 do not permit the disk to spin down."
-msgstr "Vid värden >= 128 kan disken inte sluta rotera för att spara ström."
+msgstr "Vid värden på 128 eller högre kan disken inte varva ned."
 
 msgid "Please wait ..."
 msgstr "Vänta…"
@@ -2528,7 +2528,7 @@ msgid "Please wait, processing selected item(s) ..."
 msgstr "Vänta medan de markerade objekten bearbetas…"
 
 msgid "Please wait, reverting configuration changes ..."
-msgstr "Vänta medan konfigurationsändringarna återställs…"
+msgstr "Vänta medan konfigurationsändringarna ångras…"
 
 msgid "Please wait, sending a test email ..."
 msgstr "Vänta medan ett testmeddelande skickas…"
@@ -2588,7 +2588,7 @@ msgid "Powered on"
 msgstr "Påslagen"
 
 msgid "Pre-release updates"
-msgstr "Förhandsversioner av uppdateringar"
+msgstr "Förhandsversioner"
 
 msgid "Prefail"
 msgstr "Felindikator (Pre-fail)"
@@ -2628,10 +2628,10 @@ msgid ""
 "want.</li><li>Idle - Check the device unless it is in SLEEP, STANDBY or IDLE"
 " mode. In the IDLE state, most disks are still spinning, so this is probably"
 " not what you want.</li></ul>"
-msgstr "Förhindra att en disk varvar upp när den kontrolleras regelbundet.<ul><li>Aldrig – Kontrollera enheten oavsett strömläge. En nedvarvad disk kan då varva upp vid kontrollen.</li><li>Viloläge – Kontrollera inte enheten när den är i SLEEP-läge.</li><li>Vänteläge – Kontrollera inte enheten när den är i SLEEP- eller STANDBY-läge. I dessa lägen roterar de flesta diskar inte, så det här är vanligtvis rätt val för att förhindra uppvarvning vid varje kontroll.</li><li>Inaktiv – Kontrollera inte enheten när den är i SLEEP-, STANDBY- eller IDLE-läge. I IDLE-läget roterar de flesta diskar fortfarande, så det här är vanligtvis inte det önskade valet.</li></ul>"
+msgstr "Förhindra att en disk varvar upp när den kontrolleras regelbundet.<ul><li>Aldrig – Kontrollera enheten oavsett strömläge. En nedvarvad disk kan då varva upp vid kontrollen.</li><li>Viloläge – Kontrollera inte enheten när den är i SLEEP-läge.</li><li>Vänteläge – Kontrollera inte enheten när den är i SLEEP- eller STANDBY-läge. I dessa lägen står de flesta diskar stilla. Välj normalt det här alternativet om du vill undvika att disken varvar upp vid varje kontroll.</li><li>Tomgångsläge – Kontrollera inte enheten när den är i SLEEP-, STANDBY- eller IDLE-läge. De flesta diskar roterar fortfarande i IDLE-läge, så det här alternativet behövs sällan.</li></ul>"
 
 msgid "Previous page"
-msgstr ""
+msgstr "Föregående sida"
 
 msgid "Primary"
 msgstr "Primär"
@@ -2670,7 +2670,7 @@ msgid "Public key authentication"
 msgstr "Autentisering med publik nyckel"
 
 msgid "Public keys that allow this user to log in via SSH without a password."
-msgstr ""
+msgstr "Publika nycklar som gör att användaren kan logga in via SSH utan lösenord."
 
 msgid "Puerto Rico"
 msgstr "Puerto Rico"
@@ -2700,7 +2700,7 @@ msgid "Raw value"
 msgstr "Råvärde"
 
 msgid "Read"
-msgstr ""
+msgstr "Läsning"
 
 msgid "Read only"
 msgstr "Endast läsning"
@@ -2721,7 +2721,7 @@ msgid "Reboot"
 msgstr "Starta om"
 
 msgid "Received"
-msgstr ""
+msgstr "Mottaget"
 
 msgid "Recipient"
 msgstr "Mottagare"
@@ -2733,7 +2733,7 @@ msgid "Recursive"
 msgstr "Rekursiv"
 
 msgid "Referenced"
-msgstr "Används av andra resurser"
+msgstr "I bruk"
 
 msgid "Relative Path"
 msgstr "Relativ sökväg"
@@ -2775,7 +2775,7 @@ msgid "Repository"
 msgstr "Förråd"
 
 msgid "Reset UI to defaults"
-msgstr "Återställ användargränssnittet till standardvärdena"
+msgstr "Återställ gränssnittets standardinställningar"
 
 msgid "Result"
 msgstr "Resultat"
@@ -2790,7 +2790,7 @@ msgid "Reunion"
 msgstr "Réunion"
 
 msgid "Reverted the configuration changes."
-msgstr "Konfigurationsändringarna återställdes."
+msgstr "Konfigurationsändringarna ångrades."
 
 msgid "Romania"
 msgstr "Rumänien"
@@ -2814,7 +2814,7 @@ msgid "Run"
 msgstr "Kör"
 
 msgid "Run rsync task"
-msgstr "Kör rsync-uppgift"
+msgstr "Kör Rsync-uppgift"
 
 msgid "Run scheduled task"
 msgstr "Kör schemalagd uppgift"
@@ -2850,7 +2850,7 @@ msgid "SMB/CIFS - Audit"
 msgstr "SMB/CIFS – granskning"
 
 msgid "SMB/CIFS file, print, and login server for Unix."
-msgstr "SMB/CIFS-fil-, utskrifts- och inloggningsserver för Unix."
+msgstr "Server för fildelning, utskrift och inloggning via SMB/CIFS i Unix."
 
 msgid "SMTP port"
 msgstr "SMTP-port"
@@ -2934,7 +2934,7 @@ msgid "Scheduling"
 msgstr "Schemaläggning"
 
 msgid "Search"
-msgstr ""
+msgstr "Sök"
 
 msgid "Search domains"
 msgstr "Sökdomäner"
@@ -2979,7 +2979,7 @@ msgid "Select a system log ..."
 msgstr "Välj en systemlogg…"
 
 msgid "Select a user ..."
-msgstr ""
+msgstr "Välj en användare…"
 
 msgid "Select all"
 msgstr "Välj alla"
@@ -3000,7 +3000,7 @@ msgid "Select members ..."
 msgstr "Välj medlemmar…"
 
 msgid "Select page"
-msgstr ""
+msgstr "Välj sida"
 
 msgid "Select permissions ..."
 msgstr "Välj behörigheter…"
@@ -3015,7 +3015,7 @@ msgid "Select the devices that will be used to create the file system."
 msgstr "Välj de enheter som ska användas för att skapa filsystemet."
 
 msgid "Selection"
-msgstr ""
+msgstr "Urval"
 
 msgid "Self-Test Logs"
 msgstr "Loggar för självtest"
@@ -3023,20 +3023,20 @@ msgstr "Loggar för självtest"
 msgid ""
 "Send a notification when the used file system capacity exceeds the specified"
 " threshold."
-msgstr "Skicka en avisering när det använda utrymmet i filsystemet överstiger det angivna gränsvärdet."
+msgstr "Skicka en avisering när det använda utrymmet i filsystemet överskrider varningsgränsen."
 
 msgid "Send command output via email"
-msgstr "Skicka kommandoutmatning via e-post"
+msgstr "Skicka kommandots utdata via e-post"
 
 msgid "Send notifications about pending package updates."
 msgstr "Skicka aviseringar om väntande paketuppdateringar."
 
 msgid "Send only on error"
-msgstr ""
+msgstr "Skicka endast vid fel"
 
 msgid ""
 "Send the email only if the command failed, i.e. its exit status is not 0."
-msgstr ""
+msgstr "Skicka e-post endast om kommandot misslyckas, det vill säga om returkoden inte är 0."
 
 msgid "Sender email"
 msgstr "Avsändarens e-postadress"
@@ -3045,7 +3045,7 @@ msgid "Senegal"
 msgstr "Senegal"
 
 msgid "Sent"
-msgstr ""
+msgstr "Skickat"
 
 msgid "September"
 msgstr "September"
@@ -3054,7 +3054,7 @@ msgid "Serbia And Montenegro"
 msgstr "Serbien och Montenegro"
 
 msgid "Serial Number"
-msgstr "Serienummer"
+msgstr "Serienr"
 
 msgid "Serial number"
 msgstr "Serienummer"
@@ -3093,7 +3093,7 @@ msgid ""
 " fail to coincide with any of the scheduled test that have been specified. "
 "In this case the scheduled test will be run following the next device "
 "polling."
-msgstr "Anger intervallet mellan diskkontrollerna i sekunder (N). Om intervallet är längre än 60 minuter kan kontrollerna hamna så långt ifrån varandra att en schemalagd testtid passeras. I så fall körs testet efter nästa diskkontroll."
+msgstr "Anger att disken ska kontrolleras var N:e sekund. Var försiktig med intervall över 60 minuter. Om en schemalagd testtid infaller mellan två kontroller körs testet först efter nästa diskkontroll."
 
 msgid "Settings"
 msgstr "Inställningar"
@@ -3111,16 +3111,16 @@ msgid "Shared folder"
 msgstr "Delad mapp"
 
 msgid "Shared folder name"
-msgstr "Namn för delad mapp"
+msgstr "Den delade mappens namn"
 
 msgid "Shared folder path"
-msgstr "Sökväg för delad mapp"
+msgstr "Sökväg till den delade mappen"
 
 msgid "Shared folder permissions"
 msgstr "Behörigheter för delad mapp"
 
 msgid "Shared folder permissions have been copied."
-msgstr "Behörigheter för delad mapp har kopierats."
+msgstr "Den delade mappens behörigheter har kopierats."
 
 msgid "Shares"
 msgstr "Delningar"
@@ -3192,7 +3192,7 @@ msgid ""
 "Source address can be either a network IP address (with /mask), an IP range "
 "or a plain IP address. A \"!\" argument before the address specification "
 "inverts the sense of the address."
-msgstr ""
+msgstr "Som källadress kan du ange en nätverksadress med nätmask (/mask), ett IP-intervall eller en enskild IP-adress. Sätt ett utropstecken (!) före adressen om regeln i stället ska gälla alla andra adresser."
 
 msgid "Source port"
 msgstr "Källport"
@@ -3243,7 +3243,7 @@ msgstr "Anger om det är tillåtet att logga in som superanvändare."
 msgid ""
 "Specifies whether the system performance statistics are collected "
 "periodically."
-msgstr "Anger om statistik om systemets prestanda samlas in regelbundet."
+msgstr "Anger om systemets prestandastatistik samlas in regelbundet."
 
 msgid "Specifies which slave is the primary device."
 msgstr "Anger vilken underordnad enhet som ska vara primär."
@@ -3316,7 +3316,7 @@ msgid "Sunday"
 msgstr "Söndag"
 
 msgid "Support name resolution and network discovery for legacy systems."
-msgstr "Stöd för namnupplösning och nätverksupptäckt för äldre system."
+msgstr "Aktivera namnuppslagning och nätverksidentifiering för äldre system."
 
 msgid "Suppress non-error messages"
 msgstr "Visa endast felmeddelanden"
@@ -3405,7 +3405,7 @@ msgid "Temperature monitoring"
 msgstr "Temperaturövervakning"
 
 msgid "Terminate outdated web UI sessions."
-msgstr ""
+msgstr "Avsluta inaktuella sessioner i webbgränssnittet."
 
 msgid "Test"
 msgstr "Testa"
@@ -3417,7 +3417,7 @@ msgid "The HTTP and HTTPS ports must not be the same."
 msgstr "HTTP och HTTPS måste använda olika portar."
 
 msgid "The NFS versions provided by the service."
-msgstr "NFS-versionerna som tillhandahålls av tjänsten."
+msgstr "De NFS-versioner som tjänsten stöder."
 
 msgid "The NT description field."
 msgstr "NT-beskrivningsfältet."
@@ -3435,7 +3435,7 @@ msgid "The action to be done when pressing the power button."
 msgstr "Åtgärden som ska utföras när strömbrytaren trycks in."
 
 msgid "The authentication challenge URL is invalid."
-msgstr "Webbadressen för autentiseringsutmaningen är ogiltig."
+msgstr "Webbadressen för det extra verifieringssteget är ogiltig."
 
 msgid ""
 "The dashboard has not yet been configured. To personalize it, please go to "
@@ -3469,7 +3469,7 @@ msgid "The field should only contain * or a comma separated list of values."
 msgstr "Fältet ska bara innehålla * eller en kommaseparerad lista över värden."
 
 msgid "The file mode of the shared folder path."
-msgstr "Filläget för sökvägen till den delade mappen."
+msgstr "Behörigheter för den delade mappen."
 
 msgid "The file system on which the shared folder is to be created."
 msgstr "Filsystemet som den delade mappen ska skapas på."
@@ -3484,16 +3484,16 @@ msgid "The following modules will be updated:"
 msgstr "Följande moduler kommer att uppdateras:"
 
 msgid "The forum page is the best place to ask questions and find answers."
-msgstr "Forumsidan är det bästa stället att ställa frågor och hitta svar."
+msgstr "Forumet är den bästa platsen för att ställa frågor och hitta svar."
 
 msgid "The groups the user is a member of."
-msgstr ""
+msgstr "De grupper som användaren tillhör."
 
 msgid "The home of the project and source of news and updates."
 msgstr "Projektets webbplats med nyheter och uppdateringar."
 
 msgid "The hostname is a label that identifies the system to the network."
-msgstr "Värdnamnet är en etikett som identifierar systemet i nätverket."
+msgstr "Värdnamnet identifierar systemet i nätverket."
 
 msgid "The hostname of the remote system."
 msgstr "Fjärrsystemets värdnamn."
@@ -3501,7 +3501,7 @@ msgstr "Fjärrsystemets värdnamn."
 msgid ""
 "The information about available software is out-of-date. Do you want to "
 "reload this information?"
-msgstr "Informationen om tillgänglig programvara är inaktuell. Vill du läsa in informationen på nytt?"
+msgstr "Informationen om tillgänglig programvara är inaktuell. Vill du uppdatera den?"
 
 msgid "The location of the files to share."
 msgstr "Platsen för filerna som ska delas."
@@ -3509,7 +3509,7 @@ msgstr "Platsen för filerna som ska delas."
 msgid ""
 "The location of the files to share. The share will be accessible at "
 "/export/<name>."
-msgstr "Platsen för filerna som ska delas. Den delade resursen blir tillgänglig på /export/<name>."
+msgstr "Platsen för filerna som ska delas. Delningen blir tillgänglig på /export/<name>."
 
 msgid "The location of the user home directories."
 msgstr "Platsen för användarnas hemmappar."
@@ -3520,7 +3520,7 @@ msgid ""
 msgstr "Största överföringsenhet (MTU) i byte. Ange 0 för att använda standardvärdet."
 
 msgid "The name of the share."
-msgstr "Namnet på den delade resursen."
+msgstr "Delningens namn."
 
 msgid "The number of custom snapshots to keep."
 msgstr "Antal anpassade ögonblicksbilder som ska sparas."
@@ -3529,7 +3529,7 @@ msgid "The number of daily snapshots to keep."
 msgstr "Antal dagliga ögonblicksbilder som ska sparas."
 
 msgid "The number of days the certificate is valid for."
-msgstr "Antalet dagar som certifikatet är giltigt för."
+msgstr "Antal dagar som certifikatet är giltigt."
 
 msgid "The number of hourly snapshots to keep."
 msgstr "Antal timvisa ögonblicksbilder som ska sparas."
@@ -3553,7 +3553,7 @@ msgid ""
 " mask and directory mask but the inherit permissions parameter overrides "
 "this. This can be particularly useful on systems with many users to allow a "
 "single share to be used flexibly by each user."
-msgstr "Behörigheter för nya filer och mappar styrs normalt av skapandemasken och mappmasken, men parametern för ärvda behörigheter åsidosätter dem. Det är särskilt användbart på system med många användare där en enda delning ska kunna användas flexibelt."
+msgstr "Normalt styrs behörigheterna för nya filer och mappar av fil- och mappmaskerna. Inställningen ”Ärv behörigheter” har företräde framför dessa masker. Det är särskilt användbart när många användare behöver olika behörigheter i samma delning."
 
 msgid "The port on which SSH is running on the remote system."
 msgstr "Porten som SSH använder på fjärrsystemet."
@@ -3576,12 +3576,12 @@ msgstr "Den relativa sökvägen till mappen som ska delas. Använd '/' för att 
 msgid ""
 "The repository will be checked for new, removed or upgraded software "
 "packages."
-msgstr "Förrådet kommer att kontrolleras för nya, borttagna eller uppgraderade programpaket."
+msgstr "Systemet söker efter nya, borttagna och uppgraderade programpaket i förrådet."
 
 msgid ""
 "The requested authentication challenge is not supported by this browser "
 "interface. Please contact your administrator."
-msgstr "Den begärda autentiseringsutmaningen stöds inte av webbgränssnittet. Kontakta administratören."
+msgstr "Webbgränssnittet stöder inte det verifieringssteg som krävs. Kontakta administratören."
 
 msgid "The requested page was not found."
 msgstr "Den begärda sidan hittades inte."
@@ -3604,12 +3604,12 @@ msgstr "Den delade mappen {{ _selected[0].name }} har skapats."
 msgid ""
 "The shell used for console and SSH logins. Select <em>nologin</em> to deny "
 "shell access."
-msgstr ""
+msgstr "Skalet som används vid inloggning via konsolen eller SSH. Välj <em>nologin</em> för att neka åtkomst till skalet."
 
 msgid ""
 "The snapshot '{{ _response.name }}' has been created for the shared folder "
 "'{{ _response.sharedfolder }}'."
-msgstr "Ögonblicksbilden '{{ _response.name }}' har skapats för den delade mappen '{{ _response.sharedfolder }}'."
+msgstr "Ögonblicksbilden ”{{ _response.name }}” har skapats för den delade mappen ”{{ _response.sharedfolder }}”."
 
 msgid ""
 "The source remote server, e.g. [USER@]HOST:SRC, [USER@]HOST::SRC or "
@@ -3623,7 +3623,7 @@ msgid "The users that are allowed to access this module."
 msgstr "Användarna som får åtkomst till den här modulen."
 
 msgid "The users that belong to this group."
-msgstr ""
+msgstr "De användare som tillhör gruppen."
 
 msgid "The value does not match the pattern /{{ pattern }}/."
 msgstr "Värdet matchar inte mönstret /{{ pattern }}/."
@@ -3631,10 +3631,10 @@ msgstr "Värdet matchar inte mönstret /{{ pattern }}/."
 msgid ""
 "The value must be one of the slave network interfaces {{ slaves | join(\", "
 "\") }}."
-msgstr ""
+msgstr "Välj ett av de underordnade nätverksgränssnitten {{ slaves | join(\", \") }}."
 
 msgid "The value must be one of the slave network interfaces."
-msgstr "Värdet måste vara ett av de underordnade nätverksgränssnitten."
+msgstr "Välj ett av de underordnade nätverksgränssnitten."
 
 msgid "The workgroup the server will appear to be in when queried by clients."
 msgstr "Arbetsgruppen som servern visas i när klienter söker efter den."
@@ -3663,7 +3663,7 @@ msgstr "Tjänsterna använder de här inställningarna för att styra användarn
 msgid ""
 "This controls whether this share is seen in the list of available shares in "
 "a net view and in the browse list."
-msgstr "Anger om den delade resursen visas med kommandot net view och i nätverkets lista över delade resurser."
+msgstr "Anger om delningen visas i listan över tillgängliga delningar när du kör kommandot net view eller bläddrar i nätverket."
 
 msgid ""
 "This field contains invalid characters (e.g. \"\\/[]:+|<>=;,*?) or has "
@@ -3673,7 +3673,7 @@ msgstr "Fältet innehåller ogiltiga tecken (t.ex. \"\\/[]:+|<>=;,*?) eller har 
 msgid ""
 "This field contains invalid characters, only alphanumeric characters and "
 "underscore are allowed."
-msgstr "Fältet innehåller ogiltiga tecken. Endast alfanumeriska tecken och understreck är tillåtna."
+msgstr "Fältet innehåller ogiltiga tecken. Endast bokstäver, siffror och understreck är tillåtna."
 
 msgid ""
 "This field is automatically filled with the subject of the certificate if "
@@ -3690,10 +3690,10 @@ msgid "This field must match the format SIZE[K|M|G|T|P]."
 msgstr "Det här fältet måste följa formatet SIZE[K|M|G|T|P]."
 
 msgid "This field should be a MAC address, e.g. 00:80:41:ae:fd:7e."
-msgstr "Detta fält ska vara en MAC-adress, t.ex. 00:80:41:ae:fd:7e."
+msgstr "Fältet ska innehålla en MAC-adress, t.ex. 00:80:41:ae:fd:7e."
 
 msgid "This field should be a domain name or an IP address."
-msgstr "Det här fältet ska vara ett domännamn eller en IP-adress."
+msgstr "Fältet ska innehålla ett domännamn eller en IP-adress."
 
 msgid "This field should be a host name or an IP address in CIDR notation."
 msgstr "Fältet ska innehålla ett värdnamn eller en IP-adress i CIDR-notation."
@@ -3707,7 +3707,7 @@ msgid ""
 msgstr "Fältet ska innehålla en lista över domännamn eller IP-adresser avgränsade med <,> eller <;>."
 
 msgid "This field should be a list of domain names or IP addresses."
-msgstr "Det här fältet ska vara en lista med domännamn eller IP-adresser."
+msgstr "Fältet ska innehålla en lista över domännamn eller IP-adresser."
 
 msgid ""
 "This field should be a list of host names or IP addresses in CIDR notation "
@@ -3716,35 +3716,35 @@ msgstr "Fältet ska innehålla en lista över värdnamn eller IP-adresser i CIDR
 
 msgid ""
 "This field should be a netmask within the range 128.0.0.0 - 255.255.255.252."
-msgstr "Det här fältet ska vara en nätmask inom intervallet 128.0.0.0 - 255.255.255.252."
+msgstr "Fältet ska innehålla en nätmask i intervallet 128.0.0.0–255.255.255.252."
 
 msgid "This field should be a network port in the range of 1 to 65535."
-msgstr "Det här fältet ska vara en nätverksport i intervallet 1 till 65535."
+msgstr "Fältet ska innehålla ett portnummer mellan 1 och 65535."
 
 msgid ""
 "This field should be a port or port range (e.g. 21 or !443 or 1024-65535)."
 msgstr "Fältet ska innehålla en port eller ett portintervall, till exempel 21, !443 eller 1024-65535."
 
 msgid "This field should be an IP address."
-msgstr "Det här fältet ska vara en IP-adress."
+msgstr "Fältet ska innehålla en IP-adress."
 
 msgid "This field should be an IP network address in CIDR notation."
-msgstr ""
+msgstr "Fältet ska innehålla en nätverksadress i CIDR-notation."
 
 msgid "This field should be an IPv4 address."
-msgstr "Det här fältet ska vara en IPv4-adress."
+msgstr "Fältet ska innehålla en IPv4-adress."
 
 msgid "This field should be an IPv6 address."
-msgstr "Det här fältet ska vara en IPv6-adress."
+msgstr "Fältet ska innehålla en IPv6-adress."
 
 msgid "This field should be an email address."
-msgstr "Det här fältet ska vara en e-postadress."
+msgstr "Fältet ska innehålla en e-postadress."
 
 msgid "This field should contain a decimal value."
 msgstr "Fältet ska innehålla ett decimaltal."
 
 msgid "This field should contain a number with a binary prefix."
-msgstr "Det här fältet ska innehålla ett tal med ett binärt prefix."
+msgstr "Fältet ska innehålla ett tal med ett binärt prefix."
 
 msgid "This field should contain a numeric value."
 msgstr "Fältet ska innehålla ett tal."
@@ -3755,7 +3755,7 @@ msgstr "Funktionen fungerar endast om hårddisken stöder den."
 msgid ""
 "This is a text field that is seen next to a share when a client queries the "
 "server."
-msgstr "Det här är ett textfält som visas bredvid en delad resurs när en klient frågar servern."
+msgstr "Texten visas bredvid delningen när en klient frågar servern vilka delningar som finns."
 
 msgid ""
 "This option determines if this module should be listed when the client asks "
@@ -3778,7 +3778,7 @@ msgid ""
 "use the keyword ALL (or the netmask 0.0.0.0/0) and then explicitly specify "
 "to the hosts allow parameter those hosts that should be permitted access. "
 "Leave this field empty to use default settings."
-msgstr "Ange vilka värdar som ska nekas åtkomst till den delade resursen. Skilj värdarna åt med kommatecken, blanksteg eller tabbar. Om en värd finns i båda listorna har listan över tillåtna värdar företräde. För att neka åtkomst som standard, ange ALL (eller nätmasken 0.0.0.0/0) här och lägg sedan till undantagen under ”Tillåtna värdar”. Lämna fältet tomt för att använda standardinställningarna."
+msgstr "Ange vilka värdar som ska nekas åtkomst till delningen. Skilj värdarna åt med kommatecken, blanksteg eller tabbar. Om en värd finns i båda listorna har listan över tillåtna värdar företräde. För att neka åtkomst som standard, ange ALL (eller nätmasken 0.0.0.0/0) här och lägg sedan till undantagen under ”Tillåtna värdar”. Lämna fältet tomt för att använda standardinställningarna."
 
 msgid ""
 "This option is a comma, space, or tab delimited set of hosts which are "
@@ -3790,7 +3790,7 @@ msgid ""
 "This option is a comma, space, or tab delimited set of hosts which are "
 "permitted to access this share. You can specify the hosts by name or IP "
 "number. Leave this field empty to use default settings."
-msgstr "Ange vilka värdar som får åtkomst till den delade resursen. Använd värdnamn eller IP-adresser och skilj dem åt med kommatecken, blanksteg eller tabbar. Lämna fältet tomt för att använda standardinställningarna."
+msgstr "Ange vilka värdar som får åtkomst till delningen. Använd värdnamn eller IP-adresser och skilj dem åt med kommatecken, blanksteg eller tabbar. Lämna fältet tomt för att använda standardinställningarna."
 
 msgid ""
 "This option specifies the group name that file transfers to and from that "
@@ -3800,12 +3800,12 @@ msgstr "Anger vilken grupp som används för filöverföringar till och från mo
 msgid ""
 "This option specifies the maximum number of simultaneous connections. 0 "
 "means no limit."
-msgstr "Det här alternativet anger det maximala antalet samtidiga anslutningar. 0 betyder ingen gräns."
+msgstr "Anger högsta antal samtidiga anslutningar. Ange 0 för obegränsat antal."
 
 msgid ""
 "This option specifies the user name that file transfers to and from that "
 "module should take place."
-msgstr "Anger vilken användare som används för filöverföringar till och från modulen."
+msgstr "Anger vilket användarnamn som används vid filöverföringar till och från modulen."
 
 msgid ""
 "This parameter can be used to ensure that if default acls exist on parent "
@@ -3816,21 +3816,21 @@ msgstr "Om en överordnad mapp har en standard-ACL ser den här inställningen t
 msgid ""
 "This parameter controls whether files starting with a dot appear as hidden "
 "files"
-msgstr "Denna parameter styr om filer som börjar med en punkt visas som dolda filer"
+msgstr "Anger om filer vars namn börjar med en punkt ska visas som dolda filer."
 
 msgid ""
 "This setting controls the minimum protocol version that the server will "
 "allow the client to use."
-msgstr "Den här inställningen styr den lägsta protokollversion som servern tillåter klienten att använda."
+msgstr "Anger vilken lägsta protokollversion servern tillåter klienten att använda."
 
 msgid "This specifies what to do if the packet matches."
 msgstr "Anger vad som ska hända om paketet matchar regeln."
 
 msgid "This will create a recycle bin for each user home directory."
-msgstr "Det här kommer att skapa en papperskorg för varje användares hemmapp."
+msgstr "Skapar en papperskorg i varje användares hemmapp."
 
 msgid "This will create a recycle bin for the share."
-msgstr "Det här skapar en papperskorg för den delade resursen."
+msgstr "Skapar en papperskorg för delningen."
 
 msgid "Threshold"
 msgstr "Tröskelvärde"
@@ -4022,7 +4022,7 @@ msgid "Updated SSH settings."
 msgstr "SSH-inställningarna uppdaterades."
 
 msgid "Updated VLAN network connection \"{{ devicename }}\"."
-msgstr "VLAN-nätverksanslutningen ”{{ devicename }}” uppdaterades."
+msgstr "VLAN-anslutningen ”{{ devicename }}” uppdaterades."
 
 msgid "Updated access control list of shared folder."
 msgstr "Den delade mappens åtkomstkontrollista uppdaterades."
@@ -4058,7 +4058,7 @@ msgid "Updated network settings."
 msgstr "Nätverksinställningarna uppdaterades."
 
 msgid "Updated notification event settings."
-msgstr "Inställningarna för aviseringshändelser uppdaterades."
+msgstr "Inställningarna för vilka händelser som ska ge aviseringar uppdaterades."
 
 msgid "Updated notification settings."
 msgstr "Aviseringsinställningarna uppdaterades."
@@ -4085,7 +4085,7 @@ msgid "Updated quota."
 msgstr "Kvoten uppdaterades."
 
 msgid "Updated remote system-logs settings."
-msgstr "Inställningarna för fjärrsystemloggar uppdaterades."
+msgstr "Inställningarna för fjärrloggning av systemmeddelanden uppdaterades."
 
 msgid "Updated scheduled task."
 msgstr "Den schemalagda uppgiften uppdaterades."
@@ -4133,7 +4133,7 @@ msgid "Uruguay"
 msgstr "Uruguay"
 
 msgid "Usage Warning Threshold"
-msgstr "Varningsgräns för användning"
+msgstr "Varningsgräns"
 
 msgid "Use NTP server"
 msgstr "Använd NTP-server"
@@ -4236,7 +4236,7 @@ msgid "WINS server"
 msgstr "WINS-server"
 
 msgid "WOL"
-msgstr "WOL (Wake-on-LAN)"
+msgstr "WOL"
 
 msgid "WPA2-Personal"
 msgstr "WPA2-Personal"
@@ -4274,7 +4274,7 @@ msgstr "Västsahara"
 msgid ""
 "While the background task is still running, you can attach the Workbench "
 "terminal dialog to it in the notification bar."
-msgstr "Så länge bakgrundsuppgiften körs kan du ansluta Workbenchs terminalfönster till uppgiften via aviseringsfältet."
+msgstr "Medan bakgrundsuppgiften körs kan du ansluta terminalfönstret i Workbench till uppgiften via aviseringsfältet."
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -4298,7 +4298,7 @@ msgid "Worst"
 msgstr "Sämsta värde"
 
 msgid "Write"
-msgstr ""
+msgstr "Skrivning"
 
 msgid "Write only"
 msgstr "Endast skrivning"
@@ -4321,13 +4321,13 @@ msgstr "Ja"
 msgid ""
 "You have made changes that have not yet been saved. Do you want to discard "
 "them?"
-msgstr "Du har gjort ändringar som ännu inte har sparats. Vill du kassera dem?"
+msgstr "Du har osparade ändringar. Vill du förkasta dem?"
 
 msgid "You must apply these changes in order for them to take effect."
-msgstr "Du måste tillämpa dessa ändringar för att de ska träda i kraft."
+msgstr "Du måste tillämpa ändringarna för att de ska börja gälla."
 
 msgid "You will be logged out due to inactivity in {{ n }} seconds."
-msgstr "Du kommer att loggas ut på grund av inaktivitet om {{ n }} sekunder."
+msgstr "Du loggas ut om {{ n }} sekunder på grund av inaktivitet."
 
 msgid "Zambia"
 msgstr "Zambia"
@@ -4363,16 +4363,16 @@ msgid "macOS compatibility"
 msgstr "Kompatibilitet med macOS"
 
 msgid "now"
-msgstr ""
+msgstr "nu"
 
 msgid "selected"
-msgstr "markerade"
+msgstr "i urvalet"
 
 msgid "total"
 msgstr "totalt"
 
 msgid "{{ percent }}% of {{ total }}"
-msgstr "{{ percent }}% av {{ total }}"
+msgstr "{{ percent }} % av {{ total }}"
 
 msgid "{{ start }} - {{ end }} of {{ length }}"
-msgstr ""
+msgstr "{{ start }}–{{ end }} av {{ length }}"

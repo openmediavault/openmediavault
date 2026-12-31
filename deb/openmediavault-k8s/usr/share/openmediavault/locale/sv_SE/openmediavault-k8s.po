@@ -32,7 +32,7 @@ msgid "App Version"
 msgstr "Programversion"
 
 msgid "Applied Kubernetes manifest."
-msgstr ""
+msgstr "Kubernetes-manifestet tillämpades."
 
 msgid "Apply"
 msgstr "Tillämpa"
@@ -68,7 +68,7 @@ msgid "Compressed"
 msgstr "Komprimerad"
 
 msgid "Config Maps"
-msgstr "ConfigMap-objekt"
+msgstr "ConfigMaps"
 
 msgid "Count"
 msgstr "Antal"
@@ -101,7 +101,7 @@ msgid "Digest"
 msgstr "Hashvärde"
 
 msgid "Displays the most recent events in the cluster."
-msgstr ""
+msgstr "Visar de senaste händelserna i klustret."
 
 msgid "Do you really want to restore this snapshot?"
 msgstr "Vill du verkligen återställa från den här ögonblicksbilden?"
@@ -141,7 +141,7 @@ msgid "Failed"
 msgstr "Misslyckades"
 
 msgid "First seen"
-msgstr "Först observerad"
+msgstr "Först sedd"
 
 msgid "GID"
 msgstr "GID"
@@ -159,10 +159,10 @@ msgid "ID"
 msgstr "ID"
 
 msgid "Image"
-msgstr "Containeravbild"
+msgstr "Avbild"
 
 msgid "Images"
-msgstr "Containeravbilder"
+msgstr "Avbilder"
 
 msgid "Import"
 msgstr "Importera"
@@ -186,19 +186,19 @@ msgid "Kubernetes"
 msgstr "Kubernetes"
 
 msgid "Kubernetes - Events"
-msgstr ""
+msgstr "Kubernetes – händelser"
 
 msgid "Kubernetes - Pods"
-msgstr "Kubernetes - Poddar"
+msgstr "Kubernetes – poddar"
 
 msgid "Kubernetes - Resources"
-msgstr "Kubernetes - Resurser"
+msgstr "Kubernetes – resurser"
 
 msgid "Labels"
 msgstr "Etiketter"
 
 msgid "Last seen"
-msgstr "Senast observerad"
+msgstr "Senast sedd"
 
 msgid "Load Balancer"
 msgstr "Lastbalanserare"
@@ -213,7 +213,7 @@ msgid "Message"
 msgstr "Meddelande"
 
 msgid "Monitoring - Kubernetes"
-msgstr "Övervakning - Kubernetes"
+msgstr "Övervakning – Kubernetes"
 
 msgid "Name"
 msgstr "Namn"
@@ -225,7 +225,7 @@ msgid "Namespaces"
 msgstr "Namnrymder"
 
 msgid "NodePort IP"
-msgstr "NodePort-IP"
+msgstr "IP-adress för NodePort"
 
 msgid "Normal"
 msgstr "Normal"
@@ -285,7 +285,7 @@ msgid "Recipes"
 msgstr "Recept"
 
 msgid "Reclaim policy"
-msgstr "Åtgärd när volymanspråket tas bort"
+msgstr "Vid frigöring"
 
 msgid ""
 "Refer to the values.yaml file in the Traefik Helm chart to see what "
@@ -328,10 +328,10 @@ msgid "Show README"
 msgstr "Visa README"
 
 msgid "Show the number of pods per status phase."
-msgstr "Visa antalet poddar i varje fas."
+msgstr "Visar antalet poddar i varje fas."
 
 msgid "Show the total number of several resources."
-msgstr "Visa antalet resurser av varje typ."
+msgstr "Visar antalet resurser av varje typ."
 
 msgid "Size"
 msgstr "Storlek"
@@ -343,7 +343,7 @@ msgid "Source"
 msgstr "Källa"
 
 msgid "Stateful Sets"
-msgstr "StatefulSet-objekt"
+msgstr "StatefulSets"
 
 msgid "Status"
 msgstr "Status"
@@ -367,8 +367,8 @@ msgid ""
 "The SSL certificate used by the LoadBalancer service. If not set, a self-"
 "signed certificate from cert-manager is used."
 msgstr ""
-"SSL-certifikatet som används av LoadBalancer-tjänsten. Om det inte anges "
-"används ett självsignerat certifikat från cert-manager."
+"SSL-certifikatet som LoadBalancer-tjänsten använder. Om du inte väljer något"
+" certifikat används ett självsignerat certifikat från cert-manager."
 
 msgid ""
 "The datastore used by the Kubernetes cluster. SQLite is recommended for "
@@ -381,7 +381,7 @@ msgstr ""
 
 msgid "The field should only contain the characters a-z, 0-9 and -."
 msgstr ""
-"Fältet får bara innehålla bokstäverna a-z, siffrorna 0-9 och bindestreck "
+"Fältet får bara innehålla bokstäverna a–z, siffrorna 0–9 och bindestreck "
 "(-)."
 
 msgid ""
@@ -401,7 +401,7 @@ msgstr ""
 "target='_blank'>översikten över tillgängliga filter</a>."
 
 msgid "The location where to store etcd on-demand snapshots."
-msgstr "Plats för ögonblicksbilder av etcd som skapas på begäran."
+msgstr "Här sparas de ögonblicksbilder av etcd som skapas på begäran."
 
 msgid "The manifest to apply."
 msgstr "Manifestet som ska tillämpas."

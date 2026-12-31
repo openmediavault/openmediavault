@@ -31,7 +31,7 @@ msgid "App Version"
 msgstr "Версия приложения"
 
 msgid "Applied Kubernetes manifest."
-msgstr ""
+msgstr "Манифест Kubernetes применён."
 
 msgid "Apply"
 msgstr "Применить"
@@ -100,7 +100,7 @@ msgid "Digest"
 msgstr "Дайджест"
 
 msgid "Displays the most recent events in the cluster."
-msgstr ""
+msgstr "Отображает последние события в кластере."
 
 msgid "Do you really want to restore this snapshot?"
 msgstr "Вы действительно хотите восстановить этот снапшот?"
@@ -186,7 +186,7 @@ msgid "Kubernetes"
 msgstr "Kubernetes"
 
 msgid "Kubernetes - Events"
-msgstr ""
+msgstr "Kubernetes — события"
 
 msgid "Kubernetes - Pods"
 msgstr "Kubernetes — поды"

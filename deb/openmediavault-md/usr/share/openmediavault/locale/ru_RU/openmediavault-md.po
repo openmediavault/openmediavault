@@ -106,7 +106,7 @@ msgid "Level"
 msgstr "Уровень"
 
 msgid "MD - Devices"
-msgstr ""
+msgstr "MD — устройства"
 
 msgid "Maintenance"
 msgstr "Обслуживание"

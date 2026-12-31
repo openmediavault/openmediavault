@@ -403,13 +403,13 @@ msgid "Transfer type"
 msgstr "Тип передачи"
 
 msgid "Updated FTP SSL/TLS settings."
-msgstr ""
+msgstr "Настройки FTP SSL/TLS обновлены."
 
 msgid "Updated FTP ban rule."
 msgstr "Правило блокировки FTP изменено."
 
 msgid "Updated FTP settings."
-msgstr ""
+msgstr "Настройки FTP обновлены."
 
 msgid "Updated FTP share."
 msgstr "Общий ресурс FTP изменён."

@@ -56,7 +56,7 @@ msgid "Defines when the shutdown is initiated."
 msgstr "Ορίζει πότε θα εκκινηθεί ο τερματισμός"
 
 msgid "Displays the live load of the UPS."
-msgstr ""
+msgstr "Εμφανίζει τον τρέχοντα φόρτο του UPS."
 
 msgid "Driver configuration directives"
 msgstr "Οδηγίες ρύθμισης προγράμματος οδήγησης"
@@ -77,7 +77,7 @@ msgid "Invalid identifier"
 msgstr "Άκυρο αναγνωριστικό"
 
 msgid "Load"
-msgstr "Φόρτωση"
+msgstr "Φόρτος"
 
 msgid "Low"
 msgstr "Χαμηλό"
@@ -169,7 +169,7 @@ msgid "UPS Information"
 msgstr "Πληροφορίες UPS"
 
 msgid "UPS Load"
-msgstr ""
+msgstr "Φόρτος UPS"
 
 msgid "UPS device and battery information."
 msgstr "Πληροφορίες συσκευής UPS και μπαταρίας."

@@ -25,31 +25,31 @@ msgstr ""
 
 msgid ""
 "'Standalone' for local UPS, 'Netclient' for remote UPS on a NUT server."
-msgstr "Välj ”Fristående” om UPS:en är ansluten till den här datorn eller ”Nätverksklient” om den övervakas via en NUT-server."
+msgstr "Välj ”Fristående” för en lokalt ansluten UPS eller ”Nätverksklient” för en UPS som övervakas via en NUT-server."
 
 msgid "Battery charge with the low-battery shutdown threshold marked."
-msgstr "Visar batteriets laddningsnivå och markerar gränsen för avstängning vid låg batterinivå."
+msgstr "Visar batteriets laddningsnivå med avstängningsgränsen markerad."
 
 msgid "Battery date"
-msgstr "Batteriets tillverkningsdatum"
+msgstr "Batteribyte"
 
 msgid "Battery low"
-msgstr "Gräns för låg batterinivå"
+msgstr "Låg nivå"
 
 msgid "Battery manufacturing date"
-msgstr ""
+msgstr "Tillverkat"
 
 msgid "Battery type"
 msgstr "Batterityp"
 
 msgid "Battery voltage"
-msgstr "Batterispänning"
+msgstr "Batteri (V)"
 
 msgid "Charge"
 msgstr "Batterinivå"
 
 msgid "Charge warning"
-msgstr "Varningsgräns för batterinivå"
+msgstr "Varning"
 
 msgid "Comment"
 msgstr "Kommentar"
@@ -61,10 +61,10 @@ msgid "Defines when the shutdown is initiated."
 msgstr "Anger när systemet börjar stängas av."
 
 msgid "Displays the live load of the UPS."
-msgstr ""
+msgstr "Visar belastningen på UPS:en i realtid."
 
 msgid "Driver configuration directives"
-msgstr "Konfigurationsdirektiv för drivrutinen"
+msgstr "Drivrutinsinställningar"
 
 msgid "Enable remote monitoring of the local connected UPS."
 msgstr "Tillåt fjärrövervakning av den lokalt anslutna UPS:en."
@@ -76,7 +76,7 @@ msgid "Identifier"
 msgstr "Identifierare"
 
 msgid "Input voltage"
-msgstr "Inspänning"
+msgstr "Ingång (V)"
 
 msgid "Invalid identifier"
 msgstr "Ogiltig identifierare"
@@ -85,7 +85,7 @@ msgid "Load"
 msgstr "Belastning"
 
 msgid "Low"
-msgstr "Gräns för låg nivå"
+msgstr "Låg nivå"
 
 msgid "Manufacturer"
 msgstr "Tillverkare"
@@ -115,16 +115,16 @@ msgid "Password"
 msgstr "Lösenord"
 
 msgid "Powervalue"
-msgstr "Antal nätaggregat som UPS:en försörjer"
+msgstr "Antal nätaggregat"
 
 msgid "Remote monitoring"
 msgstr "Fjärrövervakning"
 
 msgid "Runtime"
-msgstr "Återstående batteritid"
+msgstr "Tid kvar"
 
 msgid "Runtime low"
-msgstr "Gräns för låg återstående batteritid"
+msgstr "Tidsgräns"
 
 msgid "Service disabled"
 msgstr "Tjänst inaktiverad"
@@ -156,13 +156,13 @@ msgstr "Antalet nätaggregat i det här systemet som får ström från UPS:en (v
 msgid ""
 "The time in seconds until shutdown is initiated. If the UPS happens to come "
 "back before the time is up the shutdown is canceled."
-msgstr "Antal sekunder innan systemet börjar stängas av. Om nätströmmen kommer tillbaka innan tiden har gått ut avbryts den planerade avstängningen."
+msgstr "Antal sekunder innan systemet börjar stängas av. Om nätströmmen kommer tillbaka innan tiden löper ut avbryts den planerade avstängningen."
 
 msgid ""
 "To get more information how to configure your UPS please check the Network "
 "UPS Tools <a href='http://www.networkupstools.org/docs/man/ups.conf.html' "
 "target='_blank'>documentation</a>."
-msgstr "Mer information om hur UPS-enheten konfigureras finns i <a href='http://www.networkupstools.org/docs/man/ups.conf.html' target='_blank'>dokumentationen för Network UPS Tools</a>."
+msgstr "Mer information om hur du konfigurerar UPS:en finns i <a href='http://www.networkupstools.org/docs/man/ups.conf.html' target='_blank'>dokumentationen för Network UPS Tools</a>."
 
 msgid "UPS"
 msgstr "UPS"
@@ -174,13 +174,13 @@ msgid "UPS Information"
 msgstr "UPS-information"
 
 msgid "UPS Load"
-msgstr ""
+msgstr "UPS-belastning"
 
 msgid "UPS device and battery information."
-msgstr "Information om UPS:en och batteriet."
+msgstr "Visar uppgifter om UPS:en och batteriet, bland annat när batteriet tillverkades och senast byttes."
 
 msgid "UPS goes on battery"
-msgstr "UPS-enheten går över till batteridrift"
+msgstr "UPS:en går över till batteridrift"
 
 msgid "UPS reaches low battery"
 msgstr "UPS:en når gränsen för låg batterinivå"

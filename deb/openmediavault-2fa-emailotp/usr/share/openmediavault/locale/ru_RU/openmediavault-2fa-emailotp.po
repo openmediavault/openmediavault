@@ -28,6 +28,7 @@ msgid ""
 "A verification code has been sent to your email address. Please enter the "
 "code below."
 msgstr ""
+"На ваш адрес электронной почты отправлен проверочный код. Введите код ниже."
 
 msgid ""
 "A verification code has been sent to your email address. Please enter the "

@@ -1,5 +1,6 @@
 openmediavault (8.11.0-2) stable; urgency=medium
 
+  * Update i18n files.
   * Add the `Critical Log Messages` dashboard widget that lists the
     critical journal messages of the last 24 hours.
   * Add the dashboard widget property `cols` to let a widget span

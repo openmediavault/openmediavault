@@ -28,7 +28,7 @@ msgid "CID"
 msgstr "CID"
 
 msgid "CPU"
-msgstr ""
+msgstr "ЦП"
 
 msgid "CPU %"
 msgstr "Загрузка ЦП, %"
@@ -46,10 +46,10 @@ msgid "Digest"
 msgstr "Дайджест"
 
 msgid "Displays the live CPU and memory usage of a container."
-msgstr ""
+msgstr "Отображает текущее использование ЦП и памяти контейнера."
 
 msgid "Displays the state of the Podman containers."
-msgstr ""
+msgstr "Отображает состояние контейнеров Podman."
 
 msgid "Do you really want to restart this container?"
 msgstr "Вы действительно хотите перезапустить этот контейнер?"
@@ -85,7 +85,7 @@ msgid "Mem Usage / Limit"
 msgstr "Использование памяти / лимит"
 
 msgid "Memory"
-msgstr ""
+msgstr "Память"
 
 msgid "Mount Point"
 msgstr "Точка монтирования"
@@ -106,7 +106,7 @@ msgid "Networks"
 msgstr "Сети"
 
 msgid "No containers."
-msgstr ""
+msgstr "Нет контейнеров."
 
 msgid "PIDs"
 msgstr "PID"
@@ -118,10 +118,10 @@ msgid "Podman"
 msgstr "Podman"
 
 msgid "Podman - Container Resources"
-msgstr ""
+msgstr "Podman — ресурсы контейнеров"
 
 msgid "Podman - Containers"
-msgstr ""
+msgstr "Podman — контейнеры"
 
 msgid "Pods"
 msgstr "Поды"

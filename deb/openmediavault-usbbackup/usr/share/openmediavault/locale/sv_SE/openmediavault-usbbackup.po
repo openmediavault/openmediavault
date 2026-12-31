@@ -40,7 +40,7 @@ msgid "Create"
 msgstr "Skapa"
 
 msgid "Created USB backup job."
-msgstr "USB-säkerhetskopieringsjobbet har skapats."
+msgstr "Säkerhetskopieringsjobbet för USB skapades."
 
 msgid "Delete"
 msgstr "Ta bort"
@@ -58,7 +58,7 @@ msgid "Disconnected"
 msgstr "Frånkopplad"
 
 msgid "Displays the state of the USB backup jobs."
-msgstr ""
+msgstr "Visar status för säkerhetskopieringsjobben för USB."
 
 msgid "Edit"
 msgstr "Redigera"
@@ -78,13 +78,13 @@ msgid "External Storage Device"
 msgstr "Extern lagringsenhet"
 
 msgid "Extra options"
-msgstr "Extra alternativ"
+msgstr "Extra val"
 
 msgid "From external storage to shared folder"
-msgstr "Från extern lagringsenhet till delad mapp"
+msgstr "Extern enhet till delad mapp"
 
 msgid "From shared folder to external storage"
-msgstr "Från delad mapp till extern lagringsenhet"
+msgstr "Delad mapp till extern enhet"
 
 msgid "Keep partially transferred files"
 msgstr "Behåll delvis överförda filer"
@@ -93,7 +93,7 @@ msgid "Mode"
 msgstr "Läge"
 
 msgid "No backup jobs."
-msgstr ""
+msgstr "Inga säkerhetskopieringsjobb."
 
 msgid "Not running"
 msgstr "Körs inte"
@@ -125,7 +125,7 @@ msgid "Quiet"
 msgstr "Tyst"
 
 msgid "Recurse into directories."
-msgstr "Gå igenom alla undermappar."
+msgstr "Bearbeta undermappar rekursivt."
 
 msgid "Recursive"
 msgstr "Rekursiv"
@@ -149,11 +149,11 @@ msgid "Send email"
 msgstr "Skicka e-post"
 
 msgid "Send only on error"
-msgstr ""
+msgstr "Skicka endast vid fel"
 
 msgid ""
 "Send the email only if the command failed, i.e. its exit status is not 0."
-msgstr ""
+msgstr "Skicka e-post endast om kommandot misslyckas, det vill säga om returkoden inte är 0."
 
 msgid ""
 "Set the destination permissions to be the same as the source permissions."
@@ -172,7 +172,7 @@ msgid "Shared folder"
 msgstr "Delad mapp"
 
 msgid "Suppress non-error messages."
-msgstr "Dölj meddelanden som inte gäller fel."
+msgstr "Visa endast felmeddelanden."
 
 msgid "Tags"
 msgstr "Taggar"
@@ -189,7 +189,7 @@ msgid ""
 "The relative directory path on the external storage device from/to which the"
 " content of the shared folder is to be synchronized. The directory is "
 "created if it does not exist."
-msgstr "Sökvägen på den externa enheten är relativ. Den anger vilken mapp som ska synkroniseras med den delade mappen. Mappen på den externa enheten skapas om den saknas."
+msgstr "Ange den relativa sökvägen till den mapp på den externa lagringsenheten som ska synkroniseras med den delade mappen. Mappen på lagringsenheten skapas om den saknas."
 
 msgid ""
 "The shared folder to synchronise when the external storage device is "
@@ -205,7 +205,7 @@ msgid "USB Backup"
 msgstr "USB-säkerhetskopiering"
 
 msgid "USB Backup Jobs"
-msgstr ""
+msgstr "Jobb för USB-säkerhetskopiering"
 
 msgid "Update the destination ACLs to be the same as the source ACLs."
 msgstr "Ge målet samma åtkomstkontrollistor som källan."
@@ -215,7 +215,7 @@ msgid ""
 msgstr "Uppdatera målets utökade attribut så att de motsvarar de lokala attributen."
 
 msgid "Updated USB backup job."
-msgstr "USB-säkerhetskopieringsjobbet har uppdaterats."
+msgstr "Säkerhetskopieringsjobbet för USB uppdaterades."
 
 msgid "n/a"
 msgstr "Inte tillgängligt"

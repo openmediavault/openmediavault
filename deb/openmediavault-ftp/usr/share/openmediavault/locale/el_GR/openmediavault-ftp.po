@@ -390,13 +390,13 @@ msgid "Transfer type"
 msgstr "Είδος μεταφοράς"
 
 msgid "Updated FTP SSL/TLS settings."
-msgstr ""
+msgstr "Ενημέρωση ρυθμίσεων FTP SSL/TLS."
 
 msgid "Updated FTP ban rule."
 msgstr "Ενημέρωση κανόνα αποκλεισμού FTP."
 
 msgid "Updated FTP settings."
-msgstr ""
+msgstr "Ενημέρωση ρυθμίσεων FTP."
 
 msgid "Updated FTP share."
 msgstr "Ενημέρωση κοινόχρηστου FTP."

@@ -28,7 +28,7 @@ msgid "CID"
 msgstr "CID"
 
 msgid "CPU"
-msgstr ""
+msgstr "CPU"
 
 msgid "CPU %"
 msgstr "CPU %"
@@ -43,13 +43,13 @@ msgid "Created"
 msgstr "Skapad"
 
 msgid "Digest"
-msgstr "Digest"
+msgstr "Hashvärde"
 
 msgid "Displays the live CPU and memory usage of a container."
-msgstr ""
+msgstr "Visar CPU- och minnesanvändningen för en container i realtid."
 
 msgid "Displays the state of the Podman containers."
-msgstr ""
+msgstr "Visar tillståndet för Podman-containrarna."
 
 msgid "Do you really want to restart this container?"
 msgstr "Vill du verkligen starta om den här containern?"
@@ -64,10 +64,10 @@ msgid "ID"
 msgstr "ID"
 
 msgid "Image"
-msgstr "Avbildning"
+msgstr "Avbild"
 
 msgid "Images"
-msgstr "Avbildningar"
+msgstr "Avbilder"
 
 msgid "Infra ID"
 msgstr "Infrastruktur-ID"
@@ -82,10 +82,10 @@ msgid "Mem %"
 msgstr "Minne %"
 
 msgid "Mem Usage / Limit"
-msgstr "Minnesanvändning/gräns"
+msgstr "Minne/max"
 
 msgid "Memory"
-msgstr ""
+msgstr "Minne"
 
 msgid "Mount Point"
 msgstr "Monteringspunkt"
@@ -100,13 +100,13 @@ msgid "Names"
 msgstr "Namn"
 
 msgid "Network I/O"
-msgstr "Nätverks-I/O"
+msgstr "Nät-I/O"
 
 msgid "Networks"
 msgstr "Nätverk"
 
 msgid "No containers."
-msgstr ""
+msgstr "Inga containrar."
 
 msgid "PIDs"
 msgstr "PID:er"
@@ -118,10 +118,10 @@ msgid "Podman"
 msgstr "Podman"
 
 msgid "Podman - Container Resources"
-msgstr ""
+msgstr "Podman – containerresurser"
 
 msgid "Podman - Containers"
-msgstr ""
+msgstr "Podman – containrar"
 
 msgid "Pods"
 msgstr "Poddar"
@@ -133,7 +133,7 @@ msgid "Pull"
 msgstr "Hämta"
 
 msgid "Pull image"
-msgstr "Hämta avbildning"
+msgstr "Hämta avbild"
 
 msgid "Repository"
 msgstr "Förråd"
@@ -160,10 +160,10 @@ msgid "Tag"
 msgstr "Tagg"
 
 msgid "The tag of the image to pull."
-msgstr "Taggen för avbildningen som ska hämtas."
+msgstr "Taggen för den avbild som ska hämtas."
 
 msgid "Updated Podman settings."
-msgstr "Podman-inställningarna har uppdaterats."
+msgstr "Podman-inställningarna uppdaterades."
 
 msgid "Used"
 msgstr "Använt"

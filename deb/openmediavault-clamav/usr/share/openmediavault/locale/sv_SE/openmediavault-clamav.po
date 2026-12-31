@@ -18,7 +18,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-27 20:45+0100\n"
 "PO-Revision-Date: 2012-05-18 22:06+0000\n"
-"Last-Translator: Jonatan Nyberg, 2021-2023,2026\n"
+"Last-Translator: Jonatan Nyberg, 2026\n"
 "Language-Team: Swedish (http://app.transifex.com/openmediavault/openmediavault/language/sv/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -32,7 +32,7 @@ msgstr "Algoritmisk detektering"
 msgid ""
 "An email message with the command output (if any produced) is sent to the "
 "administrator."
-msgstr "Ett e-postmeddelande med kommandoutdata (om någon utdata genereras) skickas till administratören."
+msgstr "Administratören får ett e-postmeddelande med kommandots eventuella utdata."
 
 msgid "Antivirus"
 msgstr "Antivirus"
@@ -65,7 +65,7 @@ msgid "Day of month"
 msgstr "Dag i månaden"
 
 msgid "Day of week"
-msgstr "Dag i veckan"
+msgstr "Veckodag"
 
 msgid "December"
 msgstr "December"
@@ -74,7 +74,7 @@ msgid "Delete immediately"
 msgstr "Ta bort omedelbart"
 
 msgid "Detect PUA"
-msgstr "Upptäck PUA"
+msgstr "Identifiera PUA"
 
 msgid "Detect broken executables"
 msgstr "Identifiera skadade körbara filer"
@@ -86,33 +86,33 @@ msgid "Edit"
 msgstr "Redigera"
 
 msgid "Enable HTML detection and normalisation."
-msgstr "Aktivera HTML-detektering och normalisering."
+msgstr "Aktivera identifiering och normalisering av HTML."
 
 msgid "Enable archive scanning."
-msgstr "Aktivera arkivskanning."
+msgstr "Aktivera genomsökning av arkiv."
 
 msgid "Enable scanning of ELF files."
-msgstr "Aktivera skanning av ELF-filer."
+msgstr "Aktivera genomsökning av ELF-filer."
 
 msgid ""
 "Enable scanning of OLE2 files, such as Microsoft Office documents and .msi "
 "files."
-msgstr "Aktivera skanning av OLE2-filer, såsom Microsoft Office-dokument och .msi-filer."
+msgstr "Aktivera genomsökning av OLE2-filer, till exempel Microsoft Office-dokument och .msi-filer."
 
 msgid "Enable scanning within PDF files."
-msgstr "Aktivera innehållsskanning för PDF-filer."
+msgstr "Genomsök innehållet i PDF-filer."
 
 msgid "Enable the algorithmic detection."
-msgstr "Aktivera den algoritmiska detekteringen."
+msgstr "Aktivera algoritmisk detektering."
 
 msgid "Enable the detection of broken executables (both PE and ELF)."
-msgstr "Aktivera identifiering av skadade körbara filer, både PE och ELF."
+msgstr "Aktivera identifiering av skadade körbara filer i både PE- och ELF-format."
 
 msgid "Enable the detection of broken media files (JPEG, TIFF, PNG, GIF)."
 msgstr "Aktivera identifiering av skadade mediefiler (JPEG, TIFF, PNG, GIF)."
 
 msgid "Enable the detection of possibly unwanted applications."
-msgstr "Aktivera identifiering av potentiellt oönskade program."
+msgstr "Aktivera identifiering av potentiellt oönskade program (PUA)."
 
 msgid "Enabled"
 msgstr "Aktiverad"
@@ -127,25 +127,25 @@ msgid "Every N minute"
 msgstr "Var N:e minut"
 
 msgid "Execute scheduled scan"
-msgstr "Utför schemalagd skanning"
+msgstr "Kör schemalagd genomsökning"
 
 msgid "Extra options"
-msgstr "Extra inställningar"
+msgstr "Extra val"
 
 msgid "February"
 msgstr "Februari"
 
 msgid "Follow directory symlinks"
-msgstr "Följ symboliska länkar för mappar"
+msgstr "Följ symboliska länkar till mappar"
 
 msgid "Follow directory symlinks."
-msgstr "Följ symboliska länkar för mappar."
+msgstr "Följ symboliska länkar till mappar."
 
 msgid "Follow file symlinks"
-msgstr "Följ symboliska länkar för filer"
+msgstr "Följ symboliska länkar till filer"
 
 msgid "Follow regular file symlinks."
-msgstr "Följ symboliska länkar för vanliga filer."
+msgstr "Följ symboliska länkar till vanliga filer."
 
 msgid "Friday"
 msgstr "Fredag"
@@ -169,7 +169,7 @@ msgid "Log clean files"
 msgstr "Logga rena filer"
 
 msgid "Log clean files. This drastically increases the log size."
-msgstr "Logga rena filer. Det här ökar loggstorleken kraftigt."
+msgstr "Logga rena filer. Det gör loggen betydligt större."
 
 msgid "March"
 msgstr "Mars"
@@ -199,7 +199,7 @@ msgid "November"
 msgstr "November"
 
 msgid "Number of database update checks per day. Set to 0 to disable."
-msgstr "Antal sökningar efter databasuppdateringar per dag. Ange 0 för att inaktivera."
+msgstr "Antal sökningar efter databasuppdateringar per dag. Ange 0 för att inaktivera sökningarna."
 
 msgid "October"
 msgstr "Oktober"
@@ -208,10 +208,10 @@ msgid "On Access Scans"
 msgstr "Genomsökningar vid åtkomst"
 
 msgid "Perform a deeper analysis of executable files."
-msgstr "Genomför en djupare analys av körbara filer."
+msgstr "Analysera körbara filer mer ingående."
 
 msgid "Perform nothing"
-msgstr "Utför ingenting"
+msgstr "Gör ingenting"
 
 msgid ""
 "Please check the <a href='https://manpages.debian.org/stable/clamav-"
@@ -229,28 +229,28 @@ msgid "Saturday"
 msgstr "Lördag"
 
 msgid "Scan ELF"
-msgstr "Skanna ELF"
+msgstr "Genomsök ELF-filer"
 
 msgid "Scan HTML"
-msgstr "Skanna HTML"
+msgstr "Genomsök HTML"
 
 msgid "Scan OLE2"
-msgstr "Skanna OLE2"
+msgstr "Genomsök OLE2-filer"
 
 msgid "Scan PDF"
-msgstr "Skanna PDF"
+msgstr "Genomsök PDF-filer"
 
 msgid "Scan Portable Executable"
-msgstr "Skanna körbara PE-filer"
+msgstr "Genomsök PE-filer"
 
 msgid "Scan archives"
-msgstr "Skanna arkiv"
+msgstr "Genomsök arkiv"
 
 msgid "Scan the directory contents in parallel using available threads."
-msgstr "Genomsök mappens innehåll parallellt med de tillgängliga trådarna."
+msgstr "Använd tillgängliga trådar för att genomsöka mappens innehåll parallellt."
 
 msgid "Scheduled Scans"
-msgstr "Schemalagda skanningar"
+msgstr "Schemalagda genomsökningar"
 
 msgid "Scheduling"
 msgstr "Schemaläggning"
@@ -259,11 +259,11 @@ msgid "Send email"
 msgstr "Skicka e-post"
 
 msgid "Send only on error"
-msgstr ""
+msgstr "Skicka endast vid fel"
 
 msgid ""
 "Send the email only if the command failed, i.e. its exit status is not 0."
-msgstr ""
+msgstr "Skicka e-post endast om kommandot misslyckas, det vill säga om returkoden inte är 0."
 
 msgid "September"
 msgstr "September"
@@ -290,10 +290,10 @@ msgid "The location of the files to scan on-access."
 msgstr "Platsen för filerna som ska genomsökas vid åtkomst."
 
 msgid "The location of the files to scan."
-msgstr "Platsen för filerna som ska skannas."
+msgstr "Platsen för filerna som ska genomsökas."
 
 msgid "The location which is used as quarantine."
-msgstr "Platsen som används som karantän."
+msgstr "Mappen som används för karantän."
 
 msgid "The option, how to handle infected files."
 msgstr "Anger hur infekterade filer ska hanteras."
@@ -308,7 +308,7 @@ msgid "Tuesday"
 msgstr "Tisdag"
 
 msgid "Updated Antivirus settings."
-msgstr ""
+msgstr "Antivirusinställningarna uppdaterades."
 
 msgid "Updated on-access scan."
 msgstr "Genomsökningen vid åtkomst uppdaterades."

@@ -31,7 +31,7 @@ msgid "App Version"
 msgstr "Έκδοση Εφαρμογής"
 
 msgid "Applied Kubernetes manifest."
-msgstr ""
+msgstr "Εφαρμογή δηλωτικού Kubernetes."
 
 msgid "Apply"
 msgstr "Εφαρμογή"
@@ -100,7 +100,7 @@ msgid "Digest"
 msgstr "Σύνοψη"
 
 msgid "Displays the most recent events in the cluster."
-msgstr ""
+msgstr "Εμφάνιση των πιο πρόσφατων συμβάντων στη συστοιχία."
 
 msgid "Do you really want to restore this snapshot?"
 msgstr "Να αποκατασταθεί αυτό το στιγμιότυπο;"
@@ -186,7 +186,7 @@ msgid "Kubernetes"
 msgstr "Kubernetes"
 
 msgid "Kubernetes - Events"
-msgstr ""
+msgstr "Kubernetes - Συμβάντα"
 
 msgid "Kubernetes - Pods"
 msgstr "Kubernetes - Κάψουλες"
