@@ -69,7 +69,7 @@ class OMVRpcServiceSession extends \OMV\Rpc\ServiceAbstract
             $params['username']
         );
         if ($remaining > 0) {
-            $this->logAuthEvent(LOG_ALERT, sprintf(
+            $this->logAuthEvent(LOG_WARNING, sprintf(
                 "Login attempt blocked for %s from %s (%d seconds remaining)",
                 $params['username'],
                 $server->getClientIP(),
@@ -95,7 +95,7 @@ class OMVRpcServiceSession extends \OMV\Rpc\ServiceAbstract
             "authenticated",
             false
         )) {
-            $this->logAuthEvent(LOG_ALERT, sprintf(
+            $this->logAuthEvent(LOG_WARNING, sprintf(
                 "Unauthorized login attempt from %s (username=%s, user-agent=%s)",
                 $server->getClientIP(),
                 $params['username'],
@@ -195,7 +195,7 @@ class OMVRpcServiceSession extends \OMV\Rpc\ServiceAbstract
 
         $authData = $session->getPendingAuth();
         if (is_null($authData)) {
-            $this->logAuthEvent(LOG_ALERT, sprintf(
+            $this->logAuthEvent(LOG_NOTICE, sprintf(
                 "No pending or expired login during challenge verification from %s",
                 $server->getClientIP()
             ));
@@ -239,7 +239,7 @@ class OMVRpcServiceSession extends \OMV\Rpc\ServiceAbstract
                         $token,
                         false
                     );
-                    $this->logAuthEvent(LOG_ALERT, sprintf(
+                    $this->logAuthEvent(LOG_WARNING, sprintf(
                         "Challenge verification failed for %s from %s",
                         $username,
                         $server->getClientIP()
@@ -329,7 +329,7 @@ class OMVRpcServiceSession extends \OMV\Rpc\ServiceAbstract
         $session = &\OMV\Session::getInstance();
         $remaining = $session->getPendingAuthRateLimitRemaining($username);
 
-        $this->logAuthEvent(LOG_ALERT, sprintf(
+        $this->logAuthEvent(LOG_WARNING, sprintf(
             "Challenge verification blocked for %s from %s (%d seconds remaining)",
             $username,
             $server->getClientIP(),
@@ -382,7 +382,7 @@ class OMVRpcServiceSession extends \OMV\Rpc\ServiceAbstract
      */
     private function handleSuccessfulLogin($username, $server)
     {
-        $this->logAuthEvent(LOG_ALERT, sprintf(
+        $this->logAuthEvent(LOG_NOTICE, sprintf(
             "Authorized login from %s (username=%s, user-agent=%s)",
             $server->getClientIP(),
             $username,
