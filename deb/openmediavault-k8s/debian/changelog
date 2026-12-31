@@ -1,4 +1,4 @@
-openmediavault-k8s (8.2.12-1) stable; urgency=medium
+openmediavault-k8s (8.2.12-2) stable; urgency=medium
 
   * Update i18n files.
   * Do not make SQLite snapshots world-readable.
