@@ -3,7 +3,7 @@ Upstream-Name: openmediavault-2fa-totp
 Source: https://www.openmediavault.org
 
 Files: *
-Copyright: 2026 Volker Theile <volker.theile@openmediavault.org>
+Copyright: 2009-2027 Volker Theile <volker.theile@openmediavault.org>
 License: GPL-3.0+
  This program is free software: you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
