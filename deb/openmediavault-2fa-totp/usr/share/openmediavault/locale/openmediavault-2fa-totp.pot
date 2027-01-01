@@ -20,10 +20,19 @@ msgstr ""
 msgid "2FA TOTP"
 msgstr ""
 
+msgid "All trusted devices have been forgotten."
+msgstr ""
+
 msgid "Disable"
 msgstr ""
 
 msgid "Disable 2FA TOTP"
+msgstr ""
+
+msgid "Do not ask for a verification code on this device for a while. Do not use this on public or shared devices."
+msgstr ""
+
+msgid "Do you really want to forget all trusted devices? A verification code will be requested again on every device."
 msgstr ""
 
 msgid "Edit"
@@ -36,6 +45,9 @@ msgid "Enable 2FA TOTP"
 msgstr ""
 
 msgid "Enabled"
+msgstr ""
+
+msgid "Forget trusted devices"
 msgstr ""
 
 msgid "Get the authentication code from the two-factor authentication app on your device."
@@ -51,6 +63,9 @@ msgid "Name"
 msgstr ""
 
 msgid "QR code"
+msgstr ""
+
+msgid "Remember this device"
 msgstr ""
 
 msgid "Scan the QR code below with your authenticator app (Google Authenticator, Authy, etc.). If your app does not support QR codes, enter the secret key manually. Once your authenticator app is configured, enter the 6-digit code it shows to confirm the setup."
