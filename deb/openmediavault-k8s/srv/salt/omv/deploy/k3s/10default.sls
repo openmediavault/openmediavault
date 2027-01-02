@@ -39,14 +39,15 @@
 {% endif %}
 
 {% if grains['raspberrypi'] %}
+{% set cmdline_file = '/boot/firmware/cmdline.txt' if salt['file.file_exists']('/boot/firmware/cmdline.txt') else '/boot/cmdline.txt' %}
 k3s_enable_cgroup_raspi:
   file.replace:
-    - name: "/boot/firmware/cmdline.txt"
+    - name: "{{ cmdline_file }}"
     - pattern: "^(.*)$"
     - repl: "\\1 cgroup_enable=cpuset cgroup_memory=1 cgroup_enable=memory"
     - backup: False
     - count: 1
-    - unless: "grep -q 'cgroup_enable=cpuset cgroup_memory=1 cgroup_enable=memory' /boot/firmware/cmdline.txt"
+    - unless: "(grep -qE '^cpuset[[:space:]]+[0-9]+[[:space:]]+[0-9]+[[:space:]]+1$' /proc/cgroups && grep -qE '^memory[[:space:]]+[0-9]+[[:space:]]+[0-9]+[[:space:]]+1$' /proc/cgroups) || (test -f {{ cmdline_file }} && grep -q 'cgroup_enable=cpuset' {{ cmdline_file }} && grep -q 'cgroup_enable=memory' {{ cmdline_file }} && grep -q 'cgroup_memory=1' {{ cmdline_file }})"
 
 k3s_cgroups_reboot_required:
   file.touch:
